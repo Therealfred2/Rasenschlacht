@@ -36,5 +36,6 @@ const B={
  ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
- maxTicks:110
+ maxTicks:110,
+ notTicks:400
 };
