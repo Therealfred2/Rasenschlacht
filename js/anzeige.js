@@ -63,10 +63,29 @@ function preSnapControls(){
  if(G.set)return;
  teamPicks();br();$("ctl").append("Defense: ");
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
+function modeSwitch(){
+ $("mode").innerHTML="";
+ for(const[mode,label]of[["off","Offense spielen"],["def","Defense testen"]]){
+  const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
+function defenseControls(){
+ btn("Snap!",snap,"go");
+ $("ctl").append(el("br",{}),"Bluff: ");
+ const card=dplay(),ok={show:card.base!="blitz",hidden:card.base=="blitz"||!!card.zone,shell:card.base!="blitz"};
+ for(const[k,l]of[[null,"keiner"],...Object.entries(BLUFFS)])if(!k||ok[k])btn(l,()=>pickBluff(k),G.dbluff==k);
+ let cat,row;
+ for(const pl of DPLAYS){
+  if(pl.cat!=cat){cat=pl.cat;row=el("div",{className:"book"});$("ctl").append(el("h2",{textContent:cat}),row)}
+  const b=el("button",{className:"card text"});b.setAttribute("aria-pressed",pl.id==G.dpid);
+  b.append(el("b",{textContent:pl.name}),el("small",{textContent:FORM[1][pl.form][0]}),el("span",{className:"tip",role:"tooltip",textContent:pl.tip}));
+  b.onclick=()=>pickCard(pl.id);row.append(b)}
+ for(const[label,key,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
+  const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
+  for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key]));
+  sel.onchange=()=>{G[key]=sel.value;setupDefense()};l.append(sel);$("ctl").append(l)}}
 function controls(){
- $("ctl").innerHTML="";
+ modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
- if(G.phase=="pre")preSnapControls();
+ if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls()}
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
  if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
 
@@ -81,7 +100,7 @@ function draw(){
  const focus=G.air||(G.phase=="pre"?{y:losY()}:G.carrier||G.ball);
  cam=clamp(focus.y-17,0,48-ROWS);
  drawField(g,w);
- if(G.phase=="pre"&&G.play=="pass")drawRoutes(g);
+ if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
  drawRunPath(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
@@ -101,7 +120,7 @@ function drawRoutes(g){
  g.setLineDash([])}
 // Pfeil für die gewählte Laufrichtung
 function drawRunPath(g){
- const pd=playById(G.pid),rb=G.phase=="pre"&&pd.gaps&&back();
+ const pd=playById(G.pid),rb=!defMode()&&G.phase=="pre"&&pd.gaps&&back();
  if(!rb)return;
  const gx=X(pd.gaps[dirOf(pd)][1]),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
  g.strokeStyle=COLOR.qb;g.lineWidth=2.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));
@@ -146,7 +165,7 @@ function profile(){
  const key=G.sel?.key||G.hover,p=G.pl.find(q=>q.key==key),box=$("info");
  box.hidden=!p||p.y<cam||p.y>cam+ROWS;if(box.hidden)return;
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}${attrGroups(p)}<br>${statLine(p)}`;
- if(G.sel?.key==p.key&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
+ if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  placeBeside(box,p)}
 // Das Profil darf den Spieler nie verdecken: darunter oder darüber, sonst seitlich, sonst unter ihm über den Feldrand hinaus
 function placeBeside(box,p){
@@ -168,6 +187,7 @@ function routeButton(p){
 function render(ticking){
  const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
+ if(defMode()){const s=G.dstat;$("s").textContent=`Defense-Test: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
  draw();if(!ticking||G.phase!="live")controls();profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell,y:(e.clientY-b.top)/cell+cam}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

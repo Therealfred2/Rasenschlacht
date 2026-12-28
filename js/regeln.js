@@ -129,6 +129,7 @@ function edges(){
 function credit(g){const c=G.carrier;if(!c)return;
  if(G.thrower){inc(G.thrower,"Passing Yards",g);inc(c,"Receiving Yards",g)}else{inc(c,"Carries");inc(c,"Rushing Yards",g)}}
 function over(text){clearInterval(timer);G.phase="post";
+ if(defMode())countDefense(text);
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
  say(`${text} (Defense: ${CALLS[G.call]}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
 function finish(text,spot){
@@ -141,6 +142,7 @@ function finish(text,spot){
 function touchdown(){G.gain=yd(G.n);credit(yd(G.n));inc(G.carrier,"Touchdowns");endDrive(`TOUCHDOWN durch ${G.carrier.label}!`,7)}
 function endDrive(text,points=0){G.score+=points;G.newDrive=true;over(text+(points>0?` +${points} Punkte.`:""))}
 function next(){
+ if(defMode()){if(G.newDrive){G.newDrive=false;G.n=30;G.dn=1;G.fd=26}return setupDefense()}
  if(G.newDrive){G.newDrive=false;
   if(G.drive==4){G.phase="over";say(`Ende. ${G.score} Punkte aus 4 Drives.`);return render()}
   G.drive++;G.n=30;G.dn=1;G.fd=26}

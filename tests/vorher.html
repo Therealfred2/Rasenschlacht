@@ -13,6 +13,8 @@ canvas{width:100%;display:block;margin:8px 0;touch-action:manipulation}
 .btn[aria-pressed=true],.btn.go{background:var(--ink);color:var(--bg)}
 .btn:disabled{opacity:.4}
 #msg{font-weight:700;min-height:2.8em;margin:4px 0}
+#mode{margin:4px 0}
+.card.text{border-color:var(--ink);border-width:1px}.card.text[aria-pressed=true]{background:var(--ink);color:var(--bg);border-width:1px}
 .read{border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
 h2{font-size:14px;margin:10px 0 4px}
 .pick{display:block;margin:8px 0 0}.pick select{font:14px system-ui;padding:6px;max-width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
@@ -34,11 +36,12 @@ h2{font-size:14px;margin:10px 0 4px}
 </style>
 <main>
 <h1>Rasenschlacht Live</h1>
+<div id="mode"></div>
 <div id="s"></div>
 <div id="field"><canvas id="cv" aria-label="Spielfeld"></canvas><div id="info" role="tooltip" hidden></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="ctl"></div>
-<details><summary>So wird gespielt</summary><p>Wähle einen Spielzug und tippe auf „Aufstellen“. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p></details>
+<details><summary>So wird gespielt</summary><p>Wähle einen Spielzug und tippe auf „Aufstellen“. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Kampf um den Ball: Ist ein Verteidiger nah am Fänger, würfeln beide darum (Coverage gegen Fangen und Konzentration). Unter „Defense testen“ siehst du erst die Aufstellung des Gegners, wählst dann deinen Spielzug und entscheidest nach dem Snap, welche Lücke dein Linebacker angreift, ob er auf den Ball geht und wie er tackelt.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p></details>
 </main>
 <script>
 // DATEN: Attribute, Spieler, Teams, Formationen, Spielzüge, Deckungen. Keine Logik.
@@ -191,6 +194,11 @@ const B={
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
  bluff:{chance:.35,anteilShowBlitz:.5,tarnung:.15,centerMalus:3},
+ // Tackle-Wahl im Testmodus: Zu- oder Abschlag, Fumble wenn W10 + Kraft - Konzentration >= fumbleAb
+ hit:{wrap:2,hit:-1,fumbleAb:12},
+ // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
+ // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
+ ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110
@@ -326,6 +334,7 @@ function edges(){
 function credit(g){const c=G.carrier;if(!c)return;
  if(G.thrower){inc(G.thrower,"Passing Yards",g);inc(c,"Receiving Yards",g)}else{inc(c,"Carries");inc(c,"Rushing Yards",g)}}
 function over(text){clearInterval(timer);G.phase="post";
+ if(defMode())countDefense(text);
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
  say(`${text} (Defense: ${CALLS[G.call]}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
 function finish(text,spot){
@@ -338,6 +347,7 @@ function finish(text,spot){
 function touchdown(){G.gain=yd(G.n);credit(yd(G.n));inc(G.carrier,"Touchdowns");endDrive(`TOUCHDOWN durch ${G.carrier.label}!`,7)}
 function endDrive(text,points=0){G.score+=points;G.newDrive=true;over(text+(points>0?` +${points} Punkte.`:""))}
 function next(){
+ if(defMode()){if(G.newDrive){G.newDrive=false;G.n=30;G.dn=1;G.fd=26}return setupDefense()}
  if(G.newDrive){G.newDrive=false;
   if(G.drive==4){G.phase="over";say(`Ende. ${G.score} Punkte aus 4 Drives.`);return render()}
   G.drive++;G.n=30;G.dn=1;G.fd=26}
@@ -349,7 +359,7 @@ function kick(){const x=d10(),k=clamp(Math.ceil(G.n/2)+1,3,10);
 // ---------- Snap ----------
 function snap(){
  G.sel=G.hover=null;G.gain=0;G.wind=null;
- dropDisguise();
+ if(defMode()){revealCard();cpuAudible()}else dropDisguise();
  const los=losY();
  Object.assign(G,{phase:"live",t:0,los,carrier:null,air:null,pass:G.play=="pass",gap:null,hurried:false,contact:false,thrower:null,run:false});
  const qb=G.pl[0];G.ball=qb;G.qbStart={x:qb.x,y:qb.y};
@@ -357,7 +367,7 @@ function snap(){
  G.gap=pl.gaps?pl.gaps[dirOf(pl)][1]:null;G.pass=pl.type=="pass";
  startOffense(pl,los);
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
- for(const d of team(1))d.bite=pl.fake&&!d.rush&&d.pos=="LB"&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)>>1)?B.playAction.tickBiss:0;
+ for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)>>1)?B.playAction.tickBiss:0;
  const cover=team(1).filter(p=>p.man);
  for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.move=d.rush?pickMove(d):null}
  if(G.pass)assignProtection();
@@ -524,7 +534,9 @@ function block(p){
 function defense(d){
  if(d.eng)return;
  const c=G.carrier,qb=G.pl[0],R=B.reaktion;
- const react=d.pos=="DL"?0:(d.pos=="LB"?R.lb:R.db)+(7-d.a.run)*R.jeRunAwareness;
+ const react=(d.pos=="DL"?0:(d.pos=="LB"?R.lb:R.db)+(7-d.a.run)*R.jeRunAwareness)*(d.aggressive?.4:1);
+ if(d.attack){if(c&&dist(d,c)<3||dist(d,d.attack)<.4)d.attack=null;else return moveTo(d,d.attack,1.1)}
+ if(d.spy&&!(c&&c!=qb)&&!G.air)return moveTo(d,c==qb?c:{x:qb.x,y:G.los-2.5},.95);
  if(d.bite>G.t&&!c&&!G.air)return moveTo(d,{x:d.x,y:G.los-.5});
  if(c&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.playdef.screen&&G.t<G.caught+28)))return pursue(d,c);
  if(d.rush){const t=G.pass&&d.move?aim(d):qb;if(G.pass)d.since++;return moveTo(d,dist(d,qb)<3?qb:t)}
@@ -550,13 +562,14 @@ function need(r){
  const qb=G.pl[0],c=cover(r),h=cover(qb),P=B.pass;
  const d=nearest(r,team(1).filter(free)),duel=c<3&&d?Math.round((d.a.cov-r.a.rte)/3):0;
  const weite=dist(qb,r)/(P.weiteBasis+qb.a.arm*P.weiteJeArm)|0;
- const deckung=c<1.4?3:c<3?1:0,druck=h<1.5?2:h<3?1:0;
+ const deckung=c<1.4?2:c<3?1:0,druck=h<1.5?2:h<3?1:0;
  const pocket=team(1).some(d=>d.rush&&d.eng&&dist(d,qb)<2)?1:0,unterwegs=dist(qb,G.qbStart)>3.5?1:0;
  return clamp(P.grundwurf+weite+deckung+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((qb.a.acc-P.fangenNeutral)/2),P.min,P.max)}
 function askPass(why){
  const list=team(0).filter(p=>p.route&&!p.down).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
  const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+`,()=>throwTo(p,k)]);
  if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
+ if(defMode())return cpuPass(list.filter(x=>!x.p.down),G.t>=G.playdef.first+B.pass.letzteFrage,why.startsWith("Druck"));
  o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
  ask(why,o)}
 // erst ausholen (Wurftempo), dann fliegt der Ball (Wurfgeschwindigkeit)
@@ -564,15 +577,24 @@ function throwTo(p,k){G.wind={p,k,left:Math.max(1,Math.round((11-G.pl[0].a.rel)*
 function launch(){
  const{p,k}=G.wind,qb=G.pl[0];G.wind=null;fx(qb,"throw");
  if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;
- G.air={p,k,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)))};G.thrower=qb;inc(qb,"Passversuche")}
+ G.air={p,k,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)))};G.thrower=qb;inc(qb,"Passversuche");if(defMode())G.askBall=true}
 function arrive(){
- const{p,k}=G.air,x=d10(),P=B.pass;G.air=null;
- if(x>=k&&cover(p)<P.dropAbstand&&d10()>p.a.kon+1){G.thrower=null;return finish(`${p.label} lässt den Ball fallen!`,G.n)}
+ const{p,k}=G.air,x=d10(),P=B.pass,W=B.ball;G.air=null;
+ const d=nearest(p,team(1).filter(free)),near=d&&dist(d,p)<W.reichweite;
+ // ohne deine Wahl geht nur ein aufmerksamer Verteidiger auf den Ball
+ const playBall=near&&(d.playBall||!d.secure&&!defMode()&&d.a.pas>=8);
+ if(x>=k&&near){
+  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)>>1)+W.vorteilFaenger;
+  if(def>off){
+   if(playBall&&def-off>=W.abstandInt&&d10()+d.a.cat>=W.fangInt)return interception(d,`${d.label} fängt den Ball ab!`);
+   G.thrower=null;fx(d,"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
+  if(playBall)d.stun=W.freiNachFehler}
  if(x>=k){fx(p,"catch");inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;G.run=true;G.caught=G.t-10;p.wp=null;say(`${p.label} fängt (${x}, nötig ${k}+).`);return}
  G.thrower=null;
- const thief=nearest(p,team(1).filter(free));
- if(thief&&dist(thief,p)<P.interceptAbstand&&x<=(thief.a.cat>=6?2:1))return endDrive(`Interception! (${x}, nötig ${k}+)`);
+ if(playBall&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
+ if(near&&dist(d,p)<P.interceptAbstand&&x<=1)return interception(d,"Interception!");
  finish(`Pass unvollständig (${x}, nötig ${k}+).`,G.n)}
+function interception(d,text){G.thrower=null;inc(d,"Interceptions");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
 
 // ---------- Takt ----------
 function tick(){
@@ -580,6 +602,7 @@ function tick(){
  if(G.wind&&--G.wind.left<=0)launch();
  if(G.playdef.screen&&G.t==9)for(const o of team(0))if(o.pos=="OL"&&o.eng){o.eng.cool=0;release(o,o.eng)}
  if(!G.pass&&handOff())return;
+ if(G.askBall){G.askBall=false;if(askBall())return}
  for(const p of G.pl){if(p.stun>0){p.stun--;continue}if(!p.down)(p.side?defense:offense)(p)}
  for(const o of team(0))if(o.eng)drive(o);
  for(const o of team(0))if(o.eng&&G.t>=o.next)contest(o);
@@ -602,7 +625,7 @@ function handOff(){
   const o=nearest(r,team(0).filter(free)),d=nearest(r,team(1).filter(free));
   if(o&&(!d||d10()+dist(d,r)<d10()+dist(o,r))){G.carrier=G.ball=r;say("Toss gewackelt, aber gesichert!")}
   else{endDrive("Fumble beim Toss, die Defense hat den Ball.");return true}}
- G.carrier=G.ball=r;G.run=true;return false}
+ G.carrier=G.ball=r;G.run=true;return defMode()&&askGap()}
 // Spieler schieben sich auseinander
 function separate(){
  for(let i=0;i<G.pl.length;i++)for(let j=i+1;j<G.pl.length;j++){
@@ -617,20 +640,122 @@ function tackleAttempts(c,holder){
  for(const d of team(1)){
   if(d.down||d.stun||d.eng||d.cool>G.t||dist(d,holder)>B.tackle.reichweite)continue;
   if(c&&!G.contact&&!(c==G.pl[0]&&c.y>=G.los)){G.contact=true;
+   if(defMode()){askTackle(d,c);return true}
    ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter, kostet 2,5 Yards",()=>tackle(d,c,"juke")],["Truck: bei Misserfolg noch 2,5 Yards",()=>tackle(d,c,"truck")]]);return true}
   if(tackle(d,holder))return true}
  return false}
 // true, wenn der Spielzug vorbei ist
-function tackle(d,c,move){
+function tackle(d,c,move,style){
  if(move)fx(c,move);
  const x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
  if(move=="juke"){c.y+=1;c.x=setX(c.x+(c.x>=d.x?1:-1))}
- if(x+B.tackle.bonus>=y){
+ const hit=B.hit[style]||0;
+ if(x+B.tackle.bonus+hit+(d.secure?B.ball.sichern:0)>=y){
   fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=1;
   if(c.y<ENDZONE){touchdown();return true}
+  if(style=="hit"&&d10()+d.a.str-c.a.kon>=B.hit.fumbleAb){endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
   finish(`${d.label} ${c==G.pl[0]&&c.y>G.los?"sackt":"tackelt"} ${c.label} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
  if(!move)fx(c,"broke");
  d.down=true;say(`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}
+// DEFENSE-TESTMODUS: Defense-Playbook, deine Entscheidungen und die Computer-Offense.
+const defMode=()=>G.mode=="def";
+// base = Grundaufgaben (assignDefense), form = Index in FORM[1]
+const DPLAYS=[
+ {id:"runfit",name:"Run Fit 4-3",cat:"Gegen den Lauf",base:"c3",form:1,tip:"Linebacker nah an der Line und schnell am Ball. Anfällig für Play Action."},
+ {id:"goal",name:"Goal Line",cat:"Gegen den Lauf",base:"man",form:0,tip:"Fünf Linemen, alle vorn. Für das letzte Yard."},
+ {id:"d2",name:"Cover 2",cat:"Zone",base:"c2",form:1,tip:"Zwei tiefe Safeties, Flats besetzt."},
+ {id:"d3",name:"Cover 3",cat:"Zone",base:"c3",form:1,tip:"Drei tiefe Zonen, solide gegen den Lauf."},
+ {id:"d4",name:"Cover 4",cat:"Zone",base:"c4",form:3,tip:"Vier tiefe Zonen gegen lange Pässe."},
+ {id:"prevent",name:"Prevent",cat:"Zone",base:"c4",form:5,tip:"Sieben Backs. Nichts Tiefes, kurz viel Platz."},
+ {id:"c1",name:"Cover 1",cat:"Mann",base:"man",form:1,tip:"Manndeckung mit freiem Safety."},
+ {id:"mnick",name:"Man Nickel",cat:"Mann",base:"man",form:3,tip:"Manndeckung mit fünftem Back gegen viele Receiver."},
+ {id:"c2man",name:"2 Man Under",cat:"Mann",base:"man",form:3,halves:true,tip:"Zwei tiefe Safeties, darunter eng am Mann. Schwach gegen Läufe und den QB."},
+ {id:"lbb",name:"LB Blitz",cat:"Druck",base:"blitz",form:1,tip:"Zwei Linebacker stürmen, der Rest spielt Mann."},
+ {id:"zblitz",name:"Zone Blitz",cat:"Druck",base:"c3",form:1,zone:true,tip:"Zwei Linebacker stürmen, ein Defensive End fällt in die Zone."},
+ {id:"c0",name:"Cover 0",cat:"Druck",base:"man",form:3,allOut:true,tip:"Alle Freien stürmen, kein tiefer Schutz."},
+ {id:"spy",name:"QB Spy",cat:"Spezial",base:"man",form:1,spy:true,tip:"Ein Linebacker beschattet den QB."}];
+const dplay=()=>DPLAYS.find(p=>p.id==G.dpid);
+
+// ---------- Aufstellung ----------
+function assignCard(card){
+ const los=losY(),lbs=()=>team(1).filter(d=>d.pos=="LB");
+ const rush=d=>{d.rush=true;d.man=d.zone=null;d.deep=d.corner=false;d.x=setX(d.x);d.y=setY(los-1)};
+ assignDefense(card.base);
+ if(card.halves){ // erst zwei Safeties nach hinten, dann die Manndeckung neu verteilen
+  const deep=team(1).filter(d=>d.pos=="DB").sort((a,b)=>(b.tag!="CB")-(a.tag!="CB")).slice(0,2).sort((a,b)=>a.x-b.x);
+  const others=G.pl.filter(p=>!deep.includes(p)),all=G.pl;G.pl=others;assignDefense("man");G.pl=all;
+  deep.forEach((d,i)=>{d.man=null;d.rush=false;d.deep=true;d.zone={x:i?15.5:5.5,y:setY(los-11)};d.x=d.zone.x;d.y=setY(los-8)})}
+ if(card.zone){
+  for(const d of lbs().slice(0,2))rush(d);
+  const end=team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x)[0];
+  end.rush=false;end.zone={x:5,y:setY(los-3)}}
+ if(card.allOut){const free=team(1).filter(d=>!d.man&&!d.rush);for(const d of free)rush(d)}
+ if(card.spy){const d=lbs().find(d=>d.tag=="MIKE")||lbs()[0];if(d){d.spy=true;d.man=d.zone=null;d.x=10.5;d.y=setY(los-3.5)}}
+ if(card.id=="runfit")for(const d of team(1))if(d.pos=="LB"||d.tag=="SS"){d.aggressive=true;d.y=Math.max(d.y,setY(los-3))}}
+// Aufgaben und Plätze für die gewählte Karte; bei einem Bluff zeigt die Defense etwas anderes
+function placeDefense(){
+ const card=dplay(),bluff=G.dbluff;
+ G.def=card.form;G.pl=G.pl.filter(p=>p.side==0);line(1,FORM[1][card.form][1]);
+ G.bluff=bluff;G.call=card.base;G.look=bluff=="show"?"blitz":bluff=="hidden"?"c2":bluff=="shell"?(card.base=="c2"?"c3":"c2"):null;
+ if(G.look)assignDefense(G.look);else assignCard(card);
+ edges();unstack()}
+// gleiche Plätze, echte Aufgaben
+function revealCard(){
+ if(!G.bluff)return;
+ const spots=team(1).map(d=>[d.x,d.y]);assignCard(dplay());edges();
+ team(1).forEach((d,i)=>{[d.x,d.y]=spots[i]})}
+function pickCard(id){G.dpid=id;const base=dplay().base;
+ if(G.dbluff=="hidden"&&base!="blitz"&&!dplay().zone||G.dbluff=="show"&&base=="blitz"||G.dbluff=="shell"&&base=="blitz")G.dbluff=null;
+ placeDefense();render()}
+function pickBluff(b){G.dbluff=b;placeDefense();render()}
+
+// ---------- Computer-Offense ----------
+function cpuPlay(){
+ const togo=yd(G.n-G.fd),r=Math.random(),any=cats=>{const l=PLAYS.filter(p=>cats.includes(p.cat));return l[Math.random()*l.length|0]};
+ if(togo<=3)return any(r<.7?["Lauf"]:["Kurzer Pass"]);
+ if(togo>=8)return any(r<.15?["Lauf"]:r<.4?["Kurzer Pass"]:r<.8?["Mittlerer Pass"]:["Tiefer Pass"]);
+ return any(r<.45?["Lauf"]:r<.75?["Kurzer Pass"]:["Mittlerer Pass"])}
+// vor dem Snap: die Offense stellt sich auf, du siehst nur das Personal
+function setupDefense(){
+ clearInterval(timer);G.phase="pre";G.set=true;G.read=null;G.pl=[];
+ const pl=cpuPlay();G.pid=pl.id;G.play=pl.type;G.routes={...pl.routes};
+ if(pl.gaps)G.dirs[pl.id]=Math.random()*pl.gaps.length|0;
+ line(0,FORM[0][pl.form][1]);G.ball=G.pl[0];placeDefense();
+ say(`Gegner: ${FORM[0][pl.form][0]}. Wähle deine Defense und starte mit „Snap!“.`);render()}
+// Gegen einen vermeintlichen Blitz wechselt der QB manchmal auf einen schnellen Pass
+function cpuAudible(){
+ if((G.look||G.call)!="blitz"&&!dplay().allOut||Math.random()>.5)return;
+ const form=playById(G.pid).form,quick=PLAYS.find(p=>p.form==form&&p.cat=="Kurzer Pass");
+ if(quick){G.pid=quick.id;G.play=quick.type;G.routes={...quick.routes}}}
+function cpuPass(list,last,pressed){
+ const value=({p,k})=>(11-k)*(4+Math.min(14,Math.max(0,G.los-p.y)+4));
+ const best=[...list].sort((a,b)=>value(b)-value(a))[0];
+ if(best&&(best.k<=(pressed?6:5)||last&&best.k<=7))return throwTo(best.p,best.k);
+ if(last&&Math.random()<.6)return finish(`${G.pl[0].name} wirft den Ball weg.`,G.n);
+ if(!best||pressed&&Math.random()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
+ return go()}
+
+// ---------- Deine Entscheidungen ----------
+function askGap(){
+ const lb=team(1).filter(d=>d.pos=="LB"&&!d.rush),d=lb.find(d=>d.tag=="MIKE")||lb[0];
+ if(!d)return false;
+ const attack=x=>()=>{if(x!=null){d.attack={x,y:G.los-.3};d.man=null}go()};
+ ask(`Lauf! Wo greift #${d.nr} ${d.name} an?`,[["Links",attack(7.5)],["Mitte",attack(10.5)],["Rechts",attack(13.5)],["Abwarten",attack(null)]]);return true}
+function askBall(){
+ const p=G.air.to,d=nearest(p,team(1).filter(free));
+ if(!d||dist(d,p)>B.ball.reichweite+1)return false;
+ ask(`Pass auf ${p.label}! Was macht #${d.nr} ${d.name}?`,[["Auf den Ball: Interception möglich, Fänger sonst frei",()=>{d.playBall=true;go()}],["Mann sichern: sicherer Tackle nach dem Fang",()=>{d.secure=true;go()}]]);return true}
+function askTackle(d,c){
+ const move=c.a.agi>=c.a.str?"juke":"truck";
+ ask(`#${d.nr} ${d.name} stellt ${c.label}!`,[["Sicher umklammern",()=>{if(!tackle(d,c,move,"wrap"))go()}],["Hart treffen: Fumble möglich, leichter zu verfehlen",()=>{if(!tackle(d,c,move,"hit"))go()}]])}
+function countDefense(text){
+ const s=G.dstat;s.plays++;s.yards+=G.gain||0;
+ if(/sackt/.test(text))s.sacks++;
+ if(/Interception|Fumble/.test(text))s.turnovers++;
+ if(/TOUCHDOWN/.test(text))s.td++}
+function setMode(mode){
+ clearInterval(timer);newGame();G.mode=mode;
+ if(mode=="def"){G.dstat={plays:0,yards:0,sacks:0,turnovers:0,td:0};G.dpid="d3";G.dbluff=null;setupDefense()}else render()}
 // ANZEIGE: Spielfeld, Buttons, Playbook, Spielerprofil, Eingaben.
 const $=i=>document.getElementById(i);
 const COLOR={offense:"#f28c28",defense:"#4b3fa8",qb:"#ffe14d",line:"#62b6ff",ink:"#15261b"};
@@ -696,10 +821,29 @@ function preSnapControls(){
  if(G.set)return;
  teamPicks();br();$("ctl").append("Defense: ");
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
+function modeSwitch(){
+ $("mode").innerHTML="";
+ for(const[mode,label]of[["off","Offense spielen"],["def","Defense testen"]]){
+  const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
+function defenseControls(){
+ btn("Snap!",snap,"go");
+ $("ctl").append(el("br",{}),"Bluff: ");
+ const card=dplay(),ok={show:card.base!="blitz",hidden:card.base=="blitz"||!!card.zone,shell:card.base!="blitz"};
+ for(const[k,l]of[[null,"keiner"],...Object.entries(BLUFFS)])if(!k||ok[k])btn(l,()=>pickBluff(k),G.dbluff==k);
+ let cat,row;
+ for(const pl of DPLAYS){
+  if(pl.cat!=cat){cat=pl.cat;row=el("div",{className:"book"});$("ctl").append(el("h2",{textContent:cat}),row)}
+  const b=el("button",{className:"card text"});b.setAttribute("aria-pressed",pl.id==G.dpid);
+  b.append(el("b",{textContent:pl.name}),el("small",{textContent:FORM[1][pl.form][0]}),el("span",{className:"tip",role:"tooltip",textContent:pl.tip}));
+  b.onclick=()=>pickCard(pl.id);row.append(b)}
+ for(const[label,key,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
+  const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
+  for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key]));
+  sel.onchange=()=>{G[key]=sel.value;setupDefense()};l.append(sel);$("ctl").append(l)}}
 function controls(){
- $("ctl").innerHTML="";
+ modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
- if(G.phase=="pre")preSnapControls();
+ if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls()}
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
  if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
 
@@ -714,7 +858,7 @@ function draw(){
  const focus=G.air||(G.phase=="pre"?{y:losY()}:G.carrier||G.ball);
  cam=clamp(focus.y-17,0,48-ROWS);
  drawField(g,w);
- if(G.phase=="pre"&&G.play=="pass")drawRoutes(g);
+ if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
  drawRunPath(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
@@ -734,7 +878,7 @@ function drawRoutes(g){
  g.setLineDash([])}
 // Pfeil für die gewählte Laufrichtung
 function drawRunPath(g){
- const pd=playById(G.pid),rb=G.phase=="pre"&&pd.gaps&&back();
+ const pd=playById(G.pid),rb=!defMode()&&G.phase=="pre"&&pd.gaps&&back();
  if(!rb)return;
  const gx=X(pd.gaps[dirOf(pd)][1]),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
  g.strokeStyle=COLOR.qb;g.lineWidth=2.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));
@@ -779,7 +923,7 @@ function profile(){
  const key=G.sel?.key||G.hover,p=G.pl.find(q=>q.key==key),box=$("info");
  box.hidden=!p||p.y<cam||p.y>cam+ROWS;if(box.hidden)return;
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}${attrGroups(p)}<br>${statLine(p)}`;
- if(G.sel?.key==p.key&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
+ if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  placeBeside(box,p)}
 // Das Profil darf den Spieler nie verdecken: darunter oder darüber, sonst seitlich, sonst unter ihm über den Feldrand hinaus
 function placeBeside(box,p){
@@ -801,6 +945,7 @@ function routeButton(p){
 function render(ticking){
  const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
+ if(defMode()){const s=G.dstat;$("s").textContent=`Defense-Test: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
  draw();if(!ticking||G.phase!="live")controls();profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell,y:(e.clientY-b.top)/cell+cam}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

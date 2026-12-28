@@ -9,6 +9,8 @@ canvas{width:100%;display:block;margin:8px 0;touch-action:manipulation}
 .btn[aria-pressed=true],.btn.go{background:var(--ink);color:var(--bg)}
 .btn:disabled{opacity:.4}
 #msg{font-weight:700;min-height:2.8em;margin:4px 0}
+#mode{margin:4px 0}
+.card.text{border-color:var(--ink);border-width:1px}.card.text[aria-pressed=true]{background:var(--ink);color:var(--bg);border-width:1px}
 .read{border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
 h2{font-size:14px;margin:10px 0 4px}
 .pick{display:block;margin:8px 0 0}.pick select{font:14px system-ui;padding:6px;max-width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
