@@ -5,6 +5,7 @@ const HUMAN_OFF={
  pass(list,why){
   const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+`,()=>throwTo(p,k)]);
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
+  if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(why,o)},
  // fragt nach Juke oder Truck und meldet die Wahl an den Verteidiger weiter

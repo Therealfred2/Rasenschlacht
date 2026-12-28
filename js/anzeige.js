@@ -121,7 +121,7 @@ function controls(){
 
 // ---------- Spielfeld ----------
 const cv=$("cv"),ROWS=28;let cam=0,cell=20;
-const X=x=>x*cell,Y=y=>(y-cam)*cell;
+const X=x=>(x+G.off)*cell,Y=y=>(y-cam)*cell;
 const playerFont=()=>`bold ${Math.max(8,cell*.45)}px system-ui`;
 function draw(){
  const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;
@@ -143,7 +143,7 @@ function drawField(g,w){
  for(let i=4;i<=44;i+=4){g.fillRect(0,Y(i),w,1);g.font="bold 11px system-ui";g.textAlign="left";const v=(i-4)*2.5;if(v&&v<100)g.fillText(Math.min(v,100-v),4,Y(i)-3)}
  // Hashmarks im Abstand eines Yards (0,4 Kästchen), NFL-Maß: je 1,23 Kästchen neben der Mitte; dazu Striche an den Seitenlinien
  g.fillStyle="#ffffff99";
- for(let v=1;v<100;v++){const y=Y(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(X(x)-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
+ for(let v=1;v<100;v++){const y=Y(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(x*cell-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
  const bar=(y,c)=>{g.fillStyle=c;g.fillRect(0,Y(y)-1.5,w,3)};bar(losY(),COLOR.line);if(G.fd)bar(ENDZONE+G.fd,COLOR.qb)}
 function drawRoutes(g){
  g.strokeStyle="#ffffffaa";g.setLineDash([4,3]);g.lineWidth=1.5;
@@ -155,7 +155,7 @@ function drawRoutes(g){
 function drawRunPath(g){
  const pd=playById(G.pid),rb=!defMode()&&G.phase=="pre"&&pd.gaps&&back();
  if(!rb)return;
- const gx=X(pd.gaps[dirOf(pd)][1]),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
+ const gx=X(fit(pd.gaps[dirOf(pd)][1])),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
  g.strokeStyle=COLOR.qb;g.lineWidth=2.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));
  g.moveTo(gx-5,top+6);g.lineTo(gx,top);g.lineTo(gx+5,top+6);g.stroke()}
 function drawSymbols(g){
@@ -222,7 +222,7 @@ function render(ticking){
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
  if(defMode()){const s=G.dstat;$("s").textContent=`Defense-Test: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
  draw();if(!ticking||G.phase!="live")controls();profile()}
-const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell,y:(e.clientY-b.top)/cell+cam}};
+const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell-G.off,y:(e.clientY-b.top)/cell+cam}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
  if(!p||dist(p,q)>1.2)return;
  // erneuter Klick schließt, auch solange die Maus noch darüber steht

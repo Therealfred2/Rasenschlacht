@@ -10,17 +10,17 @@ const B={
   abstandWurf:6,patt:3,pancake:9,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
   betaeubtNachNiederlage:8},
  // Passblock: Differenz m = Blocker minus Rusher
- passblock:{abstandWurf:5,durchbruch:-6,druck:-3,anker:3,pancake:9,betaeubtNachDurchbruch:7},
+ passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.55,speedJePunkt:.02,bullBasis:.05,bullJeKraft:.015,bullJeRush:.008,insideTempo:.07,
+  speedFaktor:.65,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,insideTempo:.07,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  tackle:{bonus:3,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:7},
  // Pass
- pass:{grundwurf:3,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
+ pass:{grundwurf:4,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
   fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Reaktion der Defense auf Läufe und Fänge
@@ -33,9 +33,11 @@ const B={
  hit:{wrap:2,hit:-1,fumbleAb:12},
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
- ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
+ ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,abprallInt:14,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,
- notTicks:400
+ notTicks:400,
+ // Seitenaus: wie stark ein Läufer die Linie meidet (kleiner = er geht öfter ins Aus)
+ aus:{scheu:0.8}
 };

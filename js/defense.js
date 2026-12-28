@@ -38,7 +38,7 @@ function dsketch(sel){
  const all=G.pl,qb=all[0],los=losY();G.pl=keep;G.noEdges=edgesOff;
  const c=el("canvas",{width:504,height:300,className:"preview"}),g=c.getContext("2d");g.scale(2,2);
  g.fillStyle="#3f7d46";g.fillRect(0,0,252,150);g.fillStyle=COLOR.line;g.fillRect(0,112,252,2);
- const px=x=>x*12,py=y=>Math.max(8,112+(y-los)*8.5);
+ const px=x=>(x+G.off)*12,py=y=>Math.max(8,112+(y-los)*8.5);
  const path=(a,b,col,dash)=>{g.strokeStyle=col;g.lineWidth=1.8;g.setLineDash(dash||[]);g.beginPath();g.moveTo(px(a.x),py(a.y));g.lineTo(px(b.x),py(b.y));g.stroke();g.setLineDash([])};
  const dot=(p,col,r)=>{g.beginPath();g.arc(px(p.x),py(p.y),r,0,7);g.fillStyle=col;g.fill()};
  const defense=all.filter(p=>p.side==1);
@@ -60,7 +60,7 @@ function cpuPlay(){
  return any(CATS[r<.45?0:r<.75?1:2])}
 // vor dem Snap: die Offense stellt sich auf, du siehst nur das Personal
 function setupDefense(){
- clearInterval(timer);G.phase="pre";G.set=true;G.read=null;G.pl=[];
+ clearInterval(timer);G.off=G.nextOff;G.phase="pre";G.set=true;G.read=null;G.pl=[];
  const pl=cpuPlay();G.pid=pl.id;G.play=pl.type;G.routes={...pl.routes};
  if(pl.gaps)G.dirs[pl.id]=Math.random()*pl.gaps.length|0;
  line(0,FORM[0][pl.form][1]);G.ball=G.pl[0];placeDefense();
@@ -74,7 +74,7 @@ function cpuPass(list,last,pressed){
  const value=({p,k})=>(11-k)*(4+Math.min(14,Math.max(0,G.los-p.y)+4));
  const best=[...list].sort((a,b)=>value(b)-value(a))[0];
  if(best&&(best.k<=(pressed?6:5)||last&&best.k<=7))return throwTo(best.p,best.k);
- if(last&&Math.random()<.6)return finish(`${G.pl[0].name} wirft den Ball weg.`,G.n);
+ if(last&&d10()<=G.pl[0].a.pas)return throwAway();
  if(!best||pressed&&Math.random()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}
 

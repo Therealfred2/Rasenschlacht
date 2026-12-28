@@ -4,8 +4,14 @@
 const d10=()=>1+Math.random()*10|0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const ENDZONE=4; // Kästchen pro Endzone
-const setX=x=>clamp(x,.5,20.5),setY=y=>clamp(y,.5,47.5); // Aufstellung und Wege
-const runX=x=>clamp(x,.4,20.6),runY=y=>clamp(y,.4,47.6); // Bewegung
+// Gerechnet wird immer mit dem Ball in der Mitte (10,5). G.off ist der Versatz des Balls zur Feldmitte,
+// die Seitenlinien liegen deshalb bei -G.off und 21-G.off.
+const HASH=1.23; // Abstand der Hashmarks zur Mitte
+const setX=x=>clamp(x,.5-G.off,20.5-G.off),setY=y=>clamp(y,.5,47.5); // Aufstellung und Wege
+const runX=x=>clamp(x,.4-G.off,20.6-G.off),runY=y=>clamp(y,.4,47.6); // Bewegung
+// Aufstellungsspalte an die Feldseite anpassen: innen bleibt alles, außen rückt es zusammen oder auseinander
+const fit=x=>x<5.5?x*(5.5+G.off)/5.5-G.off:x>15.5?15.5+(x-15.5)*(5.5-G.off)/5.5:x;
+const inBounds=x=>x>.6-G.off&&x<20.4-G.off;
 const losY=()=>ENDZONE+G.n;
 const yd=v=>Math.round(v*25)/10; // Kästchen in Yards, auf Zehntel
 const fmt=v=>v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -27,9 +33,9 @@ const back=()=>G.pl.find(p=>p.side==0&&(p.pos=="RB"))||G.pl.find(p=>p.side==0&&p
 // ---------- Spiel und Spielzugwahl ----------
 function newGame(){
  clearInterval(timer);
- G={teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
+ G={off:0,nextOff:0,teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.bluff=null;G.pl=[];choose(G.pid)}
+function setup(){clearInterval(timer);G.off=G.nextOff;G.phase="pre";G.set=false;G.def=null;G.read=null;G.bluff=null;G.pl=[];choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
@@ -42,7 +48,7 @@ function line(side,list){
   for(const k in mod)if(a[k]!=null)a[k]=clamp(a[k]+mod[k],1,10);
   const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   G.pl.push({id,pos,side,key:side+id,a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
-   sp,x:col+.5,y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
+   sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=Math.random();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
 function lineUp(){
@@ -103,16 +109,19 @@ function over(text){clearInterval(timer);G.phase="post";
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
  say(`${text} (Defense: ${callName()}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
 function finish(text,spot){
- const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;credit(yd(gain));G.gain=yd(gain);
+ const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;
+ // der nächste Ball liegt auf Höhe des Ballträgers, höchstens an der Hashmark; ohne Ballträger (unvollständig) bleibt er liegen
+ const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null);
+ if(holder)G.nextOff=clamp(holder.x+G.off-10.5,-HASH,HASH);credit(yd(gain));G.gain=yd(gain);
  if(n>39.98)return endDrive(`${text} Safety.`,-2);
  G.n=n;
  if(n<=G.fd+.01){G.dn=1;G.fd=Math.max(0,n-4);return over(`${text} ${signed(yd(gain))} Yards, First Down!`)}
  if(G.dn==4)return endDrive(`${text} Turnover on Downs.`);
  G.dn++;over(`${text} ${signed(yd(gain))} Yards.`)}
 function touchdown(){G.gain=yd(G.n);credit(yd(G.n));inc(G.carrier,"Touchdowns");endDrive(`TOUCHDOWN durch ${G.carrier.label}!`,7)}
-function endDrive(text,points=0){G.score+=points;G.newDrive=true;over(text+(points>0?` +${points} Punkte.`:""))}
+function endDrive(text,points=0){G.nextOff=0;G.score+=points;G.newDrive=true;over(text+(points>0?` +${points} Punkte.`:""))}
 function next(){
- if(defMode()){if(G.newDrive){G.newDrive=false;G.n=30;G.dn=1;G.fd=26}return setupDefense()}
+ if(defMode()){if(G.newDrive){G.newDrive=false;G.nextOff=0;G.n=30;G.dn=1;G.fd=26}return setupDefense()}
  if(G.newDrive){G.newDrive=false;
   if(G.drive==4){G.phase="over";say(`Ende. ${G.score} Punkte aus 4 Drives.`);return render()}
   G.drive++;G.n=30;G.dn=1;G.fd=26}

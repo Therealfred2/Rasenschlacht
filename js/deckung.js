@@ -30,7 +30,7 @@ function assignDefense(spec){
   if(d){d.spy=true;put(d,10.5,3.5);drop(d)}}
  if(cover=="c2man"){ // zwei Safeties tief, bevor die Manndeckung verteilt wird
   const deep=rest.filter(d=>d.pos=="DB").sort((a,b)=>(b.tag!="CB")-(a.tag!="CB")).slice(0,2).sort((a,b)=>a.x-b.x);
-  deep.forEach((d,i)=>{d.deep=true;d.zone={x:i?15.5:5.5,y:setY(los-11)};put(d,d.zone.x,8);drop(d)})}
+  deep.forEach((d,i)=>{d.deep=true;d.zone={x:fit(i?15.5:5.5),y:setY(los-11)};put(d,d.zone.x,8);drop(d)})}
  // die erste passende Rolle gewinnt, bei Gleichstand der nähere Spieler
  const take=(x,roles)=>{
   const score=d=>{const k=roles.findIndex(g=>g.split(" ").includes(d.tag));return(k<0?9:k)*100+Math.abs(d.x-x)};
@@ -38,7 +38,7 @@ function assignDefense(spec){
  const zones=ZONES[cover=="runfit"?"c3":cover];
  if(zones)assignZones(zones,cover,take,put,()=>rest);else assignMan(take,put,()=>rest);
  if(cover=="c0")for(const d of team(1))if(!d.man&&!d.rush&&!d.spy){d.rush=true;d.zone=null;d.deep=false;put(d,d.x,1)}
- if(pressure.drop){const end=team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x)[0];if(end){end.rush=false;end.zone={x:5,y:setY(los-3)}}}
+ if(pressure.drop){const end=team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x)[0];if(end){end.rush=false;end.zone={x:fit(5),y:setY(los-3)}}}
  if(cover=="runfit")runFit()}
 // übrige Verteidiger nebeneinander um die Mitte verteilen
 const spread=(list,place)=>list.forEach((d,i)=>place(d,10.5+(i-(list.length-1)/2)*4));
@@ -48,8 +48,8 @@ function assignZones(zones,cover,take,put,rest){
  for(const zone of[...zones].sort((a,b)=>prio(a)-prio(b))){
   const[x,depth,deep]=zone,d=take(x,forCb(zone)?["CB"]:deep?["FS","SS","CB"]:["MIKE WILL SAM ILB","OLB","SS","CB"]);
   if(!d)break;
-  d.deep=!!deep;d.zone={x,y:setY(los-depth)};d.corner=d.deep&&outer(x);
-  put(d,x,d.corner?3:deep?6:depth);d.startY=d.y}
+  d.deep=!!deep;d.zone={x:fit(x),y:setY(los-depth)};d.corner=d.deep&&outer(x);
+  put(d,fit(x),d.corner?3:deep?6:depth);d.startY=d.y}
  spread(rest(),(d,x)=>{d.zone={x,y:setY(los-7)};put(d,x,7)})}
 function assignMan(take,put,rest){
  const los=losY();
@@ -62,8 +62,8 @@ function assignMan(take,put,rest){
 function runFit(){
  const los=losY();
  const home=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-depth);d.zone={x:d.x,y:d.y};d.man=null;d.deep=d.corner=false;d.aggressive=true};
- lbList(team(1)).filter(d=>!d.rush&&!d.spy).sort((a,b)=>a.x-b.x).forEach((d,i)=>{home(d,7.5+i*3,3);if(d.tag=="WILL")d.flat=3});
- const ss=team(1).find(d=>d.tag=="SS"&&!d.rush);if(ss){home(ss,14.8,2.3);ss.flat=18}
+ lbList(team(1)).filter(d=>!d.rush&&!d.spy).sort((a,b)=>a.x-b.x).forEach((d,i)=>{home(d,7.5+i*3,3);if(d.tag=="WILL")d.flat=fit(3)});
+ const ss=team(1).find(d=>d.tag=="SS"&&!d.rush);if(ss){home(ss,14.8,2.3);ss.flat=fit(18)}
  // die Corner stehen vor ihren Receivern, damit außen nicht zwei Backs nebeneinander stehen
  const xs=team(0).map(o=>o.x),outside=[Math.min(...xs),Math.max(...xs)];
  for(const d of team(1))if(d.corner){const x=outside[d.x<10.5?0:1];if(Math.abs(x-10.5)>6)d.x=x}}
