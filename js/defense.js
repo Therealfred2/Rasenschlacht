@@ -2,7 +2,7 @@
 const defMode=()=>G.mode=="def";
 // base = Grundaufgaben (assignDefense), form = Index in FORM[1]
 const DPLAYS=[
- {id:"runfit",name:"Run Fit 4-3",cat:"Gegen den Lauf",base:"c3",form:1,tip:"Alle Linebacker in der Box und schnell am Ball. Anfällig für Play Action und Pässe in die Flats."},
+ {id:"runfit",name:"Run Fit 4-3",cat:"Gegen den Lauf",base:"c3",form:1,tip:"Linebacker und Strong Safety in der Box, schnell am Ball. WILL und Safety decken bei Bedarf die Flats. Anfällig für Play Action."},
  {id:"goal",name:"Goal Line",cat:"Gegen den Lauf",base:"man",form:0,tip:"Fünf Linemen, alle vorn. Für das letzte Yard."},
  {id:"d2",name:"Cover 2",cat:"Zone",base:"c2",form:1,tip:"Zwei tiefe Safeties, Flats besetzt."},
  {id:"d3",name:"Cover 3",cat:"Zone",base:"c3",form:1,tip:"Drei tiefe Zonen, solide gegen den Lauf."},
@@ -33,9 +33,13 @@ function assignCard(card){
  if(card.allOut){const free=team(1).filter(d=>!d.man&&!d.rush);for(const d of free)rush(d)}
  if(card.spy){const d=lbs().find(d=>d.tag=="MIKE")||lbs()[0];if(d){d.spy=true;d.man=d.zone=null;d.x=10.5;d.y=setY(los-3.5)}}
  if(card.id=="runfit"){
-  // alle drei Linebacker in die Box, jeder mit seiner Lücke davor; nur der Strong Safety bleibt außen
-  lbs().sort((a,b)=>a.x-b.x).forEach((d,i)=>{d.x=7.5+i*3;d.y=setY(los-3);d.zone={x:d.x,y:d.y};d.aggressive=true})
-  for(const d of team(1))if(d.tag=="SS"){d.aggressive=true;d.y=Math.max(d.y,setY(los-3))}}}
+  // Front Seven eng zusammen; WILL und Strong Safety gehen nur in die Flat, wenn dort jemand auftaucht
+  const home=(d,x)=>{d.x=x;d.y=setY(los-3);d.zone={x,y:d.y};d.man=null;d.deep=d.corner=false;d.aggressive=true};
+  lbs().sort((a,b)=>a.x-b.x).forEach((d,i)=>{home(d,7.5+i*3);if(d.tag=="WILL")d.flat=3});
+  const ss=team(1).find(d=>d.tag=="SS");if(ss){home(ss,14.8);ss.y=ss.zone.y=setY(los-2.3);ss.flat=18}
+  // die Corner stehen vor ihren Receivern, damit außen nicht zwei Backs nebeneinander stehen
+  const xs=team(0).map(o=>o.x),outside=[Math.min(...xs),Math.max(...xs)];
+  for(const d of team(1))if(d.corner){const x=outside[d.x<10.5?0:1];if(Math.abs(x-10.5)>6)d.x=x}}}
 // Aufgaben und Plätze für die gewählte Karte; bei einem Bluff zeigt die Defense etwas anderes
 function placeDefense(){
  const card=dplay(),bluff=G.dbluff;
@@ -54,7 +58,8 @@ function pickCard(id){G.dpid=id;const base=dplay().base;
 function pickBluff(b){G.dbluff=b;placeDefense();render()}
 
 // ---------- Skizze einer Karte gegen die aktuelle Aufstellung ----------
-// Gelb = Rush, Linie = Manndeckung, Fläche = Zone, gestrichelt = Spy
+// Gelb = Rush, Linie = Manndeckung, Fläche = Zone,
+// gestrichelt = Spy oder Flat bei Bedarf
 function cardPlayers(card){
  const keep=G.pl;G.pl=keep.filter(p=>p.side==0);
  line(1,FORM[1][card.form][1]);assignCard(card);edges();unstack();
@@ -67,9 +72,10 @@ function dsketch(card){
  const path=(a,b,col,dash)=>{g.strokeStyle=col;g.lineWidth=1.3;g.setLineDash(dash||[]);g.beginPath();g.moveTo(px(a.x),py(a.y));g.lineTo(px(b.x),py(b.y));g.stroke();g.setLineDash([])};
  const dot=(p,col,r)=>{g.beginPath();g.arc(px(p.x),py(p.y),r,0,7);g.fillStyle=col;g.fill()};
  const defense=all.filter(p=>p.side==1);
- for(const d of defense)if(d.zone){g.beginPath();g.ellipse(px(d.zone.x),py(d.zone.y),d.deep?15:11,d.deep?8:6,0,0,7);g.fillStyle=d.deep?"#62b6ff66":"#ffffff33";g.fill();path(d,d.zone,"#ffffff99")}
+ for(const d of defense)if(d.zone&&Math.hypot(d.zone.x-d.x,d.zone.y-d.y)>.5){g.beginPath();g.ellipse(px(d.zone.x),py(d.zone.y),d.deep?15:11,d.deep?8:6,0,0,7);g.fillStyle=d.deep?"#62b6ff66":"#ffffff33";g.fill();path(d,d.zone,"#ffffff99")}
  for(const d of defense){
   if(d.man)path(d,d.man,"#fff");
+  if(d.flat!=null)path(d,{x:d.flat,y:los-2},"#fff",[3,2]);
   if(d.spy)path(d,qb,COLOR.qb,[3,2]);
   if(d.rush){const end={x:d.x+(qb.x-d.x)*.4,y:los+1};path(d,end,COLOR.qb);dot(end,COLOR.qb,1.6)}}
  for(const p of all.filter(p=>p.side==0))dot(p,COLOR.offense,2.2);

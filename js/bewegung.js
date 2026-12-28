@@ -193,6 +193,10 @@ function pursue(d,c){
  moveTo(d,{x:c.x+over,y:c.y-(d.y<c.y-2?1.2:0)})}
 function playZone(d){
  const rec=team(0).filter(o=>o.route);
+ // Flat bei Bedarf: erst wenn eine kurze Route nach außen erkannt ist
+ if(d.flat!=null){
+  const out=G.t>13-d.a.pas&&rec.find(o=>["Flat","Swing","Screen","Out"].includes(o.route)&&(d.flat<10.5?o.x<8:o.x>13)&&o.y>G.los-7);
+  return moveTo(d,out?{x:out.x,y:out.y-.8}:d.zone,.93)}
  const deepest=()=>rec.filter(o=>Math.abs(o.x-d.zone.x)<4.5).sort((a,b)=>a.y-b.y)[0];
  if(d.corner){const t=deepest();return moveTo(d,{x:t?(t.x+d.zone.x)/2:d.zone.x,y:t?Math.min(d.startY,t.y-2):d.startY},.95)}
  if(d.deep){const t=deepest();return moveTo(d,t?{x:(t.x+d.zone.x)/2,y:Math.min(d.zone.y,t.y-2.5)}:d.zone,.95)}

@@ -88,7 +88,7 @@ function dropDisguise(){
 function assignDefense(call){
  const los=losY(),put=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-depth)};
  let rest=team(1).filter(d=>d.pos!="DL").sort((a,b)=>(a.pos=="LB")-(b.pos=="LB"));
- for(const d of team(1)){d.man=null;d.zone=null;d.deep=d.corner=false;d.rush=d.pos=="DL"}
+ for(const d of team(1)){d.man=null;d.zone=null;d.flat=null;d.deep=d.corner=false;d.rush=d.pos=="DL"}
  if(call=="blitz"){
   const blitzers=rest.filter(d=>d.pos=="LB").sort((a,b)=>(a.tag=="MIKE")-(b.tag=="MIKE")).slice(0,2);
   for(const d of blitzers){d.rush=true;put(d,d.x,1);rest=rest.filter(x=>x!=d)}}
