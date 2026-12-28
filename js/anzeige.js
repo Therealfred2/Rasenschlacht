@@ -75,8 +75,8 @@ function defenseControls(){
  let cat,row;
  for(const pl of DPLAYS){
   if(pl.cat!=cat){cat=pl.cat;row=el("div",{className:"book"});$("ctl").append(el("h2",{textContent:cat}),row)}
-  const b=el("button",{className:"card text"});b.setAttribute("aria-pressed",pl.id==G.dpid);
-  b.append(el("b",{textContent:pl.name}),el("small",{textContent:FORM[1][pl.form][0]}),el("span",{className:"tip",role:"tooltip",textContent:pl.tip}));
+  const b=el("button",{className:"card"});b.setAttribute("aria-pressed",pl.id==G.dpid);
+  b.append(dsketch(pl),el("b",{textContent:pl.name}),el("small",{textContent:FORM[1][pl.form][0]}),el("span",{className:"tip",role:"tooltip",textContent:pl.tip}));
   b.onclick=()=>pickCard(pl.id);row.append(b)}
  for(const[label,key,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});

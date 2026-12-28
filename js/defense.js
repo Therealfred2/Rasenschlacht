@@ -53,6 +53,29 @@ function pickCard(id){G.dpid=id;const base=dplay().base;
  placeDefense();render()}
 function pickBluff(b){G.dbluff=b;placeDefense();render()}
 
+// ---------- Skizze einer Karte gegen die aktuelle Aufstellung ----------
+// Gelb = Rush, Linie = Manndeckung, Fläche = Zone, gestrichelt = Spy
+function cardPlayers(card){
+ const keep=G.pl;G.pl=keep.filter(p=>p.side==0);
+ line(1,FORM[1][card.form][1]);assignCard(card);edges();unstack();
+ const all=G.pl;G.pl=keep;return all}
+function dsketch(card){
+ const all=cardPlayers(card),qb=all[0],los=losY();
+ const c=el("canvas",{width:252,height:168}),g=c.getContext("2d");g.scale(2,2);
+ g.fillStyle="#3f7d46";g.fillRect(0,0,126,84);g.fillStyle=COLOR.line;g.fillRect(0,62,126,1.5);
+ const px=x=>x*6,py=y=>Math.max(5,62+(y-los)*4.6);
+ const path=(a,b,col,dash)=>{g.strokeStyle=col;g.lineWidth=1.3;g.setLineDash(dash||[]);g.beginPath();g.moveTo(px(a.x),py(a.y));g.lineTo(px(b.x),py(b.y));g.stroke();g.setLineDash([])};
+ const dot=(p,col,r)=>{g.beginPath();g.arc(px(p.x),py(p.y),r,0,7);g.fillStyle=col;g.fill()};
+ const defense=all.filter(p=>p.side==1);
+ for(const d of defense)if(d.zone){g.beginPath();g.ellipse(px(d.zone.x),py(d.zone.y),d.deep?15:11,d.deep?8:6,0,0,7);g.fillStyle=d.deep?"#62b6ff66":"#ffffff33";g.fill();path(d,d.zone,"#ffffff99")}
+ for(const d of defense){
+  if(d.man)path(d,d.man,"#fff");
+  if(d.spy)path(d,qb,COLOR.qb,[3,2]);
+  if(d.rush){const end={x:d.x+(qb.x-d.x)*.4,y:los+1};path(d,end,COLOR.qb);dot(end,COLOR.qb,1.6)}}
+ for(const p of all.filter(p=>p.side==0))dot(p,COLOR.offense,2.2);
+ for(const d of defense){dot(d,COLOR.defense,3.2);g.strokeStyle="#fff";g.lineWidth=.8;g.stroke()}
+ return c}
+
 // ---------- Computer-Offense ----------
 function cpuPlay(){
  const togo=yd(G.n-G.fd),r=Math.random(),any=cats=>{const l=PLAYS.filter(p=>cats.includes(p.cat));return l[Math.random()*l.length|0]};
