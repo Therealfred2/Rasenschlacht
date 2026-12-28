@@ -54,7 +54,7 @@ const TEAMS_O={
  sturm:{name:"Sturmvögel (Pass)",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
- mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:2,str:1,prs:-2},LB:{rst:1,tck:1,cov:-2},DB:{tck:1,cov:-1,spd:-1}}},
+ mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2},LB:{rst:3,tck:2,cov:-2},DB:{tck:2,rst:2,cov:-1,spd:-1}}},
  jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:2,spd:1,rst:-2,dis:-2},LB:{prs:2,spd:1,dis:-2},DB:{dis:-1}}},
  schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:2,spd:1,cat:1,tck:-2},LB:{cov:2,rst:-2},DL:{str:-1,rst:-1}}}};
 
