@@ -757,10 +757,18 @@ function profile(){
  box.hidden=!p||p.y<cam||p.y>cam+ROWS;if(box.hidden)return;
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}${attrGroups(p)}<br>${statLine(p)}`;
  if(G.sel?.key==p.key&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
- // neben den Spieler setzen: unterhalb, in der unteren Hälfte oberhalb
- const x=p.x*cell,y=(p.y-cam)*cell+cv.offsetTop;
- box.style.left=clamp(x-140,0,Math.max(0,cv.clientWidth-280))+"px";
- box.style.top=Math.max(0,p.y-cam<ROWS/2?y+cell:y-cell-box.offsetHeight)+"px"}
+ placeBeside(box,p)}
+// Das Profil darf den Spieler nie verdecken: darunter oder darüber, sonst seitlich, sonst unter ihm über den Feldrand hinaus
+function placeBeside(box,p){
+ const x=X(p.x),y=Y(p.y)+cv.offsetTop,gap=cell*1.4,w=box.offsetWidth,h=box.offsetHeight;
+ const bottom=cv.offsetTop+cv.clientHeight,maxLeft=Math.max(0,cv.clientWidth-w);
+ let left=clamp(x-w/2,0,maxLeft),top;
+ if(y+gap+h<=bottom)top=y+gap;
+ else if(y-gap-h>=0)top=y-gap-h;
+ else if(x+gap+w<=cv.clientWidth){left=x+gap;top=clamp(y-h/2,0,Math.max(0,bottom-h))}
+ else if(x-gap-w>=0){left=x-gap-w;top=clamp(y-h/2,0,Math.max(0,bottom-h))}
+ else top=y+gap;
+ box.style.left=left+"px";box.style.top=top+"px"}
 function routeButton(p){
  const b=el("button",{className:"btn route",textContent:`Route ändern: ${G.routes[p.id]||"Block"}`});
  b.onclick=()=>{const k=Object.keys(ROUTES);G.routes[p.id]=k[(k.indexOf(G.routes[p.id]||"Block")+1)%k.length];render()};
