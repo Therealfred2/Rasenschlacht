@@ -5,6 +5,8 @@
 | js/daten.js | Spieler, Teams, Formationen, Spielzüge, Deckungen |
 | js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
 | js/regeln.js | Spielstand, Aufstellung, Downs, Punkte |
+| js/deckung.js | Aufgaben der Defense: Deckungen und Druck |
+| js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
 | js/bewegung.js | alles nach dem Snap |
 | js/defense.js | Defense-Testmodus und Computer-Offense |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
@@ -13,7 +15,7 @@
     node tests/verhalten.js index.html | diff tests/vorher.txt -   # Spielverhalten unverändert?
     node tests/anzeige.js alt.html neu.html    # Aussehen unverändert?
     node tests/profil.js index.html            # Profil verdeckt keinen Spieler?
-    node tests/defense.js                      # alle Defense-Karten ohne Hänger?
+    node tests/defense.js                      # alle Defense-Kombinationen ohne Hänger?
     node tests/bluff.js                        # Bluffs ohne Sprünge, echte Deckung?
 
 Nach gewollten Regeländerungen die Referenz neu schreiben:

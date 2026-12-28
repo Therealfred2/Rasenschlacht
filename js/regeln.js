@@ -20,13 +20,14 @@ const free=p=>!p.down&&!p.eng;
 const nearest=(a,list)=>list.reduce((b,p)=>!b||dist(a,p)<dist(a,b)?p:b,null);
 const playById=id=>PLAYS.find(p=>p.id==id);
 const dirOf=pl=>G.dirs?.[pl.id]??pl.start??(pl.gaps.length>>1);
+const callName=()=>defMode()?defName({...G.dsel}):CALLS[G.call];
 const pulls=(pl,x)=>pl.pull?pl.pull(x):{};
 const back=()=>G.pl.find(p=>p.side==0&&(p.pos=="RB"))||G.pl.find(p=>p.side==0&&p.pos=="FB");
 
 // ---------- Spiel und Spielzugwahl ----------
 function newGame(){
  clearInterval(timer);
- G={teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"zone",dcall:"auto",sel:null};
+ G={teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
 function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.bluff=null;G.pl=[];choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
@@ -47,7 +48,7 @@ function pickCall(){const long=G.n-G.fd>3,r=Math.random();
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
  G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
- planDefense();assignDefense(G.look);edges();unstack();G.read=readDefense();
+ planDefense();assignDefense(G.lookSpec);edges();unstack();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
 // niemand steht verdeckt unter einem Mitspieler
@@ -76,51 +77,20 @@ function planDefense(){
   if(Math.random()<P.chance)bluff=call=="blitz"?"hidden":Math.random()<P.anteilShowBlitz?"show":"shell"}
  else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
  G.bluff=bluff;G.call=call;
- G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call}
+ G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call;
+ G.spec=CALL_SPEC[G.call];G.lookSpec=CALL_SPEC[G.look]}
 // Beim Snap: echte Aufgaben verteilen, aber jeder startet dort, wo er sich gezeigt hat
 function dropDisguise(){
  if(!G.bluff)return;
  const spots=team(1).map(d=>[d.x,d.y]);
- assignDefense(G.call);edges();
+ assignDefense(G.spec);edges();
  team(1).forEach((d,i)=>{[d.x,d.y]=spots[i]})}
 
-// Aufgaben und Startplätze der Defense
-function assignDefense(call){
- const los=losY(),put=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-depth)};
- let rest=team(1).filter(d=>d.pos!="DL").sort((a,b)=>(a.pos=="LB")-(b.pos=="LB"));
- for(const d of team(1)){d.man=null;d.zone=null;d.flat=null;d.deep=d.corner=false;d.rush=d.pos=="DL"}
- if(call=="blitz"){
-  const blitzers=rest.filter(d=>d.pos=="LB").sort((a,b)=>(a.tag=="MIKE")-(b.tag=="MIKE")).slice(0,2);
-  for(const d of blitzers){d.rush=true;put(d,d.x,1);rest=rest.filter(x=>x!=d)}}
- // die erste passende Rolle gewinnt, bei Gleichstand der nähere Spieler
- const take=(x,roles)=>{
-  const score=d=>{const k=roles.findIndex(g=>g.split(" ").includes(d.tag));return(k<0?9:k)*100+Math.abs(d.x-x)};
-  const d=rest.reduce((a,b)=>!a||score(b)<score(a)?b:a,null);if(d)rest=rest.filter(v=>v!=d);return d};
- if(ZONES[call])return assignZones(call,take,put,()=>rest);
- assignMan(take,put,()=>rest)}
-// übrige Verteidiger nebeneinander um die Mitte verteilen
-const spread=(list,place)=>list.forEach((d,i)=>place(d,10.5+(i-(list.length-1)/2)*4));
-function assignZones(call,take,put,rest){
- const los=losY(),outer=x=>x<5||x>16;
- const forCb=z=>outer(z[0])&&(z[2]||call=="c2"),prio=z=>forCb(z)?0:z[2]?1:2;
- for(const zone of[...ZONES[call]].sort((a,b)=>prio(a)-prio(b))){
-  const[x,depth,deep]=zone,d=take(x,forCb(zone)?["CB"]:deep?["FS","SS","CB"]:["MIKE WILL SAM","SS","CB"]);
-  if(!d)break;
-  d.deep=!!deep;d.zone={x,y:setY(los-depth)};d.corner=d.deep&&(x<5||x>16);
-  put(d,x,d.corner?3:deep?6:depth);d.startY=d.y}
- spread(rest(),(d,x)=>{d.zone={x,y:setY(los-7)};put(d,x,7)})}
-function assignMan(take,put,rest){
- const los=losY();
- const targets=team(0).filter(o=>!["QB","OL"].includes(o.pos)).sort((a,b)=>(b.pos=="WR")-(a.pos=="WR")||Math.abs(b.x-10.5)-Math.abs(a.x-10.5));
- for(const o of targets){
-  const d=take(o.x,o.pos=="WR"?["CB","SS","WILL","MIKE SAM","FS"]:o.pos=="TE"?["SS","SAM","MIKE WILL","CB","FS"]:["WILL","MIKE SAM","SS","CB","FS"]);
-  if(!d)break;d.man=o;put(d,o.x,o.pos=="WR"?2:3.5)}
- spread(rest(),(d,x)=>{d.deep=true;d.zone={x,y:setY(los-11)};put(d,x,9)})}
 // die äußeren Linemen stehen als Defensive Ends neben den Tackles
 function edges(){
  const dl=team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x);
  const off=team(0).filter(o=>Math.abs(o.y-(losY()+.5))<.1&&["OL","TE"].includes(o.pos)).map(o=>o.x);
- if(dl.length<3)return;
+ if(dl.length<3||G.noEdges)return;
  const l=dl[0],r=dl[dl.length-1];
  l.x=setX(Math.min(...off)-1.6);r.x=setX(Math.max(...off)+1.6);
  for(const d of[l,r]){d.edge=true;d.tag="DE";d.label=`DE ${d.name}`}}
@@ -131,7 +101,7 @@ function credit(g){const c=G.carrier;if(!c)return;
 function over(text){clearInterval(timer);G.phase="post";
  if(defMode())countDefense(text);
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
- say(`${text} (Defense: ${CALLS[G.call]}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
+ say(`${text} (Defense: ${callName()}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
 function finish(text,spot){
  const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;credit(yd(gain));G.gain=yd(gain);
  if(n>39.98)return endDrive(`${text} Safety.`,-2);

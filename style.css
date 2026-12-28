@@ -10,6 +10,11 @@ canvas{width:100%;display:block;margin:8px 0;touch-action:manipulation}
 .btn:disabled{opacity:.4}
 #msg{font-weight:700;min-height:2.8em;margin:4px 0}
 #mode{margin:4px 0}
+.bar{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;background:var(--bg);border-top:2px solid var(--ink)}
+.bar .btn{margin:0}.bar span{flex:1;min-width:120px;font-weight:700;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}.chips>span{font-size:12px;font-weight:700;min-width:64px}
+.chip{font:13px system-ui;padding:6px 9px;border:1px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+canvas.preview{border-radius:6px;margin:6px 0 0}.hint{margin:4px 0;font-size:13px}
 .read{border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
 h2{font-size:14px;margin:10px 0 4px}
 .pick{display:block;margin:8px 0 0}.pick select{font:14px system-ui;padding:6px;max-width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}

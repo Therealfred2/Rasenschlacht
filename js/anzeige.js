@@ -1,5 +1,6 @@
 // ANZEIGE: Spielfeld, Buttons, Playbook, Spielerprofil, Eingaben.
 const $=i=>document.getElementById(i);
+// Farben
 const COLOR={offense:"#f28c28",defense:"#4b3fa8",qb:"#ffe14d",line:"#62b6ff",ink:"#15261b"};
 
 // ---------- Buttons und Playbook ----------
@@ -31,13 +32,43 @@ function card(pl){
  b.onclick=()=>{G.tipOff=pl.id==G.pid&&G.tipOff!=pl.id?pl.id:null;choose(pl.id)};
  b.onpointerleave=e=>{if(e.pointerType=="mouse"&&G.tipOff==pl.id){G.tipOff=null;b.classList.remove("closed")}};
  return b}
-// nach dem Aufstellen nur noch Spielzüge mit gleicher Formation
+// ---------- Auswahl: Chips, Coach, Favoriten ----------
+const loadFavs=()=>{try{return JSON.parse(localStorage.getItem("rs-fav"))||{off:[],def:[]}}catch{return{off:[],def:[]}}};
+let favs=loadFavs();
+function toggleFav(kind,key){
+ const l=favs[kind],i=l.indexOf(key);if(i<0)l.push(key);else l.splice(i,1);
+ try{localStorage.setItem("rs-fav",JSON.stringify(favs))}catch{}
+ render()}
+function chips(label,items){
+ const row=el("div",{className:"chips"});row.append(el("span",{textContent:label}));
+ for(const[text,on,fn]of items){const b=el("button",{className:"chip",textContent:text});b.setAttribute("aria-pressed",on);b.onclick=fn;row.append(b)}
+ $("ctl").append(row);return row}
+const situation=()=>{const t=yd(G.n-G.fd);return t<=3?"short":t>=8?"long":"mid"};
+// fester Balken am unteren Rand mit dem gewählten Call
+function snapBar(name,kind,key,buttons){
+ const bar=el("div",{className:"bar"});
+ for(const[text,fn,go]of buttons){const b=el("button",{className:"btn"+(go?" go":""),textContent:text});b.onclick=fn;bar.append(b)}
+ bar.append(el("span",{textContent:name}));
+ const star=el("button",{className:"btn",textContent:favs[kind].includes(key)?"★":"☆",title:"Favorit"});
+ star.setAttribute("aria-label","Als Favorit merken");star.onclick=()=>toggleFav(kind,key);bar.append(star);
+ $("ctl").append(bar)}
+const playName=pl=>`${FORM[0][pl.form][0]}: ${pl.name}`;
+function pickPlay(id){const pl=playById(id);G.oform=pl.form;choose(id)}
+function pickFormation(form){
+ G.oform=form;const l=PLAYS.filter(p=>p.form==form);
+ choose((l.find(p=>p.cat==G.ofilter)||l[0]).id)}
 function cards(){
- const from=playById(G.pid).form;let cat,row;
- for(const pl of PLAYS){
-  if(G.set&&pl.form!=from)continue;
-  if(pl.cat!=cat){cat=pl.cat;row=el("div",{className:"book"});$("ctl").append(el("h2",{textContent:cat}),row)}
-  row.append(card(pl))}}
+ const form=playById(G.pid).form,row=el("div",{className:"book"});
+ for(const pl of PLAYS)if(pl.form==form&&(!G.ofilter||pl.cat==G.ofilter))row.append(card(pl));
+ $("ctl").append(row)}
+function offenseBook(){
+ const current=playById(G.pid),usable=id=>playById(id)&&(!G.set||playById(id).form==current.form);
+ const quick=(label,ids)=>{ids=ids.filter(usable);if(ids.length)chips(label,ids.map(id=>[playName(playById(id)),id==G.pid,()=>pickPlay(id)]))};
+ quick("Coach",OFF_COACH[situation()]);
+ quick("★",favs.off);
+ if(!G.set)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]));
+ chips("Art",[[null,"Alle"],...CATS.map(c=>[c,c])].map(([c,text])=>[text,G.ofilter==c,()=>{G.ofilter=c;render()}]));
+ cards()}
 function teamPicks(){
  for(const[label,key,list]of[["Dein Team","teamO",TEAMS_O],["Gegner","teamD",TEAMS_D]]){
   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
@@ -52,40 +83,39 @@ function readPanel(){
  line(`Vermutung: ${CALLS[r.guess]}.`);
  $("ctl").append(box)}
 function preSnapControls(){
- const br=()=>$("ctl").append(document.createElement("br"));
  if(G.set)readPanel();
- if(!G.set)btn("Aufstellen",lineUp,"go");else btn("Snap!",snap,"go");
- if(G.dn==4)btn("Punt",()=>endDrive("Punt."));
- if(G.n<=18)btn("Field Goal",kick);
- const run=playById(G.pid);
- if(run.gaps){br();$("ctl").append("Richtung: ");run.gaps.forEach(([l],i)=>btn(l,()=>{G.dirs[run.id]=i;render()},i==dirOf(run)))}
- cards();
+ const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
+ if(G.dn==4)buttons.push(["Punt",()=>endDrive("Punt.")]);
+ if(G.n<=18)buttons.push(["Field Goal",kick]);
+ snapBar(playName(pl),"off",pl.id,buttons);
+ if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
+ offenseBook();
  if(G.set)return;
- teamPicks();br();$("ctl").append("Defense: ");
+ teamPicks();$("ctl").append(el("br",{}),"Defense: ");
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
  for(const[mode,label]of[["off","Offense spielen"],["def","Defense testen"]]){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
- btn("Snap!",snap,"go");
- $("ctl").append(el("br",{}),"Bluff: ");
- const card=dplay(),ok={show:card.base!="blitz",hidden:card.base=="blitz"||!!card.zone,shell:card.base!="blitz"};
- for(const[k,l]of[[null,"keiner"],...Object.entries(BLUFFS)])if(!k||ok[k])btn(l,()=>pickBluff(k),G.dbluff==k);
- let cat,row;
- for(const pl of DPLAYS){
-  if(pl.cat!=cat){cat=pl.cat;row=el("div",{className:"book"});$("ctl").append(el("h2",{textContent:cat}),row)}
-  const b=el("button",{className:"card"});b.setAttribute("aria-pressed",pl.id==G.dpid);
-  b.append(dsketch(pl),el("b",{textContent:pl.name}),el("small",{textContent:FORM[1][pl.form][0]}),el("span",{className:"tip",role:"tooltip",textContent:pl.tip}));
-  b.onclick=()=>pickCard(pl.id);row.append(b)}
- for(const[label,key,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
-  const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
-  for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key]));
-  sel.onchange=()=>{G[key]=sel.value;setupDefense()};l.append(sel);$("ctl").append(l)}}
+ const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
+ snapBar(defName(s),"def",key,[["Snap!",snap,true]]);
+ chips("Bluff",[[null,"keiner"],...Object.entries(BLUFFS)].filter(([k])=>!k||bluffOk(k,s)).map(([k,l])=>[l,G.dbluff==k,()=>pickBluff(k)]));
+ const quick=(label,list)=>{if(list.length)chips(label,list.map(v=>[defName(toSel(v)),v.join("|")==key,()=>pickDefense(toSel(v))]))};
+ quick("Coach",DEF_COACH[situation()]);
+ quick("★",favs.def.map(k=>k.split("|")).filter(([f,c,p])=>FRONTS[f]&&COVERS[c]&&PRESSURES[p]));
+ $("ctl").append(dsketch(s),el("p",{className:"hint",textContent:COVERS[s.cover][1]}));
+ chips("Front",Object.entries(FRONTS).map(([k,v])=>[v.name,s.front==k,()=>pickDefense({front:k})]));
+ chips("Deckung",Object.entries(COVERS).map(([k,v])=>[v[0],s.cover==k,()=>pickDefense({cover:k})]));
+ chips("Druck",Object.entries(PRESSURES).map(([k,v])=>[v.name,s.pressure==k,()=>pickDefense({pressure:k})]));
+ for(const[label,key2,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
+  const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key2});
+  for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key2]));
+  sel.onchange=()=>{G[key2]=sel.value;setupDefense()};l.append(sel);$("ctl").append(l)}}
 function controls(){
  modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
- if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls()}
+ if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
  if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
 
