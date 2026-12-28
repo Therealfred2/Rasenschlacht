@@ -14,3 +14,5 @@
 
 Nach gewollten Regeländerungen die Referenz neu schreiben:
 `node tests/verhalten.js index.html > tests/vorher.txt`
+
+In `zugversion/` liegt die ältere Zug-um-Zug-Version (eine Datei, wird nicht mehr weiterentwickelt).
