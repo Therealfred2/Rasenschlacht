@@ -25,6 +25,8 @@ const B={
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Reaktion der Defense auf Läufe und Fänge
  reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:.5},
+ // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
+ read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110

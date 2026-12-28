@@ -28,7 +28,7 @@ function newGame(){
  clearInterval(timer);
  G={teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"zone",dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.pl=[];choose(G.pid)}
+function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.pl=[];choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
@@ -47,8 +47,18 @@ function pickCall(){const long=G.n-G.fd>3,r=Math.random();
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
  G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
- G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();
+ G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
+
+// Was der QB vor dem Snap erkennt. Box und Safeties sind sichtbar, die Deckung ist eine Einschätzung.
+function readDefense(){
+ const R=B.read,los=losY(),depth=d=>los-d.y,inside=d=>d.x>=5&&d.x<=16;
+ const box=team(1).filter(d=>depth(d)<=R.boxTiefe&&inside(d));
+ const sure=clamp(G.pl[0].a.pas*R.jePunkt-R.abzug,R.min,R.max);
+ return{left:box.filter(d=>d.x<10.5).length,right:box.filter(d=>d.x>=10.5).length,
+  deep:team(1).filter(d=>depth(d)>=R.tiefAb).length,
+  blitz:team(1).filter(d=>d.pos!="DL"&&depth(d)<=R.anDerLine&&inside(d)),
+  guess:Math.random()<sure?G.call:MISREAD[G.call]}}
 
 // Aufgaben und Startplätze der Defense
 function assignDefense(call){
@@ -64,6 +74,8 @@ function assignDefense(call){
   const d=rest.reduce((a,b)=>!a||score(b)<score(a)?b:a,null);if(d)rest=rest.filter(v=>v!=d);return d};
  if(ZONES[call])return assignZones(call,take,put,()=>rest);
  assignMan(take,put,()=>rest)}
+// übrige Verteidiger nebeneinander um die Mitte verteilen
+const spread=(list,place)=>list.forEach((d,i)=>place(d,10.5+(i-(list.length-1)/2)*4));
 function assignZones(call,take,put,rest){
  const los=losY(),outer=x=>x<5||x>16;
  const forCb=z=>outer(z[0])&&(z[2]||call=="c2"),prio=z=>forCb(z)?0:z[2]?1:2;
@@ -72,14 +84,14 @@ function assignZones(call,take,put,rest){
   if(!d)break;
   d.deep=!!deep;d.zone={x,y:setY(los-depth)};d.corner=d.deep&&(x<5||x>16);
   put(d,x,d.corner?3:deep?6:depth);d.startY=d.y}
- for(const d of rest()){d.zone={x:10.5,y:setY(los-7)};put(d,10.5,7)}}
+ spread(rest(),(d,x)=>{d.zone={x,y:setY(los-7)};put(d,x,7)})}
 function assignMan(take,put,rest){
  const los=losY();
  const targets=team(0).filter(o=>!["QB","OL"].includes(o.pos)).sort((a,b)=>(b.pos=="WR")-(a.pos=="WR")||Math.abs(b.x-10.5)-Math.abs(a.x-10.5));
  for(const o of targets){
   const d=take(o.x,o.pos=="WR"?["CB","SS","WILL","MIKE SAM","FS"]:o.pos=="TE"?["SS","SAM","MIKE WILL","CB","FS"]:["WILL","MIKE SAM","SS","CB","FS"]);
   if(!d)break;d.man=o;put(d,o.x,o.pos=="WR"?2:3.5)}
- for(const d of rest()){d.deep=true;d.zone={x:10.5,y:setY(los-11)};put(d,10.5,9)}}
+ spread(rest(),(d,x)=>{d.deep=true;d.zone={x,y:setY(los-11)};put(d,x,9)})}
 // die äußeren Linemen stehen als Defensive Ends neben den Tackles
 function edges(){
  const dl=team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x);

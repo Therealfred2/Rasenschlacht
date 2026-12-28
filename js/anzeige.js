@@ -43,8 +43,17 @@ function teamPicks(){
   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
   for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key]));
   sel.onchange=()=>{G[key]=sel.value;setup()};l.append(sel);$("ctl").append(l)}}
+function readPanel(){
+ const r=G.read,qb=G.pl[0],box=el("div",{className:"read"});
+ const line=text=>box.append(el("div",{textContent:text}));
+ box.append(el("b",{textContent:`${qb.name} liest (Pass Awareness ${qb.a.pas})`}));
+ line(`Box: ${r.left} links, ${r.right} rechts. Tiefe Verteidiger: ${r.deep}.`);
+ line(r.blitz.length?`An der Line: ${r.blitz.map(d=>`#${d.nr} ${d.name}`).join(", ")}.`:"Kein Linebacker an der Line.");
+ line(`Vermutung: ${CALLS[r.guess]}.`);
+ $("ctl").append(box)}
 function preSnapControls(){
  const br=()=>$("ctl").append(document.createElement("br"));
+ if(G.set)readPanel();
  if(!G.set)btn("Aufstellen",lineUp,"go");else btn("Snap!",snap,"go");
  if(G.dn==4)btn("Punt",()=>endDrive("Punt."));
  if(G.n<=18)btn("Field Goal",kick);

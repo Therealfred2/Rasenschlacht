@@ -13,6 +13,7 @@ canvas{width:100%;display:block;margin:8px 0;touch-action:manipulation}
 .btn[aria-pressed=true],.btn.go{background:var(--ink);color:var(--bg)}
 .btn:disabled{opacity:.4}
 #msg{font-weight:700;min-height:2.8em;margin:4px 0}
+.read{border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
 h2{font-size:14px;margin:10px 0 4px}
 .pick{display:block;margin:8px 0 0}.pick select{font:14px system-ui;padding:6px;max-width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
 .book{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -37,7 +38,7 @@ h2{font-size:14px;margin:10px 0 4px}
 <div id="field"><canvas id="cv" aria-label="Spielfeld"></canvas><div id="info" role="tooltip" hidden></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="ctl"></div>
-<details><summary>So wird gespielt</summary><p>Wähle einen Spielzug und tippe auf „Aufstellen“. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p></details>
+<details><summary>So wird gespielt</summary><p>Wähle einen Spielzug und tippe auf „Aufstellen“. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p></details>
 </main>
 <script>
 // DATEN: Attribute, Spieler, Teams, Formationen, Spielzüge, Deckungen. Keine Logik.
@@ -92,7 +93,7 @@ const DEFP={
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
+ rammer:{name:"Rammböcke (Lauf)",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
  sturm:{name:"Sturmvögel (Pass)",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
@@ -154,6 +155,8 @@ const ZONES={
  c2:[[5,10,1],[16,10,1],[2,2.5],[6.5,4],[10.5,5],[14.5,4],[19,2.5]],
  c3:[[3.5,11,1],[10.5,12,1],[17.5,11,1],[3,4],[8,4.5],[13,4.5],[18,4]],
  c4:[[2.5,10,1],[8,10,1],[13,10,1],[18.5,10,1],[5,4],[10.5,4],[16,4]]};
+// welche Deckung der QB beim Verlesen für die echte hält
+const MISREAD={c2:"c4",c4:"c2",c3:"man",man:"c3",blitz:"man"};
 const MOVES={speed:"Speed Rush",bull:"Bull Rush",inside:"Inside Counter"};
 // BALANCE: die Stellschrauben des Spiels. W10 = zehnseitiger Würfel, Zeit in Ticks.
 const B={
@@ -182,6 +185,8 @@ const B={
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Reaktion der Defense auf Läufe und Fänge
  reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:.5},
+ // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
+ read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110
@@ -216,7 +221,7 @@ function newGame(){
  clearInterval(timer);
  G={teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"zone",dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.pl=[];choose(G.pid)}
+function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.pl=[];choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
@@ -235,8 +240,18 @@ function pickCall(){const long=G.n-G.fd>3,r=Math.random();
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
  G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
- G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();
+ G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
+
+// Was der QB vor dem Snap erkennt. Box und Safeties sind sichtbar, die Deckung ist eine Einschätzung.
+function readDefense(){
+ const R=B.read,los=losY(),depth=d=>los-d.y,inside=d=>d.x>=5&&d.x<=16;
+ const box=team(1).filter(d=>depth(d)<=R.boxTiefe&&inside(d));
+ const sure=clamp(G.pl[0].a.pas*R.jePunkt-R.abzug,R.min,R.max);
+ return{left:box.filter(d=>d.x<10.5).length,right:box.filter(d=>d.x>=10.5).length,
+  deep:team(1).filter(d=>depth(d)>=R.tiefAb).length,
+  blitz:team(1).filter(d=>d.pos!="DL"&&depth(d)<=R.anDerLine&&inside(d)),
+  guess:Math.random()<sure?G.call:MISREAD[G.call]}}
 
 // Aufgaben und Startplätze der Defense
 function assignDefense(call){
@@ -252,6 +267,8 @@ function assignDefense(call){
   const d=rest.reduce((a,b)=>!a||score(b)<score(a)?b:a,null);if(d)rest=rest.filter(v=>v!=d);return d};
  if(ZONES[call])return assignZones(call,take,put,()=>rest);
  assignMan(take,put,()=>rest)}
+// übrige Verteidiger nebeneinander um die Mitte verteilen
+const spread=(list,place)=>list.forEach((d,i)=>place(d,10.5+(i-(list.length-1)/2)*4));
 function assignZones(call,take,put,rest){
  const los=losY(),outer=x=>x<5||x>16;
  const forCb=z=>outer(z[0])&&(z[2]||call=="c2"),prio=z=>forCb(z)?0:z[2]?1:2;
@@ -260,14 +277,14 @@ function assignZones(call,take,put,rest){
   if(!d)break;
   d.deep=!!deep;d.zone={x,y:setY(los-depth)};d.corner=d.deep&&(x<5||x>16);
   put(d,x,d.corner?3:deep?6:depth);d.startY=d.y}
- for(const d of rest()){d.zone={x:10.5,y:setY(los-7)};put(d,10.5,7)}}
+ spread(rest(),(d,x)=>{d.zone={x,y:setY(los-7)};put(d,x,7)})}
 function assignMan(take,put,rest){
  const los=losY();
  const targets=team(0).filter(o=>!["QB","OL"].includes(o.pos)).sort((a,b)=>(b.pos=="WR")-(a.pos=="WR")||Math.abs(b.x-10.5)-Math.abs(a.x-10.5));
  for(const o of targets){
   const d=take(o.x,o.pos=="WR"?["CB","SS","WILL","MIKE SAM","FS"]:o.pos=="TE"?["SS","SAM","MIKE WILL","CB","FS"]:["WILL","MIKE SAM","SS","CB","FS"]);
   if(!d)break;d.man=o;put(d,o.x,o.pos=="WR"?2:3.5)}
- for(const d of rest()){d.deep=true;d.zone={x:10.5,y:setY(los-11)};put(d,10.5,9)}}
+ spread(rest(),(d,x)=>{d.deep=true;d.zone={x,y:setY(los-11)};put(d,x,9)})}
 // die äußeren Linemen stehen als Defensive Ends neben den Tackles
 function edges(){
  const dl=team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x);
@@ -630,8 +647,17 @@ function teamPicks(){
   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
   for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key]));
   sel.onchange=()=>{G[key]=sel.value;setup()};l.append(sel);$("ctl").append(l)}}
+function readPanel(){
+ const r=G.read,qb=G.pl[0],box=el("div",{className:"read"});
+ const line=text=>box.append(el("div",{textContent:text}));
+ box.append(el("b",{textContent:`${qb.name} liest (Pass Awareness ${qb.a.pas})`}));
+ line(`Box: ${r.left} links, ${r.right} rechts. Tiefe Verteidiger: ${r.deep}.`);
+ line(r.blitz.length?`An der Line: ${r.blitz.map(d=>`#${d.nr} ${d.name}`).join(", ")}.`:"Kein Linebacker an der Line.");
+ line(`Vermutung: ${CALLS[r.guess]}.`);
+ $("ctl").append(box)}
 function preSnapControls(){
  const br=()=>$("ctl").append(document.createElement("br"));
+ if(G.set)readPanel();
  if(!G.set)btn("Aufstellen",lineUp,"go");else btn("Snap!",snap,"go");
  if(G.dn==4)btn("Punt",()=>endDrive("Punt."));
  if(G.n<=18)btn("Field Goal",kick);

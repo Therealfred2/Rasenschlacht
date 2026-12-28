@@ -50,7 +50,7 @@ const DEFP={
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
+ rammer:{name:"Rammböcke (Lauf)",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
  sturm:{name:"Sturmvögel (Pass)",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
@@ -112,4 +112,6 @@ const ZONES={
  c2:[[5,10,1],[16,10,1],[2,2.5],[6.5,4],[10.5,5],[14.5,4],[19,2.5]],
  c3:[[3.5,11,1],[10.5,12,1],[17.5,11,1],[3,4],[8,4.5],[13,4.5],[18,4]],
  c4:[[2.5,10,1],[8,10,1],[13,10,1],[18.5,10,1],[5,4],[10.5,4],[16,4]]};
+// welche Deckung der QB beim Verlesen für die echte hält
+const MISREAD={c2:"c4",c4:"c2",c3:"man",man:"c3",blitz:"man"};
 const MOVES={speed:"Speed Rush",bull:"Bull Rush",inside:"Inside Counter"};
