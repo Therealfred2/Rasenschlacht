@@ -141,6 +141,9 @@ function drawField(g,w){
  for(let i=0;i<48;i+=2){g.fillStyle=i<4?COLOR.defense:i>=44?COLOR.offense:i%4?"#46894e":"#3f7d46";g.fillRect(0,Y(i),w,cell*2+1)}
  g.fillStyle="#ffffff66";
  for(let i=4;i<=44;i+=4){g.fillRect(0,Y(i),w,1);g.font="bold 11px system-ui";g.textAlign="left";const v=(i-4)*2.5;if(v&&v<100)g.fillText(Math.min(v,100-v),4,Y(i)-3)}
+ // Hashmarks im Abstand eines Yards (0,4 Kästchen), NFL-Maß: je 1,23 Kästchen neben der Mitte; dazu Striche an den Seitenlinien
+ g.fillStyle="#ffffff99";
+ for(let v=1;v<100;v++){const y=Y(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(X(x)-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
  const bar=(y,c)=>{g.fillStyle=c;g.fillRect(0,Y(y)-1.5,w,3)};bar(losY(),COLOR.line);if(G.fd)bar(ENDZONE+G.fd,COLOR.qb)}
 function drawRoutes(g){
  g.strokeStyle="#ffffffaa";g.setLineDash([4,3]);g.lineWidth=1.5;
