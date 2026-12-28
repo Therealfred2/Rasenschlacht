@@ -62,11 +62,11 @@ function cards(){
  for(const pl of PLAYS)if(pl.form==form&&(!G.ofilter||pl.cat==G.ofilter))row.append(card(pl));
  $("ctl").append(row)}
 function offenseBook(){
- const current=playById(G.pid),usable=id=>playById(id)&&(!G.set||playById(id).form==current.form);
+ const current=playById(G.pid),locked=G.set||drillMode()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
  const quick=(label,ids)=>{ids=ids.filter(usable);if(ids.length)chips(label,ids.map(id=>[playName(playById(id)),id==G.pid,()=>pickPlay(id)]))};
  quick("Coach",OFF_COACH[situation()]);
  quick("★",favs.off);
- if(!G.set)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]));
+ if(!locked)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]));
  chips("Art",[[null,"Alle"],...CATS.map(c=>[c,c])].map(([c,text])=>[text,G.ofilter==c,()=>{G.ofilter=c;render()}]));
  cards()}
 function teamPicks(){
@@ -85,17 +85,19 @@ function readPanel(){
 function preSnapControls(){
  if(G.set)readPanel();
  const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
- if(G.dn==4)buttons.push(["Punt",()=>endDrive("Punt.")]);
+ if(G.dn==4&&!drillMode())buttons.push(["Punt",()=>endDrive("Punt.")]);
  if(G.n<=18)buttons.push(["Field Goal",kick]);
  snapBar(playName(pl),"off",pl.id,buttons);
  if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
+ if(drillMode())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
  offenseBook();
  if(G.set)return;
+ if(drillMode()&&G.clock==B.uhr.start)chips("Rückstand",Object.keys(SCENARIOS).map(k=>[k+" Punkte",drillDeficit==k,()=>{drillDeficit=+k;setMode("drill")}]));
  teamPicks();$("ctl").append(el("br",{}),"Defense: ");
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
- for(const[mode,label]of[["off","Offense spielen"],["def","Defense testen"]]){
+ for(const[mode,label]of[["off","Offense spielen"],["def","Defense testen"],["drill","Two-Minute Drill"]]){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
@@ -116,6 +118,7 @@ function controls(){
  modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
  if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
+ if(drillMode()&&(G.phase=="post"||G.phase=="over"))return drillControls();
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
  if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
 
@@ -221,6 +224,7 @@ function render(ticking){
  const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
  if(defMode()){const s=G.dstat;$("s").textContent=`Defense-Test: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
+ if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
  draw();if(!ticking||G.phase!="live")controls();profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell-G.off,y:(e.clientY-b.top)/cell+cam}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

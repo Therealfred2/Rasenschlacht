@@ -9,6 +9,7 @@
 | js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
 | js/bewegung.js | alles nach dem Snap |
 | js/defense.js | Defense-Testmodus und Computer-Offense |
+| js/drill.js | Two-Minute Drill mit Spieluhr |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
 
     python3 build.py ziel.html                 # eine Datei zum Veröffentlichen
@@ -17,6 +18,7 @@
     node tests/profil.js index.html            # Profil verdeckt keinen Spieler?
     node tests/defense.js                      # alle Defense-Kombinationen ohne Hänger?
     node tests/bluff.js                        # Bluffs ohne Sprünge, echte Deckung?
+    node tests/drill.js                        # Two-Minute Drills ohne Hänger? Wie oft ins Aus?
 
 Nach gewollten Regeländerungen die Referenz neu schreiben:
 `node tests/verhalten.js index.html > tests/vorher.txt`

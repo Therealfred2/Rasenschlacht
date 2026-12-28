@@ -128,15 +128,20 @@ function runContest(o){
 // beste Laufrichtung: nach vorn, weg von freien Verteidigern
 function steer(p){
  const foes=team(1).filter(free);let best,bv=-1e9;
+ // Aus suchen erst nach Raumgewinn, wenn von vorn jemand kommt und die nähere Linie erreichbar ist
+ const A=B.aus,aim=G.mode=="drill"?G.aim:"normal",side=p.x+G.off<10.5?-1:1,linie=side<0?p.x+G.off:21-G.off-p.x;
+ const zug=aim=="aus"&&p.y<G.los-1&&linie<A.weite&&foes.some(d=>d.y<p.y&&dist(p,d)<A.bedraengt)?A.suche:0;
  for(const a of[-75,-50,-25,0,25,50,75]){
   const r=a*Math.PI/180,q={x:p.x+Math.sin(r)*2,y:p.y-Math.cos(r)*2};
-  let v=(p.y-q.y)*1.6-(q.x<1-G.off||q.x>20-G.off?B.aus.scheu:0);
+  const rand=q.x<1-G.off||q.x>20-G.off;
+  let v=(p.y-q.y)*1.6-(aim=="innen"?(q.x<2-G.off||q.x>19-G.off?A.innen:0):zug?0:rand?A.scheu:0)+(q.x-p.x)*side*zug;
   for(const d of foes){const k=dist(q,d),R=1.8+p.a.run*.2;if(k<R)v-=(R-k)*1.3}
   if(v>bv){bv=v;best=q}}
  return best}
 function offense(p){
  const qb=G.pl[0],c=G.carrier,pd=G.playdef;
- if(p==c){const gx=G.gap;const t=gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);return moveTo(p,t,.95)}
+ if(p==c){const gx=G.gap;const t=gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,.95);
+  if(G.mode=="drill"&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
  if(p.eng)return;
  if(p.pull){moveTo(p,p.pull,p.pos=="OL"?1.8:1.2);if(dist(p,p.pull)<.5)p.pull=null;return}
  if(pd.fake&&p==G.runner&&G.t<10)return moveTo(p,{x:qb.x,y:G.los+1});

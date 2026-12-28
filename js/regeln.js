@@ -107,7 +107,9 @@ function credit(g){const c=G.carrier;if(!c)return;
 function over(text){clearInterval(timer);G.phase="post";
  if(defMode())countDefense(text);
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
- say(`${text} (Defense: ${callName()}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
+ say(`${text} (Defense: ${callName()}${G.bluff?", "+BLUFFS[G.bluff]:""})`);
+ if(G.mode=="drill")return drillOver(text);
+ render()}
 function finish(text,spot){
  const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;
  // der nächste Ball liegt auf Höhe des Ballträgers, höchstens an der Hashmark; ohne Ballträger (unvollständig) bleibt er liegen
@@ -126,5 +128,5 @@ function next(){
   if(G.drive==4){G.phase="over";say(`Ende. ${G.score} Punkte aus 4 Drives.`);return render()}
   G.drive++;G.n=30;G.dn=1;G.fd=26}
  setup();say("Wähle einen Spielzug.")}
-function kick(){const x=d10(),k=clamp(Math.ceil(G.n/2)+1,3,10);
+function kick(){G.kicked=true;const x=d10(),k=clamp(Math.ceil(G.n/2)+1,3,10);
  if(x>=k)endDrive(`Field Goal ist gut (${x}).`,3);else endDrive(`Field Goal vorbei (${x}, nötig ${k}+).`)}

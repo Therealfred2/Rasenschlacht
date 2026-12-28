@@ -39,5 +39,10 @@ const B={
  maxTicks:110,
  notTicks:400,
  // Seitenaus: wie stark ein Läufer die Linie meidet (kleiner = er geht öfter ins Aus)
- aus:{scheu:0.8}
+ aus:{scheu:0.8,
+  // "Aus suchen": Zug zur Seitenlinie, wenn ein Verteidiger von vorn kommt (bedraengt) und die Linie nah ist (weite).
+  // "Im Feld bleiben": Abschreckung am Rand
+  suche:1.2,weite:5,bedraengt:3,innen:8},
+ // Spieluhr in Sekunden
+ uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:12}
 };
