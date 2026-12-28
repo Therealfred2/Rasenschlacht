@@ -31,5 +31,6 @@ const B={
  bluff:{chance:.35,anteilShowBlitz:.5,tarnung:.15,centerMalus:3},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
- maxTicks:110
+ maxTicks:110,
+ notTicks:400
 };
