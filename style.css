@@ -1,0 +1,28 @@
+:root{--bg:#e8eee4;--ink:#15261b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a13;--ink:#e6efe3;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a13;--ink:#e6efe3;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:10px 16px;box-sizing:border-box}
+h1{font:26px "Alfa Slab One",Georgia,serif;margin:0}
+canvas{width:100%;display:block;margin:8px 0;touch-action:manipulation}
+.btn{font:bold 14px system-ui;padding:9px 11px;margin:0 4px 4px 0;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+.btn[aria-pressed=true],.btn.go{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4}
+#msg{font-weight:700;min-height:2.8em;margin:4px 0}
+h2{font-size:14px;margin:10px 0 4px}
+.pick{display:block;margin:8px 0 0}.pick select{font:14px system-ui;padding:6px;max-width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
+.book{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.card{display:flex;flex-direction:column;gap:2px;min-width:0;padding:4px;background:none;color:var(--ink);border:2px solid transparent;border-radius:6px;font:13px/1.25 system-ui,sans-serif;text-align:left;cursor:pointer}
+.card[aria-pressed=true]{border-color:var(--ink)}.card canvas{margin:0;border-radius:3px}.card small{font-size:11px;opacity:.75}
+.card{position:relative}
+.tip{display:none;position:absolute;bottom:calc(100% + 4px);left:0;width:180px;padding:6px 8px;background:var(--ink);color:var(--bg);border-radius:6px;font-size:12px;z-index:5;pointer-events:none}
+.card:nth-child(3n+2) .tip{left:50%;transform:translateX(-50%)}
+.card:nth-child(3n) .tip{left:auto;right:0}
+.card:hover .tip,.card:focus-visible .tip{display:block}
+@media(hover:none){.card[aria-pressed=true] .tip{display:block}}
+.card.closed .tip{display:none}
+#info h3{font-size:12px;margin:6px 0 0;border-bottom:1px solid;opacity:.8}
+#info dl{display:grid;grid-template-columns:1fr auto 1fr auto;gap:1px 10px;margin:4px 0}#info dd{margin:0;font-weight:700}
+#field{position:relative}
+.btn.route{display:block;margin:8px 0 0;pointer-events:auto;color:var(--bg);border-color:var(--bg)}
+#info{position:absolute;z-index:5;width:280px;box-sizing:border-box;padding:8px 10px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;pointer-events:none;font-variant-numeric:tabular-nums}

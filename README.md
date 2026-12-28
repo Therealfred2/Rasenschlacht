@@ -1,0 +1,16 @@
+# Rasenschlacht Live
+
+| Datei | Inhalt |
+|---|---|
+| js/daten.js | Spieler, Teams, Formationen, Spielzüge, Deckungen |
+| js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
+| js/regeln.js | Spielstand, Aufstellung, Downs, Punkte |
+| js/bewegung.js | alles nach dem Snap |
+| js/anzeige.js | Feld, Playbook, Profil, Eingaben |
+
+    python3 build.py ziel.html                 # eine Datei zum Veröffentlichen
+    node tests/verhalten.js index.html | diff tests/vorher.txt -   # Spielverhalten unverändert?
+    node tests/anzeige.js alt.html neu.html    # Aussehen unverändert?
+
+Nach gewollten Regeländerungen die Referenz neu schreiben:
+`node tests/verhalten.js index.html > tests/vorher.txt`

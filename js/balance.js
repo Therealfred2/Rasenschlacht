@@ -1,0 +1,28 @@
+// BALANCE: die Stellschrauben des Spiels. W10 = zehnseitiger Würfel, Zeit in Ticks.
+const B={
+ // Lauftempo in Kästchen pro Tick
+ tempo:{basis:.11,jeSchnelligkeit:.025,bonusLbDb:.02},
+ // Laufblock
+ laufblock:{schubJePunkt:.008,maxZurueck:-.05,maxVor:.06,
+  abstandWurf:6,patt:3,pancake:9,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
+  betaeubtNachNiederlage:8},
+ // Passblock: Differenz m = Blocker minus Rusher
+ passblock:{abstandWurf:5,durchbruch:-6,druck:-3,anker:3,pancake:9,betaeubtNachDurchbruch:7},
+ // Edge Rusher
+ rush:{moveWechselNach:16,insideNach:7,
+  speedFaktor:.55,speedJePunkt:.02,bullBasis:.05,bullJeKraft:.015,bullJeRush:.008,insideTempo:.07,
+  minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
+ // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
+ tackle:{bonus:3,reichweite:.95},
+ // Toss: Fumble, wenn W10 + Konzentration <= Grenze
+ toss:{fumbleBis:9,tickToss:9,tickHandoff:7},
+ // Pass
+ pass:{grundwurf:3,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
+  fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
+  druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+ // Reaktion der Defense auf Läufe und Fänge
+ reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:.5},
+ press:{reichweite:2.3,vorsprung:2,dauer:7},
+ playAction:{tickBiss:12,bonusNachLaeufen:3},
+ maxTicks:110
+};
