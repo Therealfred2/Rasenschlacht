@@ -5,14 +5,21 @@
 | js/daten.js | Spieler, Teams, Formationen, Spielzüge, Deckungen |
 | js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
 | js/regeln.js | Spielstand, Aufstellung, Downs, Punkte |
+| js/deckung.js | Aufgaben der Defense: Deckungen und Druck |
+| js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
 | js/bewegung.js | alles nach dem Snap |
+| js/defense.js | Defense-Testmodus und Computer-Offense |
+| js/drill.js | Two-Minute Drill mit Spieluhr |
+| js/statistik.js | Spielerstatistik nach Kategorien |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
 
     python3 build.py ziel.html                 # eine Datei zum Veröffentlichen
     node tests/verhalten.js index.html | diff tests/vorher.txt -   # Spielverhalten unverändert?
     node tests/anzeige.js alt.html neu.html    # Aussehen unverändert?
     node tests/profil.js index.html            # Profil verdeckt keinen Spieler?
+    node tests/defense.js                      # alle Defense-Kombinationen ohne Hänger?
     node tests/bluff.js                        # Bluffs ohne Sprünge, echte Deckung?
+    node tests/drill.js                        # Two-Minute Drills ohne Hänger? Wie oft ins Aus?
 
 Nach gewollten Regeländerungen die Referenz neu schreiben:
 `node tests/verhalten.js index.html > tests/vorher.txt`

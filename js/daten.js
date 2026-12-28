@@ -39,6 +39,7 @@ const DEFP={
  LB1:player("Arslan",52,{spd:8,agi:8,str:5, prs:7,rst:6,tck:7,cov:7,cat:5, run:6,pas:7,kon:7,dis:6},"WILL"),
  LB2:player("Keller",54,{spd:6,agi:5,str:7, prs:5,rst:8,tck:9,cov:6,cat:5, run:10,pas:8,kon:8,dis:9},"MIKE"),
  LB3:player("Santos",58,{spd:6,agi:5,str:8, prs:7,rst:8,tck:7,cov:5,cat:4, run:8,pas:5,kon:7,dis:7},"SAM"),
+ LB4:player("Yilmaz",56,{spd:8,agi:7,str:7, prs:9,rst:6,tck:7,cov:4,cat:4, run:6,pas:6,kon:6,dis:6},"OLB"),
  DB1:player("Winter",21,{spd:9,agi:8,str:4, cov:8,tck:6,cat:6,rst:4, run:4,pas:8,kon:8,dis:6},"CB"),
  DB2:player("Mbeki",24,{spd:9,agi:9,str:4, cov:7,tck:5,cat:7,rst:3, run:5,pas:7,kon:6,dis:4},"CB"),
  DB3:player("Schulz",31,{spd:7,agi:6,str:7, cov:6,tck:8,cat:5,rst:8, run:9,pas:7,kon:7,dis:6},"SS"),
@@ -60,13 +61,20 @@ const TEAMS_D={
 
 // ---------- Formationen: [Spieler, Reihen hinter der Line, Spalte] ----------
 const OLINE=[["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12]];
+const unit=(...list)=>[...list,...OLINE];
 const FORM=[[ // Offense, sortiert nach Anzahl Receiver
- ["1 WR: I-Formation",[["QB",2,10],["RB",4,10],["FB",3,10],["TE1",0,13],["TE2",0,7],["WR1",0,1],...OLINE]],
- ["2 WR: Pro Set",[["QB",2,10],["RB",5,8],["FB",5,12],["TE1",0,13],["WR1",0,1],["WR2",0,19],...OLINE]],
- ["2 WR: Ace",[["QB",2,10],["RB",4.5,10],["TE1",0,13],["TE2",0,7],["WR1",0,1],["WR2",0,19],...OLINE]],
- ["3 WR: Shotgun",[["QB",5,10],["RB",5,12],["TE1",0,13],["WR1",0,1],["WR2",0,19],["WR3",1,4],...OLINE]],
- ["4 WR: Spread",[["QB",5,10],["RB",5,12],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],...OLINE]],
- ["5 WR: Empty",[["QB",5,10],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],["WR5",1,6],...OLINE]]
+ ["I-Formation",unit(["QB",2,10],["RB",4,10],["FB",3,10],["TE1",0,13],["TE2",0,7],["WR1",0,1])],
+ ["Jumbo",unit(["QB",2,10],["RB",4,10],["FB",3,12],["TE1",0,13],["TE2",0,14],["WR1",0,1])],
+ ["Strong I",unit(["QB",2,10],["RB",4,10],["FB",3,12],["TE1",0,13],["WR1",0,1],["WR2",0,19])],
+ ["Pro Set",unit(["QB",2,10],["RB",5,8],["FB",5,12],["TE1",0,13],["WR1",0,1],["WR2",0,19])],
+ ["Ace",unit(["QB",2,10],["RB",4.5,10],["TE1",0,13],["TE2",0,7],["WR1",0,1],["WR2",0,19])],
+ ["Twins",unit(["QB",2,10],["RB",4.5,10],["FB",3,12],["TE1",0,13],["WR1",0,1],["WR2",1,4])],
+ ["Pistol",unit(["QB",3.5,10],["RB",5.5,10],["TE1",0,13],["WR1",0,1],["WR2",0,19],["WR3",1,4])],
+ ["Shotgun Doubles",unit(["QB",5,10],["RB",5,12],["TE1",0,13],["WR1",0,1],["WR2",0,19],["WR3",1,4])],
+ ["Trips",unit(["QB",5,10],["RB",5,8],["TE1",0,13],["WR1",0,1],["WR2",0,19],["WR3",1,16])],
+ ["Bunch",unit(["QB",5,10],["RB",5,8],["TE1",1,15],["WR1",0,1],["WR2",0,16],["WR3",1,17])],
+ ["Spread",unit(["QB",5,10],["RB",5,12],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16])],
+ ["Empty",unit(["QB",5,10],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],["WR5",1,6])]
 ],[ // Defense
  ["Goal Line 5-3 (3 DB)",[["DL1",-1,7],["DL2",-1,8],["DL3",-1,10],["DL5",-1,12],["DL4",-1,13],["LB1",-3,8],["LB2",-3,10],["LB3",-3,12],["DB1",-2,1],["DB2",-2,19],["DB3",-6,10]]],
  ["Base 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]],
@@ -76,33 +84,71 @@ const FORM=[[ // Offense, sortiert nach Anzahl Receiver
  ["Prevent 3-1 (7 DB)",[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-6,10],["DB1",-6,1],["DB2",-6,19],["DB3",-6,4],["DB4",-6,16],["DB5",-10,6],["DB6",-12,9],["DB7",-10,14]]]
 ]];
 // welche Defense der Computer meist gegen welche Offense-Formation stellt
-const DEF_ANSWER=[0,1,1,3,4,5];
+const DEF_ANSWER=[0,0,1,1,1,1,3,3,3,3,4,5];
 
 // ---------- Routen: Wegpunkte relativ zum Start, d zeigt nach außen ----------
 const ROUTES={
  Go:d=>[[0,-22]], Slant:d=>[[0,-2],[-d*7,-9]], Out:d=>[[0,-5],[d*5,-5]], Curl:d=>[[0,-7],[0,-5.5]],
  Flat:d=>[[d*5,-3]], Cross:d=>[[0,-5],[-d*14,-6]], Post:d=>[[0,-8],[-d*5,-17]], Screen:d=>[[d*6,-.5]],
  Dig:d=>[[0,-5],[-d*7,-5]], Hitch:d=>[[0,-3],[0,-2.5]], Swing:d=>[[d*4,-3],[d*5,-7]],
- Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]], Block:null};
+ Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]],
+ Fade:d=>[[d*2,-7],[d*1,-13]], Wheel:d=>[[d*4,-1],[d*1.5,-14]], Over:d=>[[0,-6],[-d*6,-4],[-d*7,-2]], Drag:d=>[[-d*1,-2],[-d*13,-1]],
+ "Deep Out":d=>[[0,-8],[d*5,0]], "Post-Corner":d=>[[0,-7],[-d*2,-3],[d*5,-8]], "Slant-and-Go":d=>[[-d*2,-4],[0,-14]],
+ "Stop-and-Go":d=>[[0,-4],[0,1],[0,-16]], Block:null};
 
-// ---------- Playbook ----------
+// ---------- Playbook: Konzepte, die zu Formationen kombiniert werden ----------
 // form = Index in FORM[0]; first = frühester Zeitpunkt für die Passfrage
 // gaps = wählbare Laufrichtungen [Name, Spalte]; pull = wer bei dieser Richtung wohin pullt
-const PLAYS=[
- {id:"zone",name:"Inside Zone",cat:"Lauf",type:"run",form:2,tip:"Du wählst vor dem Snap die Lücke in der Mitte. Für kurze Distanz.",gaps:[["Links innen",9],["Mitte",10.5],["Rechts innen",12]]},
- {id:"power",name:"Power",cat:"Lauf",type:"run",form:0,tip:"Ein Guard pullt zur gewählten Seite, der Fullback führt an.",gaps:[["Power links",10.3],["Power rechts",10.7]],start:1,
+const CONCEPTS={
+ zone:{name:"Inside Zone",cat:"Lauf",type:"run",tip:"Du wählst die Lücke in der Mitte. Für kurze Distanz.",gaps:[["Links innen",9],["Mitte",10.5],["Rechts innen",12]]},
+ ozone:{name:"Outside Zone",cat:"Lauf",type:"run",tip:"Breiter Lauf hinter der ganzen Line.",gaps:[["Außen links",6],["Außen rechts",15]]},
+ power:{name:"Power",cat:"Lauf",type:"run",tip:"Ein Guard pullt zur gewählten Seite, der Fullback führt an.",gaps:[["Power links",10.3],["Power rechts",10.7]],start:1,
   pull:x=>x>10.5?{OL2:x,FB:x+.5}:{OL4:x,FB:x-.5}},
- {id:"toss",name:"Toss Sweep",cat:"Lauf",type:"toss",form:1,tip:"Schnell nach außen. Der Toss kann misslingen.",gaps:[["Toss links",3.5],["Toss rechts",17.5]]},
- {id:"slant",name:"Slant und Flat",cat:"Kurzer Pass",type:"pass",form:3,first:9,tip:"Schneller Wurf gegen den Blitz.",routes:{WR1:"Slant",WR2:"Slant",WR3:"Flat",TE1:"Flat"}},
- {id:"stick",name:"Quick Game",cat:"Kurzer Pass",type:"pass",form:5,first:8,tip:"Fünf Receiver, kurze Wege. Schnell werfen.",routes:{WR1:"Slant",WR2:"Slant",WR3:"Hitch",WR4:"Hitch",WR5:"Flat"}},
- {id:"mesh",name:"Mesh",cat:"Kurzer Pass",type:"pass",form:4,first:13,tip:"Zwei Receiver kreuzen. Gut gegen Manndeckung.",routes:{WR1:"Curl",WR2:"Curl",WR3:"Cross",WR4:"Cross",RB:"Swing"}},
- {id:"screen",name:"Screen",cat:"Kurzer Pass",type:"pass",form:3,first:9,screen:true,tip:"Die Line lässt die Rusher durch und blockt für den RB.",routes:{WR1:"Go",WR2:"Go",WR3:"Go",RB:"Screen"}},
- {id:"dig",name:"Dig und Post",cat:"Mittlerer Pass",type:"pass",form:1,first:13,tip:"Dig nach innen, Post dahinter. Viel Schutz für den QB.",routes:{WR1:"Dig",WR2:"Post",TE1:"Flat"}},
- {id:"comeback",name:"Comeback",cat:"Mittlerer Pass",type:"pass",form:3,first:13,tip:"Außen umdrehen. Gut gegen Cover 3 und 4.",routes:{WR1:"Comeback",WR2:"Comeback",WR3:"Dig",TE1:"Flat"}},
- {id:"smash",name:"Smash",cat:"Mittlerer Pass",type:"pass",form:5,first:13,tip:"Curl außen, Corner dahinter. Gut gegen Cover 2.",routes:{WR1:"Curl",WR2:"Curl",WR3:"Corner",WR4:"Corner",WR5:"Dig"}},
- {id:"boot",name:"Play Action Corner",cat:"Mittlerer Pass",type:"pass",form:0,first:14,fake:true,tip:"Aus der schweren Formation antäuschen und werfen.",routes:{WR1:"Corner",TE1:"Dig",TE2:"Flat",RB:"Fake"}},
- {id:"verts",name:"Four Verticals",cat:"Tiefer Pass",type:"pass",form:4,first:14,tip:"Alle tief. Gut gegen Cover 3, braucht Zeit.",routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go"}},
- {id:"pa",name:"Play Action",cat:"Tiefer Pass",type:"pass",form:2,first:12,fake:true,tip:"Lauf antäuschen. Wirkt besser nach echten Läufen.",routes:{WR1:"Go",WR2:"Dig",TE1:"Out",RB:"Fake"}}];
+ counter:{name:"Counter",cat:"Lauf",type:"run",tip:"Guard und Tackle pullen gemeinsam zur gewählten Seite.",gaps:[["Counter links",7.5],["Counter rechts",13.5]],
+  pull:x=>x>10.5?{OL2:x,OL1:x-1.2}:{OL4:x,OL5:x+1.2}},
+ toss:{name:"Toss Sweep",cat:"Lauf",type:"toss",tip:"Schnell nach außen. Der Toss kann misslingen.",gaps:[["Toss links",3.5],["Toss rechts",17.5]]},
+ quick:{name:"Quick Game",cat:"Kurzer Pass",type:"pass",first:8,tip:"Kurze Wege, schnell werfen.",routes:{WR1:"Slant",WR2:"Slant",WR3:"Hitch",WR4:"Hitch",WR5:"Flat",TE1:"Flat"}},
+ slant:{name:"Slant und Flat",cat:"Kurzer Pass",type:"pass",first:9,tip:"Schneller Wurf gegen den Blitz.",routes:{WR1:"Slant",WR2:"Slant",WR3:"Flat",TE1:"Flat",FB:"Flat"}},
+ hitch:{name:"Hitches",cat:"Kurzer Pass",type:"pass",first:8,tip:"Alle drehen sich früh um. Gut gegen tiefe Zonen.",routes:{WR1:"Hitch",WR2:"Hitch",WR3:"Hitch",WR4:"Hitch",WR5:"Hitch",TE1:"Hitch",RB:"Swing"}},
+ mesh:{name:"Mesh",cat:"Kurzer Pass",type:"pass",first:13,tip:"Receiver kreuzen. Gut gegen Manndeckung.",routes:{WR1:"Curl",WR2:"Curl",WR3:"Cross",WR4:"Cross",TE1:"Cross",RB:"Swing"}},
+ screen:{name:"Screen",cat:"Kurzer Pass",type:"pass",first:9,screen:true,tip:"Die Line lässt die Rusher durch und blockt für den RB.",routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go",RB:"Screen"}},
+ dig:{name:"Dig und Post",cat:"Mittlerer Pass",type:"pass",first:13,tip:"Dig nach innen, Post dahinter.",routes:{WR1:"Dig",WR2:"Post",WR3:"Out",TE1:"Flat"}},
+ comeback:{name:"Comeback",cat:"Mittlerer Pass",type:"pass",first:13,tip:"Außen umdrehen. Gut gegen Cover 3 und 4.",routes:{WR1:"Comeback",WR2:"Comeback",WR3:"Dig",TE1:"Flat"}},
+ smash:{name:"Smash",cat:"Mittlerer Pass",type:"pass",first:13,tip:"Curl außen, Corner dahinter. Gut gegen Cover 2.",routes:{WR1:"Curl",WR2:"Curl",WR3:"Corner",WR4:"Corner",TE1:"Corner",WR5:"Dig"}},
+ flood:{name:"Flood",cat:"Mittlerer Pass",type:"pass",first:13,tip:"Drei Höhen auf einer Seite. Überlädt Zonen.",routes:{WR1:"Comeback",WR2:"Go",WR3:"Corner",TE1:"Out",RB:"Swing",FB:"Flat"}},
+ boot:{name:"Play Action Corner",cat:"Mittlerer Pass",type:"pass",first:14,fake:true,tip:"Antäuschen und zur Corner werfen.",routes:{WR1:"Corner",WR2:"Comeback",TE1:"Dig",TE2:"Flat",RB:"Fake"}},
+ verts:{name:"Four Verticals",cat:"Tiefer Pass",type:"pass",first:14,tip:"Alle tief. Gut gegen Cover 3, braucht Zeit.",routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go",TE1:"Go"}},
+ shot:{name:"Post und Go",cat:"Tiefer Pass",type:"pass",first:14,tip:"Zwei tiefe Routen, eine sichere darunter.",routes:{WR1:"Post",WR2:"Go",WR3:"Dig",WR4:"Go",WR5:"Flat",TE1:"Flat"}},
+ pa:{name:"Play Action",cat:"Tiefer Pass",type:"pass",first:12,fake:true,tip:"Lauf antäuschen. Wirkt besser nach echten Läufen.",routes:{WR1:"Go",WR2:"Dig",TE1:"Out",RB:"Fake"}}};
+// mittlere und tiefe Pässe, in eigenen Zeilen, damit sie sich leicht erweitern lassen
+const M=(name,tip,routes,extra)=>({name,cat:"Mittlerer Pass",type:"pass",first:13,tip,routes,...extra});
+const T=(name,tip,routes,extra)=>({name,cat:"Tiefer Pass",type:"pass",first:15,tip,routes,...extra});
+Object.assign(CONCEPTS,{
+ levels:M("Levels","Zwei Höhen nach innen. Gut gegen Cover 2.",{WR1:"Dig",WR2:"Dig",WR3:"Drag",WR4:"Drag",TE1:"Curl",RB:"Flat"}),
+ sail:M("Sail","Tief, mittel und flach auf derselben Seite.",{WR1:"Go",WR2:"Dig",WR3:"Deep Out",WR4:"Curl",TE1:"Deep Out",RB:"Flat"}),
+ curlflat:M("Curl und Flat","Sicherer Klassiker gegen Zonen.",{WR1:"Curl",WR2:"Curl",WR3:"Flat",WR4:"Curl",WR5:"Flat",TE1:"Flat",RB:"Swing"}),
+ outs:M("Deep Outs","An die Seitenlinie. Gut, um die Uhr anzuhalten.",{WR1:"Deep Out",WR2:"Deep Out",WR3:"Dig",WR4:"Dig",TE1:"Curl",RB:"Swing"}),
+ cross:M("Deep Crossers","Lange Kreuzrouten. Gut gegen Manndeckung.",{WR1:"Over",WR2:"Dig",WR3:"Post",WR4:"Over",TE1:"Over",TE2:"Flat",FB:"Flat",RB:"Flat"}),
+ paover:M("PA Crossers","Antäuschen, dann quer hinter die Linebacker.",{WR1:"Over",WR2:"Post",WR3:"Drag",TE1:"Drag",TE2:"Over",RB:"Fake"},{fake:true}),
+ fade:T("Fades","Hoch und außen. Für große Receiver an der Linie.",{WR1:"Fade",WR2:"Fade",WR3:"Go",WR4:"Go",WR5:"Curl",TE1:"Curl",RB:"Swing"}),
+ wheel:T("Post-Wheel","Post zieht die Deckung innen, Wheel läuft außen tief.",{WR1:"Post",WR2:"Dig",WR3:"Wheel",WR4:"Post",TE1:"Flat",RB:"Wheel"}),
+ sluggo:T("Slant-and-Go","Doppelbewegung. Braucht Zeit, schlägt enge Deckung.",{WR1:"Slant-and-Go",WR2:"Slant-and-Go",WR3:"Curl",WR4:"Curl",TE1:"Flat",RB:"Flat"}),
+ stopgo:T("Stop-and-Go","Anhalten antäuschen, dann tief.",{WR1:"Stop-and-Go",WR2:"Stop-and-Go",WR3:"Out",WR4:"Out",TE1:"Out",RB:"Flat"},{first:19}),
+ pcorner:T("Post-Corner","Erst nach innen täuschen, dann zur Ecke.",{WR1:"Post-Corner",WR2:"Dig",WR3:"Post-Corner",WR4:"Curl",TE1:"Out",TE2:"Flat",FB:"Flat",RB:"Swing"}),
+ mills:T("Mills","Dig lockt den Safety, Post dahinter.",{WR1:"Post",WR2:"Go",WR3:"Dig",WR4:"Dig",TE1:"Dig",TE2:"Flat",RB:"Swing"}),
+ yankee:T("Yankee","Play Action mit tiefer Post und Crosser.",{WR1:"Post",WR2:"Over",TE1:"Over",TE2:"Drag",RB:"Fake"},{fake:true,first:14})});
+const HEAVY="zone ozone power counter toss slant dig boot pa cross paover pcorner yankee",
+ UNDER="zone ozone counter toss quick slant dig comeback pa boot levels sail curlflat outs cross paover sluggo mills pcorner yankee",
+ GUN="zone ozone counter slant hitch mesh screen comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
+// welche Konzepte zu welcher Formation gehören, in der Reihenfolge von FORM[0]
+const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback curlflat outs mills stopgo","zone ozone power toss slant screen dig flood pa curlflat outs sail paover mills yankee",UNDER,UNDER,
+ "zone ozone power toss slant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
+ "zone counter quick mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
+const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
+const PLAYS=BOOK.flatMap((list,form)=>{const ids=list.split(" ");
+ return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});
+// Vorschläge des Coaches je Situation (Formation.Konzept)
+const OFF_COACH={short:["0.power","4.zone","2.toss"],mid:["7.slant","4.ozone","6.comeback"],long:["7.comeback","10.smash","8.flood"]};
 
 // ---------- Deckungen ----------
 const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz"};
@@ -113,7 +159,28 @@ const CALL_POOL={long:["c4","c4","c3","c3","c2","man","blitz"],short:["man","man
 const ZONES={
  c2:[[5,10,1],[16,10,1],[2,2.5],[6.5,4],[10.5,5],[14.5,4],[19,2.5]],
  c3:[[3.5,11,1],[10.5,12,1],[17.5,11,1],[3,4],[8,4.5],[13,4.5],[18,4]],
- c4:[[2.5,10,1],[8,10,1],[13,10,1],[18.5,10,1],[5,4],[10.5,4],[16,4]]};
+ c4:[[2.5,10,1],[8,10,1],[13,10,1],[18.5,10,1],[5,4],[10.5,4],[16,4]],
+ c6:[[5,10,1],[13,10,1],[18.5,10,1],[2.5,3],[7,4],[11.5,4],[16,4]]};
 // welche Deckung der QB beim Verlesen für die echte hält
 const MISREAD={c2:"c4",c4:"c2",c3:"man",man:"c3",blitz:"man"};
+const COVERS={
+ c0:["Cover 0","Kein tiefer Schutz, alle Freien stürmen."],c1:["Cover 1","Manndeckung mit freiem Safety."],
+ c2:["Cover 2","Zwei tiefe Hälften, Flats besetzt."],c2man:["2 Man Under","Zwei tiefe Safeties, darunter eng am Mann."],
+ c3:["Cover 3","Drei tiefe Zonen, solide gegen den Lauf."],c4:["Cover 4","Vier tiefe Zonen gegen lange Pässe."],
+ c6:["Cover 6","Links tiefe Hälfte, rechts zwei Viertel."],runfit:["Run Fit","Alles auf den Lauf. Anfällig für Play Action."]};
+// Fronts für deine Defense: [Spieler, Reihen vor der Line (negativ), Spalte]
+const FRONTS={
+ "43":{name:"4-3",list:FORM[1][1][1]},
+ "43o":{name:"4-3 Over",list:FORM[1][1][1],shift:.7},
+ "43u":{name:"4-3 Under",list:FORM[1][1][1],shift:-.7},
+ "34":{name:"3-4",olb:true,list:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-1,6],["LB4",-1,15],["LB2",-4,9],["LB3",-4,12],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]},
+ "42":{name:"Nickel 4-2",list:FORM[1][3][1]},
+ "33":{name:"Nickel 3-3",list:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB5",-2,4],["DB3",-8,6],["DB4",-8,14]]},
+ dime:{name:"Dime",list:FORM[1][4][1]},
+ goal:{name:"Goal Line",list:FORM[1][0][1]},
+ prev:{name:"Prevent",list:FORM[1][5][1]}};
+// Vorschläge des Coaches: [Front, Deckung, Druck]
+const DEF_COACH={short:[["goal","c1","none"],["43o","runfit","none"],["43","c1","agap"]],
+ mid:[["43","c3","none"],["42","c2","none"],["34","c1","edge"]],
+ long:[["42","c4","none"],["dime","c2man","none"],["33","c3","zblitz"]]};
 const MOVES={speed:"Speed Rush",bull:"Bull Rush",inside:"Inside Counter"};

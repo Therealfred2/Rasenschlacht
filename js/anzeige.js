@@ -1,5 +1,6 @@
 // ANZEIGE: Spielfeld, Buttons, Playbook, Spielerprofil, Eingaben.
 const $=i=>document.getElementById(i);
+// Farben
 const COLOR={offense:"#f28c28",defense:"#4b3fa8",qb:"#ffe14d",line:"#62b6ff",ink:"#15261b"};
 
 // ---------- Buttons und Playbook ----------
@@ -31,13 +32,43 @@ function card(pl){
  b.onclick=()=>{G.tipOff=pl.id==G.pid&&G.tipOff!=pl.id?pl.id:null;choose(pl.id)};
  b.onpointerleave=e=>{if(e.pointerType=="mouse"&&G.tipOff==pl.id){G.tipOff=null;b.classList.remove("closed")}};
  return b}
-// nach dem Aufstellen nur noch Spielzüge mit gleicher Formation
+// ---------- Auswahl: Chips, Coach, Favoriten ----------
+const loadFavs=()=>{try{return JSON.parse(localStorage.getItem("rs-fav"))||{off:[],def:[]}}catch{return{off:[],def:[]}}};
+let favs=loadFavs();
+function toggleFav(kind,key){
+ const l=favs[kind],i=l.indexOf(key);if(i<0)l.push(key);else l.splice(i,1);
+ try{localStorage.setItem("rs-fav",JSON.stringify(favs))}catch{}
+ render()}
+function chips(label,items){
+ const row=el("div",{className:"chips"});row.append(el("span",{textContent:label}));
+ for(const[text,on,fn]of items){const b=el("button",{className:"chip",textContent:text});b.setAttribute("aria-pressed",on);b.onclick=fn;row.append(b)}
+ $("ctl").append(row);return row}
+const situation=()=>{const t=yd(G.n-G.fd);return t<=3?"short":t>=8?"long":"mid"};
+// fester Balken am unteren Rand mit dem gewählten Call
+function snapBar(name,kind,key,buttons){
+ const bar=el("div",{className:"bar"});
+ for(const[text,fn,go]of buttons){const b=el("button",{className:"btn"+(go?" go":""),textContent:text});b.onclick=fn;bar.append(b)}
+ bar.append(el("span",{textContent:name}));
+ const star=el("button",{className:"btn",textContent:favs[kind].includes(key)?"★":"☆",title:"Favorit"});
+ star.setAttribute("aria-label","Als Favorit merken");star.onclick=()=>toggleFav(kind,key);bar.append(star);
+ $("ctl").append(bar)}
+const playName=pl=>`${FORM[0][pl.form][0]}: ${pl.name}`;
+function pickPlay(id){const pl=playById(id);G.oform=pl.form;choose(id)}
+function pickFormation(form){
+ G.oform=form;const l=PLAYS.filter(p=>p.form==form);
+ choose((l.find(p=>p.cat==G.ofilter)||l[0]).id)}
 function cards(){
- const from=playById(G.pid).form;let cat,row;
- for(const pl of PLAYS){
-  if(G.set&&pl.form!=from)continue;
-  if(pl.cat!=cat){cat=pl.cat;row=el("div",{className:"book"});$("ctl").append(el("h2",{textContent:cat}),row)}
-  row.append(card(pl))}}
+ const form=playById(G.pid).form,row=el("div",{className:"book"});
+ for(const pl of PLAYS)if(pl.form==form&&(!G.ofilter||pl.cat==G.ofilter))row.append(card(pl));
+ $("ctl").append(row)}
+function offenseBook(){
+ const current=playById(G.pid),locked=G.set||drillMode()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
+ const quick=(label,ids)=>{ids=ids.filter(usable);if(ids.length)chips(label,ids.map(id=>[playName(playById(id)),id==G.pid,()=>pickPlay(id)]))};
+ quick("Coach",OFF_COACH[situation()]);
+ quick("★",favs.off);
+ if(!locked)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]));
+ chips("Art",[[null,"Alle"],...CATS.map(c=>[c,c])].map(([c,text])=>[text,G.ofilter==c,()=>{G.ofilter=c;render()}]));
+ cards()}
 function teamPicks(){
  for(const[label,key,list]of[["Dein Team","teamO",TEAMS_O],["Gegner","teamD",TEAMS_D]]){
   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
@@ -52,27 +83,48 @@ function readPanel(){
  line(`Vermutung: ${CALLS[r.guess]}.`);
  $("ctl").append(box)}
 function preSnapControls(){
- const br=()=>$("ctl").append(document.createElement("br"));
  if(G.set)readPanel();
- if(!G.set)btn("Aufstellen",lineUp,"go");else btn("Snap!",snap,"go");
- if(G.dn==4)btn("Punt",()=>endDrive("Punt."));
- if(G.n<=18)btn("Field Goal",kick);
- const run=playById(G.pid);
- if(run.gaps){br();$("ctl").append("Richtung: ");run.gaps.forEach(([l],i)=>btn(l,()=>{G.dirs[run.id]=i;render()},i==dirOf(run)))}
- cards();
+ const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
+ if(G.dn==4&&!drillMode())buttons.push(["Punt",()=>endDrive("Punt.")]);
+ if(G.n<=18)buttons.push(["Field Goal",kick]);
+ snapBar(playName(pl),"off",pl.id,buttons);
+ if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
+ if(drillMode())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
+ offenseBook();
  if(G.set)return;
- teamPicks();br();$("ctl").append("Defense: ");
+ if(drillMode()&&G.clock==B.uhr.start)chips("Rückstand",Object.keys(SCENARIOS).map(k=>[k+" Punkte",drillDeficit==k,()=>{drillDeficit=+k;setMode("drill")}]));
+ teamPicks();$("ctl").append(el("br",{}),"Defense: ");
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
+function modeSwitch(){
+ $("mode").innerHTML="";
+ for(const[mode,label]of[["off","Offense spielen"],["def","Defense testen"],["drill","Two-Minute Drill"]]){
+  const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
+function defenseControls(){
+ const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
+ snapBar(defName(s),"def",key,[["Snap!",snap,true]]);
+ chips("Bluff",[[null,"keiner"],...Object.entries(BLUFFS)].filter(([k])=>!k||bluffOk(k,s)).map(([k,l])=>[l,G.dbluff==k,()=>pickBluff(k)]));
+ const quick=(label,list)=>{if(list.length)chips(label,list.map(v=>[defName(toSel(v)),v.join("|")==key,()=>pickDefense(toSel(v))]))};
+ quick("Coach",DEF_COACH[situation()]);
+ quick("★",favs.def.map(k=>k.split("|")).filter(([f,c,p])=>FRONTS[f]&&COVERS[c]&&PRESSURES[p]));
+ $("ctl").append(dsketch(s),el("p",{className:"hint",textContent:COVERS[s.cover][1]}));
+ chips("Front",Object.entries(FRONTS).map(([k,v])=>[v.name,s.front==k,()=>pickDefense({front:k})]));
+ chips("Deckung",Object.entries(COVERS).map(([k,v])=>[v[0],s.cover==k,()=>pickDefense({cover:k})]));
+ chips("Druck",Object.entries(PRESSURES).map(([k,v])=>[v.name,s.pressure==k,()=>pickDefense({pressure:k})]));
+ for(const[label,key2,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
+  const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key2});
+  for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key2]));
+  sel.onchange=()=>{G[key2]=sel.value;setupDefense()};l.append(sel);$("ctl").append(l)}}
 function controls(){
- $("ctl").innerHTML="";
+ modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
- if(G.phase=="pre")preSnapControls();
+ if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
+ if(drillMode()&&(G.phase=="post"||G.phase=="over"))return drillControls();
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
  if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
 
 // ---------- Spielfeld ----------
 const cv=$("cv"),ROWS=28;let cam=0,cell=20;
-const X=x=>x*cell,Y=y=>(y-cam)*cell;
+const X=x=>(x+G.off)*cell,Y=y=>(y-cam)*cell;
 const playerFont=()=>`bold ${Math.max(8,cell*.45)}px system-ui`;
 function draw(){
  const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;
@@ -81,7 +133,7 @@ function draw(){
  const focus=G.air||(G.phase=="pre"?{y:losY()}:G.carrier||G.ball);
  cam=clamp(focus.y-17,0,48-ROWS);
  drawField(g,w);
- if(G.phase=="pre"&&G.play=="pass")drawRoutes(g);
+ if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
  drawRunPath(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
@@ -94,7 +146,7 @@ function drawField(g,w){
  for(let i=4;i<=44;i+=4){g.fillRect(0,Y(i),w,1);g.font="bold 11px system-ui";g.textAlign="left";const v=(i-4)*2.5;if(v&&v<100)g.fillText(Math.min(v,100-v),4,Y(i)-3)}
  // Hashmarks im Abstand eines Yards (0,4 Kästchen), NFL-Maß: je 1,23 Kästchen neben der Mitte; dazu Striche an den Seitenlinien
  g.fillStyle="#ffffff99";
- for(let v=1;v<100;v++){const y=Y(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(X(x)-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
+ for(let v=1;v<100;v++){const y=Y(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(x*cell-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
  const bar=(y,c)=>{g.fillStyle=c;g.fillRect(0,Y(y)-1.5,w,3)};bar(losY(),COLOR.line);if(G.fd)bar(ENDZONE+G.fd,COLOR.qb)}
 function drawRoutes(g){
  g.strokeStyle="#ffffffaa";g.setLineDash([4,3]);g.lineWidth=1.5;
@@ -104,9 +156,9 @@ function drawRoutes(g){
  g.setLineDash([])}
 // Pfeil für die gewählte Laufrichtung
 function drawRunPath(g){
- const pd=playById(G.pid),rb=G.phase=="pre"&&pd.gaps&&back();
+ const pd=playById(G.pid),rb=!defMode()&&G.phase=="pre"&&pd.gaps&&back();
  if(!rb)return;
- const gx=X(pd.gaps[dirOf(pd)][1]),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
+ const gx=X(fit(pd.gaps[dirOf(pd)][1])),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
  g.strokeStyle=COLOR.qb;g.lineWidth=2.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));
  g.moveTo(gx-5,top+6);g.lineTo(gx,top);g.lineTo(gx+5,top+6);g.stroke()}
 function drawSymbols(g){
@@ -138,18 +190,14 @@ function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p
  if(p.pull)return SYM.pull;if(p.side&&G.pass&&p.move&&!G.air&&!G.carrier)return SYM[p.move]}
 
 // ---------- Spielerprofil ----------
-function statLine(p){
- const s=G.st[p.key]||{},rows=Object.entries(s).map(([k,v])=>`${k} ${/Yards/.test(k)?fmt(v):v}`);
- if(s.Carries)rows.push("YPC "+fmt((s["Rushing Yards"]||0)/s.Carries));
- return rows.join(", ")||"Noch keine Stats."}
 const attrGroups=p=>GROUPS.map(([name,keys])=>{
  const l=keys.filter(k=>p.a[k]!=null);
  return l.length?`<h3>${name}</h3><dl>${l.map(k=>`<dt>${ATTR[k]}</dt><dd>${p.a[k]}</dd>`).join("")}</dl>`:""}).join("");
 function profile(){
  const key=G.sel?.key||G.hover,p=G.pl.find(q=>q.key==key),box=$("info");
  box.hidden=!p||p.y<cam||p.y>cam+ROWS;if(box.hidden)return;
- box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}${attrGroups(p)}<br>${statLine(p)}`;
- if(G.sel?.key==p.key&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
+ box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}${attrGroups(p)}${statLine(p)}`;
+ if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  placeBeside(box,p)}
 // Das Profil darf den Spieler nie verdecken: darunter oder darüber, sonst seitlich, sonst unter ihm über den Feldrand hinaus
 function placeBeside(box,p){
@@ -171,8 +219,10 @@ function routeButton(p){
 function render(ticking){
  const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
- draw();if(!ticking||G.phase!="live")controls();profile()}
-const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell,y:(e.clientY-b.top)/cell+cam}};
+ if(defMode()){const s=G.dstat;$("s").textContent=`Defense-Test: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
+ if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
+ draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
+const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell-G.off,y:(e.clientY-b.top)/cell+cam}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
  if(!p||dist(p,q)>1.2)return;
  // erneuter Klick schließt, auch solange die Maus noch darüber steht

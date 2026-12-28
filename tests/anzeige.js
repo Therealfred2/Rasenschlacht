@@ -7,7 +7,7 @@ async function shots(b,file){
  await p.goto('file://'+path.resolve(file));
  const out=[],snapshot=async name=>out.push([name,await p.screenshot(),await p.evaluate(()=>document.querySelector('main').innerText)]);
  await snapshot('start');
- for(const id of ['power','toss','mesh','pa']){
+ for(const id of ['0.power','0.toss','10.mesh','4.pa']){
   await p.evaluate(id=>{newGame();choose(id)},id);await snapshot(id+' Auswahl');
   await p.evaluate(()=>lineUp());await snapshot(id+' aufgestellt');
   await p.evaluate(()=>{G.sel=G.pl[1];render()});await snapshot(id+' Profil');
