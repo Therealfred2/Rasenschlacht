@@ -13,7 +13,7 @@ function snap(){
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
  for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)>>1)?B.playAction.tickBiss:0;
  const cover=team(1).filter(p=>p.man);
- for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.move=d.rush?pickMove(d):null}
+ for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.move=d.rush?pickMove(d):null}
  // Zuteilung der O-Line: beim Pass und beim Lauf übernehmen die Tackles die äußersten Rusher
  if(G.pass||G.play=="run")assignProtection();
  for(const o of team(0))o.keep=G.play=="run"&&o.pos=="OL"?o.target:null;
@@ -90,7 +90,7 @@ function drive(o){
   push(o,dx/l*v,dy/l*v);push(d,dx/l*v,dy/l*v);return}
  d.since++;
  if(d.since==R.insideNach&&d.move=="inside"&&d10()+d.a.pas>d10()+o.a.pas+1){
-  release(o,d);o.stun=6;d.cool=G.t+6;fx(d,"shed");say(`${d.label} geht innen vorbei!`);return}
+  release(o,d);d.beat=o;o.stun=6;d.cool=G.t+6;fx(d,"shed");say(`${d.label} geht innen vorbei!`);return}
  if(d.since>R.moveWechselNach){d.move=pickMove(d,d.move);d.since=0;d.turned=false}
  let v=d.move=="speed"?d.sp*(R.speedFaktor+(d.a.spd+d.a.agi-o.a.agi-o.a.pbk)*R.speedJePunkt)
   :d.move=="bull"?R.bullBasis+(d.a.str-o.a.str)*R.bullJeKraft+(d.a.prs-o.a.pbk)*R.bullJeRush:R.insideTempo;
@@ -100,7 +100,7 @@ function drive(o){
  if(dist(d,qb)>1.4)push(d,dx/l*v,dy/l*v); // näher kommt er erst, wenn er sich löst
  const qx=qb.x-d.x,qy=qb.y-d.y,q=Math.hypot(qx,qy)||1;
  moveTo(o,{x:d.x+qx/q*.85,y:d.y+qy/q*.85},1.15);
- if(dist(o,d)>R.abgehaengtAb){release(o,d);o.stun=5;d.cool=G.t+6;d.turned=true;fx(d,"shed");say(`${d.label} ist außen herum!`)}}
+ if(dist(o,d)>R.abgehaengtAb){release(o,d);d.beat=o;o.stun=5;d.cool=G.t+6;d.turned=true;fx(d,"shed");say(`${d.label} ist außen herum!`)}}
 // gedämpfter Spielerwert für Laufblock und Tackle
 const damped=(v,weight)=>B.werte.mitte+(v-B.werte.mitte)*weight;
 const blockValue=v=>damped(v,B.werte.laufblock),tackleValue=v=>damped(v,B.werte.tackle);
@@ -110,7 +110,7 @@ function contest(o){if(protecting())passContest(o);else runContest(o)}
 function passContest(o){
  const d=o.eng,P=B.passblock,help=blockHelp(o,d,1.6,"pbk");
  const x=d10()+o.a.pbk+help,y=d10()+d.a.prs,m=x-y;o.next=G.t+P.abstandWurf;
- if(m<=P.durchbruch){release(o,d);o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;fx(d,"shed");say(`${d.label} ist durch (${MOVES[d.move]})!`)}
+ if(m<=P.durchbruch){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;fx(d,"shed");say(`${d.label} ist durch (${MOVES[d.move]})!`)}
  else if(m<=P.druck)d.boost=5;
  else if(m>=P.pancake){release(o,d);d.down=true;inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
  else if(m>=P.anker){d.boost=-4;d.y=runY(d.y-.35)}}
@@ -226,13 +226,13 @@ function need(r){
 function askPass(why){
  const list=team(0).filter(p=>p.route&&!p.down).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
  offCtl().pass(list,why)}
-const throwAway=()=>finish(`${G.pl[0].name} wirft den Ball weg.`,G.n);
+const throwAway=()=>(inc(G.pl[0],"Passversuche"),finish(`${G.pl[0].name} wirft den Ball weg.`,G.n));
 // erst ausholen (Wurftempo), dann fliegt der Ball (Wurfgeschwindigkeit)
 function throwTo(p,k){G.wind={p,k,left:Math.max(1,Math.round((11-G.pl[0].a.rel)*.8))};say(`${G.pl[0].name} holt aus: ${p.label}, braucht ${k}+.`);go()}
 function launch(){
  const{p,k}=G.wind,qb=G.pl[0];G.wind=null;fx(qb,"throw");
  if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;
- G.air={p,k,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)))};G.thrower=qb;inc(qb,"Passversuche");G.askBall=true}
+ G.air={p,k,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)))};G.thrower=qb;inc(qb,"Passversuche");inc(p,"Ziele");G.askBall=true}
 function arrive(){
  const{p,k}=G.air,x=d10(),P=B.pass,W=B.ball;G.air=null;
  const d=nearest(p,team(1).filter(free)),near=d&&dist(d,p)<W.reichweite;
@@ -242,14 +242,14 @@ function arrive(){
   const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)>>1)+W.vorteilFaenger;
   if(def>off){
    if(playBall&&def-off>=W.abstandInt&&d10()+d.a.cat>=W.fangInt)return interception(d,`${d.label} fängt den Ball ab!`);
-   G.thrower=null;fx(d,"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
+   G.thrower=null;inc(d,"Abgewehrt");fx(d,"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
   if(playBall)d.stun=W.freiNachFehler}
  if(x>=k){fx(p,"catch");inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;G.run=true;G.caught=G.t-10;p.wp=null;say(`${p.label} fängt (${x}, nötig ${k}+).`);return}
  G.thrower=null;
  if(playBall&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
  if(near&&dist(d,p)<P.interceptAbstand&&x<=1&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
  finish(`Pass unvollständig (${x}, nötig ${k}+).`,G.n)}
-function interception(d,text){G.thrower=null;inc(d,"Interceptions");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
+function interception(d,text){G.thrower=null;inc(d,"Interceptions");inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
 
 // ---------- Takt ----------
 function tick(){
@@ -274,7 +274,7 @@ function tick(){
  // die Zeit läuft nur, solange noch niemand mit dem Ball unterwegs ist; notTicks fängt Endlosläufe ab
  if(G.t>(G.carrier?B.notTicks:B.maxTicks)){
   // der QB hält den Ball zu lange: mit guter Pass Awareness wirft er ihn noch weg, sonst wird er gesackt
-  if(G.pass&&!c&&!G.air){if(d10()<=qb.a.pas)return throwAway();G.pl[0].down=true;return finish(`${qb.name} wird gesackt.`,qb.y-ENDZONE)}
+  if(G.pass&&!c&&!G.air){if(d10()<=qb.a.pas)return throwAway();G.pl[0].down=true;inc(qb,"Sacks kassiert");return finish(`${qb.name} wird gesackt.`,qb.y-ENDZONE)}
   finish("Der Spielzug ist tot.",holder.y-ENDZONE)}}
 // Übergabe an den Läufer; true, wenn der Spielzug dabei endet
 function handOff(){
@@ -284,7 +284,7 @@ function handOff(){
  if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)>>1)<=T.fumbleBis){
   const o=nearest(r,team(0).filter(free)),d=nearest(r,team(1).filter(free));
   if(o&&(!d||d10()+dist(d,r)<d10()+dist(o,r))){G.carrier=G.ball=r;say("Toss gewackelt, aber gesichert!")}
-  else{endDrive("Fumble beim Toss, die Defense hat den Ball.");return true}}
+  else{inc(r,"Fumbles");endDrive("Fumble beim Toss, die Defense hat den Ball.");return true}}
  G.carrier=G.ball=r;G.run=true;return defCtl().handOff()}
 // Spieler schieben sich auseinander
 function separate(){
@@ -311,7 +311,9 @@ function tackle(d,c,move,style){
  if(x+B.tackle.bonus+hit+(d.secure?B.ball.sichern:0)>=y){
   fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=1;
   if(c.y<ENDZONE){touchdown();return true}
-  if(style=="hit"&&d10()+d.a.str-c.a.kon>=B.hit.fumbleAb){endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
+  if(c==G.pl[0]&&c.y>G.los){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
+  else if(c.y>G.los)inc(d,"TFL");
+  if(style=="hit"&&d10()+d.a.str-c.a.kon>=B.hit.fumbleAb){inc(c,"Fumbles");inc(d,"FF");endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
   finish(`${d.label} ${c==G.pl[0]&&c.y>G.los?"sackt":"tackelt"} ${c.label} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
  if(!move)fx(c,"broke");
  d.down=true;say(`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}

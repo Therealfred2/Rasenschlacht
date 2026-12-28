@@ -1,0 +1,38 @@
+// STATISTIK: was je Spieler gezählt wird, nach Kategorien geordnet.
+
+const hoch=(p,k,v)=>{const s=G.st[p.key]||={};s[k]=Math.max(s[k]??v,v)};
+const n=(s,k)=>s[k]||0;
+const schnitt=(y,c)=>c?fmt(y/c):"–";
+// Passer Rating nach NFL-Formel
+function rating(s){
+ const a=n(s,"Passversuche");if(!a)return"–";
+ const teil=v=>clamp(v,0,2.375);
+ return fmt((teil((n(s,"Pässe komplett")/a-.3)*5)+teil((n(s,"Passing Yards")/a-3)*.25)+teil(n(s,"Pass TD")/a*20)+teil(2.375-n(s,"INT geworfen")/a*25))/6*100)}
+// [Titel, Seite, hat Werte?, Rangfolge, [Spaltenkopf, Wert]...]
+const STATS=[
+ ["Passing",0,s=>s["Passversuche"]||s["Sacks kassiert"],s=>n(s,"Passing Yards"),[
+  ["Komp/Vers",s=>`${n(s,"Pässe komplett")}/${n(s,"Passversuche")}`],["Yards",s=>fmt(n(s,"Passing Yards"))],["Ø",s=>schnitt(n(s,"Passing Yards"),n(s,"Passversuche"))],
+  ["TD",s=>n(s,"Pass TD")],["INT",s=>n(s,"INT geworfen")],["Sacks",s=>n(s,"Sacks kassiert")],["Lang",s=>s["Pass Lang"]!=null?fmt(s["Pass Lang"]):"–"],["Rating",rating]]],
+ ["Rushing",0,s=>s["Carries"],s=>n(s,"Rushing Yards"),[
+  ["Läufe",s=>n(s,"Carries")],["Yards",s=>fmt(n(s,"Rushing Yards"))],["Ø",s=>schnitt(n(s,"Rushing Yards"),n(s,"Carries"))],
+  ["TD",s=>n(s,"Rush TD")],["Lang",s=>s["Lauf Lang"]!=null?fmt(s["Lauf Lang"]):"–"],["Fumbles",s=>n(s,"Fumbles")]]],
+ ["Receiving",0,s=>s["Ziele"],s=>n(s,"Receiving Yards")*100+n(s,"Ziele"),[
+  ["Ziele",s=>n(s,"Ziele")],["Fänge",s=>n(s,"Fänge")],["Yards",s=>fmt(n(s,"Receiving Yards"))],["Ø",s=>schnitt(n(s,"Receiving Yards"),n(s,"Fänge"))],
+  ["TD",s=>n(s,"Rec TD")],["Lang",s=>s["Fang Lang"]!=null?fmt(s["Fang Lang"]):"–"]]],
+ ["Blocking",0,s=>s["Pancakes"]||s["Sacks zugelassen"],s=>n(s,"Pancakes")*10-n(s,"Sacks zugelassen"),[
+  ["Pancakes",s=>n(s,"Pancakes")],["Sacks zugelassen",s=>n(s,"Sacks zugelassen")]]],
+ ["Defense",1,s=>["Tackles","Sacks","Interceptions","Abgewehrt","FF","Pancakes"].some(k=>s[k]),s=>n(s,"Tackles")+n(s,"Sacks")*3+n(s,"Interceptions")*5+n(s,"Abgewehrt"),[
+  ["Tackles",s=>n(s,"Tackles")],["for Loss",s=>n(s,"TFL")],["Sacks",s=>n(s,"Sacks")],["INT",s=>n(s,"Interceptions")],["Abgewehrt",s=>n(s,"Abgewehrt")],["FF",s=>n(s,"FF")],["Pancakes",s=>n(s,"Pancakes")]]]];
+// alle Spieler einer Kategorie, die besten zuerst
+const statRows=([,side,has,rank])=>Object.entries(G.st).filter(([key,s])=>+key[0]==side&&has(s))
+ .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:(side?DEFP:OFFP)[key.slice(1)],s}));
+const statTable=(cols,rows)=>`<div class="scroll"><table><thead><tr><th>Spieler</th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([name,s])=>`<tr><th>${name}</th>${cols.map(([,f])=>`<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function statsPanel(){
+ const html=STATS.map(cat=>{const rows=statRows(cat);
+  return rows.length?`<h3>${cat[0]}</h3>`+statTable(cat[4],rows.map(r=>[`#${r.player.nr} ${r.player.name}`,r.s])):""}).join("");
+ $("statsBody").innerHTML=html||"<p>Noch keine Stats.</p>"}
+// im Spielerprofil: nur die eigenen Kategorien
+function statLine(p){
+ const s=G.st[p.key];
+ const html=s?STATS.filter(c=>c[1]==p.side&&c[2](s)).map(([name,,,,cols])=>`<h3>${name}</h3><dl>${cols.map(([h,f])=>`<dt>${h}</dt><dd>${f(s)}</dd>`).join("")}</dl>`).join(""):"";
+ return html||"<p>Noch keine Stats.</p>"}

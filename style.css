@@ -33,3 +33,7 @@ h2{font-size:14px;margin:10px 0 4px}
 #field{position:relative}
 .btn.route{display:block;margin:8px 0 0;pointer-events:auto;color:var(--bg);border-color:var(--bg)}
 #info{position:absolute;z-index:5;width:280px;box-sizing:border-box;padding:8px 10px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;pointer-events:none;font-variant-numeric:tabular-nums}
+#stats h3{margin:10px 0 4px;font-size:13px}.scroll{overflow-x:auto}
+#stats table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stats th,#stats td{padding:3px 6px;text-align:right;border-bottom:1px solid #8885}
+#stats th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}

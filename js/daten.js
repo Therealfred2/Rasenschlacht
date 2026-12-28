@@ -91,7 +91,10 @@ const ROUTES={
  Go:d=>[[0,-22]], Slant:d=>[[0,-2],[-d*7,-9]], Out:d=>[[0,-5],[d*5,-5]], Curl:d=>[[0,-7],[0,-5.5]],
  Flat:d=>[[d*5,-3]], Cross:d=>[[0,-5],[-d*14,-6]], Post:d=>[[0,-8],[-d*5,-17]], Screen:d=>[[d*6,-.5]],
  Dig:d=>[[0,-5],[-d*7,-5]], Hitch:d=>[[0,-3],[0,-2.5]], Swing:d=>[[d*4,-3],[d*5,-7]],
- Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]], Block:null};
+ Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]],
+ Fade:d=>[[d*2,-7],[d*1,-13]], Wheel:d=>[[d*4,-1],[d*1.5,-14]], Over:d=>[[0,-6],[-d*6,-4],[-d*7,-2]], Drag:d=>[[-d*1,-2],[-d*13,-1]],
+ "Deep Out":d=>[[0,-8],[d*5,0]], "Post-Corner":d=>[[0,-7],[-d*2,-3],[d*5,-8]], "Slant-and-Go":d=>[[-d*2,-4],[0,-14]],
+ "Stop-and-Go":d=>[[0,-4],[0,1],[0,-16]], Block:null};
 
 // ---------- Playbook: Konzepte, die zu Formationen kombiniert werden ----------
 // form = Index in FORM[0]; first = frühester Zeitpunkt für die Passfrage
@@ -117,11 +120,30 @@ const CONCEPTS={
  verts:{name:"Four Verticals",cat:"Tiefer Pass",type:"pass",first:14,tip:"Alle tief. Gut gegen Cover 3, braucht Zeit.",routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go",TE1:"Go"}},
  shot:{name:"Post und Go",cat:"Tiefer Pass",type:"pass",first:14,tip:"Zwei tiefe Routen, eine sichere darunter.",routes:{WR1:"Post",WR2:"Go",WR3:"Dig",WR4:"Go",WR5:"Flat",TE1:"Flat"}},
  pa:{name:"Play Action",cat:"Tiefer Pass",type:"pass",first:12,fake:true,tip:"Lauf antäuschen. Wirkt besser nach echten Läufen.",routes:{WR1:"Go",WR2:"Dig",TE1:"Out",RB:"Fake"}}};
-const HEAVY="zone ozone power counter toss slant dig boot pa",UNDER="zone ozone counter toss quick slant dig comeback pa boot",GUN="zone ozone counter slant hitch mesh screen comeback smash flood verts shot";
+// mittlere und tiefe Pässe, in eigenen Zeilen, damit sie sich leicht erweitern lassen
+const M=(name,tip,routes,extra)=>({name,cat:"Mittlerer Pass",type:"pass",first:13,tip,routes,...extra});
+const T=(name,tip,routes,extra)=>({name,cat:"Tiefer Pass",type:"pass",first:15,tip,routes,...extra});
+Object.assign(CONCEPTS,{
+ levels:M("Levels","Zwei Höhen nach innen. Gut gegen Cover 2.",{WR1:"Dig",WR2:"Dig",WR3:"Drag",WR4:"Drag",TE1:"Curl",RB:"Flat"}),
+ sail:M("Sail","Tief, mittel und flach auf derselben Seite.",{WR1:"Go",WR2:"Dig",WR3:"Deep Out",WR4:"Curl",TE1:"Deep Out",RB:"Flat"}),
+ curlflat:M("Curl und Flat","Sicherer Klassiker gegen Zonen.",{WR1:"Curl",WR2:"Curl",WR3:"Flat",WR4:"Curl",WR5:"Flat",TE1:"Flat",RB:"Swing"}),
+ outs:M("Deep Outs","An die Seitenlinie. Gut, um die Uhr anzuhalten.",{WR1:"Deep Out",WR2:"Deep Out",WR3:"Dig",WR4:"Dig",TE1:"Curl",RB:"Swing"}),
+ cross:M("Deep Crossers","Lange Kreuzrouten. Gut gegen Manndeckung.",{WR1:"Over",WR2:"Dig",WR3:"Post",WR4:"Over",TE1:"Over",TE2:"Flat",FB:"Flat",RB:"Flat"}),
+ paover:M("PA Crossers","Antäuschen, dann quer hinter die Linebacker.",{WR1:"Over",WR2:"Post",WR3:"Drag",TE1:"Drag",TE2:"Over",RB:"Fake"},{fake:true}),
+ fade:T("Fades","Hoch und außen. Für große Receiver an der Linie.",{WR1:"Fade",WR2:"Fade",WR3:"Go",WR4:"Go",WR5:"Curl",TE1:"Curl",RB:"Swing"}),
+ wheel:T("Post-Wheel","Post zieht die Deckung innen, Wheel läuft außen tief.",{WR1:"Post",WR2:"Dig",WR3:"Wheel",WR4:"Post",TE1:"Flat",RB:"Wheel"}),
+ sluggo:T("Slant-and-Go","Doppelbewegung. Braucht Zeit, schlägt enge Deckung.",{WR1:"Slant-and-Go",WR2:"Slant-and-Go",WR3:"Curl",WR4:"Curl",TE1:"Flat",RB:"Flat"}),
+ stopgo:T("Stop-and-Go","Anhalten antäuschen, dann tief.",{WR1:"Stop-and-Go",WR2:"Stop-and-Go",WR3:"Out",WR4:"Out",TE1:"Out",RB:"Flat"},{first:19}),
+ pcorner:T("Post-Corner","Erst nach innen täuschen, dann zur Ecke.",{WR1:"Post-Corner",WR2:"Dig",WR3:"Post-Corner",WR4:"Curl",TE1:"Out",TE2:"Flat",FB:"Flat",RB:"Swing"}),
+ mills:T("Mills","Dig lockt den Safety, Post dahinter.",{WR1:"Post",WR2:"Go",WR3:"Dig",WR4:"Dig",TE1:"Dig",TE2:"Flat",RB:"Swing"}),
+ yankee:T("Yankee","Play Action mit tiefer Post und Crosser.",{WR1:"Post",WR2:"Over",TE1:"Over",TE2:"Drag",RB:"Fake"},{fake:true,first:14})});
+const HEAVY="zone ozone power counter toss slant dig boot pa cross paover pcorner yankee",
+ UNDER="zone ozone counter toss quick slant dig comeback pa boot levels sail curlflat outs cross paover sluggo mills pcorner yankee",
+ GUN="zone ozone counter slant hitch mesh screen comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
 // welche Konzepte zu welcher Formation gehören, in der Reihenfolge von FORM[0]
-const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback","zone ozone power toss slant screen dig flood pa",UNDER,UNDER,
- "zone ozone power toss slant screen comeback flood pa verts",GUN,GUN,GUN,
- "zone counter quick mesh screen comeback smash verts shot","quick hitch mesh smash flood verts shot"];
+const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback curlflat outs mills stopgo","zone ozone power toss slant screen dig flood pa curlflat outs sail paover mills yankee",UNDER,UNDER,
+ "zone ozone power toss slant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
+ "zone counter quick mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=list.split(" ");
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});

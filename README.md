@@ -10,6 +10,7 @@
 | js/bewegung.js | alles nach dem Snap |
 | js/defense.js | Defense-Testmodus und Computer-Offense |
 | js/drill.js | Two-Minute Drill mit Spieluhr |
+| js/statistik.js | Spielerstatistik nach Kategorien |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
 
     python3 build.py ziel.html                 # eine Datei zum Veröffentlichen
