@@ -54,7 +54,7 @@ function dsketch(sel){
 
 // ---------- Computer-Offense ----------
 function cpuPlay(){
- const togo=yd(G.n-G.fd),r=Math.random(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat);return l[Math.random()*l.length|0]};
+ const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat);return l[rnd()*l.length|0]};
  if(togo<=3)return any(r<.7?"Lauf":"Kurzer Pass");
  if(togo>=8)return any(CATS[r<.15?0:r<.4?1:r<.8?2:3]);
  return any(CATS[r<.45?0:r<.75?1:2])}
@@ -62,12 +62,12 @@ function cpuPlay(){
 function setupDefense(){
  clearInterval(timer);G.off=G.nextOff;G.phase="pre";G.set=true;G.read=null;G.pl=[];
  const pl=cpuPlay();G.pid=pl.id;G.play=pl.type;G.routes={...pl.routes};
- if(pl.gaps)G.dirs[pl.id]=Math.random()*pl.gaps.length|0;
+ if(pl.gaps)G.dirs[pl.id]=rnd()*pl.gaps.length|0;
  line(0,FORM[0][pl.form][1]);G.ball=G.pl[0];placeDefense();
  say(`Gegner: ${FORM[0][pl.form][0]}. Wähle deine Defense und starte mit „Snap!“.`);render()}
 // Gegen einen vermeintlichen Blitz wechselt der QB manchmal auf einen schnellen Pass
 function cpuAudible(){
- if(!blitzing(G.lookSpec)||Math.random()>.5)return;
+ if(!blitzing(G.lookSpec)||rnd()>.5)return;
  const form=playById(G.pid).form,quick=PLAYS.find(p=>p.form==form&&p.cat=="Kurzer Pass");
  if(quick){G.pid=quick.id;G.play=quick.type;G.routes={...quick.routes}}}
 function cpuPass(list,last,pressed){
@@ -75,7 +75,7 @@ function cpuPass(list,last,pressed){
  const best=[...list].sort((a,b)=>value(b)-value(a))[0];
  if(best&&(best.k<=(pressed?6:5)||last&&best.k<=7))return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
- if(!best||pressed&&Math.random()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
+ if(!best||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}
 
 // ---------- Deine Entscheidungen ----------

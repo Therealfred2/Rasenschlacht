@@ -5,6 +5,7 @@ async function shots(b,file){
  const p=await b.newPage({viewport:{width:420,height:1800}}),err=[];p.on('pageerror',e=>err.push(e.message));
  await p.addInitScript(()=>{window.setInterval=()=>1;let seed=7;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647}});
  await p.goto('file://'+path.resolve(file));
+ await p.evaluate(()=>{startwert(7);newGame()});
  const out=[],snapshot=async name=>out.push([name,await p.screenshot(),await p.evaluate(()=>document.querySelector('main').innerText)]);
  await snapshot('start');
  for(const id of ['0.power','0.toss','10.mesh','4.pa']){

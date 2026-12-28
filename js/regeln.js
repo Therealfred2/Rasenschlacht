@@ -1,7 +1,7 @@
 // REGELN: Spielstand, Aufstellung, Downs, Punkte.
 
 // ---------- Helfer ----------
-const d10=()=>1+Math.random()*10|0;
+const d10=()=>1+rnd()*10|0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const ENDZONE=4; // Kästchen pro Endzone
 // Gerechnet wird immer mit dem Ball in der Mitte (10,5). G.off ist der Versatz des Balls zur Feldmitte,
@@ -49,11 +49,11 @@ function line(side,list){
   const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   G.pl.push({id,pos,side,key:side+id,a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
-function pickCall(){const long=G.n-G.fd>3,r=Math.random();
+function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
- G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
+ G.def=rnd()<.7?DEF_ANSWER[form]:rnd()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
  planDefense();assignDefense(G.lookSpec);edges();unstack();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
@@ -72,15 +72,15 @@ function readDefense(){
   deep:team(1).filter(d=>depth(d)>=R.tiefAb).length,
   blitz:team(1).filter(d=>d.pos!="DL"&&depth(d)<=R.anDerLine&&inside(d)),
   // wer nicht durchschaut, glaubt der Show
-  guess:Math.random()<sure?G.call:G.bluff?G.look:MISREAD[G.call]}}
+  guess:rnd()<sure?G.call:G.bluff?G.look:MISREAD[G.call]}}
 
 // G.call wird gespielt, G.look ist das, was vor dem Snap zu sehen ist
 function planDefense(){
- const P=B.bluff,any=list=>list[Math.random()*list.length|0],covers=["c2","c3","c4","man"];
+ const P=B.bluff,any=list=>list[rnd()*list.length|0],covers=["c2","c3","c4","man"];
  let bluff=BLUFFS[G.dcall]?G.dcall:null,call=G.dcall;
  if(G.dcall=="auto"){
   call=pickCall();
-  if(Math.random()<P.chance)bluff=call=="blitz"?"hidden":Math.random()<P.anteilShowBlitz?"show":"shell"}
+  if(rnd()<P.chance)bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
  else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
  G.bluff=bluff;G.call=call;
  G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call;

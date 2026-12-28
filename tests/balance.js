@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),path=require('path');
 const b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));
 const res=await p.evaluate(({N,setup,type})=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{};
-let seed=4711;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};eval(setup);
+startwert(4711);let seed=4711;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};eval(setup);
 const pairs=[["falken","liga"],["falken","mauer"],["falken","jaeger"],["rammer","liga"],["rammer","mauer"],["sturm","liga"],["sturm","mauer"]];
 return pairs.map(([o,d])=>{const row={paar:o+"-"+d};
  for(const pl of PLAYS.filter(pl=>(pl.type=="pass")==(type=="pass"))){let y=0;

@@ -66,7 +66,7 @@ function moveTo(p,t,f=1){const dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy),s=Math.
 // ---------- Pass Rush ----------
 function pickMove(d,not){
  const w=d.edge?{speed:d.a.spd+d.a.agi,bull:d.a.str+2,inside:d.a.pas+2}:{bull:d.a.str*2,inside:d.a.pas+d.a.agi};delete w[not];
- let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);
+ let r=rnd()*Object.values(w).reduce((a,b)=>a+b,0);
  for(const[k,v]of Object.entries(w))if((r-=v)<=0)return k;
  return"bull"}
 // wohin ein Pass Rusher gerade will

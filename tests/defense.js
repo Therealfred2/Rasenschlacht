@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),path=require('path');
 (async()=>{const N=+process.argv[2]||12,b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));
 const r=await p.evaluate(N=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{};
- let seed=99;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
+ startwert(99);let seed=99;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
  setMode("def");const groups={},bad={hang:0,spieler:0,verdeckt:0,auftrag:0};let combos=0,i=0;
  for(const front in FRONTS)for(const cover in COVERS)for(const pressure in PRESSURES){combos++;
   for(let k=0;k<N;k++,i++){G.n=30;G.fd=26;G.dn=1;setupDefense();

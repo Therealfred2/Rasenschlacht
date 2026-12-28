@@ -1,5 +1,5 @@
 <title>Rasenschlacht Live</title>
-<meta name="claude:search" content="Rasenschlacht Live ist ein kleines American-Football-Spiel zum Spielzüge ansagen. Man wählt Formation, Lauf, Toss oder Pass mit Routen, sieht alle 22 Spieler gleichzeitig laufen und entscheidet an Schlüsselstellen. Würfel mit 10 Seiten bestimmen Blocks, Pässe und Tackles.">
+<meta name="claude:search" content="Rasenschlacht Live ist ein kleines American-Football-Spiel zum Spielzüge ansagen. Man spielt Offense, stellt die Defense aus Front, Deckung und Druck zusammen oder spielt einen Two-Minute Drill gegen die Uhr, sieht alle 22 Spieler gleichzeitig laufen und entscheidet an Schlüsselstellen. Würfel mit 10 Seiten bestimmen Blocks, Pässe und Tackles.">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e8eee4;--ink:#15261b}
@@ -50,7 +50,7 @@ h2{font-size:14px;margin:10px 0 4px}
 <p id="msg" aria-live="polite"></p>
 <div id="ctl"></div>
 <details id="stats"><summary>Statistik</summary><div id="statsBody"></div></details>
-<details><summary>So wird gespielt</summary><p>Wähle Formation und Spielzug (oder einen Vorschlag des Coaches) und tippe auf „Aufstellen“. Mit ☆ merkst du dir Favoriten. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Kampf um den Ball: Ist ein Verteidiger nah am Fänger, würfeln beide darum (Coverage gegen Fangen und Konzentration). Unter „Defense testen“ siehst du erst die Aufstellung des Gegners, setzt dann deine Ansage aus Front, Deckung und Druck zusammen und entscheidest nach dem Snap, welche Lücke dein Linebacker angreift, ob er auf den Ball geht und wie er tackelt.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p><p>Im „Two-Minute Drill“ hast du 2:00 und 3 Timeouts, um einen Rückstand aufzuholen. Die Uhr steht bei unvollständigem Pass, Spike und wenn der Ballträger ins Aus geht. Vor dem Snap legst du fest, ob er das Aus sucht.</p></details>
+<details><summary>So wird gespielt</summary><p>Wähle Formation und Spielzug (oder einen Vorschlag des Coaches) und tippe auf „Aufstellen“. Mit ☆ merkst du dir Favoriten. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Kampf um den Ball: Ist ein Verteidiger nah am Fänger, würfeln beide darum (Coverage gegen Fangen und Konzentration). Unter „Defense spielen“ siehst du erst die Aufstellung des Gegners, setzt dann deine Ansage aus Front, Deckung und Druck zusammen und entscheidest nach dem Snap, welche Lücke dein Linebacker angreift, ob er auf den Ball geht und wie er tackelt.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p><p>Im „Two-Minute Drill“ hast du 2:00 und 3 Timeouts, um einen Rückstand aufzuholen. Die Uhr steht bei unvollständigem Pass, Spike und wenn der Ballträger ins Aus geht. Vor dem Snap legst du fest, ob er das Aus sucht.</p></details>
 </main>
 <script>
 // DATEN: Attribute, Spieler, Teams, Formationen, Spielzüge, Deckungen. Keine Logik.
@@ -287,10 +287,20 @@ const B={
  // Spieluhr in Sekunden
  uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:12}
 };
+// ZUFALL: alle Würfel und Entscheidungen des Computers kommen aus dieser einen Quelle.
+// Gleicher Startwert und gleiche Eingaben ergeben dasselbe Spiel (Grundlage für Multiplayer und Replays).
+// Nur Spiellogik darf rnd() aufrufen, nie das Zeichnen: sonst hinge der Verlauf von der Anzeige ab.
+let zufallsStand=0;
+function startwert(s){zufallsStand=s>>>0}
+function rnd(){ // Mulberry32: rechnet mit 32-Bit-Ganzzahlen und ist in jedem Browser gleich
+ let t=zufallsStand=(zufallsStand+0x6D2B79F5)>>>0;
+ t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);
+ return((t^t>>>14)>>>0)/4294967296}
+startwert(Date.now()^Math.random()*4294967296);
 // REGELN: Spielstand, Aufstellung, Downs, Punkte.
 
 // ---------- Helfer ----------
-const d10=()=>1+Math.random()*10|0;
+const d10=()=>1+rnd()*10|0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const ENDZONE=4; // Kästchen pro Endzone
 // Gerechnet wird immer mit dem Ball in der Mitte (10,5). G.off ist der Versatz des Balls zur Feldmitte,
@@ -338,11 +348,11 @@ function line(side,list){
   const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   G.pl.push({id,pos,side,key:side+id,a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
-function pickCall(){const long=G.n-G.fd>3,r=Math.random();
+function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
- G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
+ G.def=rnd()<.7?DEF_ANSWER[form]:rnd()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
  planDefense();assignDefense(G.lookSpec);edges();unstack();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
@@ -361,15 +371,15 @@ function readDefense(){
   deep:team(1).filter(d=>depth(d)>=R.tiefAb).length,
   blitz:team(1).filter(d=>d.pos!="DL"&&depth(d)<=R.anDerLine&&inside(d)),
   // wer nicht durchschaut, glaubt der Show
-  guess:Math.random()<sure?G.call:G.bluff?G.look:MISREAD[G.call]}}
+  guess:rnd()<sure?G.call:G.bluff?G.look:MISREAD[G.call]}}
 
 // G.call wird gespielt, G.look ist das, was vor dem Snap zu sehen ist
 function planDefense(){
- const P=B.bluff,any=list=>list[Math.random()*list.length|0],covers=["c2","c3","c4","man"];
+ const P=B.bluff,any=list=>list[rnd()*list.length|0],covers=["c2","c3","c4","man"];
  let bluff=BLUFFS[G.dcall]?G.dcall:null,call=G.dcall;
  if(G.dcall=="auto"){
   call=pickCall();
-  if(Math.random()<P.chance)bluff=call=="blitz"?"hidden":Math.random()<P.anteilShowBlitz?"show":"shell"}
+  if(rnd()<P.chance)bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
  else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
  G.bluff=bluff;G.call=call;
  G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call;
@@ -588,7 +598,7 @@ function moveTo(p,t,f=1){const dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy),s=Math.
 // ---------- Pass Rush ----------
 function pickMove(d,not){
  const w=d.edge?{speed:d.a.spd+d.a.agi,bull:d.a.str+2,inside:d.a.pas+2}:{bull:d.a.str*2,inside:d.a.pas+d.a.agi};delete w[not];
- let r=Math.random()*Object.values(w).reduce((a,b)=>a+b,0);
+ let r=rnd()*Object.values(w).reduce((a,b)=>a+b,0);
  for(const[k,v]of Object.entries(w))if((r-=v)<=0)return k;
  return"bull"}
 // wohin ein Pass Rusher gerade will
@@ -895,7 +905,7 @@ function dsketch(sel){
 
 // ---------- Computer-Offense ----------
 function cpuPlay(){
- const togo=yd(G.n-G.fd),r=Math.random(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat);return l[Math.random()*l.length|0]};
+ const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat);return l[rnd()*l.length|0]};
  if(togo<=3)return any(r<.7?"Lauf":"Kurzer Pass");
  if(togo>=8)return any(CATS[r<.15?0:r<.4?1:r<.8?2:3]);
  return any(CATS[r<.45?0:r<.75?1:2])}
@@ -903,12 +913,12 @@ function cpuPlay(){
 function setupDefense(){
  clearInterval(timer);G.off=G.nextOff;G.phase="pre";G.set=true;G.read=null;G.pl=[];
  const pl=cpuPlay();G.pid=pl.id;G.play=pl.type;G.routes={...pl.routes};
- if(pl.gaps)G.dirs[pl.id]=Math.random()*pl.gaps.length|0;
+ if(pl.gaps)G.dirs[pl.id]=rnd()*pl.gaps.length|0;
  line(0,FORM[0][pl.form][1]);G.ball=G.pl[0];placeDefense();
  say(`Gegner: ${FORM[0][pl.form][0]}. Wähle deine Defense und starte mit „Snap!“.`);render()}
 // Gegen einen vermeintlichen Blitz wechselt der QB manchmal auf einen schnellen Pass
 function cpuAudible(){
- if(!blitzing(G.lookSpec)||Math.random()>.5)return;
+ if(!blitzing(G.lookSpec)||rnd()>.5)return;
  const form=playById(G.pid).form,quick=PLAYS.find(p=>p.form==form&&p.cat=="Kurzer Pass");
  if(quick){G.pid=quick.id;G.play=quick.type;G.routes={...quick.routes}}}
 function cpuPass(list,last,pressed){
@@ -916,7 +926,7 @@ function cpuPass(list,last,pressed){
  const best=[...list].sort((a,b)=>value(b)-value(a))[0];
  if(best&&(best.k<=(pressed?6:5)||last&&best.k<=7))return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
- if(!best||pressed&&Math.random()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
+ if(!best||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}
 
 // ---------- Deine Entscheidungen ----------
@@ -1119,7 +1129,7 @@ function preSnapControls(){
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
- for(const[mode,label]of[["off","Offense spielen"],["def","Defense testen"],["drill","Two-Minute Drill"]]){
+ for(const[mode,label]of[["off","Offense spielen"],["def","Defense spielen"],["drill","Two-Minute Drill"]]){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
@@ -1241,7 +1251,7 @@ function routeButton(p){
 function render(ticking){
  const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
- if(defMode()){const s=G.dstat;$("s").textContent=`Defense-Test: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
+ if(defMode()){const s=G.dstat;$("s").textContent=`Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
  if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell-G.off,y:(e.clientY-b.top)/cell+cam}};

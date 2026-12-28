@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),path=require('path');
 (async()=>{const N=+process.argv[2]||200,b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));
 const out=await p.evaluate(N=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{};
- let seed=3;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
+ startwert(3);let seed=3;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
  const res={},pick=l=>l[Math.random()*l.length|0];let hang=0;
  for(const aim of["aus","normal","innen"]){const r=res[aim]={drills:N,spielzuege:0,mitBall:0,aus:0,yards:0,gewonnen:0,ausgleich:0};
   for(let i=0;i<N;i++){setMode("drill");let steps=0;
