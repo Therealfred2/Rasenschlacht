@@ -240,9 +240,15 @@ function pickCall(){const long=G.n-G.fd>3,r=Math.random();
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
  G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
- G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();G.read=readDefense();
+ G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();unstack();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
+// niemand steht verdeckt unter einem Mitspieler
+function unstack(){
+ const d=team(1);
+ for(let pass=0;pass<4;pass++)for(let i=0;i<d.length;i++)for(let j=i+1;j<d.length;j++){
+  const a=d[i],b=d[j];if(dist(a,b)>=.9)continue;
+  const k=(1-Math.abs(a.x-b.x))/2,side=a.x<=b.x?1:-1;a.x=setX(a.x-side*k);b.x=setX(b.x+side*k)}}
 // Was der QB vor dem Snap erkennt. Box und Safeties sind sichtbar, die Deckung ist eine Einschätzung.
 function readDefense(){
  const R=B.read,los=losY(),depth=d=>los-d.y,inside=d=>d.x>=5&&d.x<=16;
