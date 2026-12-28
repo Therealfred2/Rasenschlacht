@@ -2,7 +2,7 @@
 const defMode=()=>G.mode=="def";
 // base = Grundaufgaben (assignDefense), form = Index in FORM[1]
 const DPLAYS=[
- {id:"runfit",name:"Run Fit 4-3",cat:"Gegen den Lauf",base:"c3",form:1,tip:"Linebacker nah an der Line und schnell am Ball. Anfällig für Play Action."},
+ {id:"runfit",name:"Run Fit 4-3",cat:"Gegen den Lauf",base:"c3",form:1,tip:"Alle Linebacker in der Box und schnell am Ball. Anfällig für Play Action und Pässe in die Flats."},
  {id:"goal",name:"Goal Line",cat:"Gegen den Lauf",base:"man",form:0,tip:"Fünf Linemen, alle vorn. Für das letzte Yard."},
  {id:"d2",name:"Cover 2",cat:"Zone",base:"c2",form:1,tip:"Zwei tiefe Safeties, Flats besetzt."},
  {id:"d3",name:"Cover 3",cat:"Zone",base:"c3",form:1,tip:"Drei tiefe Zonen, solide gegen den Lauf."},
@@ -32,7 +32,10 @@ function assignCard(card){
   end.rush=false;end.zone={x:5,y:setY(los-3)}}
  if(card.allOut){const free=team(1).filter(d=>!d.man&&!d.rush);for(const d of free)rush(d)}
  if(card.spy){const d=lbs().find(d=>d.tag=="MIKE")||lbs()[0];if(d){d.spy=true;d.man=d.zone=null;d.x=10.5;d.y=setY(los-3.5)}}
- if(card.id=="runfit")for(const d of team(1))if(d.pos=="LB"||d.tag=="SS"){d.aggressive=true;d.y=Math.max(d.y,setY(los-3))}}
+ if(card.id=="runfit"){
+  // alle drei Linebacker in die Box, jeder mit seiner Lücke davor; nur der Strong Safety bleibt außen
+  lbs().sort((a,b)=>a.x-b.x).forEach((d,i)=>{d.x=7.5+i*3;d.y=setY(los-3);d.zone={x:d.x,y:d.y};d.aggressive=true})
+  for(const d of team(1))if(d.tag=="SS"){d.aggressive=true;d.y=Math.max(d.y,setY(los-3))}}}
 // Aufgaben und Plätze für die gewählte Karte; bei einem Bluff zeigt die Defense etwas anderes
 function placeDefense(){
  const card=dplay(),bluff=G.dbluff;
