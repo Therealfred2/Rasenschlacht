@@ -3,6 +3,7 @@
 // ---------- Snap ----------
 function snap(){
  G.sel=G.hover=null;G.gain=0;G.wind=null;
+ dropDisguise();
  const los=losY();
  Object.assign(G,{phase:"live",t:0,los,carrier:null,air:null,pass:G.play=="pass",gap:null,hurried:false,contact:false,thrower:null,run:false});
  const qb=G.pl[0];G.ball=qb;G.qbStart={x:qb.x,y:qb.y};
@@ -38,7 +39,7 @@ function assignProtection(){
 // gibt den Center zurück, wenn er blitzende Linebacker übersieht
 function centerReadsBlitz(){
  const center=team(0).find(o=>o.id=="OL3"),late=team(1).filter(d=>d.rush&&d.pos=="LB");
- const missed=G.pass&&late.length&&d10()>center.a.pas-2;
+ const missed=G.pass&&late.length&&d10()>center.a.pas-2-(G.bluff=="hidden"?B.bluff.centerMalus:0);
  for(const d of team(1))d.hidden=0;
  if(missed)for(const d of late)d.hidden=10;
  return missed?center:null}

@@ -38,7 +38,7 @@ h2{font-size:14px;margin:10px 0 4px}
 <div id="field"><canvas id="cv" aria-label="Spielfeld"></canvas><div id="info" role="tooltip" hidden></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="ctl"></div>
-<details><summary>So wird gespielt</summary><p>Wähle einen Spielzug und tippe auf „Aufstellen“. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p></details>
+<details><summary>So wird gespielt</summary><p>Wähle einen Spielzug und tippe auf „Aufstellen“. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p></details>
 </main>
 <script>
 // DATEN: Attribute, Spieler, Teams, Formationen, Spielzüge, Deckungen. Keine Logik.
@@ -113,7 +113,7 @@ const FORM=[[ // Offense, sortiert nach Anzahl Receiver
 ],[ // Defense
  ["Goal Line 5-3 (3 DB)",[["DL1",-1,7],["DL2",-1,8],["DL3",-1,10],["DL5",-1,12],["DL4",-1,13],["LB1",-3,8],["LB2",-3,10],["LB3",-3,12],["DB1",-2,1],["DB2",-2,19],["DB3",-6,10]]],
  ["Base 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]],
- ["Blitz 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-1,7],["LB2",-1,10],["LB3",-1,12],["DB1",-1,1],["DB2",-1,19],["DB3",-2,4],["DB4",-7,10]]],
+ ["Aggressiv 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-1,7],["LB2",-1,10],["LB3",-1,12],["DB1",-1,1],["DB2",-1,19],["DB3",-2,4],["DB4",-7,10]]],
  ["Nickel 4-2 (5 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,9],["LB2",-4,12],["DB1",-2,1],["DB2",-2,19],["DB3",-2,4],["DB4",-8,6],["DB5",-8,14]]],
  ["Dime 4-1 (6 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,10],["DB1",-2,1],["DB2",-2,19],["DB3",-2,4],["DB4",-2,16],["DB5",-8,6],["DB6",-8,14]]],
  ["Prevent 3-1 (7 DB)",[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-6,10],["DB1",-6,1],["DB2",-6,19],["DB3",-6,4],["DB4",-6,16],["DB5",-10,6],["DB6",-12,9],["DB7",-10,14]]]
@@ -149,6 +149,8 @@ const PLAYS=[
 
 // ---------- Deckungen ----------
 const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz"};
+// Bluffs: die Defense zeigt etwas anderes, als sie spielt
+const BLUFFS={show:"Show Blitz",hidden:"Getarnter Blitz",shell:"Getarnte Deckung"};
 const CALL_POOL={long:["c4","c4","c3","c3","c2","man","blitz"],short:["man","man","blitz","c2","c2","c3","c4"]};
 // Zonen: [Spalte, Kästchen hinter der Line, tief]
 const ZONES={
@@ -187,6 +189,8 @@ const B={
  reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:.5},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
+ // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
+ bluff:{chance:.35,anteilShowBlitz:.5,tarnung:.15,centerMalus:3},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110
@@ -221,7 +225,7 @@ function newGame(){
  clearInterval(timer);
  G={teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"zone",dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.pl=[];choose(G.pid)}
+function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.bluff=null;G.pl=[];choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
@@ -240,7 +244,7 @@ function pickCall(){const long=G.n-G.fd>3,r=Math.random();
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
  G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
- G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();unstack();G.read=readDefense();
+ planDefense();assignDefense(G.look);edges();unstack();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
 // niemand steht verdeckt unter einem Mitspieler
@@ -253,11 +257,29 @@ function unstack(){
 function readDefense(){
  const R=B.read,los=losY(),depth=d=>los-d.y,inside=d=>d.x>=5&&d.x<=16;
  const box=team(1).filter(d=>depth(d)<=R.boxTiefe&&inside(d));
- const sure=clamp(G.pl[0].a.pas*R.jePunkt-R.abzug,R.min,R.max);
+ const sure=clamp(G.pl[0].a.pas*R.jePunkt-R.abzug-(G.bluff?B.bluff.tarnung:0),R.min,R.max);
  return{left:box.filter(d=>d.x<10.5).length,right:box.filter(d=>d.x>=10.5).length,
   deep:team(1).filter(d=>depth(d)>=R.tiefAb).length,
   blitz:team(1).filter(d=>d.pos!="DL"&&depth(d)<=R.anDerLine&&inside(d)),
-  guess:Math.random()<sure?G.call:MISREAD[G.call]}}
+  // wer nicht durchschaut, glaubt der Show
+  guess:Math.random()<sure?G.call:G.bluff?G.look:MISREAD[G.call]}}
+
+// G.call wird gespielt, G.look ist das, was vor dem Snap zu sehen ist
+function planDefense(){
+ const P=B.bluff,any=list=>list[Math.random()*list.length|0],covers=["c2","c3","c4","man"];
+ let bluff=BLUFFS[G.dcall]?G.dcall:null,call=G.dcall;
+ if(G.dcall=="auto"){
+  call=pickCall();
+  if(Math.random()<P.chance)bluff=call=="blitz"?"hidden":Math.random()<P.anteilShowBlitz?"show":"shell"}
+ else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
+ G.bluff=bluff;G.call=call;
+ G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call}
+// Beim Snap: echte Aufgaben verteilen, aber jeder startet dort, wo er sich gezeigt hat
+function dropDisguise(){
+ if(!G.bluff)return;
+ const spots=team(1).map(d=>[d.x,d.y]);
+ assignDefense(G.call);edges();
+ team(1).forEach((d,i)=>{[d.x,d.y]=spots[i]})}
 
 // Aufgaben und Startplätze der Defense
 function assignDefense(call){
@@ -305,7 +327,7 @@ function credit(g){const c=G.carrier;if(!c)return;
  if(G.thrower){inc(G.thrower,"Passing Yards",g);inc(c,"Receiving Yards",g)}else{inc(c,"Carries");inc(c,"Rushing Yards",g)}}
 function over(text){clearInterval(timer);G.phase="post";
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
- say(`${text} (Defense: ${CALLS[G.call]})`);render()}
+ say(`${text} (Defense: ${CALLS[G.call]}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
 function finish(text,spot){
  const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;credit(yd(gain));G.gain=yd(gain);
  if(n>39.98)return endDrive(`${text} Safety.`,-2);
@@ -327,6 +349,7 @@ function kick(){const x=d10(),k=clamp(Math.ceil(G.n/2)+1,3,10);
 // ---------- Snap ----------
 function snap(){
  G.sel=G.hover=null;G.gain=0;G.wind=null;
+ dropDisguise();
  const los=losY();
  Object.assign(G,{phase:"live",t:0,los,carrier:null,air:null,pass:G.play=="pass",gap:null,hurried:false,contact:false,thrower:null,run:false});
  const qb=G.pl[0];G.ball=qb;G.qbStart={x:qb.x,y:qb.y};
@@ -362,7 +385,7 @@ function assignProtection(){
 // gibt den Center zurück, wenn er blitzende Linebacker übersieht
 function centerReadsBlitz(){
  const center=team(0).find(o=>o.id=="OL3"),late=team(1).filter(d=>d.rush&&d.pos=="LB");
- const missed=G.pass&&late.length&&d10()>center.a.pas-2;
+ const missed=G.pass&&late.length&&d10()>center.a.pas-2-(G.bluff=="hidden"?B.bluff.centerMalus:0);
  for(const d of team(1))d.hidden=0;
  if(missed)for(const d of late)d.hidden=10;
  return missed?center:null}
@@ -672,7 +695,7 @@ function preSnapControls(){
  cards();
  if(G.set)return;
  teamPicks();br();$("ctl").append("Defense: ");
- for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
+ for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function controls(){
  $("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));

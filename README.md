@@ -12,6 +12,7 @@
     node tests/verhalten.js index.html | diff tests/vorher.txt -   # Spielverhalten unverändert?
     node tests/anzeige.js alt.html neu.html    # Aussehen unverändert?
     node tests/profil.js index.html            # Profil verdeckt keinen Spieler?
+    node tests/bluff.js                        # Bluffs ohne Sprünge, echte Deckung?
 
 Nach gewollten Regeländerungen die Referenz neu schreiben:
 `node tests/verhalten.js index.html > tests/vorher.txt`

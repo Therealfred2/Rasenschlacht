@@ -70,7 +70,7 @@ const FORM=[[ // Offense, sortiert nach Anzahl Receiver
 ],[ // Defense
  ["Goal Line 5-3 (3 DB)",[["DL1",-1,7],["DL2",-1,8],["DL3",-1,10],["DL5",-1,12],["DL4",-1,13],["LB1",-3,8],["LB2",-3,10],["LB3",-3,12],["DB1",-2,1],["DB2",-2,19],["DB3",-6,10]]],
  ["Base 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]],
- ["Blitz 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-1,7],["LB2",-1,10],["LB3",-1,12],["DB1",-1,1],["DB2",-1,19],["DB3",-2,4],["DB4",-7,10]]],
+ ["Aggressiv 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-1,7],["LB2",-1,10],["LB3",-1,12],["DB1",-1,1],["DB2",-1,19],["DB3",-2,4],["DB4",-7,10]]],
  ["Nickel 4-2 (5 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,9],["LB2",-4,12],["DB1",-2,1],["DB2",-2,19],["DB3",-2,4],["DB4",-8,6],["DB5",-8,14]]],
  ["Dime 4-1 (6 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,10],["DB1",-2,1],["DB2",-2,19],["DB3",-2,4],["DB4",-2,16],["DB5",-8,6],["DB6",-8,14]]],
  ["Prevent 3-1 (7 DB)",[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-6,10],["DB1",-6,1],["DB2",-6,19],["DB3",-6,4],["DB4",-6,16],["DB5",-10,6],["DB6",-12,9],["DB7",-10,14]]]
@@ -106,6 +106,8 @@ const PLAYS=[
 
 // ---------- Deckungen ----------
 const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz"};
+// Bluffs: die Defense zeigt etwas anderes, als sie spielt
+const BLUFFS={show:"Show Blitz",hidden:"Getarnter Blitz",shell:"Getarnte Deckung"};
 const CALL_POOL={long:["c4","c4","c3","c3","c2","man","blitz"],short:["man","man","blitz","c2","c2","c3","c4"]};
 // Zonen: [Spalte, Kästchen hinter der Line, tief]
 const ZONES={

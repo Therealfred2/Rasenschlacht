@@ -28,7 +28,7 @@ function newGame(){
  clearInterval(timer);
  G={teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"zone",dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.pl=[];choose(G.pid)}
+function setup(){clearInterval(timer);G.phase="pre";G.set=false;G.def=null;G.read=null;G.bluff=null;G.pl=[];choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
@@ -47,7 +47,7 @@ function pickCall(){const long=G.n-G.fd>3,r=Math.random();
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
  G.def=Math.random()<.7?DEF_ANSWER[form]:Math.random()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
- G.call=G.dcall=="auto"?pickCall():G.dcall;assignDefense(G.call);edges();unstack();G.read=readDefense();
+ planDefense();assignDefense(G.look);edges();unstack();G.read=readDefense();
  say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
 // niemand steht verdeckt unter einem Mitspieler
@@ -60,11 +60,29 @@ function unstack(){
 function readDefense(){
  const R=B.read,los=losY(),depth=d=>los-d.y,inside=d=>d.x>=5&&d.x<=16;
  const box=team(1).filter(d=>depth(d)<=R.boxTiefe&&inside(d));
- const sure=clamp(G.pl[0].a.pas*R.jePunkt-R.abzug,R.min,R.max);
+ const sure=clamp(G.pl[0].a.pas*R.jePunkt-R.abzug-(G.bluff?B.bluff.tarnung:0),R.min,R.max);
  return{left:box.filter(d=>d.x<10.5).length,right:box.filter(d=>d.x>=10.5).length,
   deep:team(1).filter(d=>depth(d)>=R.tiefAb).length,
   blitz:team(1).filter(d=>d.pos!="DL"&&depth(d)<=R.anDerLine&&inside(d)),
-  guess:Math.random()<sure?G.call:MISREAD[G.call]}}
+  // wer nicht durchschaut, glaubt der Show
+  guess:Math.random()<sure?G.call:G.bluff?G.look:MISREAD[G.call]}}
+
+// G.call wird gespielt, G.look ist das, was vor dem Snap zu sehen ist
+function planDefense(){
+ const P=B.bluff,any=list=>list[Math.random()*list.length|0],covers=["c2","c3","c4","man"];
+ let bluff=BLUFFS[G.dcall]?G.dcall:null,call=G.dcall;
+ if(G.dcall=="auto"){
+  call=pickCall();
+  if(Math.random()<P.chance)bluff=call=="blitz"?"hidden":Math.random()<P.anteilShowBlitz?"show":"shell"}
+ else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
+ G.bluff=bluff;G.call=call;
+ G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call}
+// Beim Snap: echte Aufgaben verteilen, aber jeder startet dort, wo er sich gezeigt hat
+function dropDisguise(){
+ if(!G.bluff)return;
+ const spots=team(1).map(d=>[d.x,d.y]);
+ assignDefense(G.call);edges();
+ team(1).forEach((d,i)=>{[d.x,d.y]=spots[i]})}
 
 // Aufgaben und Startplätze der Defense
 function assignDefense(call){
@@ -112,7 +130,7 @@ function credit(g){const c=G.carrier;if(!c)return;
  if(G.thrower){inc(G.thrower,"Passing Yards",g);inc(c,"Receiving Yards",g)}else{inc(c,"Carries");inc(c,"Rushing Yards",g)}}
 function over(text){clearInterval(timer);G.phase="post";
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
- say(`${text} (Defense: ${CALLS[G.call]})`);render()}
+ say(`${text} (Defense: ${CALLS[G.call]}${G.bluff?", "+BLUFFS[G.bluff]:""})`);render()}
 function finish(text,spot){
  const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;credit(yd(gain));G.gain=yd(gain);
  if(n>39.98)return endDrive(`${text} Safety.`,-2);

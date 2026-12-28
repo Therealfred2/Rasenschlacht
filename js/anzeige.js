@@ -62,7 +62,7 @@ function preSnapControls(){
  cards();
  if(G.set)return;
  teamPicks();br();$("ctl").append("Defense: ");
- for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
+ for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function controls(){
  $("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
