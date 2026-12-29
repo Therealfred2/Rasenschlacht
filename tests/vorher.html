@@ -61,21 +61,25 @@ const ATTR={spd:"Schnelligkeit",agi:"Agilität",str:"Kraft",
  run:"Run Awareness",pas:"Pass Awareness",kon:"Konzentration",dis:"Disziplin",
  rbk:"Run Blocking",pbk:"Pass Blocking",prs:"Pass Rush",rst:"Run Stuffing",
  tck:"Tackling",cat:"Fangen",rte:"Route Running",cov:"Coverage",
- acc:"Genauigkeit",arm:"Wurfgeschwindigkeit",rel:"Wurftempo"};
+ acc:"Genauigkeit kurz",acm:"Genauigkeit mittel",acd:"Genauigkeit tief",arm:"Wurfgeschwindigkeit",rel:"Wurftempo",
+ kst:"Kickweite",kge:"Kickgenauigkeit",pst:"Puntweite",pge:"Puntplatzierung",hang:"Hangtime"};
 // Reihenfolge im Spielerprofil
 const GROUPS=[["Physis",["spd","agi","str"]],
- ["Technik",["cat","rte","tck","cov","acc","arm","rel"]],
+ ["Technik",["cat","rte","tck","cov","acc","acm","acd","arm","rel"]],
+ ["Kicking",["kst","kge","pst","pge","hang"]],
  ["Blocking",["rbk","pbk","prs","rst"]],
  ["Mentalität",["run","pas","kon","dis"]]];
 
 // ---------- Spieler ----------
 const player=(name,nr,a,role)=>({name,nr,a,role});
 const OFFP={
- P1:player("Frost",4,{spd:5,agi:6,str:6,arm:10,acc:8,cat:8,pbk:1,rbk:1,run:6,pas:6,kon:10,dis:10},"P"),
- K1:Object.assign(player("Reyes",3,{spd:5,agi:6,str:5,arm:10,acc:11,kon:11,dis:10},"K"),{art:"ausgewogen"}),
- K2:Object.assign(player("Bauer",7,{spd:5,agi:5,str:8,arm:15,acc:6,kon:8,dis:8},"K"),{art:"Kraft"}),
- K3:Object.assign(player("Ito",9,{spd:6,agi:8,str:3,arm:6,acc:15,kon:13,dis:11},"K"),{art:"präzise"}),
- QB:player("Brandt",12,{spd:6,agi:8,str:6, acc:10,arm:10,rel:10, run:6,pas:13,kon:13,dis:11}),
+ P1:Object.assign(player("Frost",4,{spd:5,agi:6,str:6,pst:10,pge:8,hang:8,cat:8,pbk:1,rbk:1,run:6,pas:6,kon:10,dis:10},"P"),{art:"ausgewogen"}),
+ P2:Object.assign(player("Varga",5,{spd:4,agi:5,str:8,pst:14,pge:5,hang:9,cat:6,pbk:1,rbk:1,run:6,pas:6,kon:9,dis:8},"P"),{art:"Kraft"}),
+ P3:Object.assign(player("Lehmann",8,{spd:6,agi:8,str:4,pst:7,pge:14,hang:12,cat:10,pbk:1,rbk:1,run:8,pas:8,kon:12,dis:11},"P"),{art:"präzise, hohe Punts"}),
+ K1:Object.assign(player("Reyes",3,{spd:5,agi:6,str:5,kst:10,kge:11,kon:11,dis:10},"K"),{art:"ausgewogen"}),
+ K2:Object.assign(player("Bauer",7,{spd:5,agi:5,str:8,kst:15,kge:6,kon:8,dis:8},"K"),{art:"Kraft"}),
+ K3:Object.assign(player("Ito",9,{spd:6,agi:8,str:3,kst:6,kge:15,kon:13,dis:11},"K"),{art:"präzise"}),
+ QB:player("Brandt",12,{spd:6,agi:8,str:6, acc:11,acm:10,acd:9,arm:10,rel:10, run:6,pas:13,kon:13,dis:11}),
  RB:player("Okafor",22,{spd:13,agi:11,str:10, cat:10,rbk:6,pbk:5,rte:8, run:11,pas:6,kon:10,dis:8}),
  FB:player("Huber",44,{spd:6,agi:5,str:11, rbk:11,pbk:10,cat:5,rte:5, run:10,pas:6,kon:11,dis:11}),
  TE1:player("Lindner",87,{spd:8,agi:6,str:10, cat:10,rbk:10,pbk:8,rte:10, run:10,pas:10,kon:11,dis:11}),
@@ -111,7 +115,7 @@ const DEFP={
 
 // ---------- Körper: [Größe in cm, Gewicht in kg] ----------
 const BODY={
- P1:[188,98],K1:[183,88],K2:[191,104],K3:[178,82],
+ P1:[188,98],P2:[193,106],P3:[183,86],K1:[183,88],K2:[191,104],K3:[178,82],
  QB:[191,101],RB:[180,98],FB:[185,112],TE1:[196,115],TE2:[198,120],
  WR1:[183,84],WR2:[188,95],WR3:[178,83],WR4:[193,97],WR5:[185,87],
  OL1:[198,140],OL2:[193,143],OL3:[191,137],OL4:[196,152],OL5:[198,144],
@@ -122,12 +126,12 @@ const BODY={
 
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------
 const TEAMS_O={
- falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
- sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
- stars_kraft:{name:"All-Stars Kraft",kicker:"K2",alle:3,mod:{OL:{str:2,kg:6},RB:{str:3,kg:7},FB:{str:2,kg:5},TE:{str:2,kg:4}}},
- stars_tempo:{name:"All-Stars Tempo",kicker:"K3",alle:3,mod:{OL:{agi:2,kg:-6},RB:{spd:2,agi:2,kg:-6},WR:{spd:2,agi:2,kg:-3},QB:{rel:2}}},
- amateure:{name:"Amateure (schwach)",kicker:"K1",alle:-3,mod:{}}};
+ falken:{name:"Falken (ausgeglichen)",kicker:"K1",punter:"P1",mod:{}},
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",punter:"P2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,acm:-3,acd:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",punter:"P3",mod:{QB:{acc:3,acm:3,acd:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
+ stars_kraft:{name:"All-Stars Kraft",kicker:"K2",punter:"P2",alle:3,mod:{OL:{str:2,kg:6},RB:{str:3,kg:7},FB:{str:2,kg:5},TE:{str:2,kg:4}}},
+ stars_tempo:{name:"All-Stars Tempo",kicker:"K3",punter:"P3",alle:3,mod:{OL:{agi:2,kg:-6},RB:{spd:2,agi:2,kg:-6},WR:{spd:2,agi:2,kg:-3},QB:{rel:2}}},
+ amateure:{name:"Amateure (schwach)",kicker:"K1",punter:"P1",alle:-3,mod:{}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
  mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:5,str:3,prs:-3,kg:8},LB:{rst:5,tck:3,cov:-3,kg:5},DB:{tck:3,rst:3,cov:-2,spd:-2,kg:3}}},
@@ -277,28 +281,29 @@ const B={
  // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
  staerke:{team:.5,flach:.12,tempo:.3},
  // Laufblock
- laufblock:{schubJePunkt:.005,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.09,
+ laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.09,
   abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
   betaeubtNachNiederlage:22},
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.75,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.07,
+  speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.045,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
- tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.2,bonus:4,reichweite:1.05},
+ tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass
- pass:{grundwurf:3,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
+ pass:{grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
+  frei:5,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
   fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
-  druckAbstand:1.7,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+  druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
- cpuQb:{wurf:3,druck:5,zuletzt:6},
+ cpuQb:{geduld:27,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:5,zuletzt:6},
  // Reaktion der Defense auf Läufe und Fänge
- reaktion:{lb:12,db:11,jeRunAwareness:1.5,overpursuit:1},
+ reaktion:{lb:9,db:8,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
@@ -309,7 +314,7 @@ const B={
  juke:{zurueck:0},
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
- ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,abprallInt:14,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
+ ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:11,abprallInt:14,fangIntFehlwurf:15,sichern:2,freiNachFehler:6},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,
@@ -333,7 +338,7 @@ const B={
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
   onside:{return:.26,hands:.09}},
  // Punt: Zeiten in Ticks, Würfe mit W10
- st:{kickTick:19,blockReichweite:1.1,blockBonus:2,duellAlle:7,shankUnter:8,ausAb:10,hangWeit:32,hangHoch:44,hangAus:30,
+ st:{kickTick:19,blockReichweite:1.1,blockBonus:2,duellAlle:7,shankUnter:7,ausAb:10,hangWeit:32,hangHoch:44,hangAus:30,jeHang:2,
   fairFrage:11,bedraengt:4,fangAb:9,fangBedraengt:3,blockTdAb:8,fakeChance:.08,frei:{block:.12,return:.02,sicher:0},returnerTempo:.75,deckungTempo:1.35},
  uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:12}
 };
@@ -445,12 +450,12 @@ function staerkePlus(side){
 function line(side,list){
  const los=losY();
  for(const[id,row,col]of list){
-  const pos=id.replace(/\d/,""),data=(side?DEFP:OFFP)[id],a={...data.a};
+  const pos=id.replace(/\d/,""),wer=id=="P1"?punterId():id,data=(side?DEFP:OFFP)[wer],a={...data.a};
   const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],mod=team.mod[pos]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1))}
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  const[groesse,gewicht]=BODY[id];
+  const[groesse,gewicht]=BODY[wer];
   G.pl.push({id,pos,side,groesse,gewicht:gewicht+(mod.kg||0),key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,zeigen,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
@@ -613,13 +618,13 @@ function runFit(){
 const defMode=()=>spielart()=="fg"?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
 const HUMAN_OFF={
  pass(list,why){
-  const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+${clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);
+  const o=list.map(({p,k})=>[`${p.label} ${p.route}, ${Math.round(wurfweite(p))} Yards: ${k}+${clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(why,o)},
  // fragt nach Juke oder Truck und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter, kostet 2,5 Yards",()=>then("juke")],["Truck: bei Misserfolg noch 2,5 Yards",()=>then("truck")]])},
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter",()=>then("juke")],["Truck: bei Misserfolg noch 2,5 Yards",()=>then("truck")]])},
  beforeSnap(){}};
 const CPU_OFF={
  pass(list,why){cpuPass(list.filter(x=>!x.p.down),G.t>=G.playdef.first+B.pass.letzteFrage,why.startsWith("Druck"))},
@@ -885,16 +890,21 @@ function playZone(d){
 
 // ---------- Pass ----------
 const cover=r=>{const d=nearest(r,team(1).filter(free));return d?dist(r,d):99};
-// nötiger Wurf für einen Pass auf r
+// Wurfweite in Yards, Höchstweite des QB und ob r überhaupt erreichbar ist
+const wurfweite=r=>dist(G.pl[0],r)*2.5;
+const hoechstweite=()=>B.pass.hoechstBasis+extern(G.pl[0].a.arm)*B.pass.hoechstJeArm;
+const erreichbar=r=>wurfweite(r)<=hoechstweite();
+// nötiger Wurf für einen Pass auf r: Weite (ein stärkerer Arm macht die Stufen länger), Deckung, Druck und die Genauigkeit für diese Weite
 function need(r){
  const qb=G.pl[0],c=cover(r),h=cover(qb),P=B.pass;
  const d=nearest(r,team(1).filter(free)),duel=c<3&&d?Math.round((d.a.cov-r.a.rte)/3):0;
- const weite=dist(qb,r)/(P.weiteBasis+qb.a.arm*P.weiteJeArm)|0;
+ const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.kurzBis?0:yards<P.mittelBis?P.mittelPlus:P.tiefPlus);
+ const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
  const deckung=c<1.4?2:c<3?1:0,druck=h<1.5?2:h<3?1:0;
  const pocket=team(1).some(d=>d.rush&&d.eng&&dist(d,qb)<2)?1:0,unterwegs=dist(qb,G.qbStart)>3.5?1:0;
- return clamp(P.grundwurf+weite+deckung+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((qb.a.acc-P.fangenNeutral)/2),P.min,P.max)}
+ return clamp(P.grundwurf+weite+deckung+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
 function askPass(why){
- const list=team(0).filter(p=>p.route&&!p.down).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
+ const list=team(0).filter(p=>p.route&&!p.down&&erreichbar(p)).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
  offCtl().pass(list,why)}
 const throwAway=()=>(inc(G.pl[0],"Passversuche"),finish(`${G.pl[0].name} wirft den Ball weg.`,G.n));
 // erst ausholen (Wurftempo), dann fliegt der Ball (Wurfgeschwindigkeit)
@@ -1073,12 +1083,16 @@ function cpuAudible(){
  const form=playById(G.pid).form,quick=PLAYS.find(p=>p.form==form&&p.cat=="Kurzer Pass");
  if(quick){G.pid=quick.id;G.play=quick.type;G.routes={...quick.routes}}}
 function cpuPass(list,last,pressed){
- const value=({p,k})=>(11-k)*(4+Math.min(14,Math.max(0,G.los-p.y)+4));
- const best=[...list].sort((a,b)=>value(b)-value(a))[0];
+ const value=({p,k})=>((G.los-p.y)*2.5<15?1:B.cpuQb.tiefMut)*((11-k)/10)**B.cpuQb.vorsicht*(B.cpuQb.sockel+Math.min(12,Math.max(0,G.los-p.y)));
  const Q=B.cpuQb;
- if(best&&(best.k<=(pressed?Q.druck:Q.wurf)||last&&best.k<=Q.zuletzt))return throwTo(best.p,best.k);
+ // Geduld: früh im Spielzug und ohne Druck nimmt er nur, was deutlich leichter ist
+ const wartet=!pressed&&G.t<G.playdef.first+Q.geduld?Q.abschlag:0;
+ const grenze=pressed?Q.druck:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-wartet;
+ // erst die machbaren Würfe aussuchen, davon den wertvollsten
+ const best=list.filter(o=>o.k<=grenze).sort((a,b)=>value(b)-value(a))[0];
+ if(best)return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
- if(!best||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
+ if(!list.length||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}
 
 // ---------- Deine Entscheidungen ----------
@@ -1283,7 +1297,7 @@ function gameStatus(){
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
+const stSetup={punter:"P1",role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
 const PUNT_TEAM=[["P1",5.5,10],["FB",2.5,9],["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12],["TE1",0,13],["TE2",0,7],["WR1",0,1],["WR2",0,19]];
@@ -1292,6 +1306,7 @@ const RETURN_TEAMS={
  return:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["DL5",-1,14],["LB1",-5,7],["LB3",-5,13],["DB1",-2,1],["DB2",-2,19],["DB3",-9,6],["DB4",-9,14],["RET1",-17,10]],
  sicher:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-3,7],["LB2",-4,10],["LB3",-3,13],["DB1",-2,1],["DB2",-2,19],["DB3",-6,6],["DB4",-6,14],["RET1",-17,10]]};
 const stPlayer=id=>G.pl.find(p=>p.id==id);
+const punterId=()=>G.mode=="st"?stSetup.punter:TEAMS_O[G.teamO].punter;
 const eigene=n=>n>20?`eigenen ${fmt(yd(40-n))}`:n<20?`gegnerischen ${fmt(yd(n))}`:"Mittellinie";
 
 function startSpecial(){Object.assign(G,{st:{},note:""});newPunt()}
@@ -1386,12 +1401,12 @@ function puntTick(){
 function kickPunt(){
  const punter=stPlayer("P1"),r=nearest(punter,team(1).filter(free));
  if(r&&dist(r,punter)<B.st.blockReichweite)return blockedPunt(r);
- const a=punter.a,k=G.kick,wurf=d10(),shank=wurf+a.acc<B.st.shankUnter;
- let yards=k=="weit"?36+a.arm+wurf*1.3:k=="hoch"?30+a.arm+wurf:24+a.arm+wurf*1.4;
+ const a=punter.a,k=G.kick,wurf=d10(),shank=wurf+a.pge<B.st.shankUnter;
+ let yards=k=="weit"?29+a.pst*2+wurf*1.3:k=="hoch"?23+a.pst*2+wurf:17+a.pst*2+wurf*1.4;
  if(shank)yards=18+wurf;
- const aus=k=="aus"&&!shank&&d10()+a.acc>=B.st.ausAb;
+ const aus=k=="aus"&&!shank&&d10()+a.pge>=B.st.ausAb;
  const x=aus?(punter.x<10.5?.3:20.7):clamp(10.5+(rnd()-.5)*(k=="aus"?15:11),1,20),y=G.los-yards/2.5;
- const hang=Math.round((k=="hoch"?B.st.hangHoch:k=="weit"?B.st.hangWeit:B.st.hangAus)*(shank?.6:1));
+ const hang=Math.round(((k=="hoch"?B.st.hangHoch:k=="weit"?B.st.hangWeit:B.st.hangAus)+(a.hang-B.skala.mitteIntern)*B.st.jeHang)*(shank?.6:1));
  G.punt={land:{x,y},yards,aus,call:null,spot:G.n};
  G.air={p:ret1(),to:{x,y},x:punter.x,y:punter.y,age:0,left:hang};G.ball=punter;fx(punter,"throw");inc(punter,"Punts");
  say(shank?"Der Punt ist dem Punter über den Spann gerutscht!":`Punt! ${KICKS[k]}.`)}
@@ -1482,6 +1497,7 @@ function puntControls(){
  if(!G.punting){chips("Rolle",[["Du puntest",stSetup.role=="punt",set("role","punt")],["Du returnst",stSetup.role=="return",set("role","return")]]);
  chips("Ball",[[32,"eigene 20"],[26,"eigene 35"],[20,"Mittellinie"]].map(([n,l])=>[l,stSetup.spot==n,set("spot",n)]))}
  if(stSetup.role=="punt"){
+  if(!G.punting)chips("Punter",["P1","P2","P3"].map(id=>[`${OFFP[id].name} (${OFFP[id].art})`,stSetup.punter==id,set("punter",id)]));
   chips("Punt",Object.entries(KICKS).map(([k,l])=>[l,stSetup.kick==k,()=>{stSetup.kick=k;render()}]));
   btn("Punt!",()=>snapPunt(false),"go");btn("Fake: laufen",()=>snapPunt(true));
   if(G.punting)btn("Zurück zum Playbook",()=>{G.punting=false;nextDown()})}
@@ -1501,9 +1517,9 @@ const FG_DEF={
 const kickYards=()=>Math.round(yd(G.n)+17);
 // Streuung am Tor (in Kästchen): wächst mit der Weite, sinkt mit der Genauigkeit; Winkel und Nervosität kommen dazu
 function fgStreuung(k){const P=B.fg;
- return kickYards()*(P.streuung-k.a.acc*P.jeGenauigkeit)*(1+Math.abs(G.off)*P.winkel)*(1+(G.druck?Math.max(0,8-k.a.kon)*P.jeNerven:0))}
+ return kickYards()*(P.streuung-k.a.kge*P.jeGenauigkeit)*(1+Math.abs(G.off)*P.winkel)*(1+(G.druck?Math.max(0,8-k.a.kon)*P.jeNerven:0))}
 // Reichweite in Yards: Grundwert + Schusskraft + W10
-const fgReichweite=(k,w)=>B.fg.weiteBasis+k.a.arm*B.fg.weiteJeKraft+w;
+const fgReichweite=(k,w)=>B.fg.weiteBasis+k.a.kst*B.fg.weiteJeKraft+w;
 // Erfolgschance ohne Block
 function fgChance(k){
  let weit=0;for(let w=1;w<=10;w++)if(fgReichweite(k,w)>=kickYards())weit+=.1;
@@ -1656,9 +1672,9 @@ function koKick(){
  let yards,flug,x=clamp(10.5+(rnd()-.5)*10,1.5,19.5),aus=false;
  if(art=="onside"){yards=11+wurf*.4;flug=P.flugOnside;x=rnd()<.5?3+rnd()*3:15+rnd()*3}
  else{
-  yards=art=="tief"?P.tiefBasis+k.a.arm*P.jeKraft+wurf*1.5:P.kurzBasis+k.a.arm+wurf*.8;
+  yards=art=="tief"?P.tiefBasis+k.a.kst*P.jeKraft+wurf*1.5:P.kurzBasis+k.a.kst+wurf*.8;
   flug=art=="tief"?P.flugTief:P.flugKurz;
-  if(d10()+k.a.acc<P.ausUnter){aus=true;x=rnd()<.5?.3:20.7}}
+  if(d10()+k.a.kge<P.ausUnter){aus=true;x=rnd()<.5?.3:20.7}}
  G.ko={...G.ko,flug:true,aus,yards:Math.round(yards*10)/10,land:{x,y:G.los-yards/2.5}};
  G.air={p:ret1(),x:k.x,y:k.y,age:0,left:flug};G.ball=k;say(art=="onside"?"Onside Kick!":`Kickoff! ${KO_KICKS[art]}.`)}
 // Entscheidung des Returners kurz bevor der Ball kommt; true, wenn eine Frage offen ist
@@ -1684,7 +1700,7 @@ function koLand(){
  if(call=="fair")return koDead("Fair Catch.",40-(land.y-ENDZONE));
  startReturn()}
 function onsideBall(){
- const{land,front}=G.ko,k=koKicker(),wir=rnd()<B.ko.onside[front]+(k.a.acc-7)*.02;
+ const{land,front}=G.ko,k=koKicker(),wir=rnd()<B.ko.onside[front]+(k.a.kge-7)*.02;
  const p=nearest(land,team(wir?0:1));p.x=land.x;p.y=land.y;G.ball=p;fx(p,"catch");
  const ort=land.y-ENDZONE;
  if(wir){inc(k,"Onside geholt");return koDead(`${p.label} holt den Onside Kick!`,ort,true)}
