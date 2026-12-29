@@ -73,7 +73,7 @@ function cpuAudible(){
  const form=playById(G.pid).form,quick=PLAYS.find(p=>p.form==form&&p.cat=="Kurzer Pass");
  if(quick){G.pid=quick.id;G.play=quick.type;G.routes={...quick.routes}}}
 function cpuPass(list,last,pressed){
- const value=({p,k})=>(11-k)*(4+Math.min(14,Math.max(0,G.los-p.y)+4));
+ const value=({p,k})=>((11-k)/10)**B.cpuQb.vorsicht*(B.cpuQb.sockel+Math.min(12,Math.max(0,G.los-p.y)));
  const best=[...list].sort((a,b)=>value(b)-value(a))[0];
  const Q=B.cpuQb;
  if(best&&(best.k<=(pressed?Q.druck:Q.wurf)||last&&best.k<=Q.zuletzt))return throwTo(best.p,best.k);

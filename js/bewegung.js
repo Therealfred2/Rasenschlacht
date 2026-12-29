@@ -245,16 +245,21 @@ function playZone(d){
 
 // ---------- Pass ----------
 const cover=r=>{const d=nearest(r,team(1).filter(free));return d?dist(r,d):99};
-// nötiger Wurf für einen Pass auf r
+// Wurfweite in Yards, Höchstweite des QB und ob r überhaupt erreichbar ist
+const wurfweite=r=>dist(G.pl[0],r)*2.5;
+const hoechstweite=()=>B.pass.hoechstBasis+extern(G.pl[0].a.arm)*B.pass.hoechstJeArm;
+const erreichbar=r=>wurfweite(r)<=hoechstweite();
+// nötiger Wurf für einen Pass auf r: Weite (ein stärkerer Arm macht die Stufen länger), Deckung, Druck und die Genauigkeit für diese Weite
 function need(r){
  const qb=G.pl[0],c=cover(r),h=cover(qb),P=B.pass;
  const d=nearest(r,team(1).filter(free)),duel=c<3&&d?Math.round((d.a.cov-r.a.rte)/3):0;
- const weite=dist(qb,r)/(P.weiteBasis+qb.a.arm*P.weiteJeArm)|0;
+ const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.mittelBis?0:P.tiefPlus);
+ const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
  const deckung=c<1.4?2:c<3?1:0,druck=h<1.5?2:h<3?1:0;
  const pocket=team(1).some(d=>d.rush&&d.eng&&dist(d,qb)<2)?1:0,unterwegs=dist(qb,G.qbStart)>3.5?1:0;
- return clamp(P.grundwurf+weite+deckung+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((qb.a.acc-P.fangenNeutral)/2),P.min,P.max)}
+ return clamp(P.grundwurf+weite+deckung+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
 function askPass(why){
- const list=team(0).filter(p=>p.route&&!p.down).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
+ const list=team(0).filter(p=>p.route&&!p.down&&erreichbar(p)).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
  offCtl().pass(list,why)}
 const throwAway=()=>(inc(G.pl[0],"Passversuche"),finish(`${G.pl[0].name} wirft den Ball weg.`,G.n));
 // erst ausholen (Wurftempo), dann fliegt der Ball (Wurfgeschwindigkeit)

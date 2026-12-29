@@ -26,11 +26,12 @@ const B={
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass
- pass:{grundwurf:3,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
+ pass:{grundwurf:3,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
+  frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:20,tiefPlus:2,min:2,max:10,
   fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
   druckAbstand:1.7,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
- cpuQb:{wurf:3,druck:5,zuletzt:6},
+ cpuQb:{vorsicht:2,sockel:6,wurf:3,druck:5,zuletzt:6},
  // Reaktion der Defense auf Läufe und Fänge
  reaktion:{lb:12,db:11,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
