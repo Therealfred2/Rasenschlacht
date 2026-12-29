@@ -43,13 +43,16 @@ function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Inter
 
 // ---------- Computer-QB ----------
 function cpuPass(list,last,pressed){
- const value=({p,k})=>((G.los-p.y)*2.5<15?1:B.cpuQb.tiefMut)*((11-k)/10)**B.cpuQb.vorsicht*(B.cpuQb.sockel+Math.min(12,Math.max(0,G.los-p.y)));
- const Q=B.cpuQb;
+ const Q=B.cpuQb,T=Q.tiefSpiel,tiefSpiel=G.playdef.cat=="Tiefer Pass",weit=p=>(G.los-p.y)*2.5;
+ const value=({p,k})=>(weit(p)<15||tiefSpiel?1:Q.tiefMut)*((11-k)/10)**Q.vorsicht*(Q.sockel+Math.min(tiefSpiel?T.deckel:12,Math.max(0,G.los-p.y)));
  // Geduld: früh im Spielzug und ohne Druck nimmt er nur, was deutlich leichter ist
  const wartet=!pressed&&G.t<G.playdef.first+Q.geduld?Q.abschlag:0;
  const grenze=pressed?Q.druck:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-wartet;
+ // bei tiefen Spielzügen lässt er den tiefen Routen erst Zeit und übersieht so lange die kurzen
+ const hofft=tiefSpiel&&!pressed&&!last&&G.t<G.playdef.first+T.warte;
+ const gut=o=>tiefSpiel&&weit(o.p)>=T.ab&&o.k<=T.wurf||!hofft&&o.k<=grenze;
  // erst die machbaren Würfe aussuchen, davon den wertvollsten
- const best=list.filter(o=>o.k<=grenze).sort((a,b)=>value(b)-value(a))[0];
+ const best=list.filter(gut).sort((a,b)=>value(b)-value(a))[0];
  if(best)return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
  if(!list.length||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}

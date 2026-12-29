@@ -78,3 +78,7 @@ Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Ste
 - Ersatz gibt es für Running Back, Tight End, Receiver (2), Offensive Line (2), Defensive Line (2), Linebacker (1) und Defensive Back (2).
 - Automatisch: unter 40 % Kraft geht ein Spieler raus und kommt ab 65 % zurück. Für dein Team abschaltbar, der Computer wechselt immer selbst.
 - Von Hand: vor dem Aufstellen den Spieler antippen, dann „Auswechseln“ oder „Zurück“.
+
+## Computer-QB bei tiefen Spielzügen
+
+Er wartet nach der ersten Frage noch 2 Sekunden auf eine Route ab 15 Yards und übersieht so lange die kurzen Ziele. Ein tiefes Ziel nimmt er ab einem Wurf von 6 oder leichter. Ohne Geduld bleiben Druck und die letzte Frage.

@@ -7,8 +7,9 @@ function messen({N,aenderung={},geduld=false}){
  // geduldig: die erste Gelegenheit ohne Druck wird abgewartet
  if(geduld)HUMAN_OFF.pass=(list,why)=>G.t<G.playdef.first+B.pass.frageAlle&&!why.startsWith("Druck")?go():CPU_OFF.pass(list,why);
  // Zonen wie in der NFL nach der Tiefe ab der Line of Scrimmage: kurz unter 10 Yards, mittel unter 20, sonst tief
- const zonen={kurz:[0,0],mittel:[0,0],tief:[0,0]},werfen=window.throwTo;let zone=null;
- window.throwTo=(p,k)=>{const y=(G.los-p.y)*2.5;zone=y<10?"kurz":y<20?"mittel":"tief";werfen(p,k)};
+ const zonen={kurz:[0,0],mittel:[0,0],tief:[0,0]},ankunft=window.arrive;let zone=null;
+ // gemessen wird dort, wo der Ball ankommt (wie die Air Yards der NFL), nicht wo der Receiver beim Abwurf steht
+ window.arrive=()=>{const y=(G.los-G.air.p.y)*2.5;zone=y<10?"kurz":y<20?"mittel":"tief";ankunft()};
  const KEYS=["Passversuche","Pässe komplett","Passing Yards","Sacks kassiert","Interceptions"];
  const sum=k=>Object.values(G.st||{}).reduce((a,v)=>a+(v[k]||0),0);
  const cats={};let haenger=0;
