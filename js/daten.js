@@ -37,7 +37,14 @@ const OFFP={
  OL2:player("Adeyemi",66,{spd:6,agi:6,str:11,aus:8, rbk:13,pbk:8, run:11,pas:8,kon:10,dis:8},"LG"),
  OL3:player("Kraus",55,{spd:3,agi:3,str:11,aus:10, rbk:11,pbk:10, run:13,pas:15,kon:13,dis:13},"C"),
  OL4:player("Rossi",63,{spd:3,agi:1,str:15,aus:6, rbk:13,pbk:8, run:11,pas:6,kon:8,dis:6},"RG"),
- OL5:player("Weber",77,{spd:3,agi:5,str:13,aus:8, rbk:10,pbk:11, run:10,pas:8,kon:10,dis:10},"RT")};
+ OL5:player("Weber",77,{spd:3,agi:5,str:13,aus:8, rbk:10,pbk:11, run:10,pas:8,kon:10,dis:10},"RT"),
+ // Ersatzbank: etwas schwächer, dafür ausdauernd
+ RB2:player("Diaz",28,{spd:12,agi:10,str:8,aus:11, cat:9,rbk:5,pbk:5,rte:8, run:9,pas:6,kon:8,dis:8}),
+ TE3:player("Brand",89,{spd:7,agi:6,str:9,aus:10, cat:8,rbk:9,pbk:8,rte:8, run:8,pas:8,kon:8,dis:8}),
+ WR6:player("Okeke",85,{spd:12,agi:9,str:5,aus:11, cat:8,rbk:6,rte:8, run:6,pas:8,kon:8,dis:8}),
+ WR7:player("Lorenz",17,{spd:10,agi:11,str:4,aus:11, cat:9,rbk:4,rte:10, run:6,pas:9,kon:9,dis:9}),
+ OL6:player("Haas",70,{spd:4,agi:6,str:10,aus:9, rbk:9,pbk:9, run:8,pas:8,kon:8,dis:8},"T"),
+ OL7:player("Mendy",68,{spd:5,agi:5,str:11,aus:9, rbk:10,pbk:8, run:8,pas:8,kon:8,dis:8},"G")};
 const DEFP={
  DL1:player("Falk",91,{cov:1,spd:10,agi:10,str:10,aus:9, prs:11,rst:6,tck:8, run:8,pas:8,kon:8,dis:8},"DE"),
  DL2:player("Tanaka",93,{cov:1,spd:3,agi:1,str:15,aus:5, prs:5,rst:13,tck:10, run:11,pas:5,kon:8,dis:10},"NT"),
@@ -55,17 +62,22 @@ const DEFP={
  DB4:player("Lang",33,{spd:11,agi:10,str:6,aus:12, cov:11,tck:8,cat:11,rst:6, run:10,pas:15,kon:11,dis:13},"FS"),
  DB5:player("Roth",29,{spd:11,agi:11,str:5,aus:9, cov:8,tck:6,cat:8,rst:5, run:5,pas:8,kon:8,dis:8},"CB"),
  DB6:player("Ivanov",26,{spd:11,agi:10,str:5,aus:8, cov:6,tck:6,cat:6,rst:5, run:5,pas:6,kon:6,dis:6},"CB"),
- DB7:player("Frank",38,{spd:10,agi:8,str:8,aus:8, cov:6,tck:10,cat:6,rst:10, run:8,pas:6,kon:8,dis:8},"SS")};
+ DB7:player("Frank",38,{spd:10,agi:8,str:8,aus:8, cov:6,tck:10,cat:6,rst:10, run:8,pas:6,kon:8,dis:8},"SS"),
+ DL6:player("Obi",90,{cov:1,spd:9,agi:8,str:9,aus:10, prs:9,rst:7,tck:8, run:8,pas:8,kon:8,dis:8},"DE"),
+ DL7:player("Frey",94,{cov:1,spd:4,agi:3,str:12,aus:9, prs:6,rst:10,tck:9, run:8,pas:6,kon:8,dis:8},"DT"),
+ LB5:player("Koch",50,{spd:9,agi:8,str:9,aus:11, prs:8,rst:9,tck:9,cov:7,cat:5, run:8,pas:8,kon:8,dis:8},"LB"),
+ DB8:player("Diop",27,{spd:12,agi:11,str:5,aus:10, cov:8,tck:6,cat:7,rst:5, run:6,pas:8,kon:8,dis:8},"CB"),
+ DB9:player("Weiss",35,{spd:10,agi:9,str:7,aus:11, cov:7,tck:9,cat:7,rst:8, run:8,pas:9,kon:9,dis:9},"S")};
 
 // ---------- Körper: [Größe in cm, Gewicht in kg] ----------
 const BODY={
  P1:[188,98],P2:[193,106],P3:[183,86],K1:[183,88],K2:[191,104],K3:[178,82],
- QB:[191,101],RB:[180,98],FB:[185,112],TE1:[196,115],TE2:[198,120],
+ QB:[191,101],RB:[180,98],RB2:[178,94],TE3:[193,113],WR6:[185,90],WR7:[180,84],OL6:[196,140],OL7:[191,142],FB:[185,112],TE1:[196,115],TE2:[198,120],
  WR1:[183,84],WR2:[188,95],WR3:[178,83],WR4:[193,97],WR5:[185,87],
  OL1:[198,140],OL2:[193,143],OL3:[191,137],OL4:[196,152],OL5:[198,144],
  DL1:[196,121],DL2:[188,153],DL3:[193,141],DL4:[193,116],DL5:[191,139],
  LB1:[185,103],LB2:[188,112],LB3:[191,115],LB4:[193,113],
- RET1:[175,82],
+ RET1:[175,82],DL6:[193,118],DL7:[188,140],LB5:[188,108],DB8:[180,84],DB9:[185,93],
  DB1:[183,88],DB2:[180,86],DB3:[185,97],DB4:[183,91],DB5:[178,85],DB6:[188,89],DB7:[185,95]};
 
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------

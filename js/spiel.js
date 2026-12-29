@@ -18,7 +18,7 @@ function twoMinute(vorher){
 function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
 
 function startGame(){
- Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,muede:{},warned:0,warnung:false,huddle:true,plan:null,aim:"normal",pl:[],
+ Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,muede:{},ruht:{},hand:{},warned:0,warnung:false,huddle:true,plan:null,aim:"normal",pl:[],
   dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
  G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
  say("Stell die Teams ein und starte mit dem Anstoß.");render()}
@@ -79,7 +79,7 @@ function endOfPlay(extra){
  if(G.clock<=0){
   G.running=false;
   if(G.quarter==4){G.phase="over";const r=lead("h");say(`${$("msg").textContent}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
-  G.quarter++;G.clock=spielSetup.qlen;if(G.quarter==3)G.muede={};else erholen(B.muede.viertel);
+  G.quarter++;G.clock=spielSetup.qlen;if(G.quarter==3){G.muede={};G.ruht={};G.hand={}}else erholen(B.muede.viertel);
   if(G.quarter==3){G.to={h:3,a:3};G.plan={kickoff:G.first};extra+=" Halbzeit."}
   else extra+=" Viertelende."}
  else if(G.plan)extra+=G.plan.kickoff?G.plan.kickoff=="h"?" Du kickst an.":" Der Gegner kickt an.":G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
@@ -117,7 +117,7 @@ function gameNext(choice){
 function clockOut(){
  G.running=false;
  if(G.quarter==4){G.clock=0;G.phase="over";const r=lead("h");say(`Die Zeit ist abgelaufen. ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
- G.quarter++;G.clock=spielSetup.qlen;if(G.quarter==3)G.muede={};else erholen(B.muede.viertel);
+ G.quarter++;G.clock=spielSetup.qlen;if(G.quarter==3){G.muede={};G.ruht={};G.hand={}}else erholen(B.muede.viertel);
  if(G.quarter==3){G.to={h:3,a:3};return startKickoff(G.first,"Halbzeit.")}
  G.huddle=true;nextDown("Viertelende.")}
 function gameSpike(){

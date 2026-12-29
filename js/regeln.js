@@ -52,15 +52,16 @@ function staerkePlus(side){
 function line(side,list){
  const los=losY();
  for(const[id,row,col]of list){
-  const pos=id.replace(/\d/,""),wer=id=="P1"?punterId():id,data=(side?DEFP:OFFP)[wer],a={...data.a};
+  const pos=id.replace(/\d/,""),stamm=id=="P1"?punterId():id,verein=G.mode=="game"?"|"+(side?other(G.poss):G.poss):"";
+  const wer=vertreter(side,stamm,verein,pos),data=(side?DEFP:OFFP)[wer],a={...data.a};
   const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],mod=team.mod[pos]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
-  const key=side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),muede=ermuedung(key),malus=muedeMalus(muede);
+  const key=side+wer+verein,muede=ermuedung(key),malus=muedeMalus(muede);
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);
    a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1)-(MUEDE_WERTE.includes(k)?malus*(k=="spd"?B.muede.tempo:1):0))}
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  const[groesse,gewicht]=BODY[wer];
-  G.pl.push({id,pos,side,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
+  const[groesse,gewicht]=BODY[wer],rolle=(side?DEFP:OFFP)[stamm].role;
+  G.pl.push({id,pos,side,stammKey:side+stamm+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}

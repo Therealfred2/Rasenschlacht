@@ -90,6 +90,7 @@ function preSnapControls(){
  if(G.n<=18&&!G.two)buttons.push(["Field Goal",()=>gameMode()?startKick():kick()]);
  snapBar(playName(pl),"off",pl.id,buttons);
  if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
+ if(clocked())chips("Wechsel",[["automatisch",autoWechsel,()=>{autoWechsel=true;choose(G.pid)}],["von Hand",!autoWechsel,()=>{autoWechsel=false;choose(G.pid)}]]);
  if(clocked())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
  offenseBook();
  if(G.set||gameMode())return;
@@ -214,8 +215,13 @@ function profile(){
  box.hidden=!p||vy(p.y)<cam||vy(p.y)>cam+ROWS;if(box.hidden)return;
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${clocked()?kraftBalken(p):""}${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
+ if(G.sel?.key==p.key&&wechselbar(p))box.append(wechselButton(p));
  placeBeside(box,p)}
 // verbleibende Kraft in Prozent; die Werte darunter sind die ausgeruhten
+function wechselButton(p){
+ const stamm=(p.side?DEFP:OFFP)[p.stammKey.slice(1).split("|")[0]],ersatz=p.key!=p.stammKey;
+ const b=el("button",{className:"btn route",textContent:ersatz?`Zurück: #${stamm.nr} ${stamm.name}`:"Auswechseln"});
+ b.onclick=()=>wechsleHand(p);return b}
 const kraftBalken=p=>`<div class="kraft">Kraft ${100-Math.round(p.muede)} %${muedeMalus(p.muede)>=.5?` · Werte −${muedeMalus(p.muede).toFixed(1).replace(".",",")}`:""}<i><b style="width:${100-p.muede}%"></b></i></div>`;
 // Schweißtropfen über dem Helm: dieser Spieler ist müde
 function tropfen(g,x,y){const r=cell*.56,ty=y-r*1.35;g.beginPath();g.moveTo(x,ty-r*.6);g.quadraticCurveTo(x+r*.55,ty+r*.15,x,ty+r*.3);g.quadraticCurveTo(x-r*.55,ty+r*.15,x,ty-r*.6);

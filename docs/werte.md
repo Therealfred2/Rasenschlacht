@@ -72,3 +72,9 @@ Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Ste
 - Erholung: mit Huddle mehr als bei No Huddle, extra bei Timeout und Viertelende, auf der Bank je Spielzug. Zur Halbzeit sind alle frisch.
 - Unter 75 % Kraft sinken Physis, Technik, Blocking und Konzentration, bei leerem Akku um bis zu 3 Punkte (Schnelligkeit um 1,8).
 - Unter 45 % Kraft zeigt ein Tropfen am Helm, dass der Spieler müde ist.
+
+## Auswechslungen
+
+- Ersatz gibt es für Running Back, Tight End, Receiver (2), Offensive Line (2), Defensive Line (2), Linebacker (1) und Defensive Back (2).
+- Automatisch: unter 40 % Kraft geht ein Spieler raus und kommt ab 65 % zurück. Für dein Team abschaltbar, der Computer wechselt immer selbst.
+- Von Hand: vor dem Aufstellen den Spieler antippen, dann „Auswechseln“ oder „Zurück“.

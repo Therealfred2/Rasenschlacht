@@ -8,7 +8,7 @@ const clockText=s=>{s=Math.max(0,Math.ceil(s));return`${s/60|0}:${String(s%60).p
 // während des Spielzugs läuft die Anzeige mit (10 Ticks = 1 Sekunde)
 const clockNow=()=>G.clock-(G.phase=="live"||G.phase=="ask"?G.t/10:0);
 function startDrill(){
- setup();Object.assign(G,{clock:B.uhr.start,timeouts:3,running:false,huddle:true,muede:{},result:null,aim:"aus"});
+ setup();Object.assign(G,{clock:B.uhr.start,timeouts:3,running:false,huddle:true,muede:{},ruht:{},hand:{},result:null,aim:"aus"});
  say(`${SCENARIOS[drillDeficit]}. ${clockText(G.clock)} auf der Uhr, 3 Timeouts.`);render()}
 function drillResult(){
  const d=G.score-drillDeficit;
