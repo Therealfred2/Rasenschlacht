@@ -98,7 +98,7 @@ function preSnapControls(){
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
- for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"],["st","Punt testen"]]){
+ for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"],["st","Punt testen"],["fg","Field Goal testen"]]){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
@@ -157,6 +157,9 @@ function drawField(g,w){
  // Hashmarks im Abstand eines Yards (0,4 Kästchen), NFL-Maß: je 1,23 Kästchen neben der Mitte; dazu Striche an den Seitenlinien
  g.fillStyle="#ffffff99";
  for(let v=1;v<100;v++){const y=zeile(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(x*cell-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
+ // Torstangen an beiden Enden, so breit wie der Abstand der Hashmarks zueinander
+ g.fillStyle="#ffd23f";
+ for(const[y,d]of[[zeile(0)+2,1],[zeile(48)-5,-1]]){g.fillRect((10.5-HASH)*cell,y,2*HASH*cell,3);for(const x of[10.5-HASH,10.5+HASH]){g.beginPath();g.arc(x*cell,y+1.5,cell*.22,0,7);g.fill()}}
  const bar=(y,c)=>{g.fillStyle=c;g.fillRect(0,Y(y)-1.5,w,3)};bar(losY(),COLOR.line);if(G.fd)bar(ENDZONE+G.fd,COLOR.qb)}
 function drawRoutes(g){
  g.strokeStyle="#ffffffaa";g.setLineDash([4,3]);g.lineWidth=1.5;
@@ -234,6 +237,7 @@ function render(ticking){
  if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
  if(gameMode())$("s").textContent=gameStatus();
  if(G.mode=="st")$("s").textContent=stStatus();
+ if(fgMode())$("s").textContent=fgStatus();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

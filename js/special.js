@@ -2,7 +2,7 @@
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stMode=()=>G.mode=="st"||!!G.punting;
+const stMode=()=>G.mode=="st"||G.mode=="fg"||!!G.punting;
 const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
@@ -32,7 +32,7 @@ function fillSkills(p){const a=p.a,m=Math.round((a.str+a.agi)/2);
  p.a={rbk:m,pbk:m,rst:m,prs:m,tck:ST_TCK[p.pos]??5,cov:4,cat:4,rte:4,run:5,pas:5,kon:6,dis:6,...a}}
 function pickFront(){const r=rnd();return r<.25?"block":r<.85?"return":"sicher"}
 // „Nächster Punt“ startet ohne Modus-Wechsel: newPunt muss alles vom letzten Punt zurücksetzen
-function goPunt(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
+function goPunt(){G.phase="live";render();clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
 
 // ---------- Im ganzen Spiel ----------
 function startPunt(text=""){
@@ -196,6 +196,7 @@ function stOver(text){
  if(G.punting)return puntDone();
  render()}
 function specialControls(){
+ if(fgMode())return fgControls();
  if(G.phase=="post"&&!G.punting)return btn("Nächster Punt",newPunt,"go");
  if(G.phase!="pre")return;
  const set=(k,v)=>()=>{stSetup[k]=v;newPunt()};

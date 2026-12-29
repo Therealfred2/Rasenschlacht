@@ -13,6 +13,7 @@
 | js/drill.js | Two-Minute Drill mit Spieluhr |
 | js/spiel.js | Ganzes Spiel: Ballwechsel, Viertel, Uhr |
 | js/special.js | Special Teams: Punt und Punt Return (Testmodus und ganzes Spiel) |
+| js/fieldgoal.js | Field Goal und Extrapunkt (Testmodus) |
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
@@ -26,6 +27,7 @@
     node tests/drill.js                        # Two-Minute Drills ohne Hänger? Wie oft ins Aus?
     node tests/zufall.js                       # gleicher Startwert = gleiches Spiel?
     node tests/spielzug.js                     # ist jedes Feld in G als bleibend oder je Spielzug eingeordnet?
+    node tests/fieldgoal.js                    # angezeigte Chance = gemessene Trefferquote?
     node tests/spiel.js                        # ganze Spiele ohne Hänger?
     node tests/special.js                      # Punts ohne Hänger? Ergebnisse je Punt-Art
 

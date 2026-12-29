@@ -1,6 +1,6 @@
 // STEUERUNG: wer die Entscheidungen einer Seite trifft, du oder der Computer.
 // Die Spielregeln fragen nur offCtl() und defCtl() und kennen den Modus nicht.
-const defMode=()=>stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
+const defMode=()=>fgMode()?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
 const HUMAN_OFF={
  pass(list,why){
   const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+${clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);

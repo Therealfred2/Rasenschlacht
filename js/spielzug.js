@@ -9,5 +9,7 @@ const SPIELZUG=()=>({
  // Ergebnis, das nach dem Spielzug ausgewertet wird
  gain:0,n0:null,turnSpot:null,kicked:false,
  // Punt und Return
- punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null});
+ punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null,
+ // Field Goal
+ fg:null});
 const neuerSpielzug=()=>Object.assign(G,SPIELZUG());

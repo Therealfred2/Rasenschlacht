@@ -16,6 +16,9 @@ const GROUPS=[["Physis",["spd","agi","str"]],
 const player=(name,nr,a,role)=>({name,nr,a,role});
 const OFFP={
  P1:player("Frost",4,{spd:4,agi:5,str:5,arm:7,acc:6,cat:6,pbk:2,rbk:2,run:5,pas:5,kon:7,dis:7},"P"),
+ K1:Object.assign(player("Reyes",3,{spd:4,agi:5,str:4,arm:7,acc:8,kon:8,dis:7},"K"),{art:"ausgewogen"}),
+ K2:Object.assign(player("Bauer",7,{spd:4,agi:4,str:6,arm:10,acc:5,kon:6,dis:6},"K"),{art:"Kraft"}),
+ K3:Object.assign(player("Ito",9,{spd:5,agi:6,str:3,arm:5,acc:10,kon:9,dis:8},"K"),{art:"präzise"}),
  QB:player("Brandt",12,{spd:5,agi:6,str:5, acc:7,arm:7,rel:7, run:5,pas:9,kon:9,dis:8}),
  RB:player("Okafor",22,{spd:9,agi:8,str:7, cat:7,rbk:5,pbk:4,rte:6, run:8,pas:5,kon:7,dis:6}),
  FB:player("Huber",44,{spd:5,agi:4,str:8, rbk:8,pbk:7,cat:4,rte:4, run:7,pas:5,kon:8,dis:8}),

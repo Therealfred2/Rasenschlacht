@@ -10,6 +10,8 @@ function rating(s){
  return fmt((teil((n(s,"Pässe komplett")/a-.3)*5)+teil((n(s,"Passing Yards")/a-3)*.25)+teil(n(s,"Pass TD")/a*20)+teil(2.375-n(s,"INT geworfen")/a*25))/6*100)}
 // [Titel, Seite, hat Werte?, Rangfolge, [Spaltenkopf, Wert]...]
 const STATS=[
+ ["Kicking",0,s=>s["FG Versuche"]||s["PAT Versuche"],s=>n(s,"FG gut")*3+n(s,"PAT gut"),[
+  ["FG",s=>`${n(s,"FG gut")}/${n(s,"FG Versuche")}`],["Lang",s=>s["FG Lang"]!=null?String(s["FG Lang"]):"–"],["PAT",s=>`${n(s,"PAT gut")}/${n(s,"PAT Versuche")}`],["Geblockt",s=>n(s,"Geblockt")]]],
  ["Punting",0,s=>s["Punts"],s=>n(s,"Punt Yards"),[
   ["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))],
   ["Netto",s=>fmt(n(s,"Netto Yards"))],["Netto Ø",s=>schnitt(n(s,"Netto Yards"),n(s,"Punts"))],["Lang",s=>s["Punt Lang"]!=null?fmt(s["Punt Lang"]):"–"],

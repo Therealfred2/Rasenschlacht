@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),path=require('path');
 const BLEIBT=`mode pl ball phase set sel hover closed pid play routes dirs oform ofilter tipOff noEdges note
  n dn fd los off nextOff newDrive aim score drive st book runs teamO teamD
  pts to quarter clock running huddle plan cpuKick poss first two try timeouts result
- dstat dsel dbluff dcall call spec look lookSpec`.split(/\s+/);
+ druck dstat dsel dbluff dcall call spec look lookSpec`.split(/\s+/);
 (async()=>{const b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));
 const fehlt=await p.evaluate(BLEIBT=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{};startwert(11);
@@ -16,6 +16,7 @@ const fehlt=await p.evaluate(BLEIBT=>{window.setInterval=()=>1;window.clearInter
   setMode("def");snap();spiele();merke();
   setMode("drill");choose(pick(PLAYS).id);lineUp();snap();spiele();merke();
   setMode("st");snapPunt(false);spiele();merke();
+  setMode("fg");snapFg(false);for(let t=0;G.phase=="live"&&t<100;t++)fgTick();merke();
   setMode("game");kickoffGame();startPunt();snapPunt(false);spiele();merke()}
  return[...felder].filter(k=>!(k in SPIELZUG())&&!BLEIBT.includes(k))},BLEIBT);
 console.log("Nicht eingeordnet:",JSON.stringify(fehlt),JSON.stringify(err.slice(0,3)));await b.close();process.exit(err.length||fehlt.length?1:0)})();
