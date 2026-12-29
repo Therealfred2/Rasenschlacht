@@ -2,7 +2,7 @@
 // Aufruf: node tests/spielzug.js
 const {chromium}=require('playwright'),path=require('path');
 const BLEIBT=`mode pl ball phase set sel hover closed pid play routes dirs oform ofilter tipOff noEdges note
- n dn fd los off nextOff newDrive aim caught score drive st book runs teamO teamD
+ n dn fd los off nextOff newDrive aim score drive st book runs teamO teamD
  pts to quarter clock running huddle plan cpuKick poss first two try timeouts result
  dstat dsel dbluff dcall call spec look lookSpec`.split(/\s+/);
 (async()=>{const b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
