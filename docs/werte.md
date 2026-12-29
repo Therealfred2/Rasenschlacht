@@ -27,6 +27,7 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 |---|---|
 | Schnelligkeit | Lauftempo, Speed Rush außen |
 | Agilität | Juke, Edge Rush, Release gegen Press, schneller wieder auf den Beinen |
+| Ausdauer | wie schnell ein Spieler im Spiel müde wird |
 | Kraft | Truck, Bull Rush, Schieben im Block, Ball herausschlagen beim harten Tackle |
 | Fangen | Pässe fangen, Interceptions, sichere Punt- und Kick-Returns |
 | Route Running | sich von der Deckung lösen |
@@ -63,3 +64,11 @@ Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Ste
 - Gezählt wird die Flugweite vom QB bis zum Ziel. Sie steht bei jedem Ziel mit dabei.
 - Bis 5 Yards gibt es keinen Aufschlag, danach etwa +1 je 11 Yards. Ein starker Arm macht diese Stufen länger.
 - Höchstweite: 25 Yards plus 2,5 je Armwert. Weiter entfernte Receiver werden nicht angeboten.
+
+## Ausdauer
+
+- Gilt im Ganzen Spiel und im Two-Minute Drill. Beim Üben sind alle frisch.
+- Jeder Spielzug kostet Kraft, dazu gelaufene Strecke und Blocken. Schwere Spieler kostet er mehr.
+- Erholung: mit Huddle mehr als bei No Huddle, extra bei Timeout und Viertelende, auf der Bank je Spielzug. Zur Halbzeit sind alle frisch.
+- Unter 75 % Kraft sinken Physis, Technik, Blocking und Konzentration, bei leerem Akku um bis zu 3 Punkte (Schnelligkeit um 1,8).
+- Unter 45 % Kraft zeigt ein Tropfen am Helm, dass der Spieler müde ist.

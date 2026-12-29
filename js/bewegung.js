@@ -257,7 +257,7 @@ function tick(){
  for(const o of team(0))if(o.eng)drive(o);
  for(const o of team(0))if(o.eng&&G.t>=o.next)contest(o);
  separate();
- for(const p of G.pl)p.v=Math.hypot(p.x-p.px,p.y-p.py);
+ for(const p of G.pl){p.v=Math.hypot(p.x-p.px,p.y-p.py);p.arbeit+=p.v*B.muede.jeWeg+(p.eng?B.muede.jeBlock:0)}
  if(G.air){const a=G.air;a.age++;a.x+=(a.to.x-a.x)/a.left;a.y+=(a.to.y-a.y)/a.left;if(--a.left<=0)arrive();return}
  const c=G.carrier,holder=c||qb;
  if(c&&c.y<ENDZONE)return touchdown();

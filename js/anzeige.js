@@ -145,6 +145,7 @@ function draw(){
  drawRunPath(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
+ for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down)tropfen(g,X(p.x),Y(p.y));
  drawSymbols(g);
  if(G.air)drawBall(g);
  g.textBaseline="alphabetic"}
@@ -196,7 +197,8 @@ function helmet(g,p,x,y){
  // Gesichtsgitter
  g.beginPath();g.moveTo(r*.55,r*.05);g.lineTo(r*1.12,r*.2);g.lineTo(r*1.02,r*.72);g.lineTo(r*.45,r*.72);g.moveTo(r*.45,r*.42);g.lineTo(r*1.08,r*.45);
  g.strokeStyle="#e6e9ee";g.lineWidth=1.6;g.stroke();g.scale(dir,1);
- g.fillStyle=schrift;if(!p.down)g.fillText(p.nr,-dir*r*.12,-r*.22);g.restore()}
+ g.fillStyle=schrift;if(!p.down)g.fillText(p.nr,-dir*r*.12,-r*.22);
+ g.restore()}
 // Symbole: kurz nach einer Aktion, bei Rushern solange sie ihren Move ausführen
 const SYM={speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
 const fx=(p,k)=>p.fx={k,until:(G.t||0)+9};
@@ -210,9 +212,14 @@ const attrGroups=p=>GROUPS.map(([name,keys])=>{
 function profile(){
  const key=G.sel?.key||G.hover,p=G.pl.find(q=>q.key==key),box=$("info");
  box.hidden=!p||vy(p.y)<cam||vy(p.y)>cam+ROWS;if(box.hidden)return;
- box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${attrGroups(p)}${statLine(p)}`;
+ box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${clocked()?kraftBalken(p):""}${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  placeBeside(box,p)}
+// verbleibende Kraft in Prozent; die Werte darunter sind die ausgeruhten
+const kraftBalken=p=>`<div class="kraft">Kraft ${100-Math.round(p.muede)} %${muedeMalus(p.muede)>=.5?` · Werte −${muedeMalus(p.muede).toFixed(1).replace(".",",")}`:""}<i><b style="width:${100-p.muede}%"></b></i></div>`;
+// Schweißtropfen über dem Helm: dieser Spieler ist müde
+function tropfen(g,x,y){const r=cell*.56,ty=y-r*1.35;g.beginPath();g.moveTo(x,ty-r*.6);g.quadraticCurveTo(x+r*.55,ty+r*.15,x,ty+r*.3);g.quadraticCurveTo(x-r*.55,ty+r*.15,x,ty-r*.6);
+ g.fillStyle="#7fd4ff";g.fill();g.strokeStyle="#0b3a5c";g.lineWidth=1.2;g.stroke()}
 // Das Profil darf den Spieler nie verdecken: darunter oder darüber, sonst seitlich, sonst unter ihm über den Feldrand hinaus
 function placeBeside(box,p){
  const x=X(p.x),y=Y(p.y)+cv.offsetTop,gap=cell*1.4,w=box.offsetWidth,h=box.offsetHeight;

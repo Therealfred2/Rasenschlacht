@@ -8,7 +8,7 @@ const clockText=s=>{s=Math.max(0,Math.ceil(s));return`${s/60|0}:${String(s%60).p
 // während des Spielzugs läuft die Anzeige mit (10 Ticks = 1 Sekunde)
 const clockNow=()=>G.clock-(G.phase=="live"||G.phase=="ask"?G.t/10:0);
 function startDrill(){
- setup();Object.assign(G,{clock:B.uhr.start,timeouts:3,running:false,huddle:true,result:null,aim:"aus"});
+ setup();Object.assign(G,{clock:B.uhr.start,timeouts:3,running:false,huddle:true,muede:{},result:null,aim:"aus"});
  say(`${SCENARIOS[drillDeficit]}. ${clockText(G.clock)} auf der Uhr, 3 Timeouts.`);render()}
 function drillResult(){
  const d=G.score-drillDeficit;
@@ -28,6 +28,7 @@ function drillNext(choice){
  else if(G.running)G.clock=Math.max(0,G.clock-(choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle));
  G.huddle=choice!="hurry";
  if(G.clock<=0){drillResult();say(`Die Zeit ist abgelaufen. ${G.result}`);return render()}
+ erholen((choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle)+(choice=="timeout"?B.muede.timeout:0));
  const stopped=!G.running;setup();
  say(`${choice=="timeout"?"Timeout. ":""}${G.huddle?"Wähle einen Spielzug.":"No Huddle: gleiche Formation."}${stopped?" Die Uhr steht.":""}`);render()}
 function spike(){

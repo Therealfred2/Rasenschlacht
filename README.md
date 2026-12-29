@@ -6,6 +6,7 @@
 | js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
 | js/spielzug.js | Was nur für einen Spielzug gilt, zurückgesetzt an einer Stelle |
 | js/spielart.js | Modi und Spielarten: welcher Takt, welche Knöpfe, welche Statuszeile |
+| js/ausdauer.js | Ermüdung und Erholung |
 | js/regeln.js | Spielstand, Aufstellung, Downs, Punkte |
 | js/deckung.js | Aufgaben der Defense: Deckungen und Druck |
 | js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
