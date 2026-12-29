@@ -5,6 +5,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | Datei | Inhalt |
 |---|---|
 | [welt.md](welt.md) | Land, Hauptstadt, Verwaltung, König, Völker und warum Football gespielt wird |
+| [hauptstadt.md](hauptstadt.md) | Königsdruck: acht Bezirke, Alltag, Treffpunkte und Stadien |
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [stars.md](stars.md) | Zehn Starspieler |

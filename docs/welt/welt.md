@@ -25,7 +25,7 @@ Die Stadt besteht aus acht Bezirken. Jeder ist um einen **Kessel** gewachsen, un
 | Retortenkessel | Arznei, Farbe, Dünger und Gift | Goldmacher |
 | Aktenkessel | Stempel-, Rechen- und Schreibautomaten | Amtsschimmel |
 
-Kein Bezirk kann ohne die anderen leben. Keiner traut ihnen.
+Kein Bezirk kann ohne die anderen leben. Keiner traut ihnen. Ein Rundgang steht in [hauptstadt.md](hauptstadt.md).
 
 ## Die Verwaltung
 
@@ -89,7 +89,7 @@ Sie **spüren Druck**. Ein Zwerg legt die Hand an ein Rohr und weiß, was drei S
 *Auf dem Feld:* klein, schwer, kaum umzuwerfen, früh am Lauf. Langsam und mit kurzen Armen.
 
 ### Elfen
-Sie waren das Volk der Wälder, und die Wälder sind verheizt. Elfen werden sehr alt. Viele haben die Bäume noch gekannt, die in den Kesseln verschwunden sind, einzeln und mit Namen. Eine Entschädigung ist beantragt. Der älteste Antrag läuft seit hundertvier Jahren, und die Elfe, die ihn stellte, erscheint jeden Montag im Amt. Die Rasen der acht Stadien pflegen fast nur Elfen. Es ist das letzte Grün der Stadt.
+Sie waren das Volk der Wälder, und die Wälder sind verheizt. Elfen werden sehr alt. Viele haben die Bäume noch gekannt, die in den Kesseln verschwunden sind, einzeln und mit Namen. Eine Entschädigung ist beantragt. Der älteste Antrag läuft seit hundertvier Jahren, und die Elfe, die ihn stellte, Ilvane Silberlind, erscheint jeden Montag im Amt. Die Rasen der acht Stadien pflegen fast nur Elfen. Es ist das letzte Grün der Stadt.
 *Auf dem Feld:* schnell, genau, fangsicher. Leicht und im direkten Duell unterlegen.
 
 ### Orks
