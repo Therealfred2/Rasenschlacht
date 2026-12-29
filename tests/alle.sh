@@ -6,5 +6,5 @@ out="${1:-$(mktemp -d)}"; mkdir -p "$out"; fehler=0
 lauf(){ name=$1; shift
  if timeout 400 node "tests/$name.js" "$@" >"$out/$name.txt" 2>&1; then echo "ok      $name"; else echo "FEHLER  $name"; fehler=1; fi }
 lauf spiel 30;  lauf special 100;  lauf kickoff 100;  lauf fieldgoal 200;  lauf drill 60;  lauf defense 3
-lauf spielzug;  lauf bluff;  lauf coach;  lauf trick 100;  lauf profil index.html;  lauf zufall;  lauf koerper;  lauf warnung;  lauf ausdauer;  lauf wechsel;  lauf nfl 10
+lauf spielzug;  lauf bluff;  lauf coach;  lauf trick 100;  lauf profil index.html;  lauf zufall;  lauf koerper;  lauf warnung;  lauf ausdauer;  lauf wechsel;  lauf skills;  lauf nfl 10
 echo "Ausgaben: $out"; exit $fehler

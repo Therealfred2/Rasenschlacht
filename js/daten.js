@@ -15,7 +15,7 @@ const GROUPS=[["Physis",["spd","agi","str","aus"]],
  ["Mentalität",["run","pas","kon","dis"]]];
 
 // ---------- Spieler ----------
-const player=(name,nr,a,role)=>({name,nr,a,role});
+const player=(name,nr,a,role,skills)=>({name,nr,a,role,skills});
 const OFFP={
  P1:Object.assign(player("Frost",4,{spd:5,agi:6,str:6,aus:8,pst:10,pge:8,hang:8,cat:8,pbk:1,rbk:1,run:6,pas:6,kon:10,dis:10},"P"),{art:"ausgewogen"}),
  P2:Object.assign(player("Varga",5,{spd:4,agi:5,str:8,aus:7,pst:14,pge:5,hang:9,cat:6,pbk:1,rbk:1,run:6,pas:6,kon:9,dis:8},"P"),{art:"Kraft"}),
@@ -46,15 +46,15 @@ const OFFP={
  OL6:player("Haas",70,{spd:4,agi:6,str:10,aus:9, rbk:9,pbk:9, run:8,pas:8,kon:8,dis:8},"T"),
  OL7:player("Mendy",68,{spd:5,agi:5,str:11,aus:9, rbk:10,pbk:8, run:8,pas:8,kon:8,dis:8},"G")};
 const DEFP={
- DL1:player("Falk",91,{cov:1,spd:10,agi:10,str:10,aus:9, prs:11,rst:6,tck:8, run:8,pas:8,kon:8,dis:8},"DE"),
- DL2:player("Tanaka",93,{cov:1,spd:3,agi:1,str:15,aus:5, prs:5,rst:13,tck:10, run:11,pas:5,kon:8,dis:10},"NT"),
- DL3:player("Stein",97,{cov:1,spd:5,agi:5,str:13,aus:7, prs:10,rst:10,tck:10, run:8,pas:6,kon:8,dis:8},"DT"),
- DL4:player("Diallo",99,{cov:1,spd:11,agi:11,str:8,aus:8, prs:13,rst:6,tck:8, run:8,pas:11,kon:10,dis:6},"DE"),
+ DL1:player("Falk",91,{cov:1,spd:10,agi:10,str:10,aus:9, prs:11,rst:6,tck:8, run:8,pas:8,kon:8,dis:8},"DE",{swim:2}),
+ DL2:player("Tanaka",93,{cov:1,spd:3,agi:1,str:15,aus:5, prs:5,rst:13,tck:10, run:11,pas:5,kon:8,dis:10},"NT",{rip:2}),
+ DL3:player("Stein",97,{cov:1,spd:5,agi:5,str:13,aus:7, prs:10,rst:10,tck:10, run:8,pas:6,kon:8,dis:8},"DT",{club:2}),
+ DL4:player("Diallo",99,{cov:1,spd:11,agi:11,str:8,aus:8, prs:13,rst:6,tck:8, run:8,pas:11,kon:10,dis:6},"DE",{spin:2,swim:1}),
  DL5:player("Voigt",95,{cov:1,spd:3,agi:3,str:11,aus:6, prs:6,rst:10,tck:8, run:6,pas:6,kon:6,dis:6},"DT"),
  LB1:player("Arslan",52,{spd:11,agi:11,str:6,aus:10, prs:10,rst:8,tck:10,cov:10,cat:6, run:8,pas:10,kon:10,dis:8},"WILL"),
  LB2:player("Keller",54,{spd:8,agi:6,str:10,aus:12, prs:6,rst:11,tck:13,cov:8,cat:6, run:15,pas:11,kon:11,dis:13},"MIKE"),
- LB3:player("Santos",58,{spd:8,agi:6,str:11,aus:9, prs:10,rst:11,tck:10,cov:6,cat:5, run:11,pas:6,kon:10,dis:10},"SAM"),
- LB4:player("Yilmaz",56,{spd:11,agi:10,str:10,aus:8, prs:13,rst:8,tck:10,cov:5,cat:5, run:8,pas:8,kon:8,dis:8},"OLB"),
+ LB3:player("Santos",58,{spd:8,agi:6,str:11,aus:9, prs:10,rst:11,tck:10,cov:6,cat:5, run:11,pas:6,kon:10,dis:10},"SAM",{club:1}),
+ LB4:player("Yilmaz",56,{spd:11,agi:10,str:10,aus:8, prs:13,rst:8,tck:10,cov:5,cat:5, run:8,pas:8,kon:8,dis:8},"OLB",{spin:1}),
  RET1:player("Costa",19,{spd:13,agi:13,str:6,aus:11,cat:11,tck:3,rst:3,prs:1,cov:6,run:10,pas:8,kon:10,dis:8},"KR"),
  DB1:player("Winter",21,{spd:13,agi:11,str:5,aus:11, cov:11,tck:8,cat:8,rst:5, run:5,pas:11,kon:11,dis:8},"CB"),
  DB2:player("Mbeki",24,{spd:13,agi:13,str:5,aus:10, cov:10,tck:6,cat:10,rst:3, run:6,pas:10,kon:8,dis:5},"CB"),
@@ -63,8 +63,8 @@ const DEFP={
  DB5:player("Roth",29,{spd:11,agi:11,str:5,aus:9, cov:8,tck:6,cat:8,rst:5, run:5,pas:8,kon:8,dis:8},"CB"),
  DB6:player("Ivanov",26,{spd:11,agi:10,str:5,aus:8, cov:6,tck:6,cat:6,rst:5, run:5,pas:6,kon:6,dis:6},"CB"),
  DB7:player("Frank",38,{spd:10,agi:8,str:8,aus:8, cov:6,tck:10,cat:6,rst:10, run:8,pas:6,kon:8,dis:8},"SS"),
- DL6:player("Obi",90,{cov:1,spd:9,agi:8,str:9,aus:10, prs:9,rst:7,tck:8, run:8,pas:8,kon:8,dis:8},"DE"),
- DL7:player("Frey",94,{cov:1,spd:4,agi:3,str:12,aus:9, prs:6,rst:10,tck:9, run:8,pas:6,kon:8,dis:8},"DT"),
+ DL6:player("Obi",90,{cov:1,spd:9,agi:8,str:9,aus:10, prs:9,rst:7,tck:8, run:8,pas:8,kon:8,dis:8},"DE",{swim:1}),
+ DL7:player("Frey",94,{cov:1,spd:4,agi:3,str:12,aus:9, prs:6,rst:10,tck:9, run:8,pas:6,kon:8,dis:8},"DT",{club:1}),
  LB5:player("Koch",50,{spd:9,agi:8,str:9,aus:11, prs:8,rst:9,tck:9,cov:7,cat:5, run:8,pas:8,kon:8,dis:8},"LB"),
  DB8:player("Diop",27,{spd:12,agi:11,str:5,aus:10, cov:8,tck:6,cat:7,rst:5, run:6,pas:8,kon:8,dis:8},"CB"),
  DB9:player("Weiss",35,{spd:10,agi:9,str:7,aus:11, cov:7,tck:9,cat:7,rst:8, run:8,pas:9,kon:9,dis:9},"S")};

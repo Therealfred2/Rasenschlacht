@@ -82,3 +82,16 @@ Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Ste
 ## Computer-QB bei tiefen Spielzügen
 
 Er wartet nach der ersten Frage noch 2 Sekunden auf eine Route ab 15 Yards und übersieht so lange die kurzen Ziele. Ein tiefes Ziel nimmt er ab einem Wurf von 6 oder leichter. Ohne Geduld bleiben Druck und die letzte Frage.
+
+## Pass-Rush-Techniken (Branch `skills`)
+
+Bei jedem Duell im Passblock wählt der Rusher eine Handtechnik.
+
+| Technik | Gruppe | Lohn | Preis, wenn klar verloren |
+|---|---|---|---|
+| Rip | Grundaktion | keiner | kurz festgehalten |
+| Swim | Technik | kommt leichter durch | Pancake etwas früher möglich |
+| Club | Technik | macht leichter Druck | lange aus dem Tritt |
+| Spin | Spezialität, nur mit Skill | kommt deutlich leichter durch | Pancake früher, länger festgehalten |
+
+Ohne Skill kostet eine Technik 1,5 Punkte im Duell. Stufe 1 hebt das auf, jede weitere bringt 0,7. Grundaktionen gewinnen 0,7 je Stufe. Vor dem Snap kann man in der Defense je Rusher eine Technik vorgeben.

@@ -7,6 +7,10 @@ function profile(){
  box.hidden=!p||vy(p.y)<cam||vy(p.y)>cam+ROWS;if(box.hidden)return;
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${clocked()?kraftBalken(p):""}${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
+ if(p.side&&p.skills)box.insertAdjacentHTML("beforeend",`<div class="skills">${skillText(p)}</div>`);
+ if(G.sel?.key==p.key&&p.side&&defMode()&&G.phase=="pre"&&p.rush){
+  const b=el("button",{className:"btn route",textContent:`Technik: ${AKTIONEN[G.technik?.[p.key]]?.name||"automatisch"}`});
+  b.onclick=()=>naechsteTechnik(p);box.append(b)}
  if(G.sel?.key==p.key&&wechselbar(p))box.append(wechselButton(p));
  placeBeside(box,p)}
 // verbleibende Kraft in Prozent; die Werte darunter sind die ausgeruhten

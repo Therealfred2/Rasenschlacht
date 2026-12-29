@@ -135,12 +135,12 @@ const roll=v=>v.toLocaleString("de-DE",{maximumFractionDigits:1});
 // Würfelwurf eines Duells
 function contest(o){if(protecting())passContest(o);else runContest(o)}
 function passContest(o){
- const d=o.eng,P=B.passblock,help=blockHelp(o,d,1.6,"pbk");
- const x=d10()+o.a.pbk+help,y=d10()+d.a.prs,m=x-y;o.next=G.t+P.abstandWurf;
- if(m<=P.durchbruch){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;fx(d,"shed");say(`${d.label} ist durch (${MOVES[d.move]})!`)}
- else if(m<=P.druck)d.boost=5;
- else if(m>=P.pancake){release(o,d);umwerfen(d,"pancake");inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
- else if(m>=P.anker){d.boost=-4;d.y=runY(d.y-.35)}}
+ const d=o.eng,P=B.passblock,help=blockHelp(o,d,1.6,"pbk"),k=waehleAktion(d,o),A=AKTIONEN[k];
+ const x=d10()+o.a.pbk+help,y=d10()+d.a.prs+aktionsBonus(d,k)+vorteil(d,o,k),m=x-y;o.next=G.t+P.abstandWurf;fx(d,k);
+ if(m<=P.durchbruch+A.durch*B.skills.leichter){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;say(`${d.label} ist mit ${A.name} durch!`)}
+ else if(m<=P.druck+A.druck*B.skills.leichter)d.boost=5;
+ else if(m>=P.pancake-A.kipp*B.skills.leichter){release(o,d);umwerfen(d,"pancake");inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
+ else if(m>=P.anker){d.boost=-A.halt;d.y=runY(d.y-.35)}}
 function runContest(o){
  const d=o.eng,L=B.laufblock,help=blockHelp(o,d,1.4,"rbk");
  const x=d10()+blockValue(o.a.rbk)+help,y=d10()+blockValue(d.a.rst),m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
