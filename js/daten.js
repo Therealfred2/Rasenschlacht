@@ -5,20 +5,22 @@ const ATTR={spd:"Schnelligkeit",agi:"Agilität",str:"Kraft",
  run:"Run Awareness",pas:"Pass Awareness",kon:"Konzentration",dis:"Disziplin",
  rbk:"Run Blocking",pbk:"Pass Blocking",prs:"Pass Rush",rst:"Run Stuffing",
  tck:"Tackling",cat:"Fangen",rte:"Route Running",cov:"Coverage",
- acc:"Genauigkeit",arm:"Wurfgeschwindigkeit",rel:"Wurftempo"};
+ acc:"Genauigkeit",arm:"Wurfgeschwindigkeit",rel:"Wurftempo",
+ kst:"Kickweite",kge:"Kickgenauigkeit",pst:"Puntweite",pge:"Puntplatzierung",hang:"Hangtime"};
 // Reihenfolge im Spielerprofil
 const GROUPS=[["Physis",["spd","agi","str"]],
  ["Technik",["cat","rte","tck","cov","acc","arm","rel"]],
+ ["Kicking",["kst","kge","pst","pge","hang"]],
  ["Blocking",["rbk","pbk","prs","rst"]],
  ["Mentalität",["run","pas","kon","dis"]]];
 
 // ---------- Spieler ----------
 const player=(name,nr,a,role)=>({name,nr,a,role});
 const OFFP={
- P1:player("Frost",4,{spd:5,agi:6,str:6,arm:10,acc:8,cat:8,pbk:1,rbk:1,run:6,pas:6,kon:10,dis:10},"P"),
- K1:Object.assign(player("Reyes",3,{spd:5,agi:6,str:5,arm:10,acc:11,kon:11,dis:10},"K"),{art:"ausgewogen"}),
- K2:Object.assign(player("Bauer",7,{spd:5,agi:5,str:8,arm:15,acc:6,kon:8,dis:8},"K"),{art:"Kraft"}),
- K3:Object.assign(player("Ito",9,{spd:6,agi:8,str:3,arm:6,acc:15,kon:13,dis:11},"K"),{art:"präzise"}),
+ P1:player("Frost",4,{spd:5,agi:6,str:6,pst:10,pge:8,hang:8,cat:8,pbk:1,rbk:1,run:6,pas:6,kon:10,dis:10},"P"),
+ K1:Object.assign(player("Reyes",3,{spd:5,agi:6,str:5,kst:10,kge:11,kon:11,dis:10},"K"),{art:"ausgewogen"}),
+ K2:Object.assign(player("Bauer",7,{spd:5,agi:5,str:8,kst:15,kge:6,kon:8,dis:8},"K"),{art:"Kraft"}),
+ K3:Object.assign(player("Ito",9,{spd:6,agi:8,str:3,kst:6,kge:15,kon:13,dis:11},"K"),{art:"präzise"}),
  QB:player("Brandt",12,{spd:6,agi:8,str:6, acc:10,arm:10,rel:10, run:6,pas:13,kon:13,dis:11}),
  RB:player("Okafor",22,{spd:13,agi:11,str:10, cat:10,rbk:6,pbk:5,rte:8, run:11,pas:6,kon:10,dis:8}),
  FB:player("Huber",44,{spd:6,agi:5,str:11, rbk:11,pbk:10,cat:5,rte:5, run:10,pas:6,kon:11,dis:11}),

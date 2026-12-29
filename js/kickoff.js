@@ -51,9 +51,9 @@ function koKick(){
  let yards,flug,x=clamp(10.5+(rnd()-.5)*10,1.5,19.5),aus=false;
  if(art=="onside"){yards=11+wurf*.4;flug=P.flugOnside;x=rnd()<.5?3+rnd()*3:15+rnd()*3}
  else{
-  yards=art=="tief"?P.tiefBasis+k.a.arm*P.jeKraft+wurf*1.5:P.kurzBasis+k.a.arm+wurf*.8;
+  yards=art=="tief"?P.tiefBasis+k.a.kst*P.jeKraft+wurf*1.5:P.kurzBasis+k.a.kst+wurf*.8;
   flug=art=="tief"?P.flugTief:P.flugKurz;
-  if(d10()+k.a.acc<P.ausUnter){aus=true;x=rnd()<.5?.3:20.7}}
+  if(d10()+k.a.kge<P.ausUnter){aus=true;x=rnd()<.5?.3:20.7}}
  G.ko={...G.ko,flug:true,aus,yards:Math.round(yards*10)/10,land:{x,y:G.los-yards/2.5}};
  G.air={p:ret1(),x:k.x,y:k.y,age:0,left:flug};G.ball=k;say(art=="onside"?"Onside Kick!":`Kickoff! ${KO_KICKS[art]}.`)}
 // Entscheidung des Returners kurz bevor der Ball kommt; true, wenn eine Frage offen ist
@@ -79,7 +79,7 @@ function koLand(){
  if(call=="fair")return koDead("Fair Catch.",40-(land.y-ENDZONE));
  startReturn()}
 function onsideBall(){
- const{land,front}=G.ko,k=koKicker(),wir=rnd()<B.ko.onside[front]+(k.a.acc-7)*.02;
+ const{land,front}=G.ko,k=koKicker(),wir=rnd()<B.ko.onside[front]+(k.a.kge-7)*.02;
  const p=nearest(land,team(wir?0:1));p.x=land.x;p.y=land.y;G.ball=p;fx(p,"catch");
  const ort=land.y-ENDZONE;
  if(wir){inc(k,"Onside geholt");return koDead(`${p.label} holt den Onside Kick!`,ort,true)}

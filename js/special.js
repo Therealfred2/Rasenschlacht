@@ -105,12 +105,12 @@ function puntTick(){
 function kickPunt(){
  const punter=stPlayer("P1"),r=nearest(punter,team(1).filter(free));
  if(r&&dist(r,punter)<B.st.blockReichweite)return blockedPunt(r);
- const a=punter.a,k=G.kick,wurf=d10(),shank=wurf+a.acc<B.st.shankUnter;
- let yards=k=="weit"?36+a.arm+wurf*1.3:k=="hoch"?30+a.arm+wurf:24+a.arm+wurf*1.4;
+ const a=punter.a,k=G.kick,wurf=d10(),shank=wurf+a.pge<B.st.shankUnter;
+ let yards=k=="weit"?36+a.pst+wurf*1.3:k=="hoch"?30+a.pst+wurf:24+a.pst+wurf*1.4;
  if(shank)yards=18+wurf;
- const aus=k=="aus"&&!shank&&d10()+a.acc>=B.st.ausAb;
+ const aus=k=="aus"&&!shank&&d10()+a.pge>=B.st.ausAb;
  const x=aus?(punter.x<10.5?.3:20.7):clamp(10.5+(rnd()-.5)*(k=="aus"?15:11),1,20),y=G.los-yards/2.5;
- const hang=Math.round((k=="hoch"?B.st.hangHoch:k=="weit"?B.st.hangWeit:B.st.hangAus)*(shank?.6:1));
+ const hang=Math.round(((k=="hoch"?B.st.hangHoch:k=="weit"?B.st.hangWeit:B.st.hangAus)+(a.hang-B.skala.mitteIntern)*B.st.jeHang)*(shank?.6:1));
  G.punt={land:{x,y},yards,aus,call:null,spot:G.n};
  G.air={p:ret1(),to:{x,y},x:punter.x,y:punter.y,age:0,left:hang};G.ball=punter;fx(punter,"throw");inc(punter,"Punts");
  say(shank?"Der Punt ist dem Punter über den Spann gerutscht!":`Punt! ${KICKS[k]}.`)}

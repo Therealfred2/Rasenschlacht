@@ -10,9 +10,9 @@ const FG_DEF={
 const kickYards=()=>Math.round(yd(G.n)+17);
 // Streuung am Tor (in Kästchen): wächst mit der Weite, sinkt mit der Genauigkeit; Winkel und Nervosität kommen dazu
 function fgStreuung(k){const P=B.fg;
- return kickYards()*(P.streuung-k.a.acc*P.jeGenauigkeit)*(1+Math.abs(G.off)*P.winkel)*(1+(G.druck?Math.max(0,8-k.a.kon)*P.jeNerven:0))}
+ return kickYards()*(P.streuung-k.a.kge*P.jeGenauigkeit)*(1+Math.abs(G.off)*P.winkel)*(1+(G.druck?Math.max(0,8-k.a.kon)*P.jeNerven:0))}
 // Reichweite in Yards: Grundwert + Schusskraft + W10
-const fgReichweite=(k,w)=>B.fg.weiteBasis+k.a.arm*B.fg.weiteJeKraft+w;
+const fgReichweite=(k,w)=>B.fg.weiteBasis+k.a.kst*B.fg.weiteJeKraft+w;
 // Erfolgschance ohne Block
 function fgChance(k){
  let weit=0;for(let w=1;w<=10;w++)if(fgReichweite(k,w)>=kickYards())weit+=.1;

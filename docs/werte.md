@@ -32,8 +32,8 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 | Route Running | sich von der Deckung lösen |
 | Tackling | den Ballträger zu Boden bringen |
 | Coverage | am Receiver bleiben, Press, Bälle wegschlagen |
-| Genauigkeit | nötiger Wurf beim Pass, Streuung bei Kicks |
-| Wurfgeschwindigkeit | Flugzeit und Reichweite von Pässen, Weite von Kicks |
+| Genauigkeit | nötiger Wurf beim Pass |
+| Wurfgeschwindigkeit | Flugzeit und Reichweite von Pässen |
 | Wurftempo | wie schnell der Ball nach der Entscheidung wegkommt |
 | Run Blocking | Blocks bei Läufen |
 | Pass Blocking | den Pass Rush aufhalten |
@@ -43,6 +43,16 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 | Pass Awareness | Deckung lesen, Druck und Blitz bemerken, auf den Ball reagieren |
 | Konzentration | Ballsicherheit und Nerven (Fumbles, Fangen unter Druck, Kicks) |
 | Disziplin | nicht auf Täuschungen hereinfallen, Position halten (später: Strafen) |
+
+## Kicker und Punter
+
+| Wert | Wirkung |
+|---|---|
+| Kickweite | Reichweite bei Field Goals, Weite beim Kickoff |
+| Kickgenauigkeit | Streuung beim Field Goal, Kickoff ins Aus, Onside Kick |
+| Puntweite | Länge des Punts |
+| Puntplatzierung | weniger verzogene Punts, gezieltes Seitenaus |
+| Hangtime | wie lange der Punt in der Luft ist, also wie weit die Deckung aufrückt |
 
 ## Umrechnung
 
