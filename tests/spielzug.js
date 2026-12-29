@@ -3,8 +3,8 @@
 const {chromium}=require('playwright'),path=require('path');
 const BLEIBT=`mode pl ball phase set sel hover closed pid play routes dirs oform ofilter tipOff noEdges note
  n dn fd los off nextOff newDrive aim score drive st book runs teamO teamD
- pts to quarter clock running huddle plan cpuKick poss first two try timeouts result
- druck dstat dsel dbluff dcall call spec look lookSpec`.split(/\s+/);
+ pts to quarter clock running huddle plan poss first two try timeouts result
+ dstat dsel dbluff dcall call spec look lookSpec`.split(/\s+/);
 (async()=>{const b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));
 const fehlt=await p.evaluate(BLEIBT=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{};startwert(11);

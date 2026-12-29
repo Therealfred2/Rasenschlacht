@@ -11,5 +11,5 @@ const SPIELZUG=()=>({
  // Punt und Return
  punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null,
  // Field Goal
- fg:null});
+ fg:null,kicking:false,pat:false,druck:false});
 const neuerSpielzug=()=>Object.assign(G,SPIELZUG());

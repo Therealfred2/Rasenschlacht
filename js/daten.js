@@ -55,9 +55,9 @@ const DEFP={
 
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
 const TEAMS_O={
- falken:{name:"Falken (ausgeglichen)",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
- sturm:{name:"Sturmvögel (Pass)",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
+ falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
  mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2},LB:{rst:3,tck:2,cov:-2},DB:{tck:2,rst:2,cov:-1,spd:-1}}},

@@ -12,7 +12,7 @@ const CLUB={h:{name:"Du",color:"#f28c28"},a:{name:"Gegner",color:"#4b3fa8"}};
 function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
 
 function startGame(){
- Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,huddle:true,plan:null,cpuKick:null,aim:"normal",pl:[],
+ Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,huddle:true,plan:null,aim:"normal",pl:[],
   dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
  G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
  say("Stell die Teams ein und starte mit dem Anstoß.");render()}
@@ -27,7 +27,7 @@ function startPossession(plan,text){
  nextDown(text)}
 // der nächste Versuch desselben Drives
 function nextDown(text=""){
- G.cpuKick=null;if(G.two)G.fd=0;
+ if(G.two)G.fd=0;
  if(G.poss=="h"){
   G.aim=lastTwo()||G.quarter==4?lead("h")<0?"aus":lead("h")>0?"innen":"normal":"normal";
   setup();say(`${text} ${G.huddle?"Dein Ball. Wähle einen Spielzug.":"No Huddle: gleiche Formation."}`.trim())}
@@ -36,17 +36,17 @@ function nextDown(text=""){
   setupDefense();
   const d=G.dn==4?cpuFourth():"go";
   if(d=="punt")return startPunt(text.trim());
-  if(d!="go"){G.cpuKick=d;G.phase="special";say(`${text} 4. Versuch: Der Gegner versucht ein Field Goal.`.trim())}
+  if(d=="fg"){startKick();say(`${text} ${$("msg").textContent}`.trim())}
   else say(`${text} ${$("msg").textContent}`.trim())}
  render()}
 // 4th Down des Computers
 function cpuFourth(){
  const togo=yd(G.n-G.fd),verzweifelt=G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0;
  if(verzweifelt&&(lead("a")<-3||G.n>14))return"go";
- if(G.n<=14)return"fg";
+ // kicken, wenn der eigene Kicker wenigstens jeden zweiten trifft
+ if(G.n<=18&&fgChance({a:OFFP[teamKicker()].a})>=50)return"fg";
  if(verzweifelt||togo<=1.5&&G.n<=22)return"go";
  return"punt"}
-function cpuKickNow(){G.cpuKick=null;G.t=0;kick()}
 function kneel(){G.t=20;G.carrier=null;G.gain=-1;finish("Der QB kniet ab.",G.n+.4)}
 // wertet einen beendeten Spielzug aus
 function gameOver(text){
@@ -60,10 +60,9 @@ function gameOver(text){
   const wechsel=(n,poss=d,off=0)=>({poss,n,off});
   // nach dem Touchdown kommt erst der Zusatzversuch, auch wenn die Uhr abgelaufen ist
   if(/TOUCHDOWN/.test(text)){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
-  if(/Field Goal ist gut/.test(text)){G.pts[o]+=3;G.plan=wechsel(30)}
-  else if(/Safety/.test(text)){G.pts[d]+=2;G.plan=wechsel(26)}
+  if(/Safety/.test(text)){G.pts[d]+=2;G.plan=wechsel(26)}
   else if(/Interception/.test(text)){const spot=(G.turnSpot??G.n);G.plan=wechsel(spot<=.5?32:40-spot)}
-  else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs, verschossenes Field Goal
+  else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
  else G.running=!!holder&&!/ins Aus/.test(text)||/kniet/.test(text);
  endOfPlay(extra)}
@@ -78,9 +77,8 @@ function endOfPlay(extra){
  else if(G.plan)extra+=G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
  else extra+=G.running?" Die Uhr läuft.":" Die Uhr steht.";
  say($("msg").textContent+extra);render()}
-// Zusatzversuch: Extrapunkt wird gewürfelt, die Two-Point Conversion von der 2 gespielt
-function extraPoint(){
- const x=d10(),gut=x>=B.spiel.patAb;say(gut?`Extrapunkt ist gut (${x}).`:`Extrapunkt vorbei (${x}).`);finishTry(gut?1:0)}
+// Zusatzversuch: Extrapunkt als Kick (js/fieldgoal.js), die Two-Point Conversion von der 2 gespielt
+function extraPoint(){startKick(true)}
 function goForTwo(){startPossession({poss:G.try,n:.8,two:true},"Two-Point Conversion von der 2.")}
 function finishTry(points){
  const o=G.try||G.poss,two=G.two;G.try=null;G.two=false;G.pts[o]+=points;G.running=false;G.turnSpot=null;G.phase="post";
@@ -124,7 +122,6 @@ function gameControls(){
    sel.onchange=()=>{spielSetup[key]=sel.value;startGame()};l.append(sel);$("ctl").append(l,el("br",{}))}
   return btn("Anstoß",kickoffGame,"go")}
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
- if(G.phase=="special")return btn("Weiter",cpuKickNow,"go");
  if(G.try=="h"){btn("Extrapunkt",extraPoint,"go");return btn("Two-Point Conversion",goForTwo)}
  if(G.try)return btn("Weiter",cpuTry,"go");
  if(G.plan)return btn("Weiter",()=>gameNext(),"go");
@@ -137,4 +134,4 @@ function gameControls(){
 function gameStatus(){
  const time=clockText(clockNow()),down=`${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}`,ball=mark(G.n);
  return`Du ${G.pts.h} : ${G.pts.a} Gegner · Q${G.quarter} ${time}${G.running?" läuft":""} · Timeouts ${G.to.h}:${G.to.a}`+
-  (G.phase=="setup"?"":G.punting?" · Punt":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}
+  (G.phase=="setup"?"":G.punting?" · Punt":G.kicking?" · Kick":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}

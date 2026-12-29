@@ -2,7 +2,7 @@
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stMode=()=>G.mode=="st"||G.mode=="fg"||!!G.punting;
+const stMode=()=>G.mode=="st"||G.mode=="fg"||!!G.punting||!!G.kicking;
 const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
@@ -193,7 +193,7 @@ function stOver(text){
   recordPunt(td?0:c?c.y-ENDZONE:G.n,{returned:true});
   G.puntResult={n:td?0:c?c.y-ENDZONE:G.n,td,fumble:/Fumble/.test(text),safety:/Safety/.test(text)};
   say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
- if(G.punting)return puntDone();
+ if(G.punting||G.kicking)return puntDone();
  render()}
 function specialControls(){
  if(fgMode())return fgControls();

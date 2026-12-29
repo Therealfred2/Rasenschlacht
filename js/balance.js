@@ -44,10 +44,10 @@ const B={
   // "Im Feld bleiben": Abschreckung am Rand
   suche:1.2,weite:5,bedraengt:3,innen:8},
  // Spieluhr in Sekunden
- spiel:{schlussPhase:120,patAb:2},
+ spiel:{schlussPhase:120},
  // Field Goal: Weite in Yards, Streuung in Kästchen je Yard (Tor: 1,23 Kästchen zu jeder Seite)
  fg:{weiteBasis:36,weiteJeKraft:2,streuung:.09,jeGenauigkeit:.005,winkel:.08,jeNerven:.05,kickTick:13,flugTicks:14,blockReichweite:1.8,
-  frei:{block:.09,normal:.025,fake:.005},fakeChance:.06},
+  frei:{block:.09,normal:.025,fake:.005},fakeChance:.06,blockTdAb:9},
  // Punt: Zeiten in Ticks, Würfe mit W10
  st:{kickTick:19,blockReichweite:1.1,blockBonus:2,duellAlle:7,shankUnter:8,ausAb:10,hangWeit:32,hangHoch:44,hangAus:30,
   fairFrage:11,bedraengt:4,fangAb:9,fangBedraengt:3,blockTdAb:8,fakeChance:.08,frei:{block:.12,return:.02,sicher:0},returnerTempo:.75,deckungTempo:1.35},
