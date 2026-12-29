@@ -55,6 +55,8 @@ function dsketch(sel){
 // ---------- Computer-Offense ----------
 function cpuPlay(){
  const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat);return l[rnd()*l.length|0]};
+ if(gameMode()&&lastTwo()&&lead("a")<0)return any(CATS[r<.3?1:r<.75?2:3]); // spät zurück: werfen
+ if(gameMode()&&G.quarter==4&&lead("a")>0&&r<.6)return any("Lauf"); // Führung verwalten
  if(togo<=3)return any(r<.7?"Lauf":"Kurzer Pass");
  if(togo>=8)return any(CATS[r<.15?0:r<.4?1:r<.8?2:3]);
  return any(CATS[r<.45?0:r<.75?1:2])}
@@ -94,6 +96,7 @@ function countDefense(text){
  if(/Interception|Fumble/.test(text))s.turnovers++;
  if(/TOUCHDOWN/.test(text))s.td++}
 function setMode(mode){
- clearInterval(timer);newGame();G.mode=mode;
+ clearInterval(timer);newGame();paint(true);G.mode=mode;
  if(mode=="drill")return startDrill();
+ if(mode=="game")return startGame();
  if(mode=="def"){G.dstat={plays:0,yards:0,sacks:0,turnovers:0,td:0};G.dsel={front:"43",cover:"c3",pressure:"none"};G.dbluff=null;setupDefense()}else render()}

@@ -10,6 +10,7 @@
 | js/bewegung.js | alles nach dem Snap |
 | js/defense.js | Defense-Testmodus und Computer-Offense |
 | js/drill.js | Two-Minute Drill mit Spieluhr |
+| js/spiel.js | Ganzes Spiel: Ballwechsel, Viertel, Uhr |
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
@@ -22,6 +23,7 @@
     node tests/bluff.js                        # Bluffs ohne Sprünge, echte Deckung?
     node tests/drill.js                        # Two-Minute Drills ohne Hänger? Wie oft ins Aus?
     node tests/zufall.js                       # gleicher Startwert = gleiches Spiel?
+    node tests/spiel.js                        # ganze Spiele ohne Hänger?
 
 Nach gewollten Regeländerungen die Referenz neu schreiben:
 `node tests/verhalten.js index.html > tests/vorher.txt`

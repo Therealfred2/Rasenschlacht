@@ -24,12 +24,13 @@ const STATS=[
  ["Defense",1,s=>["Tackles","Sacks","Interceptions","Abgewehrt","FF","Pancakes"].some(k=>s[k]),s=>n(s,"Tackles")+n(s,"Sacks")*3+n(s,"Interceptions")*5+n(s,"Abgewehrt"),[
   ["Tackles",s=>n(s,"Tackles")],["for Loss",s=>n(s,"TFL")],["Sacks",s=>n(s,"Sacks")],["INT",s=>n(s,"Interceptions")],["Abgewehrt",s=>n(s,"Abgewehrt")],["FF",s=>n(s,"FF")],["Pancakes",s=>n(s,"Pancakes")]]]];
 // alle Spieler einer Kategorie, die besten zuerst
-const statRows=([,side,has,rank])=>Object.entries(G.st).filter(([key,s])=>+key[0]==side&&has(s))
- .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:(side?DEFP:OFFP)[key.slice(1)],s}));
+const statRows=([,side,has,rank],club)=>Object.entries(G.st).filter(([key,s])=>+key[0]==side&&(key.split("|")[1]||"")==club&&has(s))
+ .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:(side?DEFP:OFFP)[key.slice(1).split("|")[0]],s}));
 const statTable=(cols,rows)=>`<div class="scroll"><table><thead><tr><th>Spieler</th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([name,s])=>`<tr><th>${name}</th>${cols.map(([,f])=>`<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function statsPanel(){
- const html=STATS.map(cat=>{const rows=statRows(cat);
+ const teil=club=>STATS.map(cat=>{const rows=statRows(cat,club);
   return rows.length?`<h3>${cat[0]}</h3>`+statTable(cat[4],rows.map(r=>[`#${r.player.nr} ${r.player.name}`,r.s])):""}).join("");
+ const html=gameMode()?[["h","Dein Team"],["a","Gegner"]].map(([c,name])=>{const t=teil(c);return t?`<h2>${name}</h2>`+t:""}).join(""):teil("");
  $("statsBody").innerHTML=html||"<p>Noch keine Stats.</p>"}
 // im Spielerprofil: nur die eigenen Kategorien
 function statLine(p){

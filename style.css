@@ -37,3 +37,4 @@ h2{font-size:14px;margin:10px 0 4px}
 #stats table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #stats th,#stats td{padding:3px 6px;text-align:right;border-bottom:1px solid #8885}
 #stats th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+#stats h2{margin:14px 0 2px;font-size:15px}

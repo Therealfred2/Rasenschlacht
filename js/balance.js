@@ -44,5 +44,6 @@ const B={
   // "Im Feld bleiben": Abschreckung am Rand
   suche:1.2,weite:5,bedraengt:3,innen:8},
  // Spieluhr in Sekunden
+ spiel:{schlussPhase:120,puntBasis:34},
  uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:12}
 };

@@ -41,6 +41,7 @@ h2{font-size:14px;margin:10px 0 4px}
 #stats table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #stats th,#stats td{padding:3px 6px;text-align:right;border-bottom:1px solid #8885}
 #stats th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+#stats h2{margin:14px 0 2px;font-size:15px}
 </style>
 <main>
 <h1>Rasenschlacht Live</h1>
@@ -49,8 +50,8 @@ h2{font-size:14px;margin:10px 0 4px}
 <div id="field"><canvas id="cv" aria-label="Spielfeld"></canvas><div id="info" role="tooltip" hidden></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="ctl"></div>
-<details id="stats"><summary>Statistik</summary><div id="statsBody"></div></details>
-<details><summary>So wird gespielt</summary><p>Wähle Formation und Spielzug (oder einen Vorschlag des Coaches) und tippe auf „Aufstellen“. Mit ☆ merkst du dir Favoriten. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Kampf um den Ball: Ist ein Verteidiger nah am Fänger, würfeln beide darum (Coverage gegen Fangen und Konzentration). Unter „Defense spielen“ siehst du erst die Aufstellung des Gegners, setzt dann deine Ansage aus Front, Deckung und Druck zusammen und entscheidest nach dem Snap, welche Lücke dein Linebacker angreift, ob er auf den Ball geht und wie er tackelt.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p><p>Im „Two-Minute Drill“ hast du 2:00 und 3 Timeouts, um einen Rückstand aufzuholen. Die Uhr steht bei unvollständigem Pass, Spike und wenn der Ballträger ins Aus geht. Vor dem Snap legst du fest, ob er das Aus sucht.</p></details>
+<details id="stats"><summary>Statistik</summary><div id="statsBody"></div><p>Im „Ganzen Spiel“ spielst du abwechselnd Offense und Defense über vier Viertel. Nach Punkten beginnt das andere Team an der eigenen 25, Punts und Field Goals werden gewürfelt, ein Touchdown zählt 7.</p></details>
+<details><summary>So wird gespielt</summary><p>Wähle Formation und Spielzug (oder einen Vorschlag des Coaches) und tippe auf „Aufstellen“. Mit ☆ merkst du dir Favoriten. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Kampf um den Ball: Ist ein Verteidiger nah am Fänger, würfeln beide darum (Coverage gegen Fangen und Konzentration). Unter „Defense üben“ siehst du erst die Aufstellung des Gegners, setzt dann deine Ansage aus Front, Deckung und Druck zusammen und entscheidest nach dem Snap, welche Lücke dein Linebacker angreift, ob er auf den Ball geht und wie er tackelt.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p><p>Im „Two-Minute Drill“ hast du 2:00 und 3 Timeouts, um einen Rückstand aufzuholen. Die Uhr steht bei unvollständigem Pass, Spike und wenn der Ballträger ins Aus geht. Vor dem Snap legst du fest, ob er das Aus sucht.</p></details>
 </main>
 <script>
 // DATEN: Attribute, Spieler, Teams, Formationen, Spielzüge, Deckungen. Keine Logik.
@@ -285,6 +286,7 @@ const B={
   // "Im Feld bleiben": Abschreckung am Rand
   suche:1.2,weite:5,bedraengt:3,innen:8},
  // Spieluhr in Sekunden
+ spiel:{schlussPhase:120,puntBasis:34},
  uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:12}
 };
 // ZUFALL: alle Würfel und Entscheidungen des Computers kommen aus dieser einen Quelle.
@@ -346,7 +348,7 @@ function line(side,list){
   const mod=(side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO]).mod[pos]||{};
   for(const k in mod)if(a[k]!=null)a[k]=clamp(a[k]+mod[k],1,10);
   const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  G.pl.push({id,pos,side,key:side+id,a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
+  G.pl.push({id,pos,side,key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
@@ -410,6 +412,7 @@ function over(text){clearInterval(timer);G.phase="post";
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
  say(`${text} (Defense: ${callName()}${G.bluff?", "+BLUFFS[G.bluff]:""})`);
  if(G.mode=="drill")return drillOver(text);
+ if(G.mode=="game")return gameOver(text);
  render()}
 function finish(text,spot){
  const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;
@@ -429,7 +432,7 @@ function next(){
   if(G.drive==4){G.phase="over";say(`Ende. ${G.score} Punkte aus 4 Drives.`);return render()}
   G.drive++;G.n=30;G.dn=1;G.fd=26}
  setup();say("Wähle einen Spielzug.")}
-function kick(){G.kicked=true;const x=d10(),k=clamp(Math.ceil(G.n/2)+1,3,10);
+function kick(){G.kicked=true;const x=d10(),k=clamp(Math.ceil(G.n/3),2,9);
  if(x>=k)endDrive(`Field Goal ist gut (${x}).`,3);else endDrive(`Field Goal vorbei (${x}, nötig ${k}+).`)}
 // DECKUNG: verteilt die Aufgaben der Defense. Eine Ansage ist {cover, pressure}.
 // Jeder Verteidiger bekommt genau eine Aufgabe als Daten: rush, man, zone oder spy.
@@ -502,10 +505,10 @@ function runFit(){
  for(const d of team(1))if(d.corner){const x=outside[d.x<10.5?0:1];if(Math.abs(x-10.5)>6)d.x=x}}
 // STEUERUNG: wer die Entscheidungen einer Seite trifft, du oder der Computer.
 // Die Spielregeln fragen nur offCtl() und defCtl() und kennen den Modus nicht.
-const defMode=()=>G.mode=="def";
+const defMode=()=>G.mode=="def"||G.mode=="game"&&G.poss=="a";
 const HUMAN_OFF={
  pass(list,why){
-  const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+${drillMode()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);
+  const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+${clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
@@ -661,7 +664,7 @@ function runContest(o){
 function steer(p){
  const foes=team(1).filter(free);let best,bv=-1e9;
  // Aus suchen erst nach Raumgewinn, wenn von vorn jemand kommt und die nähere Linie erreichbar ist
- const A=B.aus,aim=G.mode=="drill"?G.aim:"normal",side=p.x+G.off<10.5?-1:1,linie=side<0?p.x+G.off:21-G.off-p.x;
+ const A=B.aus,aim=clocked()?G.aim:"normal",side=p.x+G.off<10.5?-1:1,linie=side<0?p.x+G.off:21-G.off-p.x;
  const zug=aim=="aus"&&p.y<G.los-1&&linie<A.weite&&foes.some(d=>d.y<p.y&&dist(p,d)<A.bedraengt)?A.suche:0;
  for(const a of[-75,-50,-25,0,25,50,75]){
   const r=a*Math.PI/180,q={x:p.x+Math.sin(r)*2,y:p.y-Math.cos(r)*2};
@@ -673,7 +676,7 @@ function steer(p){
 function offense(p){
  const qb=G.pl[0],c=G.carrier,pd=G.playdef;
  if(p==c){const gx=G.gap;const t=gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,.95);
-  if(G.mode=="drill"&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
+  if(clocked()&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
  if(p.eng)return;
  if(p.pull){moveTo(p,p.pull,p.pos=="OL"?1.8:1.2);if(dist(p,p.pull)<.5)p.pull=null;return}
  if(pd.fake&&p==G.runner&&G.t<10)return moveTo(p,{x:qb.x,y:G.los+1});
@@ -781,7 +784,7 @@ function arrive(){
  if(playBall&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
  if(near&&dist(d,p)<P.interceptAbstand&&x<=1&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
  finish(`Pass unvollständig (${x}, nötig ${k}+).`,G.n)}
-function interception(d,text){G.thrower=null;inc(d,"Interceptions");inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
+function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Interceptions");inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
 
 // ---------- Takt ----------
 function tick(){
@@ -906,6 +909,8 @@ function dsketch(sel){
 // ---------- Computer-Offense ----------
 function cpuPlay(){
  const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat);return l[rnd()*l.length|0]};
+ if(gameMode()&&lastTwo()&&lead("a")<0)return any(CATS[r<.3?1:r<.75?2:3]); // spät zurück: werfen
+ if(gameMode()&&G.quarter==4&&lead("a")>0&&r<.6)return any("Lauf"); // Führung verwalten
  if(togo<=3)return any(r<.7?"Lauf":"Kurzer Pass");
  if(togo>=8)return any(CATS[r<.15?0:r<.4?1:r<.8?2:3]);
  return any(CATS[r<.45?0:r<.75?1:2])}
@@ -945,8 +950,9 @@ function countDefense(text){
  if(/Interception|Fumble/.test(text))s.turnovers++;
  if(/TOUCHDOWN/.test(text))s.td++}
 function setMode(mode){
- clearInterval(timer);newGame();G.mode=mode;
+ clearInterval(timer);newGame();paint(true);G.mode=mode;
  if(mode=="drill")return startDrill();
+ if(mode=="game")return startGame();
  if(mode=="def"){G.dstat={plays:0,yards:0,sacks:0,turnovers:0,td:0};G.dsel={front:"43",cover:"c3",pressure:"none"};G.dbluff=null;setupDefense()}else render()}
 // TWO-MINUTE DRILL: Offense gegen die Uhr. Gerechnet wird in Sekunden.
 
@@ -992,6 +998,130 @@ function drillControls(){
   if(G.timeouts)btn(`Timeout (${G.timeouts})`,()=>drillNext("timeout"));
   if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,spike);
  }else btn("Nächster Spielzug",()=>drillNext("huddle"),"go")}
+// GANZES SPIEL: du spielst abwechselnd Offense und Defense gegen den Computer, mit vier Vierteln.
+// G.poss: "h" = du hast den Ball, "a" = der Gegner. Das Feld zeigt immer die Angriffsrichtung nach oben.
+
+const QUARTERS={180:"3 Minuten",300:"5 Minuten",480:"8 Minuten"};
+let spielSetup={qlen:300,myO:"falken",myD:"liga",cpuO:"falken",cpuD:"liga"};
+const gameMode=()=>G.mode=="game";
+const clocked=()=>G.mode=="drill"||gameMode(); // Modi mit Spieluhr
+const other=c=>c=="h"?"a":"h";
+const lead=c=>G.pts[c]-G.pts[other(c)];
+const lastTwo=()=>(G.quarter==2||G.quarter==4)&&G.clock<=B.spiel.schlussPhase;
+const CLUB={h:{name:"Du",color:"#f28c28"},a:{name:"Gegner",color:"#4b3fa8"}};
+function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
+
+function startGame(){
+ Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,huddle:true,plan:null,cpuKick:null,aim:"normal",pl:[],
+  dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
+ G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
+ say("Stell die Teams ein und starte mit dem Anstoß.");render()}
+function kickoffGame(){
+ G.first=rnd()<.5?"h":"a";
+ startPossession({poss:G.first,n:30,off:0},`Münzwurf: ${G.first=="h"?"Du beginnst":"Der Gegner beginnt"} an der eigenen 25.`)}
+// neuer Ballbesitz
+function startPossession(plan,text){
+ G.poss=plan.poss;G.n=clamp(plan.n,1,39.96);G.dn=1;G.fd=Math.max(0,G.n-4);G.nextOff=plan.off||0;
+ G.running=false;G.huddle=true;G.newDrive=false;G.plan=null;G.sel=null;G.aim="normal";
+ const mine=G.poss=="h";G.teamO=mine?spielSetup.myO:spielSetup.cpuO;G.teamD=mine?spielSetup.cpuD:spielSetup.myD;paint(mine);
+ nextDown(text)}
+// der nächste Versuch desselben Drives
+function nextDown(text=""){
+ G.cpuKick=null;
+ if(G.poss=="h"){
+  G.aim=lastTwo()||G.quarter==4?lead("h")<0?"aus":lead("h")>0?"innen":"normal":"normal";
+  setup();say(`${text} ${G.huddle?"Dein Ball. Wähle einen Spielzug.":"No Huddle: gleiche Formation."}`.trim())}
+ else{
+  G.aim=lastTwo()?lead("a")<0?"aus":lead("a")>0?"innen":"normal":"normal";
+  setupDefense();
+  const d=G.dn==4?cpuFourth():"go";
+  if(d!="go"){G.cpuKick=d;G.phase="special";say(`${text} 4. Versuch: Der Gegner ${d=="punt"?"puntet":"versucht ein Field Goal"}.`.trim())}
+  else say(`${text} ${$("msg").textContent}`.trim())}
+ render()}
+// 4th Down des Computers
+function cpuFourth(){
+ const togo=yd(G.n-G.fd),verzweifelt=G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0;
+ if(verzweifelt&&(lead("a")<-3||G.n>14))return"go";
+ if(G.n<=14)return"fg";
+ if(verzweifelt||togo<=1.5&&G.n<=22)return"go";
+ return"punt"}
+function cpuKickNow(){const k=G.cpuKick;G.cpuKick=null;G.t=0;if(k=="punt"){G.kicked=true;endDrive("Punt.")}else kick()}
+function kneel(){G.t=20;G.carrier=null;G.gain=-1;finish("Der QB kniet ab.",G.n+.4)}
+// wertet einen beendeten Spielzug aus
+function gameOver(text){
+ const secs=G.kicked?B.uhr.kick:Math.max(B.uhr.minSpielzug,Math.round(G.t/10));G.kicked=false;
+ const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null),o=G.poss,d=other(o);
+ G.clock=Math.max(0,G.clock-secs);
+ let extra="";G.plan=null;
+ if(G.newDrive){
+  G.running=false;
+  const wechsel=(n,poss=d,off=0)=>({poss,n,off});
+  if(/TOUCHDOWN/.test(text)){G.pts[o]+=7;G.plan=wechsel(30)}
+  else if(/Field Goal ist gut/.test(text)){G.pts[o]+=3;G.plan=wechsel(30)}
+  else if(/Safety/.test(text)){G.pts[d]+=2;G.plan=wechsel(26)}
+  else if(/Punt/.test(text)){
+   const weite=B.spiel.puntBasis+d10(),ziel=G.n-weite/2.5;
+   extra=ziel<=0?` ${weite} Yards, Touchback.`:` ${weite} Yards.`;G.plan=wechsel(ziel<=0?32:40-ziel)}
+  else if(/Interception/.test(text)){const spot=(G.turnSpot??G.n);G.plan=wechsel(spot<=.5?32:40-spot)}
+  else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs, verschossenes Field Goal
+  G.turnSpot=null}
+ else G.running=!!holder&&!/ins Aus/.test(text)||/kniet/.test(text);
+ // Viertelende
+ if(G.clock<=0){
+  G.running=false;
+  if(G.quarter==4){G.phase="over";const r=lead("h");say(`${$("msg").textContent}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
+  G.quarter++;G.clock=spielSetup.qlen;
+  if(G.quarter==3){G.to={h:3,a:3};G.plan={poss:other(G.first),n:30,off:0};extra+=" Halbzeit."}
+  else extra+=" Viertelende."}
+ else if(G.plan)extra+=G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
+ else extra+=G.running?" Die Uhr läuft.":" Die Uhr steht.";
+ say($("msg").textContent+extra);render()}
+// weiter zum nächsten Spielzug; choice: hurry, huddle, timeout
+function gameNext(choice){
+ let text="";
+ if(G.plan)return startPossession(G.plan,"");
+ const mine=G.poss=="h";
+ if(choice=="timeout"){G.to.h--;G.running=false;text="Timeout."}
+ else if(G.running){
+  // liegt der Computer spät zurück, hält er mit Timeouts die Uhr an
+  if(mine&&G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0&&G.to.a){G.to.a--;G.running=false;text="Der Gegner nimmt ein Timeout."}
+  else{
+   const s=mine?(choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle):lastTwo()&&lead("a")<0?B.uhr.noHuddle:B.uhr.huddle;
+   G.clock-=s;
+   if(G.clock<=0)return clockOut()}}
+ G.huddle=choice!="hurry";nextDown(text)}
+// die Uhr läuft zwischen zwei Spielzügen ab
+function clockOut(){
+ G.running=false;
+ if(G.quarter==4){G.clock=0;G.phase="over";const r=lead("h");say(`Die Zeit ist abgelaufen. ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
+ G.quarter++;G.clock=spielSetup.qlen;
+ if(G.quarter==3){G.to={h:3,a:3};return startPossession({poss:other(G.first),n:30,off:0},"Halbzeit.")}
+ G.huddle=true;nextDown("Viertelende.")}
+function gameSpike(){
+ G.clock-=B.uhr.spike;G.dn++;G.running=false;
+ if(G.clock<=0)return clockOut();
+ G.huddle=false;nextDown("Spike. Die Uhr steht.")}
+function gameControls(){
+ if(G.phase=="setup"){
+  chips("Viertel",Object.entries(QUARTERS).map(([k,l])=>[l,spielSetup.qlen==k,()=>{spielSetup.qlen=+k;startGame()}]));
+  for(const[label,key,list]of[["Deine Offense","myO",TEAMS_O],["Deine Defense","myD",TEAMS_D],["Gegner Offense","cpuO",TEAMS_O],["Gegner Defense","cpuD",TEAMS_D]]){
+   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
+   for(const k in list)sel.add(new Option(list[k].name,k,false,k==spielSetup[key]));
+   sel.onchange=()=>{spielSetup[key]=sel.value;startGame()};l.append(sel);$("ctl").append(l,el("br",{}))}
+  return btn("Anstoß",kickoffGame,"go")}
+ if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
+ if(G.phase=="special")return btn("Weiter",cpuKickNow,"go");
+ if(G.plan)return btn("Weiter",()=>gameNext(),"go");
+ const to=()=>{if(G.to.h)btn(`Timeout (${G.to.h})`,()=>gameNext("timeout"))};
+ if(G.poss=="h"&&G.running){
+  btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>gameNext("hurry"),"go");btn(`Huddle (${B.uhr.huddle} s)`,()=>gameNext("huddle"));to();
+  if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,gameSpike)}
+ else if(G.running){btn("Weiter",()=>gameNext("huddle"),"go");to()}
+ else btn("Nächster Spielzug",()=>gameNext("huddle"),"go")}
+function gameStatus(){
+ const time=clockText(clockNow()),down=`${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}`,ball=mark(G.n);
+ return`Du ${G.pts.h} : ${G.pts.a} Gegner · Q${G.quarter} ${time}${G.running?" läuft":""} · Timeouts ${G.to.h}:${G.to.a}`+
+  (G.phase=="setup"?"":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}
 // STATISTIK: was je Spieler gezählt wird, nach Kategorien geordnet.
 
 const hoch=(p,k,v)=>{const s=G.st[p.key]||={};s[k]=Math.max(s[k]??v,v)};
@@ -1018,12 +1148,13 @@ const STATS=[
  ["Defense",1,s=>["Tackles","Sacks","Interceptions","Abgewehrt","FF","Pancakes"].some(k=>s[k]),s=>n(s,"Tackles")+n(s,"Sacks")*3+n(s,"Interceptions")*5+n(s,"Abgewehrt"),[
   ["Tackles",s=>n(s,"Tackles")],["for Loss",s=>n(s,"TFL")],["Sacks",s=>n(s,"Sacks")],["INT",s=>n(s,"Interceptions")],["Abgewehrt",s=>n(s,"Abgewehrt")],["FF",s=>n(s,"FF")],["Pancakes",s=>n(s,"Pancakes")]]]];
 // alle Spieler einer Kategorie, die besten zuerst
-const statRows=([,side,has,rank])=>Object.entries(G.st).filter(([key,s])=>+key[0]==side&&has(s))
- .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:(side?DEFP:OFFP)[key.slice(1)],s}));
+const statRows=([,side,has,rank],club)=>Object.entries(G.st).filter(([key,s])=>+key[0]==side&&(key.split("|")[1]||"")==club&&has(s))
+ .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:(side?DEFP:OFFP)[key.slice(1).split("|")[0]],s}));
 const statTable=(cols,rows)=>`<div class="scroll"><table><thead><tr><th>Spieler</th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([name,s])=>`<tr><th>${name}</th>${cols.map(([,f])=>`<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function statsPanel(){
- const html=STATS.map(cat=>{const rows=statRows(cat);
+ const teil=club=>STATS.map(cat=>{const rows=statRows(cat,club);
   return rows.length?`<h3>${cat[0]}</h3>`+statTable(cat[4],rows.map(r=>[`#${r.player.nr} ${r.player.name}`,r.s])):""}).join("");
+ const html=gameMode()?[["h","Dein Team"],["a","Gegner"]].map(([c,name])=>{const t=teil(c);return t?`<h2>${name}</h2>`+t:""}).join(""):teil("");
  $("statsBody").innerHTML=html||"<p>Noch keine Stats.</p>"}
 // im Spielerprofil: nur die eigenen Kategorien
 function statLine(p){
@@ -1094,7 +1225,7 @@ function cards(){
  for(const pl of PLAYS)if(pl.form==form&&(!G.ofilter||pl.cat==G.ofilter))row.append(card(pl));
  $("ctl").append(row)}
 function offenseBook(){
- const current=playById(G.pid),locked=G.set||drillMode()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
+ const current=playById(G.pid),locked=G.set||clocked()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
  const quick=(label,ids)=>{ids=ids.filter(usable);if(ids.length)chips(label,ids.map(id=>[playName(playById(id)),id==G.pid,()=>pickPlay(id)]))};
  quick("Coach",OFF_COACH[situation()]);
  quick("★",favs.off);
@@ -1117,19 +1248,20 @@ function readPanel(){
 function preSnapControls(){
  if(G.set)readPanel();
  const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
- if(G.dn==4&&!drillMode())buttons.push(["Punt",()=>endDrive("Punt.")]);
+ if(G.dn==4&&!drillMode())buttons.push(["Punt",()=>{G.kicked=true;G.t=0;endDrive("Punt.")}]);
+ if(gameMode()&&!G.set&&G.quarter%2==0&&lead("h")>0&&G.dn<4)buttons.push(["Abknien",kneel]);
  if(G.n<=18)buttons.push(["Field Goal",kick]);
  snapBar(playName(pl),"off",pl.id,buttons);
  if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
- if(drillMode())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
+ if(clocked())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
  offenseBook();
- if(G.set)return;
+ if(G.set||gameMode())return;
  if(drillMode()&&G.clock==B.uhr.start)chips("Rückstand",Object.keys(SCENARIOS).map(k=>[k+" Punkte",drillDeficit==k,()=>{drillDeficit=+k;setMode("drill")}]));
  teamPicks();$("ctl").append(el("br",{}),"Defense: ");
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
- for(const[mode,label]of[["off","Offense spielen"],["def","Defense spielen"],["drill","Two-Minute Drill"]]){
+ for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"]]){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
@@ -1142,6 +1274,7 @@ function defenseControls(){
  chips("Front",Object.entries(FRONTS).map(([k,v])=>[v.name,s.front==k,()=>pickDefense({front:k})]));
  chips("Deckung",Object.entries(COVERS).map(([k,v])=>[v[0],s.cover==k,()=>pickDefense({cover:k})]));
  chips("Druck",Object.entries(PRESSURES).map(([k,v])=>[v.name,s.pressure==k,()=>pickDefense({pressure:k})]));
+ if(gameMode())return;
  for(const[label,key2,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key2});
   for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key2]));
@@ -1149,6 +1282,7 @@ function defenseControls(){
 function controls(){
  modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
+ if(gameMode()&&["setup","special","post","over"].includes(G.phase))return gameControls();
  if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
  if(drillMode()&&(G.phase=="post"||G.phase=="over"))return drillControls();
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
@@ -1210,11 +1344,12 @@ function helmet(g,p,x,y){
  g.beginPath();g.moveTo(r*.45,r*.72);g.lineTo(-r*.35,r*.78);
  g.bezierCurveTo(-r*1.2,r*.5,-r*1.2,-r*.95,0,-r*.95);g.bezierCurveTo(r*.7,-r*.95,r*1.0,-r*.45,r*.95,-r*.05);
  g.lineTo(r*.3,r*.1);g.closePath();
- g.fillStyle=p.side?COLOR.defense:COLOR.offense;g.fill();g.strokeStyle=p.side?"#fff":"#1c1003";g.lineWidth=1;g.stroke();
+ const farbe=p.side?COLOR.defense:COLOR.offense,schrift=farbe==CLUB.a.color?"#fff":"#1c1003";
+ g.fillStyle=farbe;g.fill();g.strokeStyle=schrift;g.lineWidth=1;g.stroke();
  // Gesichtsgitter
  g.beginPath();g.moveTo(r*.55,r*.05);g.lineTo(r*1.12,r*.2);g.lineTo(r*1.02,r*.72);g.lineTo(r*.45,r*.72);g.moveTo(r*.45,r*.42);g.lineTo(r*1.08,r*.45);
  g.strokeStyle="#e6e9ee";g.lineWidth=1.6;g.stroke();g.scale(dir,1);
- g.fillStyle=p.side?"#fff":"#1c1003";if(!p.down)g.fillText(p.nr,-dir*r*.12,-r*.22);g.restore()}
+ g.fillStyle=schrift;if(!p.down)g.fillText(p.nr,-dir*r*.12,-r*.22);g.restore()}
 // Symbole: kurz nach einer Aktion, bei Rushern solange sie ihren Move ausführen
 const SYM={speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
 const fx=(p,k)=>p.fx={k,until:(G.t||0)+9};
@@ -1253,6 +1388,7 @@ function render(ticking){
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
  if(defMode()){const s=G.dstat;$("s").textContent=`Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
  if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
+ if(gameMode())$("s").textContent=gameStatus();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell-G.off,y:(e.clientY-b.top)/cell+cam}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
