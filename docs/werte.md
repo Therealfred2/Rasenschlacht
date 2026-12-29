@@ -32,7 +32,7 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 | Route Running | sich von der Deckung lösen |
 | Tackling | den Ballträger zu Boden bringen |
 | Coverage | am Receiver bleiben, Press, Bälle wegschlagen |
-| Genauigkeit | nötiger Wurf beim Pass |
+| Genauigkeit kurz / mittel / tief | nötiger Wurf beim Pass, getrennt nach Weite: unter 10, unter 32 und ab 32 Yards Flugweite |
 | Wurfgeschwindigkeit | Flugzeit und Reichweite von Pässen |
 | Wurftempo | wie schnell der Ball nach der Entscheidung wegkommt |
 | Run Blocking | Blocks bei Läufen |
@@ -57,3 +57,9 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 ## Umrechnung
 
 Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Stelle um (`intern()` in js/regeln.js): 8 entspricht 6, jeder Punkt zählt 0,6.
+
+## Wurfdistanz
+
+- Gezählt wird die Flugweite vom QB bis zum Ziel. Sie steht bei jedem Ziel mit dabei.
+- Bis 5 Yards gibt es keinen Aufschlag, danach etwa +1 je 11 Yards. Ein starker Arm macht diese Stufen länger.
+- Höchstweite: 25 Yards plus 2,5 je Armwert. Weiter entfernte Receiver werden nicht angeboten.

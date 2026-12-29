@@ -3,13 +3,13 @@
 const defMode=()=>spielart()=="fg"?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
 const HUMAN_OFF={
  pass(list,why){
-  const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+${clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);
+  const o=list.map(({p,k})=>[`${p.label} ${p.route}, ${Math.round(wurfweite(p))} Yards: ${k}+${clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(why,o)},
  // fragt nach Juke oder Truck und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter, kostet 2,5 Yards",()=>then("juke")],["Truck: bei Misserfolg noch 2,5 Yards",()=>then("truck")]])},
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter",()=>then("juke")],["Truck: bei Misserfolg noch 2,5 Yards",()=>then("truck")]])},
  beforeSnap(){}};
 const CPU_OFF={
  pass(list,why){cpuPass(list.filter(x=>!x.p.down),G.t>=G.playdef.first+B.pass.letzteFrage,why.startsWith("Druck"))},

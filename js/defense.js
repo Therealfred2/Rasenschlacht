@@ -73,12 +73,16 @@ function cpuAudible(){
  const form=playById(G.pid).form,quick=PLAYS.find(p=>p.form==form&&p.cat=="Kurzer Pass");
  if(quick){G.pid=quick.id;G.play=quick.type;G.routes={...quick.routes}}}
 function cpuPass(list,last,pressed){
- const value=({p,k})=>(11-k)*(4+Math.min(14,Math.max(0,G.los-p.y)+4));
- const best=[...list].sort((a,b)=>value(b)-value(a))[0];
+ const value=({p,k})=>((G.los-p.y)*2.5<15?1:B.cpuQb.tiefMut)*((11-k)/10)**B.cpuQb.vorsicht*(B.cpuQb.sockel+Math.min(12,Math.max(0,G.los-p.y)));
  const Q=B.cpuQb;
- if(best&&(best.k<=(pressed?Q.druck:Q.wurf)||last&&best.k<=Q.zuletzt))return throwTo(best.p,best.k);
+ // Geduld: früh im Spielzug und ohne Druck nimmt er nur, was deutlich leichter ist
+ const wartet=!pressed&&G.t<G.playdef.first+Q.geduld?Q.abschlag:0;
+ const grenze=pressed?Q.druck:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-wartet;
+ // erst die machbaren Würfe aussuchen, davon den wertvollsten
+ const best=list.filter(o=>o.k<=grenze).sort((a,b)=>value(b)-value(a))[0];
+ if(best)return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
- if(!best||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
+ if(!list.length||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}
 
 // ---------- Deine Entscheidungen ----------

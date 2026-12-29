@@ -5,11 +5,11 @@ const ATTR={spd:"Schnelligkeit",agi:"Agilität",str:"Kraft",
  run:"Run Awareness",pas:"Pass Awareness",kon:"Konzentration",dis:"Disziplin",
  rbk:"Run Blocking",pbk:"Pass Blocking",prs:"Pass Rush",rst:"Run Stuffing",
  tck:"Tackling",cat:"Fangen",rte:"Route Running",cov:"Coverage",
- acc:"Genauigkeit",arm:"Wurfgeschwindigkeit",rel:"Wurftempo",
+ acc:"Genauigkeit kurz",acm:"Genauigkeit mittel",acd:"Genauigkeit tief",arm:"Wurfgeschwindigkeit",rel:"Wurftempo",
  kst:"Kickweite",kge:"Kickgenauigkeit",pst:"Puntweite",pge:"Puntplatzierung",hang:"Hangtime"};
 // Reihenfolge im Spielerprofil
 const GROUPS=[["Physis",["spd","agi","str"]],
- ["Technik",["cat","rte","tck","cov","acc","arm","rel"]],
+ ["Technik",["cat","rte","tck","cov","acc","acm","acd","arm","rel"]],
  ["Kicking",["kst","kge","pst","pge","hang"]],
  ["Blocking",["rbk","pbk","prs","rst"]],
  ["Mentalität",["run","pas","kon","dis"]]];
@@ -23,7 +23,7 @@ const OFFP={
  K1:Object.assign(player("Reyes",3,{spd:5,agi:6,str:5,kst:10,kge:11,kon:11,dis:10},"K"),{art:"ausgewogen"}),
  K2:Object.assign(player("Bauer",7,{spd:5,agi:5,str:8,kst:15,kge:6,kon:8,dis:8},"K"),{art:"Kraft"}),
  K3:Object.assign(player("Ito",9,{spd:6,agi:8,str:3,kst:6,kge:15,kon:13,dis:11},"K"),{art:"präzise"}),
- QB:player("Brandt",12,{spd:6,agi:8,str:6, acc:10,arm:10,rel:10, run:6,pas:13,kon:13,dis:11}),
+ QB:player("Brandt",12,{spd:6,agi:8,str:6, acc:11,acm:10,acd:9,arm:10,rel:10, run:6,pas:13,kon:13,dis:11}),
  RB:player("Okafor",22,{spd:13,agi:11,str:10, cat:10,rbk:6,pbk:5,rte:8, run:11,pas:6,kon:10,dis:8}),
  FB:player("Huber",44,{spd:6,agi:5,str:11, rbk:11,pbk:10,cat:5,rte:5, run:10,pas:6,kon:11,dis:11}),
  TE1:player("Lindner",87,{spd:8,agi:6,str:10, cat:10,rbk:10,pbk:8,rte:10, run:10,pas:10,kon:11,dis:11}),
@@ -71,8 +71,8 @@ const BODY={
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",kicker:"K1",punter:"P1",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",kicker:"K2",punter:"P2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
- sturm:{name:"Sturmvögel (Pass)",kicker:"K3",punter:"P3",mod:{QB:{acc:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",punter:"P2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,acm:-3,acd:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",punter:"P3",mod:{QB:{acc:3,acm:3,acd:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
  stars_kraft:{name:"All-Stars Kraft",kicker:"K2",punter:"P2",alle:3,mod:{OL:{str:2,kg:6},RB:{str:3,kg:7},FB:{str:2,kg:5},TE:{str:2,kg:4}}},
  stars_tempo:{name:"All-Stars Tempo",kicker:"K3",punter:"P3",alle:3,mod:{OL:{agi:2,kg:-6},RB:{spd:2,agi:2,kg:-6},WR:{spd:2,agi:2,kg:-3},QB:{rel:2}}},
  amateure:{name:"Amateure (schwach)",kicker:"K1",punter:"P1",alle:-3,mod:{}}};
