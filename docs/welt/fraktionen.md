@@ -90,4 +90,4 @@ gold:     {DL:{agi:2,dis:-2},LB:{spd:2,dis:-1,tck:-1},DB:{cat:2,cov:-2}}
 amt:      {DL:{run:2,str:-2},LB:{dis:2,spd:-2},DB:{pas:2,spd:-2}}
 ```
 
-Kicker, Punter und Gewichte sind noch offen.
+Kicker, Punter und Gewichte sind noch offen. Auf `main` ist die Genauigkeit inzwischen in kurz, mittel und tief geteilt und Ausdauer dazugekommen. `acc` oben meint noch die alte, ungeteilte Genauigkeit.

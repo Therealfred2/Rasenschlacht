@@ -40,6 +40,9 @@ Darum lässt sich in der Kesselmark nichts ändern. Jede Verbesserung, jede Gnad
 | Der Teller kommt unberührt zurück | Die Küche hat keinen Befehl, damit aufzuhören |
 | Das Schloss wird geheizt | ebenso |
 | Kraus kennt den Wortlaut | Ihm wurde der Befehl diktiert. Dass er unterschrieben wurde, weiß er nicht |
+| An einem Februartag im Jahr 100 war die Helle an der Küste klar | Am Morgen nach seinem Tod warteten die Automaten auf die Tagesfreigabe des Königs, und alle Kessel standen einige Stunden still. Dann griff die Regel „Bei Ausbleiben fortfahren wie am Vortag“ |
+| Der Druck in der Leitung zum Arbeitszimmer ändert sich nie | Niemand dreht mehr an der Heizung |
+| 57.318 Kuriere gelten als „verspätet“ | Für tot erklären darf sie nur der Absender ihrer Befehle, also der König |
 | Der Vorschlag für das Armenhospital „liegt dem König vor“ | wörtlich |
 
 ## Wer was ahnt
@@ -58,7 +61,28 @@ Einen Schurken gibt es nicht. Die Spitzen der Verwaltung wissen, dass etwas nich
 ## Der Weg ins Zimmer
 Im Krieg galt das **Kurierrecht**: Wer eine Depesche mit dem Vermerk „eigenhändig“ trägt, dem öffnet jeder Posten und jede Tür. Die Karte dafür steckt noch immer in den Automaten, weil die Übung nie beendet wurde. Der Sieger des Finales bringt jedes Jahr eine Tasche zur Tür. Noch nie hat jemand „eigenhändig“ darauf geschrieben.
 
-So löst am Ende der Football selbst das Rätsel. Unterwegs sammelt man die Teile: Kraus nennt den Wortlaut, Brandt bricht sein Schweigen, und in den Archiven findet sich das Kurierrecht.
+So löst am Ende der Football selbst das Rätsel. Unterwegs sammelt man die Teile: Kraus nennt den Wortlaut, Brandt bricht sein Schweigen, und die Oberfeldprüferin kennt noch das Kurierrecht.
+
+## Hinweise im Lauf einer Saison
+
+Jeder Hinweis ist für sich harmlos. Erst zusammen ergeben sie ein Bild. Wer einen verpasst, kann das Rätsel trotzdem lösen: Nötig sind nur die drei mit Stern.
+
+| Zeitpunkt | Hinweis | Von wem |
+|---|---|---|
+| Vor Spieltag 1 | Der Teller kommt immer unberührt zurück | Pankraz |
+| Spieltag 2 | Der Druck im Arbeitszimmer ändert sich seit neunzehn Jahren nicht | Gernot Taub |
+| Spieltag 3 | Ein neuer Antrag „liegt dem König vor“, zusammen mit allen anderen seit dem Jahr 100 | Theophil Zapf |
+| Spieltag 4 | Der Tag, an dem die Helle klar war | ein Fischer vom Landsturm |
+| Spieltag 5 ★ | **Es gibt keinen Nachfolger, weil die Karte dafür fehlt** | ein Techniker am Aktenkessel |
+| Spieltag 6 ★ | **Der Wortlaut des letzten Befehls** | Kraus, wenn man ihn offiziell fragt |
+| Spieltag 7 ★ | **Das Kurierrecht:** „eigenhändig“ öffnet jede Tür | Oberfeldprüferin Stich, die das alte Regelbuch auswendig kennt |
+| Vor dem Finale | „Er antwortet nicht mehr. Ich grüße trotzdem.“ | Brandt |
+
+## Was hinter der Tür wartet
+
+Ein kleiner Raum, warm und staubig. Unter der Klappe liegt ein Berg aus Papier, bis zur Höhe der Türklinke: Gnadengesuche, Baupläne für ein sauberes Wasserwerk, der Antrag des Armenhospitals. Obenauf liegen achtzehn Ledertaschen, eine für jede Saison. Im Sessel sitzt der König, eine Decke über den Knien, der Federhalter ist ihm aus der Hand gefallen. Auf dem Schreibtisch liegt ein einziges Blatt.
+
+Kein Kampf, kein Gegner. Man hört nur die Heizung.
 
 ## Drei Enden
 
