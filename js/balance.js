@@ -73,5 +73,5 @@ const B={
  // Punt: Zeiten in Ticks, Würfe mit W10
  st:{kickTick:19,blockReichweite:1.1,blockBonus:2,duellAlle:7,shankUnter:7,ausAb:10,hangWeit:32,hangHoch:44,hangAus:30,jeHang:2,
   fairFrage:11,bedraengt:4,fangAb:9,fangBedraengt:3,blockTdAb:8,fakeChance:.08,frei:{block:.12,return:.02,sicher:0},returnerTempo:.75,deckungTempo:1.35},
- uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:12}
+ uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:8}
 };
