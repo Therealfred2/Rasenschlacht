@@ -1,5 +1,5 @@
 // Wie verändern sich die Werte mit starken und schwachen Teams?
-// Je Paarung: jeder Spielzug viele Male (1. & 10, zufällige Entscheidungen) und viele ganze Spiele, in denen beide Seiten diese Paarung sind.
+// Je Paarung: jeder Spielzug viele Male (1. & 10, Entscheidungen im Spielzug nach der Computerlogik) und viele ganze Spiele, in denen beide Seiten diese Paarung sind.
 // Läuft in Blöcken und speichert jeden Block sofort, ein Abbruch verliert nichts: erneut starten setzt fort.
 // Aufruf: node tests/staerke.js [Versuche je Spielzug] [Spiele je Paarung] [Ergebnisdatei]
 const {chromium,path,inDerSeite}=require('./helfer'),fs=require('fs'),os=require('os');
@@ -10,6 +10,8 @@ const N=+(process.argv[2]??1000),SPIELE=+(process.argv[3]??1000),DATEI=process.a
 // läuft im Browser: ein Block, liefert Summen und Quadratsummen je Messgröße
 function block({o,d,art,anzahl,seed}){
  window.setInterval=()=>1;window.clearInterval=()=>{};startwert(seed);
+ // Entscheidungen im Spielzug trifft die Computerlogik, nicht der Zufall
+ Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move});
  // Oberfläche nur dann aufbauen, wenn ein Knopf gebraucht wird: sie kostet sonst über 90 % der Zeit
  const zeichnen=window.render;window.draw=()=>{};window.render=()=>{};
  const pick=l=>l[rnd()*l.length|0],s={},add=(k,v,w=1)=>{const e=s[k]||(s[k]=[0,0,0,0,0]);e[0]+=v;e[1]+=w;e[2]+=v*v;e[3]+=w*w;e[4]+=v*w};

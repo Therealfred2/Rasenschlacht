@@ -345,7 +345,7 @@ function tackleAttempts(c,holder){
 function tackle(d,c,move,style){
  if(move)fx(c,move);
  const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
- if(move=="juke"){c.y+=1;c.x=setX(c.x+(c.x>=d.x?1:-1))}
+ if(move=="juke"){c.y+=B.juke.zurueck;c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){
   fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=1;

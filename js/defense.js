@@ -75,7 +75,8 @@ function cpuAudible(){
 function cpuPass(list,last,pressed){
  const value=({p,k})=>(11-k)*(4+Math.min(14,Math.max(0,G.los-p.y)+4));
  const best=[...list].sort((a,b)=>value(b)-value(a))[0];
- if(best&&(best.k<=(pressed?6:5)||last&&best.k<=7))return throwTo(best.p,best.k);
+ const Q=B.cpuQb;
+ if(best&&(best.k<=(pressed?Q.druck:Q.wurf)||last&&best.k<=Q.zuletzt))return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
  if(!best||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}

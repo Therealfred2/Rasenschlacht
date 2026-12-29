@@ -34,6 +34,7 @@
     node tests/kickoff.js                      # Kickoffs ohne Hänger? Feldposition je Kick
     node tests/koerper.js                      # hat jeder Größe und Gewicht? Wucht bei den Tackles
     node tests/coach.js                        # passen die Vorschläge des Coaches zur Lage?
+    node tests/nfl.js                          # wie nah ist die normale Paarung an NFL-Werten?
     node tests/trick.js                        # Draw und Reverse im Vergleich zu Zone und Toss
 
 Gemeinsames der Tests (Seite öffnen, Spielzug ablaufen lassen) steht in tests/helfer.js.

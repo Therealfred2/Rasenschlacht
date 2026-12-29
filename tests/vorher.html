@@ -274,9 +274,9 @@ const B={
  // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
  staerke:{team:.5,flach:.2,tempo:.3},
  // Laufblock
- laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:-.05,maxVor:.06,
+ laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.06,
   abstandWurf:6,patt:3,pancake:9,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
-  betaeubtNachNiederlage:8},
+  betaeubtNachNiederlage:16},
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Edge Rusher
@@ -285,21 +285,25 @@ const B={
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
- tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:3,reichweite:.95},
+ tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:4,reichweite:1.05},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:7},
  // Pass
- pass:{grundwurf:4,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
+ pass:{grundwurf:3,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
   fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+ // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
+ cpuQb:{wurf:3,druck:5,zuletzt:6},
  // Reaktion der Defense auf Läufe und Fänge
- reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:.5},
+ reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
  bluff:{chance:.35,anteilShowBlitz:.5,tarnung:.15,centerMalus:3},
  // Tackle-Wahl im Testmodus: Zu- oder Abschlag, Fumble wenn W10 + Kraft - Konzentration >= fumbleAb
  hit:{wrap:2,hit:-1,fumbleAb:12},
+ // Juke: so weit (in Kästchen) weicht der Läufer dafür nach hinten aus
+ juke:{zurueck:.2},
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
  ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,abprallInt:14,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
@@ -973,7 +977,7 @@ function tackleAttempts(c,holder){
 function tackle(d,c,move,style){
  if(move)fx(c,move);
  const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
- if(move=="juke"){c.y+=1;c.x=setX(c.x+(c.x>=d.x?1:-1))}
+ if(move=="juke"){c.y+=B.juke.zurueck;c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){
   fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=1;
@@ -1063,7 +1067,8 @@ function cpuAudible(){
 function cpuPass(list,last,pressed){
  const value=({p,k})=>(11-k)*(4+Math.min(14,Math.max(0,G.los-p.y)+4));
  const best=[...list].sort((a,b)=>value(b)-value(a))[0];
- if(best&&(best.k<=(pressed?6:5)||last&&best.k<=7))return throwTo(best.p,best.k);
+ const Q=B.cpuQb;
+ if(best&&(best.k<=(pressed?Q.druck:Q.wurf)||last&&best.k<=Q.zuletzt))return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
  if(!best||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}
