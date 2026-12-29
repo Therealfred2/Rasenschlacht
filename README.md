@@ -14,7 +14,7 @@
 | js/spiel.js | Ganzes Spiel: Ballwechsel, Viertel, Uhr |
 | js/special.js | Special Teams: Punt und Punt Return (Testmodus und ganzes Spiel) |
 | js/fieldgoal.js | Field Goal und Extrapunkt (Testmodus und ganzes Spiel) |
-| js/kickoff.js | Kickoff und Kickoff Return (Testmodus) |
+| js/kickoff.js | Kickoff und Kickoff Return (Testmodus und Spiel) |
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |

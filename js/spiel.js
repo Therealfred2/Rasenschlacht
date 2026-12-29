@@ -18,7 +18,7 @@ function startGame(){
  say("Stell die Teams ein und starte mit dem Anstoß.");render()}
 function kickoffGame(){
  G.first=rnd()<.5?"h":"a";
- startPossession({poss:G.first,n:30,off:0},`Münzwurf: ${G.first=="h"?"Du beginnst":"Der Gegner beginnt"} an der eigenen 25.`)}
+ startKickoff(other(G.first),`Münzwurf: ${G.first=="h"?"Du empfängst":"Der Gegner empfängt"} zuerst.`)}
 // neuer Ballbesitz
 function startPossession(plan,text){
  G.poss=plan.poss;G.n=clamp(plan.n,.8,39.96);G.dn=1;G.fd=Math.max(0,G.n-4);G.nextOff=plan.off||0;
@@ -60,7 +60,7 @@ function gameOver(text){
   const wechsel=(n,poss=d,off=0)=>({poss,n,off});
   // nach dem Touchdown kommt erst der Zusatzversuch, auch wenn die Uhr abgelaufen ist
   if(/TOUCHDOWN/.test(text)){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
-  if(/Safety/.test(text)){G.pts[d]+=2;G.plan=wechsel(26)}
+  if(/Safety/.test(text)){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
   else if(/Interception/.test(text)){const spot=(G.turnSpot??G.n);G.plan=wechsel(spot<=.5?32:40-spot)}
   else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
@@ -72,9 +72,9 @@ function endOfPlay(extra){
   G.running=false;
   if(G.quarter==4){G.phase="over";const r=lead("h");say(`${$("msg").textContent}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
   G.quarter++;G.clock=spielSetup.qlen;
-  if(G.quarter==3){G.to={h:3,a:3};G.plan={poss:other(G.first),n:30,off:0};extra+=" Halbzeit."}
+  if(G.quarter==3){G.to={h:3,a:3};G.plan={kickoff:G.first};extra+=" Halbzeit."}
   else extra+=" Viertelende."}
- else if(G.plan)extra+=G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
+ else if(G.plan)extra+=G.plan.kickoff?G.plan.kickoff=="h"?" Du kickst an.":" Der Gegner kickt an.":G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
  else extra+=G.running?" Die Uhr läuft.":" Die Uhr steht.";
  say($("msg").textContent+extra);render()}
 // Zusatzversuch: Extrapunkt als Kick (js/fieldgoal.js), die Two-Point Conversion von der 2 gespielt
@@ -82,7 +82,7 @@ function extraPoint(){startKick(true)}
 function goForTwo(){startPossession({poss:G.try,n:.8,two:true},"Two-Point Conversion von der 2.")}
 function finishTry(points){
  const o=G.try||G.poss,two=G.two;G.try=null;G.two=false;G.pts[o]+=points;G.running=false;G.turnSpot=null;G.phase="post";
- G.plan={poss:other(o),n:30,off:0};
+ G.plan={kickoff:o};
  endOfPlay(two?points?" Two-Point Conversion gelungen!":" Two-Point Conversion gescheitert.":"")}
 // der Computer geht für zwei, wenn es den Rückstand auf einen Field Goal, Touchdown oder Ausgleich verkürzt
 function cpuTry(){
@@ -91,7 +91,7 @@ function cpuTry(){
 // weiter zum nächsten Spielzug; choice: hurry, huddle, timeout
 function gameNext(choice){
  let text="";
- if(G.plan)return startPossession(G.plan,"");
+ if(G.plan)return G.plan.kickoff?startKickoff(G.plan.kickoff,"",G.plan.n):startPossession(G.plan,"");
  const mine=G.poss=="h";
  if(choice=="timeout"){G.to.h--;G.running=false;text="Timeout."}
  else if(G.running){
@@ -107,7 +107,7 @@ function clockOut(){
  G.running=false;
  if(G.quarter==4){G.clock=0;G.phase="over";const r=lead("h");say(`Die Zeit ist abgelaufen. ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
  G.quarter++;G.clock=spielSetup.qlen;
- if(G.quarter==3){G.to={h:3,a:3};return startPossession({poss:other(G.first),n:30,off:0},"Halbzeit.")}
+ if(G.quarter==3){G.to={h:3,a:3};return startKickoff(G.first,"Halbzeit.")}
  G.huddle=true;nextDown("Viertelende.")}
 function gameSpike(){
  G.clock-=B.uhr.spike;G.dn++;G.running=false;
@@ -134,4 +134,4 @@ function gameControls(){
 function gameStatus(){
  const time=clockText(clockNow()),down=`${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}`,ball=mark(G.n);
  return`Du ${G.pts.h} : ${G.pts.a} Gegner · Q${G.quarter} ${time}${G.running?" läuft":""} · Timeouts ${G.to.h}:${G.to.a}`+
-  (G.phase=="setup"?"":G.punting?" · Punt":G.kicking?" · Kick":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}
+  (G.phase=="setup"?"":G.kickingOff?" · Kickoff":G.punting?" · Punt":G.kicking?" · Kick":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}

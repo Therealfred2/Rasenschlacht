@@ -50,7 +50,7 @@ h2{font-size:14px;margin:10px 0 4px}
 <div id="field"><canvas id="cv" aria-label="Spielfeld"></canvas><div id="info" role="tooltip" hidden></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="ctl"></div>
-<details id="stats"><summary>Statistik</summary><div id="statsBody"></div><p>Im „Ganzen Spiel“ spielst du abwechselnd Offense und Defense über vier Viertel. Nach Punkten beginnt das andere Team an der eigenen 25, Punts und Field Goals werden gewürfelt, ein Touchdown zählt 7.</p><p>Unter „Punt testen“ puntest du (weit, hoch oder ins Aus, oder du fakest) oder du returnst: Aufstellung wählen, dann Return, Fair Catch oder Rollen lassen, unterwegs Juke oder Truck.</p><p>Im ganzen Spiel spielst du Punts und Returns selbst. Außerdem wählst du nach einem Touchdown zwischen Extrapunkt und Two-Point Conversion.</p></details>
+<details id="stats"><summary>Statistik</summary><div id="statsBody"></div><p>Im „Ganzen Spiel“ spielst du abwechselnd Offense und Defense über vier Viertel. Kickoffs, Punts, Field Goals und Extrapunkte werden gespielt. Nach einem Touchdown wählst du Extrapunkt oder Two-Point Conversion, nach einer Safety gibt es einen Freikick von der eigenen 20.</p><p>Unter „Punt testen“ puntest du (weit, hoch oder ins Aus, oder du fakest) oder du returnst: Aufstellung wählen, dann Return, Fair Catch oder Rollen lassen, unterwegs Juke oder Truck.</p><p>Im ganzen Spiel spielst du Punts, Returns, Field Goals und Extrapunkte selbst, jedes Team mit seinem Kicker. Außerdem wählst du nach einem Touchdown zwischen Extrapunkt und Two-Point Conversion.</p><p>Unter „Field Goal testen“ wählst du Weite, Hashmark und Kicker. Der Kick hängt an Schusskraft, Genauigkeit und Konzentration.</p><p>Unter „Kickoff testen“ kickst du tief, kurz und hoch oder Onside. Beim Return wählst du die Aufstellung, dann Return, Fair Catch oder Abknien.</p></details>
 <details><summary>So wird gespielt</summary><p>Wähle Formation und Spielzug (oder einen Vorschlag des Coaches) und tippe auf „Aufstellen“. Mit ☆ merkst du dir Favoriten. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Kampf um den Ball: Ist ein Verteidiger nah am Fänger, würfeln beide darum (Coverage gegen Fangen und Konzentration). Unter „Defense üben“ siehst du erst die Aufstellung des Gegners, setzt dann deine Ansage aus Front, Deckung und Druck zusammen und entscheidest nach dem Snap, welche Lücke dein Linebacker angreift, ob er auf den Ball geht und wie er tackelt.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p><p>Im „Two-Minute Drill“ hast du 2:00 und 3 Timeouts, um einen Rückstand aufzuholen. Die Uhr steht bei unvollständigem Pass, Spike und wenn der Ballträger ins Aus geht. Vor dem Snap legst du fest, ob er das Aus sucht.</p></details>
 </main>
 <script>
@@ -72,6 +72,9 @@ const GROUPS=[["Physis",["spd","agi","str"]],
 const player=(name,nr,a,role)=>({name,nr,a,role});
 const OFFP={
  P1:player("Frost",4,{spd:4,agi:5,str:5,arm:7,acc:6,cat:6,pbk:2,rbk:2,run:5,pas:5,kon:7,dis:7},"P"),
+ K1:Object.assign(player("Reyes",3,{spd:4,agi:5,str:4,arm:7,acc:8,kon:8,dis:7},"K"),{art:"ausgewogen"}),
+ K2:Object.assign(player("Bauer",7,{spd:4,agi:4,str:6,arm:10,acc:5,kon:6,dis:6},"K"),{art:"Kraft"}),
+ K3:Object.assign(player("Ito",9,{spd:5,agi:6,str:3,arm:5,acc:10,kon:9,dis:8},"K"),{art:"präzise"}),
  QB:player("Brandt",12,{spd:5,agi:6,str:5, acc:7,arm:7,rel:7, run:5,pas:9,kon:9,dis:8}),
  RB:player("Okafor",22,{spd:9,agi:8,str:7, cat:7,rbk:5,pbk:4,rte:6, run:8,pas:5,kon:7,dis:6}),
  FB:player("Huber",44,{spd:5,agi:4,str:8, rbk:8,pbk:7,cat:4,rte:4, run:7,pas:5,kon:8,dis:8}),
@@ -108,9 +111,9 @@ const DEFP={
 
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
 const TEAMS_O={
- falken:{name:"Falken (ausgeglichen)",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
- sturm:{name:"Sturmvögel (Pass)",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
+ falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
  mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2},LB:{rst:3,tck:2,cov:-2},DB:{tck:2,rst:2,cov:-1,spd:-1}}},
@@ -288,7 +291,15 @@ const B={
   // "Im Feld bleiben": Abschreckung am Rand
   suche:1.2,weite:5,bedraengt:3,innen:8},
  // Spieluhr in Sekunden
- spiel:{schlussPhase:120,patAb:2},
+ spiel:{schlussPhase:120},
+ // Field Goal: Weite in Yards, Streuung in Kästchen je Yard (Tor: 1,23 Kästchen zu jeder Seite)
+ fg:{weiteBasis:36,weiteJeKraft:2,streuung:.09,jeGenauigkeit:.005,winkel:.08,jeNerven:.05,kickTick:13,flugTicks:14,blockReichweite:1.8,
+  frei:{block:.09,normal:.025,fake:.005},fakeChance:.06,blockTdAb:9},
+ // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
+ liegen:{pancake:26,tackle:20,jeAgi:1.3},
+ // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
+ ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
+  onside:{return:.26,hands:.09}},
  // Punt: Zeiten in Ticks, Würfe mit W10
  st:{kickTick:19,blockReichweite:1.1,blockBonus:2,duellAlle:7,shankUnter:8,ausAb:10,hangWeit:32,hangHoch:44,hangAus:30,
   fairFrage:11,bedraengt:4,fangAb:9,fangBedraengt:3,blockTdAb:8,fakeChance:.08,frei:{block:.12,return:.02,sicher:0},returnerTempo:.75,deckungTempo:1.35},
@@ -315,7 +326,11 @@ const SPIELZUG=()=>({
  // Ergebnis, das nach dem Spielzug ausgewertet wird
  gain:0,n0:null,turnSpot:null,kicked:false,
  // Punt und Return
- punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null});
+ punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null,
+ // Field Goal
+ fg:null,kicking:false,pat:false,druck:false,
+ // Kickoff; kickingOff: im Spiel der Abstand des Kicks zur Goal Line (26 = eigene 35), sonst false
+ ko:null,kickingOff:false});
 const neuerSpielzug=()=>Object.assign(G,SPIELZUG());
 // REGELN: Spielstand, Aufstellung, Downs, Punkte.
 
@@ -524,7 +539,7 @@ function runFit(){
  for(const d of team(1))if(d.corner){const x=outside[d.x<10.5?0:1];if(Math.abs(x-10.5)>6)d.x=x}}
 // STEUERUNG: wer die Entscheidungen einer Seite trifft, du oder der Computer.
 // Die Spielregeln fragen nur offCtl() und defCtl() und kennen den Modus nicht.
-const defMode=()=>stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
+const defMode=()=>fgMode()?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
 const HUMAN_OFF={
  pass(list,why){
   const o=list.map(({p,k})=>[`${p.label} ${p.route}: ${k}+${clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}`,()=>throwTo(p,k)]);
@@ -554,6 +569,8 @@ function duel(d,c){
  else offCtl().move(d,c,move=>run(move))}
 // BEWEGUNG: alles, was nach dem Snap passiert.
 
+// zu Boden gehen; wer beweglich ist, steht schneller wieder auf (Ballträger und QB bleiben liegen)
+function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round(B.liegen[art]-p.a.agi*B.liegen.jeAgi))}
 // ---------- Snap ----------
 function snap(){
  G.sel=G.hover=null;
@@ -666,14 +683,14 @@ function passContest(o){
  const x=d10()+o.a.pbk+help,y=d10()+d.a.prs,m=x-y;o.next=G.t+P.abstandWurf;
  if(m<=P.durchbruch){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;fx(d,"shed");say(`${d.label} ist durch (${MOVES[d.move]})!`)}
  else if(m<=P.druck)d.boost=5;
- else if(m>=P.pancake){release(o,d);d.down=true;inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
+ else if(m>=P.pancake){release(o,d);umwerfen(d,"pancake");inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
  else if(m>=P.anker){d.boost=-4;d.y=runY(d.y-.35)}}
 function runContest(o){
  const d=o.eng,L=B.laufblock,help=blockHelp(o,d,1.4,"rbk");
  const x=d10()+blockValue(o.a.rbk)+help,y=d10()+blockValue(d.a.rst),m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
  o.next=G.t+L.abstandWurf;
  if(m<L.patt)return;
- if(m>=L.pancake){release(o,d);lose.down=true;inc(win,"Pancakes");fx(win,"pancake");say(`Pancake! ${win.label} legt ${lose.label} flach (${roll(x)}:${roll(y)}).`);return}
+ if(m>=L.pancake){release(o,d);umwerfen(lose,"pancake");inc(win,"Pancakes");fx(win,"pancake");say(`Pancake! ${win.label} legt ${lose.label} flach (${roll(x)}:${roll(y)}).`);return}
  if(win==d){release(o,d);o.stun=L.betaeubtNachNiederlage;d.cool=G.t+L.betaeubtNachNiederlage;return}
  const k=(m<L.grossAb?L.schiebenKlein:L.schiebenGross)*clamp(1+(win.a.str-lose.a.str)*.1*B.werte.laufblock,.5,1.6),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
  for(const p of[o,d]){p.x=runX(p.x+dx/l*k);p.y=runY(p.y+dy/l*k)}}
@@ -812,7 +829,8 @@ function tick(){
  if(G.playdef.screen&&G.t==9)for(const o of team(0))if(o.pos=="OL"&&o.eng){o.eng.cool=0;release(o,o.eng)}
  if(!G.pass&&handOff())return;
  if(G.askBall){G.askBall=false;if(defCtl().throwInAir())return}
- for(const p of G.pl){if(p.stun>0){p.stun--;continue}if(!p.down)(p.side?defense:offense)(p)}
+ for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+3}
+  if(p.stun>0){p.stun--;continue}if(!p.down)(p.side?defense:offense)(p)}
  for(const o of team(0))if(o.eng)drive(o);
  for(const o of team(0))if(o.eng&&G.t>=o.next)contest(o);
  separate();
@@ -870,7 +888,7 @@ function tackle(d,c,move,style){
   if(style=="hit"&&d10()+d.a.str-c.a.kon>=B.hit.fumbleAb){inc(c,"Fumbles");inc(d,"FF");endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
   finish(`${d.label} ${qbHinten()?"sackt":"tackelt"} ${c.label} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
  if(!move)fx(c,"broke");
- d.down=true;say(`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}
+ umwerfen(d,"tackle");say(`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}
 // DEFENSE-TESTMODUS: Baukasten aus Front, Deckung und Druck, deine Entscheidungen, Computer-Offense.
 
 // ---------- Ansage zusammensetzen ----------
@@ -973,6 +991,8 @@ function setMode(mode){
  if(mode=="drill")return startDrill();
  if(mode=="game")return startGame();
  if(mode=="st")return startSpecial();
+ if(mode=="fg")return startFg();
+ if(mode=="ko")return startKo();
  if(mode=="def"){G.dstat={plays:0,yards:0,sacks:0,turnovers:0,td:0};G.dsel={front:"43",cover:"c3",pressure:"none"};G.dbluff=null;setupDefense()}else render()}
 // TWO-MINUTE DRILL: Offense gegen die Uhr. Gerechnet wird in Sekunden.
 
@@ -1032,13 +1052,13 @@ const CLUB={h:{name:"Du",color:"#f28c28"},a:{name:"Gegner",color:"#4b3fa8"}};
 function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
 
 function startGame(){
- Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,huddle:true,plan:null,cpuKick:null,aim:"normal",pl:[],
+ Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,huddle:true,plan:null,aim:"normal",pl:[],
   dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
  G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
  say("Stell die Teams ein und starte mit dem Anstoß.");render()}
 function kickoffGame(){
  G.first=rnd()<.5?"h":"a";
- startPossession({poss:G.first,n:30,off:0},`Münzwurf: ${G.first=="h"?"Du beginnst":"Der Gegner beginnt"} an der eigenen 25.`)}
+ startKickoff(other(G.first),`Münzwurf: ${G.first=="h"?"Du empfängst":"Der Gegner empfängt"} zuerst.`)}
 // neuer Ballbesitz
 function startPossession(plan,text){
  G.poss=plan.poss;G.n=clamp(plan.n,.8,39.96);G.dn=1;G.fd=Math.max(0,G.n-4);G.nextOff=plan.off||0;
@@ -1047,7 +1067,7 @@ function startPossession(plan,text){
  nextDown(text)}
 // der nächste Versuch desselben Drives
 function nextDown(text=""){
- G.cpuKick=null;if(G.two)G.fd=0;
+ if(G.two)G.fd=0;
  if(G.poss=="h"){
   G.aim=lastTwo()||G.quarter==4?lead("h")<0?"aus":lead("h")>0?"innen":"normal":"normal";
   setup();say(`${text} ${G.huddle?"Dein Ball. Wähle einen Spielzug.":"No Huddle: gleiche Formation."}`.trim())}
@@ -1056,17 +1076,17 @@ function nextDown(text=""){
   setupDefense();
   const d=G.dn==4?cpuFourth():"go";
   if(d=="punt")return startPunt(text.trim());
-  if(d!="go"){G.cpuKick=d;G.phase="special";say(`${text} 4. Versuch: Der Gegner versucht ein Field Goal.`.trim())}
+  if(d=="fg"){startKick();say(`${text} ${$("msg").textContent}`.trim())}
   else say(`${text} ${$("msg").textContent}`.trim())}
  render()}
 // 4th Down des Computers
 function cpuFourth(){
  const togo=yd(G.n-G.fd),verzweifelt=G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0;
  if(verzweifelt&&(lead("a")<-3||G.n>14))return"go";
- if(G.n<=14)return"fg";
+ // kicken, wenn der eigene Kicker wenigstens jeden zweiten trifft
+ if(G.n<=18&&fgChance({a:OFFP[teamKicker()].a})>=50)return"fg";
  if(verzweifelt||togo<=1.5&&G.n<=22)return"go";
  return"punt"}
-function cpuKickNow(){G.cpuKick=null;G.t=0;kick()}
 function kneel(){G.t=20;G.carrier=null;G.gain=-1;finish("Der QB kniet ab.",G.n+.4)}
 // wertet einen beendeten Spielzug aus
 function gameOver(text){
@@ -1080,10 +1100,9 @@ function gameOver(text){
   const wechsel=(n,poss=d,off=0)=>({poss,n,off});
   // nach dem Touchdown kommt erst der Zusatzversuch, auch wenn die Uhr abgelaufen ist
   if(/TOUCHDOWN/.test(text)){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
-  if(/Field Goal ist gut/.test(text)){G.pts[o]+=3;G.plan=wechsel(30)}
-  else if(/Safety/.test(text)){G.pts[d]+=2;G.plan=wechsel(26)}
+  if(/Safety/.test(text)){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
   else if(/Interception/.test(text)){const spot=(G.turnSpot??G.n);G.plan=wechsel(spot<=.5?32:40-spot)}
-  else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs, verschossenes Field Goal
+  else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
  else G.running=!!holder&&!/ins Aus/.test(text)||/kniet/.test(text);
  endOfPlay(extra)}
@@ -1093,18 +1112,17 @@ function endOfPlay(extra){
   G.running=false;
   if(G.quarter==4){G.phase="over";const r=lead("h");say(`${$("msg").textContent}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
   G.quarter++;G.clock=spielSetup.qlen;
-  if(G.quarter==3){G.to={h:3,a:3};G.plan={poss:other(G.first),n:30,off:0};extra+=" Halbzeit."}
+  if(G.quarter==3){G.to={h:3,a:3};G.plan={kickoff:G.first};extra+=" Halbzeit."}
   else extra+=" Viertelende."}
- else if(G.plan)extra+=G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
+ else if(G.plan)extra+=G.plan.kickoff?G.plan.kickoff=="h"?" Du kickst an.":" Der Gegner kickt an.":G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
  else extra+=G.running?" Die Uhr läuft.":" Die Uhr steht.";
  say($("msg").textContent+extra);render()}
-// Zusatzversuch: Extrapunkt wird gewürfelt, die Two-Point Conversion von der 2 gespielt
-function extraPoint(){
- const x=d10(),gut=x>=B.spiel.patAb;say(gut?`Extrapunkt ist gut (${x}).`:`Extrapunkt vorbei (${x}).`);finishTry(gut?1:0)}
+// Zusatzversuch: Extrapunkt als Kick (js/fieldgoal.js), die Two-Point Conversion von der 2 gespielt
+function extraPoint(){startKick(true)}
 function goForTwo(){startPossession({poss:G.try,n:.8,two:true},"Two-Point Conversion von der 2.")}
 function finishTry(points){
  const o=G.try||G.poss,two=G.two;G.try=null;G.two=false;G.pts[o]+=points;G.running=false;G.turnSpot=null;G.phase="post";
- G.plan={poss:other(o),n:30,off:0};
+ G.plan={kickoff:o};
  endOfPlay(two?points?" Two-Point Conversion gelungen!":" Two-Point Conversion gescheitert.":"")}
 // der Computer geht für zwei, wenn es den Rückstand auf einen Field Goal, Touchdown oder Ausgleich verkürzt
 function cpuTry(){
@@ -1113,7 +1131,7 @@ function cpuTry(){
 // weiter zum nächsten Spielzug; choice: hurry, huddle, timeout
 function gameNext(choice){
  let text="";
- if(G.plan)return startPossession(G.plan,"");
+ if(G.plan)return G.plan.kickoff?startKickoff(G.plan.kickoff,"",G.plan.n):startPossession(G.plan,"");
  const mine=G.poss=="h";
  if(choice=="timeout"){G.to.h--;G.running=false;text="Timeout."}
  else if(G.running){
@@ -1129,7 +1147,7 @@ function clockOut(){
  G.running=false;
  if(G.quarter==4){G.clock=0;G.phase="over";const r=lead("h");say(`Die Zeit ist abgelaufen. ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
  G.quarter++;G.clock=spielSetup.qlen;
- if(G.quarter==3){G.to={h:3,a:3};return startPossession({poss:other(G.first),n:30,off:0},"Halbzeit.")}
+ if(G.quarter==3){G.to={h:3,a:3};return startKickoff(G.first,"Halbzeit.")}
  G.huddle=true;nextDown("Viertelende.")}
 function gameSpike(){
  G.clock-=B.uhr.spike;G.dn++;G.running=false;
@@ -1144,7 +1162,6 @@ function gameControls(){
    sel.onchange=()=>{spielSetup[key]=sel.value;startGame()};l.append(sel);$("ctl").append(l,el("br",{}))}
   return btn("Anstoß",kickoffGame,"go")}
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
- if(G.phase=="special")return btn("Weiter",cpuKickNow,"go");
  if(G.try=="h"){btn("Extrapunkt",extraPoint,"go");return btn("Two-Point Conversion",goForTwo)}
  if(G.try)return btn("Weiter",cpuTry,"go");
  if(G.plan)return btn("Weiter",()=>gameNext(),"go");
@@ -1157,12 +1174,12 @@ function gameControls(){
 function gameStatus(){
  const time=clockText(clockNow()),down=`${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}`,ball=mark(G.n);
  return`Du ${G.pts.h} : ${G.pts.a} Gegner · Q${G.quarter} ${time}${G.running?" läuft":""} · Timeouts ${G.to.h}:${G.to.a}`+
-  (G.phase=="setup"?"":G.punting?" · Punt":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}
+  (G.phase=="setup"?"":G.kickingOff?" · Kickoff":G.punting?" · Punt":G.kicking?" · Kick":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}
 // SPECIAL TEAMS: Punt und Punt Return, als Testmodus und im ganzen Spiel (G.punting).
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stMode=()=>G.mode=="st"||!!G.punting;
+const stMode=()=>G.mode=="st"||G.mode=="ko"||G.mode=="fg"||!!G.kickingOff||!!G.punting||!!G.kicking;
 const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
@@ -1192,7 +1209,7 @@ function fillSkills(p){const a=p.a,m=Math.round((a.str+a.agi)/2);
  p.a={rbk:m,pbk:m,rst:m,prs:m,tck:ST_TCK[p.pos]??5,cov:4,cat:4,rte:4,run:5,pas:5,kon:6,dis:6,...a}}
 function pickFront(){const r=rnd();return r<.25?"block":r<.85?"return":"sicher"}
 // „Nächster Punt“ startet ohne Modus-Wechsel: newPunt muss alles vom letzten Punt zurücksetzen
-function goPunt(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
+function goPunt(){G.phase="live";render();clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
 
 // ---------- Im ganzen Spiel ----------
 function startPunt(text=""){
@@ -1206,12 +1223,12 @@ function puntDone(){
  const touchdown=wer=>{G.pts[wer]+=6;G.try=wer;say(`${m} ${wer=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);render()};
  if(r.fake){
   if(r.td)return touchdown(o);
-  if(r.safety){G.pts[d]+=2;G.plan=ball(d,26)}
+  if(r.safety){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
   else G.plan=r.first?ball(o,G.n,G.nextOff):ball(d,40-G.n)}
  else{
   if(r.td)return touchdown(d);
   if(r.behalten)G.plan=ball(o,r.n);
-  else if(r.safety){G.pts[o]+=2;G.plan=ball(o,26)}
+  else if(r.safety){G.pts[o]+=2;G.plan={kickoff:d,n:32}}
   else G.plan=r.fumble?ball(o,40-r.n):ball(d,r.n)}
  endOfPlay("")}
 
@@ -1347,15 +1364,18 @@ function stOver(text){
   const erreicht=/TOUCHDOWN|First Down/.test(text);
   G.puntResult={fake:true,first:erreicht,td:/TOUCHDOWN/.test(text),safety:/Safety/.test(text)};
   say(`${msg} ${erreicht?"Der Fake klappt, First Down!":"Der Fake scheitert."}`)}
+ else if(G.ko)return koReturnEnde(text,msg);
  else{
   const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
   if(c){inc(c,"Returns");inc(c,"Return Yards",y)}
   recordPunt(td?0:c?c.y-ENDZONE:G.n,{returned:true});
   G.puntResult={n:td?0:c?c.y-ENDZONE:G.n,td,fumble:/Fumble/.test(text),safety:/Safety/.test(text)};
   say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
- if(G.punting)return puntDone();
+ if(G.punting||G.kicking)return puntDone();
  render()}
 function specialControls(){
+ if(G.play=="ko")return koControls();
+ if(fgMode())return fgControls();
  if(G.phase=="post"&&!G.punting)return btn("Nächster Punt",newPunt,"go");
  if(G.phase!="pre")return;
  const set=(k,v)=>()=>{stSetup[k]=v;newPunt()};
@@ -1369,6 +1389,252 @@ function specialControls(){
   chips("Aufstellung",Object.entries(FRONTS_ST).map(([k,l])=>[l,stSetup.front==k,set("front",k)]));
   btn("Snap!",()=>snapPunt(false),"go")}}
 const stStatus=()=>`Special Teams: ${stSetup.role=="punt"?"Du puntest":"Du returnst"}, Punt von der ${eigene(stSetup.spot)}.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;
+// FIELD GOAL und Extrapunkt (Testmodus und ganzes Spiel, G.kicking). Kein Timing: der Kick hängt allein an den Werten des Kickers.
+const fgSetup={role:"kick",kicker:"K1",n:8.4,hash:0,front:"normal"};
+const FG_DIST=[[6.4,"Extrapunkt 33"],[8.4,"38"],[11.2,"45"],[14,"52"],[16.4,"58"]]; // Kästchen bis zur Goal Line; Kickweite = Yards + 17
+const FG_FRONTS={block:"Block rushen",normal:"Normal",fake:"Auf Fake achten"};
+const FG_LINE=[["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12],["TE1",0,7],["TE2",0,13],["FB",1,6],["WR1",1,14],["P1",2.8,10]];
+const FG_DEF={
+ block:[["DL1",-1,6.5],["DL2",-1,8.5],["DL3",-1,10],["DL4",-1,11.5],["DL5",-1,13.5],["LB1",-1,7.5],["LB3",-1,12.5],["DB1",-1,5],["DB2",-1,15],["LB2",-3,10],["DB3",-6,10]],
+ normal:[["DL1",-1,7],["DL2",-1,9],["DL4",-1,11],["DL5",-1,13],["LB1",-2,8],["LB2",-2,10],["LB3",-2,12],["DB1",-1,3],["DB2",-1,17],["DB3",-6,7],["DB4",-6,13]],
+ fake:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-2,6],["LB2",-3,10],["LB3",-2,14],["DB1",-2,2],["DB2",-2,18],["DB3",-5,6],["DB4",-5,14],["DB5",-9,10]]};
+const fgMode=()=>G.mode=="fg"||!!G.kicking;
+const kickYards=()=>Math.round(yd(G.n)+17);
+// Streuung am Tor (in Kästchen): wächst mit der Weite, sinkt mit der Genauigkeit; Winkel und Nervosität kommen dazu
+function fgStreuung(k){const P=B.fg;
+ return kickYards()*(P.streuung-k.a.acc*P.jeGenauigkeit)*(1+Math.abs(G.off)*P.winkel)*(1+(G.druck?Math.max(0,8-k.a.kon)*P.jeNerven:0))}
+// Reichweite in Yards: Grundwert + Schusskraft + W10
+const fgReichweite=(k,w)=>B.fg.weiteBasis+k.a.arm*B.fg.weiteJeKraft+w;
+// Erfolgschance ohne Block
+function fgChance(k){
+ let weit=0;for(let w=1;w<=10;w++)if(fgReichweite(k,w)>=kickYards())weit+=.1;
+ const s=fgStreuung(k),genau=s<=HASH?1:1-(1-HASH/s)**2;
+ return Math.round(weit*genau*100)}
+const kicker=()=>stPlayer(fgSetup.kicker);
+const teamKicker=()=>TEAMS_O[G.teamO].kicker;
+
+function startFg(){Object.assign(G,{st:{},note:""});newFg()}
+function newFg(){
+ clearInterval(timer);
+ // im Spiel gelten der echte Ort und die echte Distanz, der Extrapunkt liegt fest
+ const kicking=G.kicking,pat=kicking?G.pat:fgSetup.n==6.4,n=pat?6.4:kicking?G.n:fgSetup.n,
+  off=kicking?(pat?0:G.off):fgSetup.hash*HASH,fd=kicking&&!pat?G.fd:Math.max(0,n-4),
+  druck=!!kicking&&G.quarter%2==0&&G.clock<=B.spiel.schlussPhase&&Math.abs(lead("h"))<=8;
+ neuerSpielzug();
+ Object.assign(G,{kicking,pat,druck,phase:"pre",set:true,play:"fg",n,fd,dn:4,off,nextOff:0,pl:[],sel:null,aim:"normal",two:false,newDrive:false});
+ paint(fgSetup.role=="kick");
+ G.cpuFront=(r=>r<.2?"block":r<.9?"normal":"fake")(rnd());
+ line(0,[...FG_LINE,[fgSetup.kicker,3.6,9]]);line(1,FG_DEF[fgSetup.role=="block"?fgSetup.front:G.cpuFront]);
+ for(const p of G.pl)fillSkills(p);
+ G.ball=stPlayer("OL3");
+ const k=kicker(),was=G.pat?"Extrapunkt":`Field Goal aus ${kickYards()} Yards`;
+ say(fgSetup.role=="kick"?`${was}. ${k.name} trifft etwa zu ${fgChance(k)} %, wenn niemand blockt.`:`Der Gegner versucht: ${was}. Wähle deine Aufstellung.`);render()}
+function goFg(){G.phase="live";render();clearInterval(timer);timer=setInterval(()=>{fgTick();render(true)},110)}
+function snapFg(fake){
+ const front=fgSetup.role=="block"?fgSetup.front:G.cpuFront;
+ if(fgSetup.role=="block")fake=!G.pat&&(!G.kicking||G.n-G.fd<=1.5)&&rnd()<B.fg.fakeChance;
+ G.sel=G.hover=null;G.los=losY();
+ for(const p of team(1))p.rush=p.pos=="DL"||p.y>G.los-1.5;
+ if(fake)return fakeFg();
+ if(rnd()<B.fg.frei[front]){const l=team(1).filter(p=>p.rush);G.frei=l[rnd()*l.length|0];G.frei.sp*=1.5}
+ G.ball=stPlayer("P1");say("Snap zum Holder!");render();goFg()}
+// Fake: der Holder läuft selbst
+function fakeFg(){
+ const h=stPlayer("P1");G.play="fake";G.gap=rnd()<.5?6.5:14.5;G.carrier=G.ball=h;G.run=true;
+ say("Fake!");render();go()}
+function fgTick(){
+ G.t++;const holder=stPlayer("P1"),spot={x:holder.x,y:G.los+2.8},rusher=team(1).filter(p=>p.rush);
+ for(const p of G.pl)if(p.stun>0)p.stun--;
+ if(G.fg)return fgFlight();
+ for(const r of rusher)if(!r.eng&&!r.stun)moveTo(r,spot,.8);
+ for(const o of team(0).filter(p=>["OL","TE","FB","WR"].includes(p.pos))){
+  const r=nearest(o,rusher.filter(r=>r!=G.frei&&(!r.eng||r.eng==o)&&dist(r,o)<3));
+  if(r){if(!o.eng&&!o.stun)moveTo(o,{x:r.x,y:Math.max(r.y,G.los+.2)},1);holdUp(o,r,o.a.pbk,r.a.prs)}}
+ if(G.t>=B.fg.kickTick)kickFg()}
+function kickFg(){
+ const k=kicker(),spot={x:stPlayer("P1").x,y:G.los+2.8};
+ k.x=spot.x-.5;k.y=spot.y+.3;fx(k,"throw");
+ inc(k,G.pat?"PAT Versuche":"FG Versuche");
+ const r=nearest(spot,team(1).filter(free));
+ if(G.frei&&dist(G.frei,spot)<B.fg.blockReichweite)return blockedFg(G.frei);
+ if(r&&dist(r,spot)<.5)return blockedFg(r);
+ const weite=fgReichweite(k,d10()),seite=(rnd()+rnd()-1)*fgStreuung(k),mitte=10.5-G.off,kurz=weite<kickYards();
+ // zu kurze Bälle fallen vor dem Tor herunter
+ const ziel={x:mitte+seite*(kurz?weite/kickYards():1),y:kurz?spot.y-weite/2.5:.15};
+ G.fg={ziel,gut:!kurz&&Math.abs(seite)<HASH,kurz,seite};
+ G.air={x:spot.x,y:spot.y,left:B.fg.flugTicks};G.ball=k;say("Der Ball ist in der Luft!")}
+function fgFlight(){
+ const a=G.air,z=G.fg.ziel;a.x+=(z.x-a.x)/a.left;a.y+=(z.y-a.y)/a.left;
+ if(--a.left>0)return;
+ const k=kicker(),pat=G.pat,{gut,kurz,seite}=G.fg,weite=kickYards();
+ if(gut){inc(k,pat?"PAT gut":"FG gut");if(!pat)hoch(k,"FG Lang",weite)}
+ const art=pat?"Extrapunkt":`Field Goal aus ${weite} Yards`;
+ const test=!pat&&!G.kicking?` Der Gegner bekäme den Ball an seiner ${fmt(Math.max(20,yd(G.n)+7))}.`:"";
+ endFg(gut?`${art} ist gut!`:`${art} ${kurz?"ist zu kurz":seite<0?"geht links vorbei":"geht rechts vorbei"}.${test}`)}
+function blockedFg(r){
+ const k=kicker();inc(r,"Geblockte Kicks");inc(k,"Geblockt");fx(r,"shed");G.air=null;
+ G.fg={geblockt:true};endFg(`${r.label} blockt den Kick!`)}
+function endFg(text){clearInterval(timer);G.phase="post";say(text);
+ if(G.kicking)return kickDone();
+ render()}
+// ---------- Im ganzen Spiel ----------
+function startKick(pat){
+ G.kicking=true;G.pat=!!pat;fgSetup.role=G.poss=="h"?"kick":"block";fgSetup.kicker=teamKicker();newFg()}
+// Punkte, Uhr und Ballbesitz nach einem Kick (Fakes wertet puntDone aus)
+function kickDone(){
+ const o=G.poss,d=other(o),{gut,geblockt}=G.fg,m=$("msg").textContent;
+ if(G.pat)return finishTry(gut?1:0);
+ G.clock=Math.max(0,G.clock-B.uhr.kick);G.running=false;G.newDrive=false;G.kicked=false;
+ // Ort des Kicks aus Sicht des Gegners
+ const ort=40-(G.n+2.8);
+ if(gut){G.pts[o]+=3;G.plan={kickoff:o}}
+ else if(geblockt&&d10()>=B.fg.blockTdAb){
+  G.pts[d]+=6;G.try=d;say(`${m} TOUCHDOWN nach dem Block! ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+ // Fehlschuss: Ball am Kickpunkt, mindestens aber an der eigenen 20; nach einem Block am Kickpunkt
+ else G.plan={poss:d,n:geblockt?ort:Math.min(32,ort),off:-G.off};
+ endOfPlay("")}
+function fgControls(){
+ if(G.phase=="post")return btn("Nächster Kick",newFg,"go");
+ if(G.phase!="pre")return;
+ const set=(k,v)=>()=>{fgSetup[k]=v;newFg()};
+ if(!G.kicking){chips("Rolle",[["Du kickst",fgSetup.role=="kick",set("role","kick")],["Du blockst",fgSetup.role=="block",set("role","block")]]);
+ chips("Weite",FG_DIST.map(([n,l])=>[l,fgSetup.n==n,set("n",n)]));
+ chips("Ball",[[-1,"linke Hashmark"],[0,"Mitte"],[1,"rechte Hashmark"]].map(([h,l])=>[l,fgSetup.hash==h,set("hash",h)]));
+ chips("Kicker",["K1","K2","K3"].map(id=>[`${OFFP[id].name} (${OFFP[id].art})`,fgSetup.kicker==id,set("kicker",id)]))}
+ if(fgSetup.role=="kick"){btn("Kick!",()=>snapFg(false),"go");if(!G.pat)btn("Fake: laufen",()=>snapFg(true));
+  if(G.kicking&&!G.pat)btn("Zurück zum Playbook",()=>{G.kicking=false;nextDown()})}
+ else{chips("Aufstellung",Object.entries(FG_FRONTS).map(([k,l])=>[l,fgSetup.front==k,set("front",k)]));btn("Snap!",()=>snapFg(false),"go")}}
+const fgStatus=()=>`Special Teams: ${fgSetup.role=="kick"?"Du kickst":"Du blockst"}, ${G.pat?"Extrapunkt":`Field Goal aus ${kickYards()} Yards`}.`;
+// KICKOFF (Testmodus und ganzes Spiel, G.kickingOff): Flug und Deckung hier, der Return läuft wie beim Punt (js/special.js).
+// Die Rolle steht wie beim Punt in stSetup.role: "punt" = du kickst, "return" = du returnst.
+const koSetup={role:"punt",kick:"tief",front:"return",kicker:"K1"};
+const KO_KICKS={tief:"Tief",kurz:"Kurz und hoch",onside:"Onside"};
+const KO_FRONTS={return:"Return aufbauen",hands:"Onside erwarten"};
+const KO_COVER=[["OL1",-.5,1],["OL2",-.5,3],["OL3",-.5,5],["OL4",-.5,7],["OL5",-.5,8.5],["TE1",-.5,11.5],["TE2",-.5,13],["FB",-.5,15],["WR1",-.5,17],["WR2",-.5,19]];
+const KO_RETURN={
+ return:[["DL1",-5,4],["DL2",-5,7],["DL4",-5,10],["DL5",-5,13],["LB1",-5,16],["LB2",-13,6],["LB3",-13,14],["DB1",-17,8],["DB2",-17,12],["DB3",-10,10],["RET1",-25,10]],
+ hands:[["DB1",-4.5,3],["DB2",-4.5,6],["DB3",-4.5,9],["DB4",-4.5,11],["DB5",-4.5,14],["DB6",-4.5,17],["LB1",-7,5],["LB2",-7,10],["LB3",-7,15],["DL1",-12,10],["RET1",-25,10]]};
+const koMode=()=>G.mode=="ko";
+const koKicker=()=>stPlayer(koSetup.kicker);
+
+function startKo(){Object.assign(G,{st:{},note:""});newKo()}
+function newKo(){
+ clearInterval(timer);const kickingOff=G.kickingOff;neuerSpielzug();
+ stSetup.role=koSetup.role;
+ Object.assign(G,{kickingOff,phase:"pre",set:true,play:"ko",n:kickingOff||26,fd:0,dn:1,off:0,nextOff:0,pl:[],sel:null,aim:"normal",two:false,newDrive:false});
+ paint(koSetup.role=="punt");
+ G.cpuFront=rnd()<.9?"return":"hands";
+ line(0,[...KO_COVER,[koSetup.kicker,1.2,10]]);line(1,KO_RETURN[koSetup.role=="return"?koSetup.front:G.cpuFront]);
+ for(const p of G.pl)fillSkills(p);
+ G.ball=koKicker();
+ say(koSetup.role=="punt"?`Kickoff von der eigenen ${fmt(yd(40-G.n))}. Wähle deinen Kick.`:`Der Gegner kickt von seiner ${fmt(yd(40-G.n))}. Wähle deine Aufstellung.`);render()}
+function goKo(){G.phase="live";render();clearInterval(timer);timer=setInterval(()=>{koTick();render(true)},110)}
+function kickoff(){
+ // in der Schlussphase: wer zurückliegt, kickt onside, und der Führende rechnet damit
+ const spaet=G.kickingOff&&G.quarter==4&&G.clock<=B.spiel.schlussPhase;
+ if(spaet&&koSetup.role=="punt"&&lead("h")<0)G.cpuFront="hands";
+ const front=koSetup.role=="return"?koSetup.front:G.cpuFront;
+ // der Computer versucht den Onside Kick nur ab und zu
+ G.kick=koSetup.role=="punt"?koSetup.kick:(r=>!G.kickingOff?r<.7?"tief":r<.92?"kurz":"onside":spaet&&lead("a")<0?"onside":r<.75?"tief":"kurz")(rnd());
+ G.ko={front,call:null,flug:false};G.sel=G.hover=null;G.los=losY();
+ say("Anlauf!");render();goKo()}
+function koTick(){
+ G.t++;const P=B.ko,k=koKicker(),ret=ret1();
+ for(const p of G.pl)if(p.stun>0)p.stun--;
+ if(!G.ko.flug){if(G.t>=P.anlauf)koKick();else moveTo(k,{x:10.5,y:G.los},.8);return}
+ const land=G.ko.land,cover=team(0),front=team(1).filter(p=>p!=ret),onside=G.kick=="onside";
+ if(onside){for(const p of G.pl)if(!p.stun&&dist(p,land)<7)moveTo(p,land,.8)}
+ else{
+  moveTo(ret,{x:land.x,y:Math.min(land.y,43)});
+  for(const p of cover)if(!p.eng&&!p.stun){const lane=10.5+(p.x-10.5);
+   if(p==k)moveTo(p,{x:10.5,y:G.los-6},.6);else moveTo(p,dist(p,land)<7?land:{x:lane,y:land.y},P.deckungImFlug)}
+  for(const p of front)if(!p.eng&&!p.stun){
+   const c=nearest(p,cover.filter(q=>q!=k&&!q.eng&&dist(q,p)<5));
+   if(c){moveTo(p,c,.9);holdUp(p,c,p.a.rst,c.a.agi)}else moveTo(p,{x:p.x,y:Math.min(p.y,land.y+8)},.8)}}
+ const a=G.air;a.age++;a.x+=(land.x-a.x)/a.left;a.y+=(land.y-a.y)/a.left;a.left--;
+ if(!onside&&G.ko.call==null&&a.left<=B.st.fairFrage&&!G.ko.aus){G.ko.call="return";if(koFrage())return}
+ if(a.left<=0)koLand()}
+function koKick(){
+ const P=B.ko,k=koKicker(),art=G.kick,wurf=d10();
+ k.x=10.5;k.y=G.los+.2;fx(k,"throw");inc(k,"Kickoffs");
+ let yards,flug,x=clamp(10.5+(rnd()-.5)*10,1.5,19.5),aus=false;
+ if(art=="onside"){yards=11+wurf*.4;flug=P.flugOnside;x=rnd()<.5?3+rnd()*3:15+rnd()*3}
+ else{
+  yards=art=="tief"?P.tiefBasis+k.a.arm*P.jeKraft+wurf*1.5:P.kurzBasis+k.a.arm+wurf*.8;
+  flug=art=="tief"?P.flugTief:P.flugKurz;
+  if(d10()+k.a.acc<P.ausUnter){aus=true;x=rnd()<.5?.3:20.7}}
+ G.ko={...G.ko,flug:true,aus,yards:Math.round(yards*10)/10,land:{x,y:G.los-yards/2.5}};
+ G.air={p:ret1(),x:k.x,y:k.y,age:0,left:flug};G.ball=k;say(art=="onside"?"Onside Kick!":`Kickoff! ${KO_KICKS[art]}.`)}
+// Entscheidung des Returners kurz bevor der Ball kommt; true, wenn eine Frage offen ist
+function koFrage(){
+ const land=G.ko.land,drin=land.y<ENDZONE;if(land.y<0)return false;
+ if(koSetup.role=="return"){
+  const set=c=>()=>{G.ko.call=c;goKo()};
+  ask(drin?"Der Ball kommt in deiner Endzone runter.":`Der Ball kommt an der eigenen ${fmt(yd(land.y-ENDZONE))} runter.`,
+   [["Return",set("return")],drin?["Abknien: Touchback an die 25",set("knie")]:["Fair Catch",set("fair")]]);return true}
+ const near=team(0).filter(p=>!p.eng&&dist(p,land)<B.st.bedraengt).length;
+ G.ko.call=drin?(land.y>ENDZONE-1.5&&!near?"return":"knie"):near?"fair":"return";return false}
+function koLand(){
+ const{land,aus,call}=G.ko,k=koKicker(),ret=ret1();G.air=null;
+ if(G.kick=="onside")return onsideBall();
+ if(aus)return koDead("Der Kickoff geht ins Aus.",24);
+ if(land.y<0||call=="knie"){inc(k,"KO Touchbacks");return koDead("Touchback.",30)}
+ ret.x=land.x;ret.y=land.y;G.ball=ret;
+ const near=nearest(ret,team(0).filter(free)),sicher=d10()+((ret.a.cat+ret.a.kon)>>1)>=B.st.fangAb;
+ if(!sicher){
+  if(near&&dist(near,ret)<3){fx(ret,"broke");return koDead(`Muff! ${near.label} sichert den Ball für das Kickoff-Team.`,Math.max(.4,land.y-ENDZONE),true)}
+  ret.stun=8}
+ fx(ret,"catch");
+ if(call=="fair")return koDead("Fair Catch.",40-(land.y-ENDZONE));
+ startReturn()}
+function onsideBall(){
+ const{land,front}=G.ko,k=koKicker(),wir=rnd()<B.ko.onside[front]+(k.a.acc-7)*.02;
+ const p=nearest(land,team(wir?0:1));p.x=land.x;p.y=land.y;G.ball=p;fx(p,"catch");
+ const ort=land.y-ENDZONE;
+ if(wir){inc(k,"Onside geholt");return koDead(`${p.label} holt den Onside Kick!`,ort,true)}
+ koDead(`${p.label} sichert den Onside Kick.`,40-ort)}
+// Ball tot: n = Abstand der Mannschaft, die jetzt den Ball hat, zu ihrer Ziel-Endzone
+function koDead(text,n,behalten){
+ clearInterval(timer);G.phase="post";G.air=null;
+ G.puntResult={n,behalten:!!behalten};
+ say(`${text} ${behalten?"Das Kickoff-Team":"Das Return-Team"} beginnt an der ${eigene(n)}.`);
+ if(G.kickingOff)return koDone(0);
+ render()}
+// Ende eines Returns (von stOver aufgerufen)
+function koReturnEnde(text,msg){
+ const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
+ if(c){inc(c,"KO Returns");inc(c,"KO Return Yards",y)}
+ // in der eigenen Endzone gestoppt ist ein Touchback, keine Safety
+ const zurueck=/Safety/.test(text),n=td?0:zurueck?30:c?c.y-ENDZONE:G.n;
+ G.puntResult={n,td,fumble:/Fumble/.test(text)};
+ say(`${zurueck?"Touchback.":msg} Kickoff ${fmt(G.ko.yards)} Yards, Return ${fmt(y)} Yards.`);
+ if(G.kickingOff)return koDone(Math.max(1,Math.round((G.t-30)/10)));
+ render()}
+// im Spiel: n = Abstand des Kicks zur Goal Line, nach einer Safety 32 (eigene 20)
+function startKickoff(k,text="",n=26){
+ const mine=k=="h";
+ Object.assign(G,{poss:k,kickingOff:n,punting:false,kicking:false,plan:null,try:null,two:false,running:false,huddle:true,newDrive:false});
+ G.teamO=mine?spielSetup.myO:spielSetup.cpuO;G.teamD=mine?spielSetup.cpuD:spielSetup.myD;
+ koSetup.role=mine?"punt":"return";koSetup.kicker=teamKicker();newKo();
+ say(`${text} ${$("msg").textContent}`.trim());render()}
+// Uhr, Punkte und Ballbesitz nach dem Kickoff; ohne Return läuft keine Zeit ab
+function koDone(secs){
+ const o=G.poss,d=other(o),x=G.puntResult,ball=(poss,n)=>({poss,n,off:0});
+ G.clock=Math.max(0,G.clock-secs);G.running=false;G.kicked=false;G.plan=null;
+ if(x.td&&!x.behalten){G.pts[d]+=6;G.try=d;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+ G.plan=x.behalten?ball(o,x.n):x.fumble?ball(o,40-x.n):ball(d,x.n);
+ endOfPlay("")}
+function koControls(){
+ if(G.phase=="post"&&!G.kickingOff)return btn("Nächster Kickoff",newKo,"go");
+ if(G.phase!="pre")return;
+ const set=(k,v)=>()=>{koSetup[k]=v;newKo()};
+ if(!G.kickingOff)chips("Rolle",[["Du kickst",koSetup.role=="punt",set("role","punt")],["Du returnst",koSetup.role=="return",set("role","return")]]);
+ if(koSetup.role=="punt"){
+  chips("Kick",Object.entries(KO_KICKS).map(([k,l])=>[l,koSetup.kick==k,()=>{koSetup.kick=k;render()}]));
+  if(!G.kickingOff)chips("Kicker",["K1","K2","K3"].map(id=>[`${OFFP[id].name} (${OFFP[id].art})`,koSetup.kicker==id,set("kicker",id)]));
+  btn("Kickoff!",kickoff,"go")}
+ else{chips("Aufstellung",Object.entries(KO_FRONTS).map(([k,l])=>[l,koSetup.front==k,set("front",k)]));btn("Bereit!",kickoff,"go")}}
+const koStatus=()=>`Special Teams: ${koSetup.role=="punt"?"Du kickst":"Du returnst"}, Kickoff.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;
 // STATISTIK: was je Spieler gezählt wird, nach Kategorien geordnet.
 
 const hoch=(p,k,v)=>{const s=G.st[p.key]||={};s[k]=Math.max(s[k]??v,v)};
@@ -1381,11 +1647,15 @@ function rating(s){
  return fmt((teil((n(s,"Pässe komplett")/a-.3)*5)+teil((n(s,"Passing Yards")/a-3)*.25)+teil(n(s,"Pass TD")/a*20)+teil(2.375-n(s,"INT geworfen")/a*25))/6*100)}
 // [Titel, Seite, hat Werte?, Rangfolge, [Spaltenkopf, Wert]...]
 const STATS=[
+ ["Kickoffs",0,s=>s["Kickoffs"],s=>n(s,"Kickoffs"),[["Kicks",s=>n(s,"Kickoffs")],["Touchbacks",s=>n(s,"KO Touchbacks")],["Onside geholt",s=>n(s,"Onside geholt")]]],
+ ["Kickoff Returns",1,s=>s["KO Returns"],s=>n(s,"KO Return Yards"),[["Returns",s=>n(s,"KO Returns")],["Yards",s=>fmt(n(s,"KO Return Yards"))],["Ø",s=>schnitt(n(s,"KO Return Yards"),n(s,"KO Returns"))],["TD",s=>n(s,"Return TD")]]],
+ ["Kicking",0,s=>s["FG Versuche"]||s["PAT Versuche"],s=>n(s,"FG gut")*3+n(s,"PAT gut"),[
+  ["FG",s=>`${n(s,"FG gut")}/${n(s,"FG Versuche")}`],["Lang",s=>s["FG Lang"]!=null?String(s["FG Lang"]):"–"],["PAT",s=>`${n(s,"PAT gut")}/${n(s,"PAT Versuche")}`],["Geblockt",s=>n(s,"Geblockt")]]],
  ["Punting",0,s=>s["Punts"],s=>n(s,"Punt Yards"),[
   ["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))],
   ["Netto",s=>fmt(n(s,"Netto Yards"))],["Netto Ø",s=>schnitt(n(s,"Netto Yards"),n(s,"Punts"))],["Lang",s=>s["Punt Lang"]!=null?fmt(s["Punt Lang"]):"–"],
   ["Inside 20",s=>n(s,"Inside 20")],["Touchbacks",s=>n(s,"Touchbacks")],["Geblockt",s=>n(s,"Geblockt")]]],
- ["Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]],
+ ["Punt Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]],
  ["Passing",0,s=>s["Passversuche"]||s["Sacks kassiert"],s=>n(s,"Passing Yards"),[
   ["Komp/Vers",s=>`${n(s,"Pässe komplett")}/${n(s,"Passversuche")}`],["Yards",s=>fmt(n(s,"Passing Yards"))],["Ø",s=>schnitt(n(s,"Passing Yards"),n(s,"Passversuche"))],
   ["TD",s=>n(s,"Pass TD")],["INT",s=>n(s,"INT geworfen")],["Sacks",s=>n(s,"Sacks kassiert")],["Lang",s=>s["Pass Lang"]!=null?fmt(s["Pass Lang"]):"–"],["Rating",rating]]],
@@ -1502,7 +1772,7 @@ function preSnapControls(){
  const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
  if(G.dn==4&&!drillMode()&&!G.two)buttons.push(["Punt",()=>{if(gameMode())return startPunt();G.kicked=true;G.t=0;endDrive("Punt.")}]);
  if(gameMode()&&!G.two&&!G.set&&G.quarter%2==0&&lead("h")>0&&G.dn<4)buttons.push(["Abknien",kneel]);
- if(G.n<=18&&!G.two)buttons.push(["Field Goal",kick]);
+ if(G.n<=18&&!G.two)buttons.push(["Field Goal",()=>gameMode()?startKick():kick()]);
  snapBar(playName(pl),"off",pl.id,buttons);
  if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
  if(clocked())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
@@ -1513,7 +1783,7 @@ function preSnapControls(){
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
- for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"],["st","Punt testen"]]){
+ for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"],["st","Punt testen"],["fg","Field Goal testen"],["ko","Kickoff testen"]]){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
@@ -1534,7 +1804,7 @@ function defenseControls(){
 function controls(){
  modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
- if(gameMode()&&["setup","special","post","over"].includes(G.phase))return gameControls();
+ if(gameMode()&&["setup","post","over"].includes(G.phase))return gameControls();
  if(stMode()&&G.phase!="ask")return specialControls();
  if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
  if(drillMode()&&(G.phase=="post"||G.phase=="over"))return drillControls();
@@ -1551,7 +1821,7 @@ function draw(){
  const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;
  if(cv.width!=Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(cell*ROWS*r);cv.style.height=cell*ROWS+"px"}
  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);
- const focus=G.air||(G.phase=="pre"?{y:losY()}:G.carrier||G.ball);
+ const focus=G.air||(G.phase=="pre"?{y:G.play=="ko"?losY()-9:losY()}:G.carrier||G.ball);
  // die Kamera fährt während des Spielzugs mit, statt zu springen
  const ziel=clamp(vy(focus.y)-(G.flipped?11:17),0,48-ROWS);
  cam=stMode()&&G.phase!="pre"?cam+clamp(ziel-cam,-.7,.7):ziel;
@@ -1572,6 +1842,9 @@ function drawField(g,w){
  // Hashmarks im Abstand eines Yards (0,4 Kästchen), NFL-Maß: je 1,23 Kästchen neben der Mitte; dazu Striche an den Seitenlinien
  g.fillStyle="#ffffff99";
  for(let v=1;v<100;v++){const y=zeile(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(x*cell-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
+ // Torstangen an beiden Enden, so breit wie der Abstand der Hashmarks zueinander
+ g.fillStyle="#ffd23f";
+ for(const[y,d]of[[zeile(0)+2,1],[zeile(48)-5,-1]]){g.fillRect((10.5-HASH)*cell,y,2*HASH*cell,3);for(const x of[10.5-HASH,10.5+HASH]){g.beginPath();g.arc(x*cell,y+1.5,cell*.22,0,7);g.fill()}}
  const bar=(y,c)=>{g.fillStyle=c;g.fillRect(0,Y(y)-1.5,w,3)};bar(losY(),COLOR.line);if(G.fd)bar(ENDZONE+G.fd,COLOR.qb)}
 function drawRoutes(g){
  g.strokeStyle="#ffffffaa";g.setLineDash([4,3]);g.lineWidth=1.5;
@@ -1649,6 +1922,8 @@ function render(ticking){
  if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
  if(gameMode())$("s").textContent=gameStatus();
  if(G.mode=="st")$("s").textContent=stStatus();
+ if(G.mode=="fg")$("s").textContent=fgStatus();
+ if(koMode())$("s").textContent=koStatus();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

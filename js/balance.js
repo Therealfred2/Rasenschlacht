@@ -48,6 +48,8 @@ const B={
  // Field Goal: Weite in Yards, Streuung in Kästchen je Yard (Tor: 1,23 Kästchen zu jeder Seite)
  fg:{weiteBasis:36,weiteJeKraft:2,streuung:.09,jeGenauigkeit:.005,winkel:.08,jeNerven:.05,kickTick:13,flugTicks:14,blockReichweite:1.8,
   frei:{block:.09,normal:.025,fake:.005},fakeChance:.06,blockTdAb:9},
+ // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
+ liegen:{pancake:26,tackle:20,jeAgi:1.3},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
   onside:{return:.26,hands:.09}},

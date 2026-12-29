@@ -96,7 +96,7 @@ function kickDone(){
  G.clock=Math.max(0,G.clock-B.uhr.kick);G.running=false;G.newDrive=false;G.kicked=false;
  // Ort des Kicks aus Sicht des Gegners
  const ort=40-(G.n+2.8);
- if(gut){G.pts[o]+=3;G.plan={poss:d,n:30,off:0}}
+ if(gut){G.pts[o]+=3;G.plan={kickoff:o}}
  else if(geblockt&&d10()>=B.fg.blockTdAb){
   G.pts[d]+=6;G.try=d;say(`${m} TOUCHDOWN nach dem Block! ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
  // Fehlschuss: Ball am Kickpunkt, mindestens aber an der eigenen 20; nach einem Block am Kickpunkt

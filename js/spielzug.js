@@ -12,6 +12,6 @@ const SPIELZUG=()=>({
  punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null,
  // Field Goal
  fg:null,kicking:false,pat:false,druck:false,
- // Kickoff
- ko:null});
+ // Kickoff; kickingOff: im Spiel der Abstand des Kicks zur Goal Line (26 = eigene 35), sonst false
+ ko:null,kickingOff:false});
 const neuerSpielzug=()=>Object.assign(G,SPIELZUG());

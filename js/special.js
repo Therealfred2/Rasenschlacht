@@ -2,7 +2,7 @@
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stMode=()=>G.mode=="st"||G.mode=="ko"||G.mode=="fg"||!!G.punting||!!G.kicking;
+const stMode=()=>G.mode=="st"||G.mode=="ko"||G.mode=="fg"||!!G.kickingOff||!!G.punting||!!G.kicking;
 const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
@@ -46,12 +46,12 @@ function puntDone(){
  const touchdown=wer=>{G.pts[wer]+=6;G.try=wer;say(`${m} ${wer=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);render()};
  if(r.fake){
   if(r.td)return touchdown(o);
-  if(r.safety){G.pts[d]+=2;G.plan=ball(d,26)}
+  if(r.safety){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
   else G.plan=r.first?ball(o,G.n,G.nextOff):ball(d,40-G.n)}
  else{
   if(r.td)return touchdown(d);
   if(r.behalten)G.plan=ball(o,r.n);
-  else if(r.safety){G.pts[o]+=2;G.plan=ball(o,26)}
+  else if(r.safety){G.pts[o]+=2;G.plan={kickoff:d,n:32}}
   else G.plan=r.fumble?ball(o,40-r.n):ball(d,r.n)}
  endOfPlay("")}
 
