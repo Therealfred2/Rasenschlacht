@@ -253,7 +253,7 @@ const erreichbar=r=>wurfweite(r)<=hoechstweite();
 function need(r){
  const qb=G.pl[0],c=cover(r),h=cover(qb),P=B.pass;
  const d=nearest(r,team(1).filter(free)),duel=c<3&&d?Math.round((d.a.cov-r.a.rte)/3):0;
- const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.mittelBis?0:P.tiefPlus);
+ const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.kurzBis?0:yards<P.mittelBis?P.mittelPlus:P.tiefPlus);
  const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
  const deckung=c<1.4?2:c<3?1:0,druck=h<1.5?2:h<3?1:0;
  const pocket=team(1).some(d=>d.rush&&d.eng&&dist(d,qb)<2)?1:0,unterwegs=dist(qb,G.qbStart)>3.5?1:0;
