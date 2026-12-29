@@ -120,16 +120,22 @@ const BODY={
  RET1:[175,82],
  DB1:[183,88],DB2:[180,86],DB3:[185,97],DB4:[183,91],DB5:[178,85],DB6:[188,89],DB7:[185,95]};
 
-// ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
+// ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
- sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1,kg:6},RB:{str:2,agi:-1,kg:7},FB:{rbk:2,kg:5},TE:{rbk:2,rte:-1,kg:4},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1,kg:-3},OL:{pbk:1,rbk:-2,kg:-6},RB:{cat:2,str:-2,kg:-6},TE:{rbk:-2,cat:1,kg:-6}}},
+ stars_kraft:{name:"All-Stars Kraft",kicker:"K2",alle:2,mod:{OL:{str:1,kg:6},RB:{str:2,kg:7},FB:{str:1,kg:5},TE:{str:1,kg:4}}},
+ stars_tempo:{name:"All-Stars Tempo",kicker:"K3",alle:2,mod:{OL:{agi:1,kg:-6},RB:{spd:1,agi:1,kg:-6},WR:{spd:1,agi:1,kg:-3},QB:{rel:1}}},
+ amateure:{name:"Amateure (schwach)",kicker:"K1",alle:-2,mod:{}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
- mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2},LB:{rst:3,tck:2,cov:-2},DB:{tck:2,rst:2,cov:-1,spd:-1}}},
- jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:2,spd:1,rst:-2,dis:-2},LB:{prs:2,spd:1,dis:-2},DB:{dis:-1}}},
- schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:2,spd:1,cat:1,tck:-2},LB:{cov:2,rst:-2},DL:{str:-1,rst:-1}}}};
+ mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2,kg:8},LB:{rst:3,tck:2,cov:-2,kg:5},DB:{tck:2,rst:2,cov:-1,spd:-1,kg:3}}},
+ jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:2,spd:1,rst:-2,dis:-2,kg:-6},LB:{prs:2,spd:1,dis:-2,kg:-4},DB:{dis:-1}}},
+ schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:2,spd:1,cat:1,tck:-2},LB:{cov:2,rst:-2},DL:{str:-1,rst:-1}}},
+ stars_kraft:{name:"All-Stars Kraft",alle:2,mod:{DL:{str:1,kg:8},LB:{tck:1,kg:5},DB:{tck:1,kg:3}}},
+ stars_tempo:{name:"All-Stars Tempo",alle:2,mod:{DL:{spd:1,agi:1,kg:-6},LB:{spd:1,kg:-4},DB:{spd:1,cov:1}}},
+ amateure:{name:"Amateure (schwach)",alle:-2,mod:{}}};
 
 // ---------- Formationen: [Spieler, Reihen hinter der Line, Spalte] ----------
 const OLINE=[["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12]];
@@ -219,8 +225,6 @@ const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=list.split(" ");
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});
-// Vorschläge des Coaches je Situation (Formation.Konzept)
-const OFF_COACH={short:["0.power","4.zone","2.toss"],mid:["7.slant","4.ozone","6.comeback"],long:["7.comeback","10.smash","8.flood"]};
 
 // ---------- Deckungen ----------
 const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz"};
@@ -251,10 +255,6 @@ const FRONTS={
  dime:{name:"Dime",list:FORM[1][4][1]},
  goal:{name:"Goal Line",list:FORM[1][0][1]},
  prev:{name:"Prevent",list:FORM[1][5][1]}};
-// Vorschläge des Coaches: [Front, Deckung, Druck]
-const DEF_COACH={short:[["goal","c1","none"],["43o","runfit","none"],["43","c1","agap"]],
- mid:[["43","c3","none"],["42","c2","none"],["34","c1","edge"]],
- long:[["42","c4","none"],["dime","c2man","none"],["33","c3","zblitz"]]};
 const MOVES={speed:"Speed Rush",bull:"Bull Rush",inside:"Inside Counter"};
 // BALANCE: die Stellschrauben des Spiels. W10 = zehnseitiger Würfel, Zeit in Ticks.
 const B={
@@ -390,11 +390,11 @@ function line(side,list){
  const los=losY();
  for(const[id,row,col]of list){
   const pos=id.replace(/\d/,""),data=(side?DEFP:OFFP)[id],a={...data.a};
-  const mod=(side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO]).mod[pos]||{};
-  for(const k in mod)if(a[k]!=null)a[k]=clamp(a[k]+mod[k],1,10);
+  const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],mod=team.mod[pos]||{};
+  for(const k in a){const plus=(team.alle||0)+(mod[k]||0);if(plus)a[k]=clamp(a[k]+plus,1,10)}
   const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   const[groesse,gewicht]=BODY[id];
-  G.pl.push({id,pos,side,groesse,gewicht,key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
+  G.pl.push({id,pos,side,groesse,gewicht:gewicht+(mod.kg||0),key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
@@ -605,7 +605,7 @@ function snap(){
  const missed=centerReadsBlitz();
  if(pl.type=="toss")tossBlockers(los);
  const notes=pressCoverage(cover);
- say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");render();go()}
+ coachZug++;say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");render();go()}
 // Pulls und Routen
 function startOffense(pl,los){
  const pull=pl.gaps?pulls(pl,G.gap):{};
@@ -1654,6 +1654,68 @@ function koControls(){
   btn("Kickoff!",kickoff,"go")}
  else{chips("Aufstellung",Object.entries(KO_FRONTS).map(([k,l])=>[l,koSetup.front==k,set("front",k)]));btn("Bereit!",kickoff,"go")}}
 const koStatus=()=>`Special Teams: ${koSetup.role=="punt"?"Du kickst":"Du returnst"}, Kickoff.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;
+// COACH: drei Vorschläge, passend zu Down, Distanz, Feldposition, Spielstand und Uhr, dazu etwas Abwechslung.
+// Der Zufall hier hängt nur an der Lage (nicht an rnd()): gleiche Ansicht, gleiche Vorschläge, und das Spiel bleibt nachspielbar.
+let coachZug=0; // zählt die Snaps, damit dieselbe Lage nicht immer dasselbe ergibt
+function coachZufall(){
+ let h=2166136261;for(const c of[coachZug,G.mode,G.dn,G.n,G.fd,G.quarter,G.clock,G.drive].join("|"))h=Math.imul(h^c.charCodeAt(0),16777619);
+ return()=>{h=Math.imul(h^h>>>15,2246822507)+0x6d2b79f5|0;return((h^h>>>13)>>>0)/4294967296}}
+// Liste mit Gewichten: eines ziehen
+function ziehe(liste,gewicht,r){
+ let x=r()*liste.reduce((a,e)=>a+gewicht(e),0);
+ for(const e of liste)if((x-=gewicht(e))<0)return e;
+ return liste[liste.length-1]}
+// die Lage aus Sicht der angreifenden Mannschaft
+function lage(){
+ const togo=yd(G.n-G.fd),ziel=yd(G.n),o=gameMode()?G.poss:"h";
+ const schluss=gameMode()&&G.clock<=B.spiel.schlussPhase;
+ const aufholen=drillMode()||schluss&&(G.quarter==2||G.quarter==4&&lead(o)<0);
+ const halten=gameMode()&&G.quarter==4&&G.clock<=B.spiel.schlussPhase*1.5&&lead(o)>0;
+ const text=[`${G.dn}. & ${G.fd?Math.max(1,Math.round(togo)):"Goal"}`,ziel<=5?"Goal Line":ziel<=20?"Red Zone":ziel>=90?"eigene Endzone":"",aufholen?"Uhr läuft ab":halten?"Führung halten":""].filter(Boolean).join(", ");
+ return{togo,ziel,dn:G.dn,aufholen,halten,text}}
+
+// Gewichte je Art: Lauf, kurzer, mittlerer, tiefer Pass
+function artGewichte({togo,ziel,dn,aufholen,halten}){
+ let w=togo<=2?dn>=3?[6,3,0,0]:[6,2,1,2]:togo<=6?dn>=3?[1,5,3,0]:[4,4,2,1]:togo<=10?dn>=3?[0,2,6,1]:[3,3,3,2]:dn>=3?[0,1,4,4]:[1,2,4,3];
+ if(ziel<=5)w=[5,3,1,0];
+ if(aufholen)w=togo<=2?[2,3,1,1]:[0,3,4,2];
+ if(halten)w=[8,2,0,0];
+ if(ziel<=20)w[3]*=.3;                        // kein Platz für tiefe Routen
+ if(ziel>=90){w[0]+=2;w[2]*=.5;w[3]=0}        // vor der eigenen Endzone nichts riskieren
+ return w}
+function coachOffense(usable){
+ const L=lage(),r=coachZufall(),w=artGewichte(L),kurz=L.togo<=2||L.ziel<=5,lang=L.togo>6&&!L.halten;
+ const passt=pl=>(kurz||L.halten?pl.form<=3?3:1:lang?pl.form>=6?2:1:1)*(pl.concept=="toss"&&(kurz||L.halten)?.3:1)*
+  (L.aufholen&&["outs","sail","flood","comeback"].includes(pl.concept)?3:1); // an die Seitenlinie
+ const picks=[];
+ while(picks.length<3){
+  const frei=PLAYS.filter(pl=>usable(pl.id)&&!picks.some(q=>q.id==pl.id));
+  let pool=frei.filter(pl=>!picks.some(q=>q.concept==pl.concept)&&w[CATS.indexOf(pl.cat)]>0);
+  if(!pool.length)pool=frei;
+  if(!pool.length)break;
+  const cat=ziehe(CATS.filter(c=>pool.some(pl=>pl.cat==c)),c=>w[CATS.indexOf(c)]||.01,r);
+  picks.push(ziehe(pool.filter(pl=>pl.cat==cat),passt,r));
+  w[CATS.indexOf(cat)]*=.5}
+ return picks.map(pl=>pl.id)}
+
+// [Front, Deckung, Druck] je Lage
+const DEF_PLAENE={
+ goal:[["goal","c1","none"],["goal","c0","lb"],["goal","runfit","none"],["43o","runfit","none"],["43","c1","agap"],["42","c1","edge"]],
+ kurz:[["43o","runfit","none"],["43u","c3","none"],["43","c1","agap"],["34","c1","lb"],["goal","c1","none"],["42","c1","edge"],["43","c3","safety"],["33","c1","agap"]],
+ mittel:[["43","c3","none"],["42","c2","none"],["34","c1","edge"],["42","c3","lb"],["33","c6","none"],["43u","c2","none"],["42","c4","none"],["43o","c3","safety"],["34","c3","zblitz"],["dime","c1","cb"]],
+ lang:[["42","c4","none"],["dime","c2man","none"],["33","c3","zblitz"],["dime","c4","none"],["33","c2man","spy"],["dime","c2","cb"],["42","c6","edge"],["34","c2","none"],["43","c4","none"]],
+ prevent:[["prev","c4","none"],["dime","c4","none"],["dime","c2man","none"],["prev","c6","spy"]]};
+// welche Fronts zur Aufstellung der Offense passen (nach Zahl der Receiver)
+const frontPasst=(front,wr)=>wr>=4?["dime","33","42","prev"].includes(front):wr<=1?["goal","43","43o","43u","34"].includes(front):true;
+function coachDefense(){
+ const L=lage(),r=coachZufall(),wr=G.pl.filter(p=>!p.side&&p.pos=="WR").length;
+ const name=L.ziel<=5?"goal":L.aufholen&&L.ziel>30?"prevent":L.halten||L.togo<=2?"kurz":L.togo<=6?"mittel":"lang";
+ const alle=DEF_PLAENE[name],passend=alle.filter(p=>frontPasst(p[0],wr));
+ let pool=[...(passend.length>=3?passend:alle)];const picks=[];
+ while(picks.length<3&&pool.length){
+  const p=ziehe(pool,q=>picks.some(x=>x[1]==q[1])?.3:1,r); // möglichst verschiedene Deckungen
+  picks.push(p);pool=pool.filter(q=>q!=p)}
+ return picks}
 // STATISTIK: was je Spieler gezählt wird, nach Kategorien geordnet.
 
 const hoch=(p,k,v)=>{const s=G.st[p.key]||={};s[k]=Math.max(s[k]??v,v)};
@@ -1747,7 +1809,6 @@ function chips(label,items){
  const row=el("div",{className:"chips"});row.append(el("span",{textContent:label}));
  for(const[text,on,fn]of items){const b=el("button",{className:"chip",textContent:text});b.setAttribute("aria-pressed",on);b.onclick=fn;row.append(b)}
  $("ctl").append(row);return row}
-const situation=()=>{const t=yd(G.n-G.fd);return t<=3?"short":t>=8?"long":"mid"};
 // fester Balken am unteren Rand mit dem gewählten Call
 function snapBar(name,kind,key,buttons){
  const bar=el("div",{className:"bar"});
@@ -1768,7 +1829,7 @@ function cards(){
 function offenseBook(){
  const current=playById(G.pid),locked=G.set||clocked()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
  const quick=(label,ids)=>{ids=ids.filter(usable);if(ids.length)chips(label,ids.map(id=>[playName(playById(id)),id==G.pid,()=>pickPlay(id)]))};
- quick("Coach",OFF_COACH[situation()]);
+ quick(`Coach (${lage().text})`,coachOffense(usable));
  quick("★",favs.off);
  if(!locked)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]));
  chips("Art",[[null,"Alle"],...CATS.map(c=>[c,c])].map(([c,text])=>[text,G.ofilter==c,()=>{G.ofilter=c;render()}]));
@@ -1809,7 +1870,7 @@ function defenseControls(){
  snapBar(defName(s),"def",key,[["Snap!",snap,true]]);
  chips("Bluff",[[null,"keiner"],...Object.entries(BLUFFS)].filter(([k])=>!k||bluffOk(k,s)).map(([k,l])=>[l,G.dbluff==k,()=>pickBluff(k)]));
  const quick=(label,list)=>{if(list.length)chips(label,list.map(v=>[defName(toSel(v)),v.join("|")==key,()=>pickDefense(toSel(v))]))};
- quick("Coach",DEF_COACH[situation()]);
+ quick(`Coach (${lage().text})`,coachDefense());
  quick("★",favs.def.map(k=>k.split("|")).filter(([f,c,p])=>FRONTS[f]&&COVERS[c]&&PRESSURES[p]));
  $("ctl").append(dsketch(s),el("p",{className:"hint",textContent:COVERS[s.cover][1]}));
  chips("Front",Object.entries(FRONTS).map(([k,v])=>[v.name,s.front==k,()=>pickDefense({front:k})]));

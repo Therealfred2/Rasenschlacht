@@ -15,6 +15,7 @@
 | js/special.js | Special Teams: Punt und Punt Return (Testmodus und ganzes Spiel) |
 | js/fieldgoal.js | Field Goal und Extrapunkt (Testmodus und ganzes Spiel) |
 | js/kickoff.js | Kickoff und Kickoff Return (Testmodus und Spiel) |
+| js/coach.js | Vorschläge des Coaches für Offense und Defense |
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
@@ -31,6 +32,7 @@
     node tests/fieldgoal.js                    # angezeigte Chance = gemessene Trefferquote?
     node tests/kickoff.js                      # Kickoffs ohne Hänger? Feldposition je Kick
     node tests/koerper.js                      # hat jeder Größe und Gewicht? Wucht bei den Tackles
+    node tests/coach.js                        # passen die Vorschläge des Coaches zur Lage?
     node tests/staerke.js 1000 1000           # Werte mit All-Star- und Amateur-Teams (rund 1,5 Stunden, setzt nach Abbruch fort)
     node tests/spiel.js                        # ganze Spiele ohne Hänger?
     node tests/special.js                      # Punts ohne Hänger? Ergebnisse je Punt-Art

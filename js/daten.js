@@ -169,8 +169,6 @@ const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=list.split(" ");
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});
-// Vorschläge des Coaches je Situation (Formation.Konzept)
-const OFF_COACH={short:["0.power","4.zone","2.toss"],mid:["7.slant","4.ozone","6.comeback"],long:["7.comeback","10.smash","8.flood"]};
 
 // ---------- Deckungen ----------
 const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz"};
@@ -201,8 +199,4 @@ const FRONTS={
  dime:{name:"Dime",list:FORM[1][4][1]},
  goal:{name:"Goal Line",list:FORM[1][0][1]},
  prev:{name:"Prevent",list:FORM[1][5][1]}};
-// Vorschläge des Coaches: [Front, Deckung, Druck]
-const DEF_COACH={short:[["goal","c1","none"],["43o","runfit","none"],["43","c1","agap"]],
- mid:[["43","c3","none"],["42","c2","none"],["34","c1","edge"]],
- long:[["42","c4","none"],["dime","c2man","none"],["33","c3","zblitz"]]};
 const MOVES={speed:"Speed Rush",bull:"Bull Rush",inside:"Inside Counter"};

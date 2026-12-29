@@ -23,7 +23,7 @@ function snap(){
  const missed=centerReadsBlitz();
  if(pl.type=="toss")tossBlockers(los);
  const notes=pressCoverage(cover);
- say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");render();go()}
+ coachZug++;say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");render();go()}
 // Pulls und Routen
 function startOffense(pl,los){
  const pull=pl.gaps?pulls(pl,G.gap):{};

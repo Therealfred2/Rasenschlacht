@@ -43,7 +43,6 @@ function chips(label,items){
  const row=el("div",{className:"chips"});row.append(el("span",{textContent:label}));
  for(const[text,on,fn]of items){const b=el("button",{className:"chip",textContent:text});b.setAttribute("aria-pressed",on);b.onclick=fn;row.append(b)}
  $("ctl").append(row);return row}
-const situation=()=>{const t=yd(G.n-G.fd);return t<=3?"short":t>=8?"long":"mid"};
 // fester Balken am unteren Rand mit dem gewählten Call
 function snapBar(name,kind,key,buttons){
  const bar=el("div",{className:"bar"});
@@ -64,7 +63,7 @@ function cards(){
 function offenseBook(){
  const current=playById(G.pid),locked=G.set||clocked()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
  const quick=(label,ids)=>{ids=ids.filter(usable);if(ids.length)chips(label,ids.map(id=>[playName(playById(id)),id==G.pid,()=>pickPlay(id)]))};
- quick("Coach",OFF_COACH[situation()]);
+ quick(`Coach (${lage().text})`,coachOffense(usable));
  quick("★",favs.off);
  if(!locked)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]));
  chips("Art",[[null,"Alle"],...CATS.map(c=>[c,c])].map(([c,text])=>[text,G.ofilter==c,()=>{G.ofilter=c;render()}]));
@@ -105,7 +104,7 @@ function defenseControls(){
  snapBar(defName(s),"def",key,[["Snap!",snap,true]]);
  chips("Bluff",[[null,"keiner"],...Object.entries(BLUFFS)].filter(([k])=>!k||bluffOk(k,s)).map(([k,l])=>[l,G.dbluff==k,()=>pickBluff(k)]));
  const quick=(label,list)=>{if(list.length)chips(label,list.map(v=>[defName(toSel(v)),v.join("|")==key,()=>pickDefense(toSel(v))]))};
- quick("Coach",DEF_COACH[situation()]);
+ quick(`Coach (${lage().text})`,coachDefense());
  quick("★",favs.def.map(k=>k.split("|")).filter(([f,c,p])=>FRONTS[f]&&COVERS[c]&&PRESSURES[p]));
  $("ctl").append(dsketch(s),el("p",{className:"hint",textContent:COVERS[s.cover][1]}));
  chips("Front",Object.entries(FRONTS).map(([k,v])=>[v.name,s.front==k,()=>pickDefense({front:k})]));
