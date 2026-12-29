@@ -1,6 +1,6 @@
 # Uniformen und Wappen
 
-Erste Concept Art, gestaltet wie Sammelbilder aus Zigarettenschachteln. Sie ist unabhängig von der jetzigen Grafik des Spiels.
+Erste Concept Art, gestaltet wie Sammelbilder aus Zigarettenschachteln. In der Kesselmark heißen sie „Königsdrucker Kurierbilder“ und liegen Quills Hustenpastillen bei. Die Pastillen helfen nicht, aber die Reihen sind begehrt. Sie ist unabhängig von der jetzigen Grafik des Spiels.
 
 ![Alle acht Teams](bilder/tafel.svg)
 
@@ -86,4 +86,4 @@ Zu Hause wird die Hauptfarbe getragen, auswärts bei ähnlichen Farben die Zweit
 
 ---
 
-Die Bilder erzeugt `bilder/karten.py` (`python3 karten.py zielordner`). Farben, Körperbau und Zubehör stehen dort je Team an einer Stelle.
+Die Teamkarten erzeugt `bilder/karten.py`, die Starkarten `bilder/stars.py` (jeweils `python3 datei.py zielordner`). Farben, Körperbau und Zubehör stehen dort je Team an einer Stelle.

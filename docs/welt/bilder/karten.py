@@ -1,5 +1,5 @@
 import math,random,sys,os
-OUT=sys.argv[1];W,H=600,900
+OUT=sys.argv[1] if len(sys.argv)>1 else "aus";W,H=600,900
 INK="#1b1512";BR="#c79a45";BRD="#8a6425";LE="#6b4026";LED="#40251a"
 S=f'stroke="{INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"'
 def P(d,f,x=""):return f'<path d="{d}" fill="{f}" {S} {x}/>'
@@ -16,12 +16,42 @@ B={"mensch":dict(sh=104,hi=62,top=300,wa=500,kn=640,fo=745,k=48,arm=30),
    "zwerg":dict(sh=132,hi=92,top=415,wa=590,kn=680,fo=745,k=58,arm=38)}
 SK={"mensch":"#d9a67e","ork":"#a39a90","elf":"#e6cfb4","zwerg":"#c98f6c"}
 
-def figur(t):
-    b=B[t["bau"]];sh,hi,top,wa,kn,fo,k,arm=[b[x] for x in("sh","hi","top","wa","kn","fo","k","arm")]
+def glied(p,w,f):
+    d="M"+" L".join(f"{x:.1f},{y:.1f}" for x,y in p);return L(d,INK,w+8)+L(d,f,w)
+def weiter(p,l,a,q):a=math.radians(a);return(p[0]+q*l*math.sin(a),p[1]+l*math.cos(a))
+def posenbein(t,b,q,w):
+    """Winkel: 0 = nach unten, 90 = nach aussen, negativ = zur anderen Seite"""
+    h=(300+q*b["hi"]*.52,b["wa"]+4);k=weiter(h,b["kn"]-b["wa"],w[0],q);f=weiter(k,b["fo"]-b["kn"]-14,w[1],q);d=b["hi"]
+    o=glied([k,f],d*.62,t["strumpf"])
+    if t.get("ringel"):
+        for u in(.35,.68):
+            x,y=k[0]+(f[0]-k[0])*u,k[1]+(f[1]-k[1])*u;g=math.atan2(f[1]-k[1],f[0]-k[0]);nx,ny=-math.sin(g)*d*.3,math.cos(g)*d*.3
+            o+=f'<path d="M{x-nx:.1f},{y-ny:.1f} L{x+nx:.1f},{y+ny:.1f}" stroke="{t["ringel"]}" stroke-width="10"/>'
+    o+=glied([h,k],d*.92,t["hose"])
+    z=-w[1]*q;ri=1 if w[1]>=-25 else -1
+    if len(w)>2:ri=w[2]
+    o+=f'<g transform="translate({f[0]:.1f},{f[1]:.1f}) rotate({z:.0f}) scale({q*ri},1)">'+P(f'M{-d*.36},-10 H{d*.34} L{d*.75},16 Q{d*.82},32 {d*.62},32 H{-d*.38}Z',LED)+R(-d*.38,-15,d*.74,9,BR,1,2)+'</g>'
+    return o,f[1]+16*max(.2,math.cos(math.radians(w[1])))+16
+def posenarm(t,b,q,w):
+    sch=(300+q*b["sh"]*.86,b["top"]+38);l=(b["wa"]-b["top"])
+    e=weiter(sch,l*.56,w[0],q);h=weiter(e,l*.5,w[1],q);a=b["arm"];m=(e[0]+(h[0]-e[0])*.72,e[1]+(h[1]-e[1])*.72)
+    o=glied([sch,e,m],a*1.45,t.get("aermel",t["haupt"]))+glied([(e[0]+(h[0]-e[0])*.66,e[1]+(h[1]-e[1])*.66),m],a*1.5,LE)
+    return o,h,a
+def ei(x,y,g,s=.8):return f'<g transform="translate({x:.1f},{y:.1f}) rotate({g}) scale({s})">'+P('M-58,0 Q0,-58 58,0 Q0,58 -58,0Z',"#8b4a22")+L('M-34,-20 Q-26,0 -34,20 M34,-20 Q26,0 34,20',"#f0dfb8",4)+R(-13,-10,26,20,BR,1,3)+C(0,0,4,INK,0)+L('M-44,-6 Q0,-46 44,-6',"#fff",3,'opacity=".25"')+'</g>'
+def hand(h,a,w,q):
+    g=-w*q;return f'<g transform="translate({h[0]:.1f},{h[1]:.1f}) rotate({g:.0f})">'+P(f'M{-a*.62},-6 Q{-a*.8},{a*.9} {-a*.3},{a*1.05} H{a*.35} Q{a*.8},{a*.9} {a*.62},-6Z',LE)+L(f'M{-a*.2},{a*.45} v{a*.42} M{a*.18},{a*.45} v{a*.42}',INK,2.5)+'</g>'
+
+def figur(t,po=None):
+    b=dict(B[t["bau"]],pose=bool(po));sh,hi,top,wa,kn,fo,k,arm=[b[x] for x in("sh","hi","top","wa","kn","fo","k","arm")]
     m,z,h,s=t["haupt"],t["zweit"],t["hose"],t.get("haut",SK[t["bau"]]);o=[];cx=300
     o.append(f'<ellipse cx="300" cy="{fo+16}" rx="{sh+60}" ry="16" fill="#000" opacity=".35"/>')
-    o.append(t.get("hinten",lambda b:"")(b))
-    for q in(-1,1):  # Beine
+    if po:
+        be=[posenbein(t,b,q,po[n]) for q,n in((-1,"beinL"),(1,"beinR"))];dy=fo+12-max(f for _,f in be)-po.get("sprung",0)
+        o.append(f'<g transform="translate({300+po.get("dx",0)},{fo+12}) scale({po.get("gr",.86)}) translate(-300,{-fo-12+dy:.1f})">')
+        kipp=f'<g transform="rotate({po.get("neig",0)},{cx},{wa})">'
+        o.append(kipp+t.get("hinten",lambda b:"")(b)+'</g>'+(be[1][0]+be[0][0] if po.get("vorne")=="L" else be[0][0]+be[1][0])+kipp)
+    else:o.append(t.get("hinten",lambda b:"")(b))
+    for q in(() if po else (-1,1)):  # Beine
         x=lambda v:cx+q*v
         o.append(P(f'M{x(4)},{wa} L{x(hi)},{wa} Q{x(hi+22)},{(wa+kn)/2} {x(hi+8)},{kn} L{x(20)},{kn} Z',h))
         for i in range(1,4):o.append(L(f'M{x(18+i*hi/5)},{wa+22} L{x(20+i*hi/5.5)},{kn-8}',INK,1.5,'opacity=".45"'))
@@ -33,10 +63,11 @@ def figur(t):
         o.append(R(min(x(20),x(hi+4)),fo-36,hi-16,9,BR,1,2))
     hy=wa+20
     # linker Arm (haengt), rechter Arm haelt den Ball
-    o.append(P(f'M{cx-sh+6},{top+34} Q{cx-sh-arm-26},{(top+wa)/2} {cx-sh-arm+2},{wa-14} L{cx-sh+arm*.6},{wa-14} Q{cx-sh+4},{(top+wa)/2+10} {cx-sh+arm+12},{top+60} Z',t.get("aermel",m)))
-    o.append(P(f'M{cx-sh-arm-2},{wa-18} h{arm*1.65} l5,28 h-{arm*1.65+10} Z',LE))
-    o.append(P(f'M{cx-sh-arm},{wa+10} q-10,34 8,46 q22,12 {arm*1.2},-2 q12,-20 4,-44 Z',LE))
-    o.append(L(f'M{cx-sh-arm+16},{wa+34} v18 M{cx-sh-arm+30},{wa+36} v18',INK,2.5))
+    if not po:
+        o.append(P(f'M{cx-sh+6},{top+34} Q{cx-sh-arm-26},{(top+wa)/2} {cx-sh-arm+2},{wa-14} L{cx-sh+arm*.6},{wa-14} Q{cx-sh+4},{(top+wa)/2+10} {cx-sh+arm+12},{top+60} Z',t.get("aermel",m)))
+        o.append(P(f'M{cx-sh-arm-2},{wa-18} h{arm*1.65} l5,28 h-{arm*1.65+10} Z',LE))
+        o.append(P(f'M{cx-sh-arm},{wa+10} q-10,34 8,46 q22,12 {arm*1.2},-2 q12,-20 4,-44 Z',LE))
+        o.append(L(f'M{cx-sh-arm+16},{wa+34} v18 M{cx-sh-arm+30},{wa+36} v18',INK,2.5))
     # Rumpf
     leib=f'M{cx-sh+6},{top+22} Q{cx},{top-14} {cx+sh-6},{top+22} L{cx+hi+12},{wa+8} Q{cx},{wa+24} {cx-hi-12},{wa+8} Z'
     o.append(P(leib,m));i=t["id"]
@@ -82,10 +113,17 @@ def figur(t):
     o.append(t.get("kopf",lambda c,y,k:"")(cx,hy,k))
     if t.get("buegel",1):o.append(L(f'M{cx-k*.85},{hy+k*.34} Q{cx},{hy+k*.58} {cx+k*.85},{hy+k*.34}',INK,12)+L(f'M{cx-k*.85},{hy+k*.34} Q{cx},{hy+k*.58} {cx+k*.85},{hy+k*.34}',BR,6))
     # rechter Arm mit Ball
-    by=(top+wa)/2+52;bx=cx+sh*.72+26
-    o.append(P(f'M{cx+sh-6},{top+34} Q{cx+sh+arm+34},{(top+wa)/2} {cx+sh+arm-2},{by+34} Q{cx+sh+6},{by+52} {cx+sh-14},{by+30} Q{cx+sh+2},{by-20} {cx+sh-arm-12},{top+60} Z',t.get("aermel",m)))
-    o.append(f'<g transform="translate({bx},{by+16}) rotate(-34) scale(.88)">'+P('M-58,0 Q0,-58 58,0 Q0,58 -58,0Z',"#8b4a22")+L('M-34,-20 Q-26,0 -34,20 M34,-20 Q26,0 34,20',"#f0dfb8",4)+R(-13,-10,26,20,BR,1,3)+C(0,0,4,INK,0)+L('M-44,-6 Q0,-46 44,-6',"#fff",3,'opacity=".25"')+'</g>')
-    o.append(P(f'M{cx+sh+arm-2},{by+30} q4,26 -{arm},36 q-{arm*.9},10 -{arm*1.6},-2 q-8,-14 6,-20 q{arm*.6},2 {arm},-20 Z',LE))
+    if not po:
+        by=(top+wa)/2+52;bx=cx+sh*.72+26
+        o.append(P(f'M{cx+sh-6},{top+34} Q{cx+sh+arm+34},{(top+wa)/2} {cx+sh+arm-2},{by+34} Q{cx+sh+6},{by+52} {cx+sh-14},{by+30} Q{cx+sh+2},{by-20} {cx+sh-arm-12},{top+60} Z',t.get("aermel",m)))
+        o.append(f'<g transform="translate({bx},{by+16}) rotate(-34) scale(.88)">'+P('M-58,0 Q0,-58 58,0 Q0,58 -58,0Z',"#8b4a22")+L('M-34,-20 Q-26,0 -34,20 M34,-20 Q26,0 34,20',"#f0dfb8",4)+R(-13,-10,26,20,BR,1,3)+C(0,0,4,INK,0)+L('M-44,-6 Q0,-46 44,-6',"#fff",3,'opacity=".25"')+'</g>')
+        o.append(P(f'M{cx+sh+arm-2},{by+30} q4,26 -{arm},36 q-{arm*.9},10 -{arm*1.6},-2 q-8,-14 6,-20 q{arm*.6},2 {arm},-20 Z',LE))
+    haende={}
+    if po:
+        for q,n in((-1,"armL"),(1,"armR")):
+            a,h,ab=posenarm(t,b,q,po[n]);haende[n]=h;o.append(a)
+            if po.get("ball",("",))[0]==n:o.append(ei(h[0]+po["ball"][2],h[1]+po["ball"][3],po["ball"][1]))
+            o.append(hand(h,ab,po[n][1],q))
     # Schulterplatten aus Kesselblech
     pl=t.get("platte","#7d8286");g=t.get("pgr",1)
     for q in(-1,1):
@@ -95,6 +133,7 @@ def figur(t):
         o.append(riv([(x(sh*.58),top+18),(x(sh*.86),top+4),(x(sh+18*g),top+22)]))
         o.append(L(f'M{x(sh*.62)},{top-4} Q{x(sh*.86)},{top-18*g} {x(sh+16*g)},{top+4}',"#fff",4,'opacity=".35"'))
     o.append(t.get("vorn",lambda b:"")(b))
+    if po:o.append(po.get("extra",lambda h,b:"")(haende,b)+'</g></g>')
     return ''.join(o)
 
 # ---------- Hintergruende ----------
@@ -235,7 +274,7 @@ def b_fleck(b):
 def h_dampf(b):return rauch(215,b["top"]-10,"#c6e03a",5,3)
 def v_amt(b):
     o="";sh,arm,wa,top=b["sh"],b["arm"],b["wa"],b["top"]
-    o+=P(f'M{300-sh-arm-10},{(top+wa)/2+24} l{arm*1.5},8 l2,22 l-{arm*1.55},-8Z',INK)
+    if not b["pose"]:o+=P(f'M{300-sh-arm-10},{(top+wa)/2+24} l{arm*1.5},8 l2,22 l-{arm*1.55},-8Z',INK)
     o+=P(f'M300,{top+22} l-34,-16 v36Z M300,{top+22} l34,-16 v36Z',"#8f2f25")+C(300,top+24,8,"#8f2f25")
     y=wa+18;o+=f'<g transform="translate({300-b["hi"]+8},{y})">'+P('M-7,0 h14 l3,24 h-20Z',LE)+R(-19,24,38,13,BRD,1,2)+R(-17,37,34,7,"#8f2f25",1,1)+'</g>'
     o+=P(f'M{300+b["hi"]-28},{y-4} l32,6 l-10,56 l-32,-6Z',"#fbf5e2")+T(300+b["hi"]-18,y+36,"313",14,"#8f2f25")
@@ -289,11 +328,12 @@ def karte(t,n):
     o+=T(300,825,t["name"],46 if len(t["name"])<12 else 42,INK)+T(300,860,t["ort"],21,"#6b4a2a",x2='font-style="italic"')
     o+=T(540,70,f"{n}",26,"#fff",x2=f'font-weight="700" stroke="{INK}" stroke-width="5" paint-order="stroke"')
     return o
-os.makedirs(OUT,exist_ok=True)
 svg=lambda w,h,b:f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{b}</svg>'
-K=[karte(t,i+1) for i,t in enumerate(teams)]
-for t,k in zip(teams,K):open(f'{OUT}/{t["id"]}.svg',"w").write(svg(W,H,k))
-def tafel(sp):
-    g=24;ze=-(-8//sp);w=sp*W+(sp+1)*g;h=ze*H+(ze+1)*g
-    return svg(w,h,R(0,0,w,h,"#2a211b",0)+''.join(f'<g transform="translate({g+i%sp*(W+g)},{g+i//sp*(H+g)})">{k}</g>' for i,k in enumerate(K)))
-open(f"{OUT}/tafel.svg","w").write(tafel(4));open(f"{OUT}/tafel_hoch.svg","w").write(tafel(2))
+if __name__=="__main__":
+    os.makedirs(OUT,exist_ok=True)
+    K=[karte(t,i+1) for i,t in enumerate(teams)]
+    for t,k in zip(teams,K):open(f'{OUT}/{t["id"]}.svg',"w").write(svg(W,H,k))
+    def tafel(sp):
+        g=24;ze=-(-8//sp);w=sp*W+(sp+1)*g;h=ze*H+(ze+1)*g
+        return svg(w,h,R(0,0,w,h,"#2a211b",0)+''.join(f'<g transform="translate({g+i%sp*(W+g)},{g+i//sp*(H+g)})">{k}</g>' for i,k in enumerate(K)))
+    open(f"{OUT}/tafel.svg","w").write(tafel(4));open(f"{OUT}/tafel_hoch.svg","w").write(tafel(2))
