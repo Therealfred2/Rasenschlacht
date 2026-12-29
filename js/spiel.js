@@ -21,13 +21,13 @@ function kickoffGame(){
  startPossession({poss:G.first,n:30,off:0},`Münzwurf: ${G.first=="h"?"Du beginnst":"Der Gegner beginnt"} an der eigenen 25.`)}
 // neuer Ballbesitz
 function startPossession(plan,text){
- G.poss=plan.poss;G.n=clamp(plan.n,1,39.96);G.dn=1;G.fd=Math.max(0,G.n-4);G.nextOff=plan.off||0;
- G.running=false;G.huddle=true;G.newDrive=false;G.plan=null;G.sel=null;G.aim="normal";
+ G.poss=plan.poss;G.n=clamp(plan.n,.8,39.96);G.dn=1;G.fd=Math.max(0,G.n-4);G.nextOff=plan.off||0;
+ G.running=false;G.huddle=true;G.newDrive=false;G.plan=null;G.two=!!plan.two;G.try=null;G.sel=null;G.aim="normal";
  const mine=G.poss=="h";G.teamO=mine?spielSetup.myO:spielSetup.cpuO;G.teamD=mine?spielSetup.cpuD:spielSetup.myD;paint(mine);
  nextDown(text)}
 // der nächste Versuch desselben Drives
 function nextDown(text=""){
- G.cpuKick=null;
+ G.cpuKick=null;if(G.two)G.fd=0;
  if(G.poss=="h"){
   G.aim=lastTwo()||G.quarter==4?lead("h")<0?"aus":lead("h")>0?"innen":"normal":"normal";
   setup();say(`${text} ${G.huddle?"Dein Ball. Wähle einen Spielzug.":"No Huddle: gleiche Formation."}`.trim())}
@@ -53,11 +53,13 @@ function gameOver(text){
  const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null),o=G.poss,d=other(o);
  G.clock=Math.max(0,G.clock-secs);
  let extra="";G.plan=null;
+ if(G.two)return finishTry(/TOUCHDOWN/.test(text)?2:0);
  if(G.newDrive){
   G.running=false;
   const wechsel=(n,poss=d,off=0)=>({poss,n,off});
-  if(/TOUCHDOWN/.test(text)){G.pts[o]+=7;G.plan=wechsel(30)}
-  else if(/Field Goal ist gut/.test(text)){G.pts[o]+=3;G.plan=wechsel(30)}
+  // nach dem Touchdown kommt erst der Zusatzversuch, auch wenn die Uhr abgelaufen ist
+  if(/TOUCHDOWN/.test(text)){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+  if(/Field Goal ist gut/.test(text)){G.pts[o]+=3;G.plan=wechsel(30)}
   else if(/Safety/.test(text)){G.pts[d]+=2;G.plan=wechsel(26)}
   else if(/Punt/.test(text)){
    const weite=B.spiel.puntBasis+d10(),ziel=G.n-weite/2.5;
@@ -66,7 +68,9 @@ function gameOver(text){
   else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs, verschossenes Field Goal
   G.turnSpot=null}
  else G.running=!!holder&&!/ins Aus/.test(text)||/kniet/.test(text);
- // Viertelende
+ endOfPlay(extra)}
+// Viertelende und Hinweis, wie es weitergeht
+function endOfPlay(extra){
  if(G.clock<=0){
   G.running=false;
   if(G.quarter==4){G.phase="over";const r=lead("h");say(`${$("msg").textContent}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
@@ -76,6 +80,18 @@ function gameOver(text){
  else if(G.plan)extra+=G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
  else extra+=G.running?" Die Uhr läuft.":" Die Uhr steht.";
  say($("msg").textContent+extra);render()}
+// Zusatzversuch: Extrapunkt wird gewürfelt, die Two-Point Conversion von der 2 gespielt
+function extraPoint(){
+ const x=d10(),gut=x>=B.spiel.patAb;say(gut?`Extrapunkt ist gut (${x}).`:`Extrapunkt vorbei (${x}).`);finishTry(gut?1:0)}
+function goForTwo(){startPossession({poss:G.try,n:.8,two:true},"Two-Point Conversion von der 2.")}
+function finishTry(points){
+ const o=G.try||G.poss,two=G.two;G.try=null;G.two=false;G.pts[o]+=points;G.running=false;G.turnSpot=null;G.phase="post";
+ G.plan={poss:other(o),n:30,off:0};
+ endOfPlay(two?points?" Two-Point Conversion gelungen!":" Two-Point Conversion gescheitert.":"")}
+// der Computer geht für zwei, wenn es den Rückstand auf einen Field Goal, Touchdown oder Ausgleich verkürzt
+function cpuTry(){
+ const d=lead("a");
+ if(G.quarter==4&&[-2,-5,-10,1,5].includes(d))goForTwo();else extraPoint()}
 // weiter zum nächsten Spielzug; choice: hurry, huddle, timeout
 function gameNext(choice){
  let text="";
@@ -111,6 +127,8 @@ function gameControls(){
   return btn("Anstoß",kickoffGame,"go")}
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
  if(G.phase=="special")return btn("Weiter",cpuKickNow,"go");
+ if(G.try=="h"){btn("Extrapunkt",extraPoint,"go");return btn("Two-Point Conversion",goForTwo)}
+ if(G.try)return btn("Weiter",cpuTry,"go");
  if(G.plan)return btn("Weiter",()=>gameNext(),"go");
  const to=()=>{if(G.to.h)btn(`Timeout (${G.to.h})`,()=>gameNext("timeout"))};
  if(G.poss=="h"&&G.running){

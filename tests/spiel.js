@@ -3,12 +3,13 @@ const {chromium}=require('playwright'),path=require('path');
 (async()=>{const N=+process.argv[2]||40,b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
 await p.goto('file://'+path.resolve(__dirname,'../index.html'));
 const out=await p.evaluate(N=>{window.setInterval=()=>1;window.clearInterval=()=>{};
- startwert(5);const r={spiele:N,spielzuege:0,besitz:0,heim:0,gast:0,haenger:0,statfehler:0},ends={},pick=l=>l[rnd()*l.length|0];
+ startwert(5);const r={zweier:0,spiele:N,spielzuege:0,besitz:0,heim:0,gast:0,haenger:0,statfehler:0},ends={},pick=l=>l[rnd()*l.length|0];
  const click=label=>[...document.querySelectorAll('#ctl .btn')].find(x=>x.textContent.startsWith(label));
  for(let g=0;g<N;g++){setMode("game");let steps=0,last=null;kickoffGame();
   while(G.phase!="over"&&steps++<2000){
    if(G.poss!=last){r.besitz++;last=G.poss}
    if(G.phase=="pre"){
+    if(G.two)r.zweier++;
     if(G.poss=="h"){const form=playById(G.pid).form;choose(pick(PLAYS.filter(q=>G.huddle||q.form==form)).id);
      if(G.dn==4&&G.n>16&&G.quarter<4){G.kicked=true;G.t=0;endDrive("Punt.");continue}
      if(G.dn==4&&G.n<=16){kick();continue}

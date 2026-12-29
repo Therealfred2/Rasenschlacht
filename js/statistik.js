@@ -10,6 +10,8 @@ function rating(s){
  return fmt((teil((n(s,"Pässe komplett")/a-.3)*5)+teil((n(s,"Passing Yards")/a-3)*.25)+teil(n(s,"Pass TD")/a*20)+teil(2.375-n(s,"INT geworfen")/a*25))/6*100)}
 // [Titel, Seite, hat Werte?, Rangfolge, [Spaltenkopf, Wert]...]
 const STATS=[
+ ["Punting",0,s=>s["Punts"],s=>n(s,"Punt Yards"),[["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))]]],
+ ["Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))]]],
  ["Passing",0,s=>s["Passversuche"]||s["Sacks kassiert"],s=>n(s,"Passing Yards"),[
   ["Komp/Vers",s=>`${n(s,"Pässe komplett")}/${n(s,"Passversuche")}`],["Yards",s=>fmt(n(s,"Passing Yards"))],["Ø",s=>schnitt(n(s,"Passing Yards"),n(s,"Passversuche"))],
   ["TD",s=>n(s,"Pass TD")],["INT",s=>n(s,"INT geworfen")],["Sacks",s=>n(s,"Sacks kassiert")],["Lang",s=>s["Pass Lang"]!=null?fmt(s["Pass Lang"]):"–"],["Rating",rating]]],
@@ -35,5 +37,5 @@ function statsPanel(){
 // im Spielerprofil: nur die eigenen Kategorien
 function statLine(p){
  const s=G.st[p.key];
- const html=s?STATS.filter(c=>c[1]==p.side&&c[2](s)).map(([name,,,,cols])=>`<h3>${name}</h3><dl>${cols.map(([h,f])=>`<dt>${h}</dt><dd>${f(s)}</dd>`).join("")}</dl>`).join(""):"";
+ const html=s?STATS.filter(c=>c[1]==+p.key[0]&&c[2](s)).map(([name,,,,cols])=>`<h3>${name}</h3><dl>${cols.map(([h,f])=>`<dt>${h}</dt><dd>${f(s)}</dd>`).join("")}</dl>`).join(""):"";
  return html||"<p>Noch keine Stats.</p>"}

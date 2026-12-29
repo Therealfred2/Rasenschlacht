@@ -299,21 +299,21 @@ function separate(){
 function tackleAttempts(c,holder){
  for(const d of team(1)){
   if(d.down||d.stun||d.eng||d.cool>G.t||dist(d,holder)>B.tackle.reichweite)continue;
-  if(c&&!G.contact&&!(c==G.pl[0]&&c.y>=G.los)){G.contact=true;duel(d,c);return true}
+  if(c&&!G.contact&&!(c==G.pl[0]&&c.y>=G.los&&G.mode!="st")){G.contact=true;duel(d,c);return true}
   if(tackle(d,holder))return true}
  return false}
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style){
  if(move)fx(c,move);
- const x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&G.mode!="st",x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
  if(move=="juke"){c.y+=1;c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0;
  if(x+B.tackle.bonus+hit+(d.secure?B.ball.sichern:0)>=y){
   fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=1;
   if(c.y<ENDZONE){touchdown();return true}
-  if(c==G.pl[0]&&c.y>G.los){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
+  if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
   else if(c.y>G.los)inc(d,"TFL");
   if(style=="hit"&&d10()+d.a.str-c.a.kon>=B.hit.fumbleAb){inc(c,"Fumbles");inc(d,"FF");endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
-  finish(`${d.label} ${c==G.pl[0]&&c.y>G.los?"sackt":"tackelt"} ${c.label} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
+  finish(`${d.label} ${qbHinten()?"sackt":"tackelt"} ${c.label} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
  if(!move)fx(c,"broke");
  d.down=true;say(`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}

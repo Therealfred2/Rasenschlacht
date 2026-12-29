@@ -15,6 +15,7 @@ const GROUPS=[["Physis",["spd","agi","str"]],
 // ---------- Spieler ----------
 const player=(name,nr,a,role)=>({name,nr,a,role});
 const OFFP={
+ P1:player("Frost",4,{spd:4,agi:5,str:5,arm:7,acc:6,cat:6,pbk:2,rbk:2,run:5,pas:5,kon:7,dis:7},"P"),
  QB:player("Brandt",12,{spd:5,agi:6,str:5, acc:7,arm:7,rel:7, run:5,pas:9,kon:9,dis:8}),
  RB:player("Okafor",22,{spd:9,agi:8,str:7, cat:7,rbk:5,pbk:4,rte:6, run:8,pas:5,kon:7,dis:6}),
  FB:player("Huber",44,{spd:5,agi:4,str:8, rbk:8,pbk:7,cat:4,rte:4, run:7,pas:5,kon:8,dis:8}),
@@ -40,6 +41,7 @@ const DEFP={
  LB2:player("Keller",54,{spd:6,agi:5,str:7, prs:5,rst:8,tck:9,cov:6,cat:5, run:10,pas:8,kon:8,dis:9},"MIKE"),
  LB3:player("Santos",58,{spd:6,agi:5,str:8, prs:7,rst:8,tck:7,cov:5,cat:4, run:8,pas:5,kon:7,dis:7},"SAM"),
  LB4:player("Yilmaz",56,{spd:8,agi:7,str:7, prs:9,rst:6,tck:7,cov:4,cat:4, run:6,pas:6,kon:6,dis:6},"OLB"),
+ RET1:player("Costa",19,{spd:9,agi:9,str:5,cat:8,tck:3,rst:3,prs:2,cov:5,run:7,pas:6,kon:7,dis:6},"KR"),
  DB1:player("Winter",21,{spd:9,agi:8,str:4, cov:8,tck:6,cat:6,rst:4, run:4,pas:8,kon:8,dis:6},"CB"),
  DB2:player("Mbeki",24,{spd:9,agi:9,str:4, cov:7,tck:5,cat:7,rst:3, run:5,pas:7,kon:6,dis:4},"CB"),
  DB3:player("Schulz",31,{spd:7,agi:6,str:7, cov:6,tck:8,cat:5,rst:8, run:9,pas:7,kon:7,dis:6},"SS"),

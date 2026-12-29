@@ -85,9 +85,9 @@ function readPanel(){
 function preSnapControls(){
  if(G.set)readPanel();
  const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
- if(G.dn==4&&!drillMode())buttons.push(["Punt",()=>{G.kicked=true;G.t=0;endDrive("Punt.")}]);
- if(gameMode()&&!G.set&&G.quarter%2==0&&lead("h")>0&&G.dn<4)buttons.push(["Abknien",kneel]);
- if(G.n<=18)buttons.push(["Field Goal",kick]);
+ if(G.dn==4&&!drillMode()&&!G.two)buttons.push(["Punt",()=>{G.kicked=true;G.t=0;endDrive("Punt.")}]);
+ if(gameMode()&&!G.two&&!G.set&&G.quarter%2==0&&lead("h")>0&&G.dn<4)buttons.push(["Abknien",kneel]);
+ if(G.n<=18&&!G.two)buttons.push(["Field Goal",kick]);
  snapBar(playName(pl),"off",pl.id,buttons);
  if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
  if(clocked())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
@@ -98,7 +98,7 @@ function preSnapControls(){
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
- for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"]]){
+ for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"],["st","Punt testen"]]){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
@@ -120,6 +120,7 @@ function controls(){
  modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
  if(gameMode()&&["setup","special","post","over"].includes(G.phase))return gameControls();
+ if(stMode()&&G.phase!="ask")return specialControls();
  if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
  if(drillMode()&&(G.phase=="post"||G.phase=="over"))return drillControls();
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
@@ -159,7 +160,7 @@ function drawRoutes(g){
  g.setLineDash([])}
 // Pfeil für die gewählte Laufrichtung
 function drawRunPath(g){
- const pd=playById(G.pid),rb=!defMode()&&G.phase=="pre"&&pd.gaps&&back();
+ const pd=playById(G.pid),rb=!defMode()&&!stMode()&&G.phase=="pre"&&pd.gaps&&back();
  if(!rb)return;
  const gx=X(fit(pd.gaps[dirOf(pd)][1])),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
  g.strokeStyle=COLOR.qb;g.lineWidth=2.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));
@@ -223,9 +224,10 @@ function routeButton(p){
 function render(ticking){
  const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;
  $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
- if(defMode()){const s=G.dstat;$("s").textContent=`Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
+ if(defMode()&&!stMode()){const s=G.dstat;$("s").textContent=`Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
  if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
  if(gameMode())$("s").textContent=gameStatus();
+ if(stMode())$("s").textContent=stStatus();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell-G.off,y:(e.clientY-b.top)/cell+cam}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

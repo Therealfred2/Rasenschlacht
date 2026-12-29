@@ -1,0 +1,166 @@
+// SPECIAL TEAMS (Testmodus): Punt und Punt Return.
+// Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
+// Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
+
+const stMode=()=>G.mode=="st";
+const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
+const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
+const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
+const PUNT_TEAM=[["P1",5.5,10],["FB",2.5,9],["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12],["TE1",0,13],["TE2",0,7],["WR1",0,1],["WR2",0,19]];
+const RETURN_TEAMS={
+ block:[["DL1",-1,7],["DL2",-1,8.5],["DL3",-1,10],["DL4",-1,11.5],["DL5",-1,13],["LB1",-1,6],["LB3",-1,14],["DB1",-2,1],["DB2",-2,19],["LB2",-4,10],["RET1",-17,10]],
+ return:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["DL5",-1,14],["LB1",-5,7],["LB3",-5,13],["DB1",-2,1],["DB2",-2,19],["DB3",-9,6],["DB4",-9,14],["RET1",-17,10]],
+ sicher:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-3,7],["LB2",-4,10],["LB3",-3,13],["DB1",-2,1],["DB2",-2,19],["DB3",-6,6],["DB4",-6,14],["RET1",-17,10]]};
+const stPlayer=id=>G.pl.find(p=>p.id==id);
+const eigene=n=>n>20?`eigenen ${fmt(yd(40-n))}`:n<20?`gegnerischen ${fmt(yd(n))}`:"Mittellinie";
+
+function startSpecial(){Object.assign(G,{st:{},note:""});newPunt()}
+function newPunt(){
+ clearInterval(timer);
+ Object.assign(G,{phase:"pre",set:true,flipped:false,play:"punt",n:stSetup.spot,fd:Math.max(0,stSetup.spot-2),dn:4,off:0,nextOff:0,pl:[],carrier:null,air:null,read:null,sel:null,t:0,playdef:{}});
+ paint(stSetup.role=="punt");
+ line(0,PUNT_TEAM);G.cpuFront=pickFront();line(1,RETURN_TEAMS[stSetup.role=="return"?stSetup.front:G.cpuFront]);
+ for(const p of G.pl)fillSkills(p);
+ G.ball=stPlayer("OL3");
+ say(stSetup.role=="punt"?`4. Versuch an der ${eigene(G.n)}. Wähle deinen Punt.`:`Der Gegner puntet von seiner ${fmt(yd(40-G.n))}. Wähle deine Aufstellung.`);render()}
+// in den Special Teams blockt und tackelt jeder; fehlende Werte werden aus der Physis abgeleitet
+const ST_TCK={WR:6,FB:6,TE:5,OL:4,P:3};
+function fillSkills(p){const a=p.a,m=Math.round((a.str+a.agi)/2);
+ p.a={rbk:m,pbk:m,rst:m,prs:m,tck:ST_TCK[p.pos]??5,cov:4,cat:4,rte:4,run:5,pas:5,kon:6,dis:6,...a}}
+function pickFront(){const r=rnd();return r<.25?"block":r<.85?"return":"sicher"}
+function goPunt(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
+
+// ---------- Snap ----------
+function snapPunt(fake){
+ G.kick=stSetup.role=="punt"?stSetup.kick:(r=>r<.55?"weit":r<.85?"hoch":"aus")(rnd());
+ if(stSetup.role=="return")fake=rnd()<B.st.fakeChance;
+ G.t=0;G.sel=G.hover=null;G.los=losY();G.gap=null;G.pass=false;G.run=false;G.contact=false;G.thrower=null;G.wind=null;G.askBall=false;G.gain=0;
+ for(const p of G.pl){p.eng=null;p.target=null;p.stun=0;p.cool=0;p.next=0;p.pull=null;p.wp=null;p.route=null;p.man=null;p.zone=null;p.rush=false;p.move=null}
+ const rusher=stSetup.role=="return"?stSetup.front:null;
+ for(const p of team(1))p.rush=p.pos=="DL"||p.pos=="LB"&&p.y>G.los-1.5;
+ if(fake)return fakePunt();
+ // ab und zu bleibt ein Rusher ungeblockt
+ G.frei=null;if(rnd()<B.st.frei[rusher||G.cpuFront]){const l=team(1).filter(p=>p.rush);G.frei=l[rnd()*l.length|0];G.frei.sp*=1.35}
+ G.carrier=null;G.ball=stPlayer("P1");say("Snap zum Punter!");render();goPunt()}
+// Fake: der Personal Protector läuft selbst
+function fakePunt(){
+ const fb=stPlayer("FB");G.play="fake";G.gap=rnd()<.5?7.5:13.5;G.carrier=G.ball=fb;G.run=true;G.caught=0;
+ say("Fake Punt!");render();go()}
+
+// ---------- Protektion und Deckung ----------
+// zwei Gegner beschäftigen sich; der Angreifer gewinnt mit einem Würfelduell die Bahn
+function holdUp(blocker,runner,a,b){
+ if(!blocker.eng&&!runner.eng&&!blocker.stun&&runner.cool<=G.t&&dist(blocker,runner)<1){engage(blocker,runner);blocker.next=G.t+B.st.duellAlle}
+ if(blocker.eng==runner&&G.t>=blocker.next){
+  blocker.next=G.t+B.st.duellAlle;
+  if(d10()+b>d10()+a+B.st.blockBonus){release(blocker,runner);blocker.stun=8;runner.cool=G.t+8}}}
+function puntTick(){
+ G.t++;const P=B.st,punter=stPlayer("P1"),ret=stPlayer("RET1"),kicked=!!G.punt;
+ const blocker=team(0).filter(p=>["OL","TE","FB"].includes(p.pos)),gunner=team(0).filter(p=>p.pos=="WR");
+ const rusher=team(1).filter(p=>p.rush),jammer=team(1).filter(p=>p.pos=="DB"&&p.id<"DB3");
+ for(const p of G.pl)if(p.stun>0)p.stun--;
+ // bis der Ball weg ist: rushen und schützen
+ for(const r of rusher)if(!r.eng&&!r.stun&&!kicked)moveTo(r,punter);
+ for(const o of blocker){const r=nearest(o,rusher.filter(r=>r!=G.frei&&(!r.eng||r.eng==o)));
+  if(!kicked&&r){if(!o.eng&&!o.stun)moveTo(o,{x:r.x,y:Math.max(r.y,G.los+.2)},1.1);holdUp(o,r,o.a.pbk,r.a.prs)}}
+ gunner.forEach((g,i)=>{const j=jammer.find(j=>j.id=="DB"+(i+1));if(j)holdUp(j,g,j.a.cov,g.a.agi)});
+ if(kicked){
+  for(const o of blocker)if(o.eng&&team(1).includes(o.eng))release(o,o.eng);
+  moveTo(ret,G.punt.land);
+  for(const p of team(0))if(!p.eng&&!p.stun&&p!=punter){const lane=p.x-10.5;
+   moveTo(p,p.pos=="WR"||dist(p,G.punt.land)<6?G.punt.land:{x:10.5+lane*1.4,y:G.punt.land.y},p.pos=="OL"?.85:1)}
+  // Return-Blocker stellen sich den Verfolgern in den Weg
+  for(const p of team(1))if(p!=ret&&!p.eng&&!p.stun&&!jammer.includes(p)){
+   const c=nearest(p,team(0).filter(q=>q!=punter&&!q.eng&&dist(q,p)<6));
+   if(c){moveTo(p,c,.9);holdUp(p,c,p.a.rst,c.a.agi)}else moveTo(p,{x:p.x,y:G.punt.land.y+3},.8)}
+  const a=G.air;a.age++;a.x+=(G.punt.land.x-a.x)/a.left;a.y+=(G.punt.land.y-a.y)/a.left;a.left--;
+  if(G.punt.call==null&&a.left<=P.fairFrage&&!G.punt.aus){G.punt.call="return";if(callCatch())return}
+  if(a.left<=0)return landPunt();
+  return}
+ if(G.t>=P.kickTick)kickPunt()}
+function kickPunt(){
+ const punter=stPlayer("P1"),r=nearest(punter,team(1).filter(free));
+ if(r&&dist(r,punter)<B.st.blockReichweite)return blockedPunt(r);
+ const a=punter.a,k=G.kick,wurf=d10(),shank=wurf+a.acc<B.st.shankUnter;
+ let yards=k=="weit"?36+a.arm+wurf*1.3:k=="hoch"?30+a.arm+wurf:24+a.arm+wurf*1.4;
+ if(shank)yards=18+wurf;
+ const aus=k=="aus"&&!shank&&d10()+a.acc>=B.st.ausAb;
+ const x=aus?(punter.x<10.5?.3:20.7):clamp(10.5+(rnd()-.5)*(k=="aus"?15:11),1,20),y=G.los-yards/2.5;
+ const hang=Math.round((k=="hoch"?B.st.hangHoch:k=="weit"?B.st.hangWeit:B.st.hangAus)*(shank?.6:1));
+ G.punt={land:{x,y},yards,aus,call:null};
+ G.air={p:ret1(),to:{x,y},x:punter.x,y:punter.y,age:0,left:hang};G.ball=punter;fx(punter,"throw");inc(punter,"Punts");
+ say(shank?"Der Punt ist dem Punter über den Spann gerutscht!":`Punt! ${KICKS[k]}.`)}
+const ret1=()=>stPlayer("RET1");
+// Entscheidung des Returners, kurz bevor der Ball kommt; true, wenn eine Frage offen ist
+function callCatch(){
+ const ret=ret1(),land=G.punt.land,near=team(0).filter(p=>!p.eng&&dist(p,land)<B.st.bedraengt).length;
+ if(stSetup.role=="return"){
+  const set=c=>()=>{G.punt.call=c;goPunt()};
+  ask(`Der Ball kommt an der eigenen ${fmt(yd(land.y-ENDZONE))} runter, ${near} Verfolger in der Nähe.`,[["Return",set("return")],["Fair Catch",set("fair")],["Rollen lassen",set("roll")]]);return true}
+ G.punt.call=land.y<ENDZONE+4?"roll":near?"fair":"return";return false}
+function landPunt(){
+ const{land,aus,call,yards}=G.punt,ret=ret1(),punter=stPlayer("P1"),P=B.st;G.air=null;
+ inc(punter,"Punt Yards",Math.round(yards*10)/10);
+ if(land.y<ENDZONE)return deadPunt("Touchback.",32);
+ const n=40-(land.y-ENDZONE); // Abstand des Return-Teams zur gegnerischen Endzone
+ if(aus)return deadPunt("Der Punt geht ins Aus.",n);
+ if(call=="roll"){
+  const y=land.y-(d10()-3)*.6;
+  return y<ENDZONE?deadPunt("Der Ball rollt in die Endzone, Touchback.",32):deadPunt("Der Ball bleibt liegen.",40-(y-ENDZONE))}
+ ret.x=land.x;ret.y=land.y;G.ball=ret;
+ const cover=team(0).filter(free),near=nearest(ret,cover),bedraengt=near&&dist(near,ret)<1.8;
+ const sicher=d10()+((ret.a.cat+ret.a.kon)>>1)>=P.fangAb+(bedraengt&&call!="fair"?P.fangBedraengt:0);
+ if(!sicher){
+  if(near&&dist(near,ret)<3){fx(ret,"broke");return deadPunt(`Muff! ${near.label} sichert den Ball für das Punt-Team.`,40-(land.y-ENDZONE),true)}
+  ret.stun=8}
+ fx(ret,"catch");
+ if(call=="fair")return deadPunt("Fair Catch.",n);
+ startReturn(sicher)}
+// Ball tot: n = Abstand des neuen Offense-Teams zur Endzone
+function deadPunt(text,n,behalten){
+ clearInterval(timer);G.phase="post";G.air=null;
+ const wer=behalten?"Das Punt-Team":"Das Return-Team";
+ say(`${text} Punt ${fmt(Math.max(0,G.punt.yards))} Yards. ${wer} beginnt an der ${eigene(behalten?40-n:n)}.`);
+ G.result={n:behalten?40-n:n,behalten:!!behalten};render()}
+function blockedPunt(r){
+ inc(r,"Geblockte Punts");fx(r,"shed");clearInterval(timer);G.phase="post";
+ const spot=stPlayer("P1").y-ENDZONE,td=d10()>=B.st.blockTdAb;
+ say(`${r.label} blockt den Punt! ${td?"TOUCHDOWN für das Return-Team!":`Das Return-Team übernimmt an der gegnerischen ${fmt(yd(40-Math.min(40,spot)))}.`}`);
+ G.result={n:clamp(40-spot,1,39),td};render()}
+
+// ---------- Return ----------
+// Feld um 180 Grad drehen und die Seiten tauschen
+function flipField(){
+ for(const p of G.pl){p.x=21-p.x;p.y=48-p.y;p.side=1-p.side;p.eng=null;p.target=null;p.man=null;p.zone=null;p.rush=false;p.flat=null;p.spy=false;p.aggressive=false;p.deep=false;p.attack=null;p.pull=null;p.route=null;p.wp=null;p.confused=false;p.playBall=false}
+ G.flipped=true;paint(stSetup.role=="return")}
+function startReturn(){
+ const ret=ret1();flipField();
+ for(const p of G.pl){p.cool=0;p.next=0;p.stun=Math.min(p.stun,4);p.sp*=p==ret?B.st.returnerTempo:p.side?B.st.deckungTempo:1} // die Uhr des Spielzugs beginnt neu
+ G.pl=[ret,...G.pl.filter(p=>p!=ret)];
+ Object.assign(G,{carrier:ret,ball:ret,run:true,contact:false,gap:null,pass:false,t:30,caught:0,los:ret.y,n:ret.y-ENDZONE,fd:0,dn:1,n0:null,returnStart:ret.y});
+ say(`${ret.label} fängt und läuft los!`);render();go()}
+// Ende eines Returns oder Fakes (ersetzt die normale Down-Auswertung)
+function stOver(text){
+ clearInterval(timer);G.phase="post";
+ const msg=text.replace(/ \+\d+ Punkte\./,"").replace(/ [+-]?[\d,]+ Yards(, First Down!|\.)/,"").replace(" Turnover on Downs.","");
+ if(G.play=="fake"){
+  const erreicht=/TOUCHDOWN|First Down/.test(text)||G.n<=stSetup.spot-2;
+  say(`${msg} ${erreicht?"Der Fake klappt, First Down!":"Der Fake scheitert."}`)}
+ else{
+  const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
+  if(c){inc(c,"Returns");inc(c,"Return Yards",y)}
+  say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
+ render()}
+function specialControls(){
+ if(G.phase=="post")return btn("Nächster Punt",newPunt,"go");
+ if(G.phase!="pre")return;
+ const set=(k,v)=>()=>{stSetup[k]=v;newPunt()};
+ chips("Rolle",[["Du puntest",stSetup.role=="punt",set("role","punt")],["Du returnst",stSetup.role=="return",set("role","return")]]);
+ chips("Ball",[[32,"eigene 20"],[26,"eigene 35"],[20,"Mittellinie"]].map(([n,l])=>[l,stSetup.spot==n,set("spot",n)]));
+ if(stSetup.role=="punt"){
+  chips("Punt",Object.entries(KICKS).map(([k,l])=>[l,stSetup.kick==k,()=>{stSetup.kick=k;render()}]));
+  btn("Punt!",()=>snapPunt(false),"go");btn("Fake: laufen",()=>snapPunt(true))}
+ else{
+  chips("Aufstellung",Object.entries(FRONTS_ST).map(([k,l])=>[l,stSetup.front==k,set("front",k)]));
+  btn("Snap!",()=>snapPunt(false),"go")}}
+const stStatus=()=>`Special Teams: ${stSetup.role=="punt"?"Du puntest":"Du returnst"}, Punt von der ${eigene(stSetup.spot)}.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;
