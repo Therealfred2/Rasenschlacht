@@ -128,14 +128,18 @@ function controls(){
 
 // ---------- Spielfeld ----------
 const cv=$("cv"),ROWS=28;let cam=0,cell=20;
-const X=x=>(x+G.off)*cell,Y=y=>(y-cam)*cell;
+// Beim Punt Return rechnet das Spiel mit gedrehtem Feld; die Ansicht dreht es zurück, damit nichts umspringt
+const vx=x=>G.flipped?21-x:x,vy=y=>G.flipped?48-y:y;
+const X=x=>(vx(x)+G.off)*cell,Y=y=>(vy(y)-cam)*cell;
 const playerFont=()=>`bold ${Math.max(8,cell*.45)}px system-ui`;
 function draw(){
  const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;
  if(cv.width!=Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(cell*ROWS*r);cv.style.height=cell*ROWS+"px"}
  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);
  const focus=G.air||(G.phase=="pre"?{y:losY()}:G.carrier||G.ball);
- cam=clamp(focus.y-17,0,48-ROWS);
+ // die Kamera fährt während des Spielzugs mit, statt zu springen
+ const ziel=clamp(vy(focus.y)-(G.flipped?11:17),0,48-ROWS);
+ cam=G.mode=="st"&&G.phase!="pre"?cam+clamp(ziel-cam,-.7,.7):ziel;
  drawField(g,w);
  if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
  drawRunPath(g);
@@ -145,12 +149,14 @@ function draw(){
  if(G.air)drawBall(g);
  g.textBaseline="alphabetic"}
 function drawField(g,w){
- for(let i=0;i<48;i+=2){g.fillStyle=i<4?COLOR.defense:i>=44?COLOR.offense:i%4?"#46894e":"#3f7d46";g.fillRect(0,Y(i),w,cell*2+1)}
+ // der Rasen selbst wird nie gedreht; nur die Farben der Endzonen folgen den Teams
+ const zeile=y=>(y-cam)*cell,oben=G.flipped?COLOR.offense:COLOR.defense,unten=G.flipped?COLOR.defense:COLOR.offense;
+ for(let i=0;i<48;i+=2){g.fillStyle=i<4?oben:i>=44?unten:i%4?"#46894e":"#3f7d46";g.fillRect(0,zeile(i),w,cell*2+1)}
  g.fillStyle="#ffffff66";
- for(let i=4;i<=44;i+=4){g.fillRect(0,Y(i),w,1);g.font="bold 11px system-ui";g.textAlign="left";const v=(i-4)*2.5;if(v&&v<100)g.fillText(Math.min(v,100-v),4,Y(i)-3)}
+ for(let i=4;i<=44;i+=4){g.fillRect(0,zeile(i),w,1);g.font="bold 11px system-ui";g.textAlign="left";const v=(i-4)*2.5;if(v&&v<100)g.fillText(Math.min(v,100-v),4,zeile(i)-3)}
  // Hashmarks im Abstand eines Yards (0,4 Kästchen), NFL-Maß: je 1,23 Kästchen neben der Mitte; dazu Striche an den Seitenlinien
  g.fillStyle="#ffffff99";
- for(let v=1;v<100;v++){const y=Y(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(x*cell-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
+ for(let v=1;v<100;v++){const y=zeile(4+v*.4)-.5;for(const x of[9.27,11.73])g.fillRect(x*cell-cell*.2,y,cell*.4,1);g.fillRect(0,y,cell*.25,1);g.fillRect(w-cell*.25,y,cell*.25,1)}
  const bar=(y,c)=>{g.fillStyle=c;g.fillRect(0,Y(y)-1.5,w,3)};bar(losY(),COLOR.line);if(G.fd)bar(ENDZONE+G.fd,COLOR.qb)}
 function drawRoutes(g){
  g.strokeStyle="#ffffffaa";g.setLineDash([4,3]);g.lineWidth=1.5;
@@ -174,7 +180,7 @@ function drawBall(g){
  g.beginPath();g.ellipse(X(G.air.x),Y(G.air.y),cell*.35,cell*.22,-.7,0,7);g.fillStyle="#7a3f17";g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke()}
 // Seitenansicht: Offense blickt nach rechts, Defense nach links
 function helmet(g,p,x,y){
- const r=cell*.56,dir=p.side?-1:1,ring=p==G.sel?"#fff":p==G.carrier||p==G.ball&&!G.air&&!G.carrier?COLOR.qb:null;
+ const r=cell*.56,dir=(p.side?-1:1)*(G.flipped?-1:1),ring=p==G.sel?"#fff":p==G.carrier||p==G.ball&&!G.air&&!G.carrier?COLOR.qb:null;
  g.save();g.translate(x,y);if(p.down){g.rotate(dir*1.7);g.globalAlpha=.55}
  if(ring){g.beginPath();g.arc(0,0,r*1.2,0,7);g.strokeStyle=ring;g.lineWidth=2.5;g.stroke()}
  g.scale(dir,1);
@@ -200,7 +206,7 @@ const attrGroups=p=>GROUPS.map(([name,keys])=>{
  return l.length?`<h3>${name}</h3><dl>${l.map(k=>`<dt>${ATTR[k]}</dt><dd>${p.a[k]}</dd>`).join("")}</dl>`:""}).join("");
 function profile(){
  const key=G.sel?.key||G.hover,p=G.pl.find(q=>q.key==key),box=$("info");
- box.hidden=!p||p.y<cam||p.y>cam+ROWS;if(box.hidden)return;
+ box.hidden=!p||vy(p.y)<cam||vy(p.y)>cam+ROWS;if(box.hidden)return;
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  placeBeside(box,p)}
@@ -229,7 +235,7 @@ function render(ticking){
  if(gameMode())$("s").textContent=gameStatus();
  if(stMode())$("s").textContent=stStatus();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
-const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/cell-G.off,y:(e.clientY-b.top)/cell+cam}};
+const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
  if(!p||dist(p,q)>1.2)return;
  // erneuter Klick schließt, auch solange die Maus noch darüber steht

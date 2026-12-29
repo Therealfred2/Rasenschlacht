@@ -14,5 +14,9 @@ const out=await p.evaluate(N=>{window.setInterval=()=>1;window.clearInterval=()=
    if(/Touchback/.test(m))r.touchback++;if(/Fair Catch/.test(m))r.fair++;if(/Muff/.test(m))r.muff++;if(/TOUCHDOWN/.test(m))r.td++}
   const pc=x=>Math.round(x/r.n*100)+"%";
   rows.push(`${role} ${v}: Punt ${(r.punt/r.punts).toFixed(1)}, Returns ${pc(r.rets)} Ø ${(r.ret/(r.rets||1)).toFixed(1)}, Block ${pc(r.block)}, Touchback ${pc(r.touchback)}, Fair ${pc(r.fair)}, Muff ${pc(r.muff)}, TD ${pc(r.td)}`)}
+ // Punts hintereinander über „Nächster Punt“, ohne den Modus neu zu starten
+ const spiele=()=>{let t=0;while((G.phase=="live"||G.phase=="ask")&&t++<900){if(G.phase=="ask")pick(G.options)[1]();else if(G.flipped||G.play=="fake")tick();else puntTick()}};
+ for(const role of["punt","return"]){stSetup.role=role;setMode("st");
+  for(let i=0;i<N;i++){snapPunt(false);spiele();if(G.phase!="post"||G.pl.some(q=>!isFinite(q.x+q.y))){hang++;break}newPunt()}}
  return{rows,hang}},N);
 console.log(out.rows.join("\n"));console.log("Hänger",out.hang,JSON.stringify(err.slice(0,3)));await b.close();process.exit(err.length||out.hang?1:0)})();

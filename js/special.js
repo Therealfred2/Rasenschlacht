@@ -17,7 +17,7 @@ const eigene=n=>n>20?`eigenen ${fmt(yd(40-n))}`:n<20?`gegnerischen ${fmt(yd(n))}
 function startSpecial(){Object.assign(G,{st:{},note:""});newPunt()}
 function newPunt(){
  clearInterval(timer);
- Object.assign(G,{phase:"pre",set:true,flipped:false,play:"punt",n:stSetup.spot,fd:Math.max(0,stSetup.spot-2),dn:4,off:0,nextOff:0,pl:[],carrier:null,air:null,read:null,sel:null,t:0,playdef:{}});
+ Object.assign(G,{punt:null,result:null,frei:null,wind:null,askBall:false,newDrive:false,gain:0,phase:"pre",set:true,flipped:false,play:"punt",n:stSetup.spot,fd:Math.max(0,stSetup.spot-2),dn:4,off:0,nextOff:0,pl:[],carrier:null,air:null,read:null,sel:null,t:0,playdef:{}});
  paint(stSetup.role=="punt");
  line(0,PUNT_TEAM);G.cpuFront=pickFront();line(1,RETURN_TEAMS[stSetup.role=="return"?stSetup.front:G.cpuFront]);
  for(const p of G.pl)fillSkills(p);
@@ -28,6 +28,7 @@ const ST_TCK={WR:6,FB:6,TE:5,OL:4,P:3};
 function fillSkills(p){const a=p.a,m=Math.round((a.str+a.agi)/2);
  p.a={rbk:m,pbk:m,rst:m,prs:m,tck:ST_TCK[p.pos]??5,cov:4,cat:4,rte:4,run:5,pas:5,kon:6,dis:6,...a}}
 function pickFront(){const r=rnd();return r<.25?"block":r<.85?"return":"sicher"}
+// „Nächster Punt“ startet ohne Modus-Wechsel: newPunt muss alles vom letzten Punt zurücksetzen
 function goPunt(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
 
 // ---------- Snap ----------
