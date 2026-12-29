@@ -31,7 +31,7 @@
     node tests/fieldgoal.js                    # angezeigte Chance = gemessene Trefferquote?
     node tests/kickoff.js                      # Kickoffs ohne Hänger? Feldposition je Kick
     node tests/koerper.js                      # hat jeder Größe und Gewicht? Wucht bei den Tackles
-    node tests/staerke.js 30 24                # Werte mit All-Star- und Amateur-Teams (dauert 10+ Minuten)
+    node tests/staerke.js 1000 1000           # Werte mit All-Star- und Amateur-Teams (rund 1,5 Stunden, setzt nach Abbruch fort)
     node tests/spiel.js                        # ganze Spiele ohne Hänger?
     node tests/special.js                      # Punts ohne Hänger? Ergebnisse je Punt-Art
 
