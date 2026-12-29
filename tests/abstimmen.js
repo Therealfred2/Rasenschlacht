@@ -1,0 +1,39 @@
+// Sucht Stellschrauben in B, mit denen die normale Paarung möglichst nah an echtem Football liegt (Ziele unten).
+// Ändert immer ein bis drei Werte und behält, was besser ist. Speichert den besten Stand und setzt dort fort.
+// Aufruf: node tests/abstimmen.js <datei.json> [Sekunden]
+const {seite}=require('./helfer'),fs=require('fs');
+const RAUM={
+ "tackle.reichweite":[.65,.75,.85,.95,1.05,1.15],"tackle.bonus":[1,2,3,4,5],"tackle.schubMax":[.2,.4,.6,.8],
+ "laufblock.schubJePunkt":[.005,.008,.012,.016,.022],"laufblock.maxVor":[.04,.06,.09,.12],"laufblock.betaeubtNachNiederlage":[8,12,16,22,28],"laufblock.pancake":[7,8,9,10],
+ "reaktion.lb":[3,6,9,12,15],"reaktion.db":[8,11,14,18],"tempo.k":[1.05,1.15,1.25,1.4,1.55],"toss.tickHandoff":[3,5,7,9],
+ "rush.speedFaktor":[.45,.55,.65,.75],"rush.bullBasis":[.045,.055,.065,.075],"rush.insideTempo":[.045,.06,.07,.085],
+ "pass.druckAbstand":[.6,.9,1.2,1.4,1.7],"pass.grundwurf":[2,3,4],"cpuQb.wurf":[3,4,5],"juke.zurueck":[0,.2,.5]};
+// [Ziel, zulässige Abweichung]
+const ZIELE={yds:[4.3,.5],stopp:[22,5],lang:[11,2.5],komplett:[60,4],ya:[7.3,.6],sack:[7,1.5],int:[2.5,.7]};
+const fehler=m=>Object.entries(ZIELE).reduce((s,[k,[z,t]])=>s+((m[k]-z)/t)**2,0);
+
+function messen([werte,N]){
+ still();startwert(31);
+ for(const[k,v]of Object.entries(werte)){const[a,b]=k.split(".");B[a][b]=v}
+ Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move});
+ const sum=k=>Object.values(G.st||{}).reduce((a,v)=>a+(v[k]||0),0),KEYS=["Passversuche","Pässe komplett","Passing Yards","Sacks kassiert","Interceptions"];
+ let ln=0,y=0,stopp=0,lang=0,pn=0,att=0,comp=0,yds=0,sack=0,int=0;
+ for(let i=0;i<N;i++)for(const pl of PLAYS){newGame();if(pl.gaps)G.dirs[pl.id]=i%pl.gaps.length;setup();choose(pl.id);lineUp();const v=KEYS.map(sum);snap();ablaufen();
+  if(pl.type=="pass"){const d=KEYS.map((k,i)=>sum(k)-v[i]);pn++;att+=d[0];comp+=d[1];yds+=d[2];sack+=d[3];int+=d[4]}else{const g=G.gain||0;ln++;y+=g;if(g<=0)stopp++;if(g>=10)lang++}}
+ return{yds:y/ln,stopp:100*stopp/ln,lang:100*lang/ln,komplett:100*comp/att,ya:yds/att,sack:100*sack/pn,int:100*int/att}}
+
+(async()=>{const DATEI=process.argv[2],ende=Date.now()+1000*(+process.argv[3]||500),{b,p}=await seite();
+ const start=await p.evaluate(keys=>Object.fromEntries(keys.map(k=>{const[a,b]=k.split(".");return[k,B[a][b]]})),Object.keys(RAUM));
+ await p.close();
+ let best=fs.existsSync(DATEI)?JSON.parse(fs.readFileSync(DATEI,'utf8')):null,versuche=0;
+ const probe=async werte=>{const x=await seite();const m=await x.p.evaluate(messen,[werte,24]);await x.b.close();return{werte,m,f:fehler(m)}};
+ if(!best)best=await probe(start);
+ const keys=Object.keys(RAUM),zufall=l=>l[Math.random()*l.length|0];
+ await Promise.all([0,1].map(async()=>{while(Date.now()<ende){
+  const werte={...best.werte};
+  for(let n=1+(Math.random()*3|0);n>0;n--){const k=zufall(keys),l=RAUM[k];
+   // meist ein Nachbarwert, manchmal ein beliebiger
+   const i=l.reduce((a,v,j)=>Math.abs(v-werte[k])<Math.abs(l[a]-werte[k])?j:a,0);werte[k]=Math.random()<.7?l[Math.max(0,Math.min(l.length-1,i+(Math.random()<.5?-1:1)))]:zufall(l)}
+  const r=await probe(werte);versuche++;if(r.f<best.f){best=r;fs.writeFileSync(DATEI,JSON.stringify(best))}}}));
+ fs.writeFileSync(DATEI,JSON.stringify(best));await b.close();
+ console.log(versuche,"Versuche, Fehler",best.f.toFixed(1),JSON.stringify(Object.fromEntries(Object.entries(best.m).map(([k,v])=>[k,+v.toFixed(1)]))));console.log(JSON.stringify(best.werte))})();

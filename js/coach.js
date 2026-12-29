@@ -27,7 +27,7 @@ const erfolg=k=>{const e=coachErfolg[angreifer()+k];return e?e.summe/(e.n+2):0};
 function staerke(side,positionen,attrs){
  const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],daten=side?DEFP:OFFP;let s=0,n=0;
  for(const pos of positionen)for(const id of Object.keys(daten).filter(k=>k.replace(/\d/,"")==pos))for(const a of attrs)
-  if(daten[id].a[a]!=null){s+=clamp(daten[id].a[a]+(team.alle||0)+(team.mod[pos]?.[a]||0),1,10);n++}
+  if(daten[id].a[a]!=null){s+=intern(daten[id].a[a]+(team.alle||0)+(team.mod[pos]?.[a]||0));n++}
  return n?s/n:5}
 // positiv = Vorteil der Offense; rush: positiv = der Pass Rush ist überlegen
 const vergleich=()=>({

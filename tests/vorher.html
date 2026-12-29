@@ -56,7 +56,7 @@ h2{font-size:14px;margin:10px 0 4px}
 <script>
 // DATEN: Attribute, Spieler, Teams, Formationen, Spielzüge, Deckungen. Keine Logik.
 
-// ---------- Attribute (1–10) ----------
+// ---------- Attribute (1–15, Bedeutung in docs/werte.md) ----------
 const ATTR={spd:"Schnelligkeit",agi:"Agilität",str:"Kraft",
  run:"Run Awareness",pas:"Pass Awareness",kon:"Konzentration",dis:"Disziplin",
  rbk:"Run Blocking",pbk:"Pass Blocking",prs:"Pass Rush",rst:"Run Stuffing",
@@ -71,43 +71,43 @@ const GROUPS=[["Physis",["spd","agi","str"]],
 // ---------- Spieler ----------
 const player=(name,nr,a,role)=>({name,nr,a,role});
 const OFFP={
- P1:player("Frost",4,{spd:4,agi:5,str:5,arm:7,acc:6,cat:6,pbk:2,rbk:2,run:5,pas:5,kon:7,dis:7},"P"),
- K1:Object.assign(player("Reyes",3,{spd:4,agi:5,str:4,arm:7,acc:8,kon:8,dis:7},"K"),{art:"ausgewogen"}),
- K2:Object.assign(player("Bauer",7,{spd:4,agi:4,str:6,arm:10,acc:5,kon:6,dis:6},"K"),{art:"Kraft"}),
- K3:Object.assign(player("Ito",9,{spd:5,agi:6,str:3,arm:5,acc:10,kon:9,dis:8},"K"),{art:"präzise"}),
- QB:player("Brandt",12,{spd:5,agi:6,str:5, acc:7,arm:7,rel:7, run:5,pas:9,kon:9,dis:8}),
- RB:player("Okafor",22,{spd:9,agi:8,str:7, cat:7,rbk:5,pbk:4,rte:6, run:8,pas:5,kon:7,dis:6}),
- FB:player("Huber",44,{spd:5,agi:4,str:8, rbk:8,pbk:7,cat:4,rte:4, run:7,pas:5,kon:8,dis:8}),
- TE1:player("Lindner",87,{spd:6,agi:5,str:7, cat:7,rbk:7,pbk:6,rte:7, run:7,pas:7,kon:8,dis:8}),
- TE2:player("Moreau",84,{spd:5,agi:4,str:8, cat:5,rbk:8,pbk:7,rte:4, run:7,pas:5,kon:6,dis:7}),
- WR1:player("Sommer",11,{spd:10,agi:7,str:3, cat:7,rbk:3,rte:6, run:4,pas:6,kon:5,dis:5}),
- WR2:player("Kaya",80,{spd:8,agi:8,str:5, cat:9,rbk:5,rte:9, run:6,pas:8,kon:9,dis:8}),
- WR3:player("Petit",14,{spd:8,agi:10,str:3, cat:8,rbk:3,rte:10, run:5,pas:9,kon:8,dis:7}),
- WR4:player("Nowak",18,{spd:8,agi:6,str:5, cat:6,rbk:6,rte:6, run:5,pas:6,kon:6,dis:6}),
- WR5:player("Jansen",83,{spd:9,agi:6,str:4, cat:5,rbk:4,rte:5, run:4,pas:4,kon:5,dis:4}),
- OL1:player("Berger",72,{spd:4,agi:6,str:7, rbk:6,pbk:9, run:7,pas:8,kon:7,dis:7},"LT"),
- OL2:player("Adeyemi",66,{spd:5,agi:5,str:8, rbk:9,pbk:6, run:8,pas:6,kon:7,dis:6},"LG"),
- OL3:player("Kraus",55,{spd:3,agi:3,str:8, rbk:8,pbk:7, run:9,pas:10,kon:9,dis:9},"C"),
- OL4:player("Rossi",63,{spd:3,agi:2,str:10, rbk:9,pbk:6, run:8,pas:5,kon:6,dis:5},"RG"),
- OL5:player("Weber",77,{spd:3,agi:4,str:9, rbk:7,pbk:8, run:7,pas:6,kon:7,dis:7},"RT")};
+ P1:player("Frost",4,{spd:5,agi:6,str:6,arm:10,acc:8,cat:8,pbk:1,rbk:1,run:6,pas:6,kon:10,dis:10},"P"),
+ K1:Object.assign(player("Reyes",3,{spd:5,agi:6,str:5,arm:10,acc:11,kon:11,dis:10},"K"),{art:"ausgewogen"}),
+ K2:Object.assign(player("Bauer",7,{spd:5,agi:5,str:8,arm:15,acc:6,kon:8,dis:8},"K"),{art:"Kraft"}),
+ K3:Object.assign(player("Ito",9,{spd:6,agi:8,str:3,arm:6,acc:15,kon:13,dis:11},"K"),{art:"präzise"}),
+ QB:player("Brandt",12,{spd:6,agi:8,str:6, acc:10,arm:10,rel:10, run:6,pas:13,kon:13,dis:11}),
+ RB:player("Okafor",22,{spd:13,agi:11,str:10, cat:10,rbk:6,pbk:5,rte:8, run:11,pas:6,kon:10,dis:8}),
+ FB:player("Huber",44,{spd:6,agi:5,str:11, rbk:11,pbk:10,cat:5,rte:5, run:10,pas:6,kon:11,dis:11}),
+ TE1:player("Lindner",87,{spd:8,agi:6,str:10, cat:10,rbk:10,pbk:8,rte:10, run:10,pas:10,kon:11,dis:11}),
+ TE2:player("Moreau",84,{spd:6,agi:5,str:11, cat:6,rbk:11,pbk:10,rte:5, run:10,pas:6,kon:8,dis:10}),
+ WR1:player("Sommer",11,{spd:15,agi:10,str:3, cat:10,rbk:3,rte:8, run:5,pas:8,kon:6,dis:6}),
+ WR2:player("Kaya",80,{spd:11,agi:11,str:6, cat:13,rbk:6,rte:13, run:8,pas:11,kon:13,dis:11}),
+ WR3:player("Petit",14,{spd:11,agi:15,str:3, cat:11,rbk:3,rte:15, run:6,pas:13,kon:11,dis:10}),
+ WR4:player("Nowak",18,{spd:11,agi:8,str:6, cat:8,rbk:8,rte:8, run:6,pas:8,kon:8,dis:8}),
+ WR5:player("Jansen",83,{spd:13,agi:8,str:5, cat:6,rbk:5,rte:6, run:5,pas:5,kon:6,dis:5}),
+ OL1:player("Berger",72,{spd:5,agi:8,str:10, rbk:8,pbk:13, run:10,pas:11,kon:10,dis:10},"LT"),
+ OL2:player("Adeyemi",66,{spd:6,agi:6,str:11, rbk:13,pbk:8, run:11,pas:8,kon:10,dis:8},"LG"),
+ OL3:player("Kraus",55,{spd:3,agi:3,str:11, rbk:11,pbk:10, run:13,pas:15,kon:13,dis:13},"C"),
+ OL4:player("Rossi",63,{spd:3,agi:1,str:15, rbk:13,pbk:8, run:11,pas:6,kon:8,dis:6},"RG"),
+ OL5:player("Weber",77,{spd:3,agi:5,str:13, rbk:10,pbk:11, run:10,pas:8,kon:10,dis:10},"RT")};
 const DEFP={
- DL1:player("Falk",91,{cov:2,spd:7,agi:7,str:7, prs:8,rst:5,tck:6, run:6,pas:6,kon:6,dis:6},"DE"),
- DL2:player("Tanaka",93,{cov:2,spd:3,agi:2,str:10, prs:4,rst:9,tck:7, run:8,pas:4,kon:6,dis:7},"NT"),
- DL3:player("Stein",97,{cov:2,spd:4,agi:4,str:9, prs:7,rst:7,tck:7, run:6,pas:5,kon:6,dis:6},"DT"),
- DL4:player("Diallo",99,{cov:2,spd:8,agi:8,str:6, prs:9,rst:5,tck:6, run:6,pas:8,kon:7,dis:5},"DE"),
- DL5:player("Voigt",95,{cov:2,spd:3,agi:3,str:8, prs:5,rst:7,tck:6, run:5,pas:5,kon:5,dis:5},"DT"),
- LB1:player("Arslan",52,{spd:8,agi:8,str:5, prs:7,rst:6,tck:7,cov:7,cat:5, run:6,pas:7,kon:7,dis:6},"WILL"),
- LB2:player("Keller",54,{spd:6,agi:5,str:7, prs:5,rst:8,tck:9,cov:6,cat:5, run:10,pas:8,kon:8,dis:9},"MIKE"),
- LB3:player("Santos",58,{spd:6,agi:5,str:8, prs:7,rst:8,tck:7,cov:5,cat:4, run:8,pas:5,kon:7,dis:7},"SAM"),
- LB4:player("Yilmaz",56,{spd:8,agi:7,str:7, prs:9,rst:6,tck:7,cov:4,cat:4, run:6,pas:6,kon:6,dis:6},"OLB"),
- RET1:player("Costa",19,{spd:9,agi:9,str:5,cat:8,tck:3,rst:3,prs:2,cov:5,run:7,pas:6,kon:7,dis:6},"KR"),
- DB1:player("Winter",21,{spd:9,agi:8,str:4, cov:8,tck:6,cat:6,rst:4, run:4,pas:8,kon:8,dis:6},"CB"),
- DB2:player("Mbeki",24,{spd:9,agi:9,str:4, cov:7,tck:5,cat:7,rst:3, run:5,pas:7,kon:6,dis:4},"CB"),
- DB3:player("Schulz",31,{spd:7,agi:6,str:7, cov:6,tck:8,cat:5,rst:8, run:9,pas:7,kon:7,dis:6},"SS"),
- DB4:player("Lang",33,{spd:8,agi:7,str:5, cov:8,tck:6,cat:8,rst:5, run:7,pas:10,kon:8,dis:9},"FS"),
- DB5:player("Roth",29,{spd:8,agi:8,str:4, cov:6,tck:5,cat:6,rst:4, run:4,pas:6,kon:6,dis:6},"CB"),
- DB6:player("Ivanov",26,{spd:8,agi:7,str:4, cov:5,tck:5,cat:5,rst:4, run:4,pas:5,kon:5,dis:5},"CB"),
- DB7:player("Frank",38,{spd:7,agi:6,str:6, cov:5,tck:7,cat:5,rst:7, run:6,pas:5,kon:6,dis:6},"SS")};
+ DL1:player("Falk",91,{cov:1,spd:10,agi:10,str:10, prs:11,rst:6,tck:8, run:8,pas:8,kon:8,dis:8},"DE"),
+ DL2:player("Tanaka",93,{cov:1,spd:3,agi:1,str:15, prs:5,rst:13,tck:10, run:11,pas:5,kon:8,dis:10},"NT"),
+ DL3:player("Stein",97,{cov:1,spd:5,agi:5,str:13, prs:10,rst:10,tck:10, run:8,pas:6,kon:8,dis:8},"DT"),
+ DL4:player("Diallo",99,{cov:1,spd:11,agi:11,str:8, prs:13,rst:6,tck:8, run:8,pas:11,kon:10,dis:6},"DE"),
+ DL5:player("Voigt",95,{cov:1,spd:3,agi:3,str:11, prs:6,rst:10,tck:8, run:6,pas:6,kon:6,dis:6},"DT"),
+ LB1:player("Arslan",52,{spd:11,agi:11,str:6, prs:10,rst:8,tck:10,cov:10,cat:6, run:8,pas:10,kon:10,dis:8},"WILL"),
+ LB2:player("Keller",54,{spd:8,agi:6,str:10, prs:6,rst:11,tck:13,cov:8,cat:6, run:15,pas:11,kon:11,dis:13},"MIKE"),
+ LB3:player("Santos",58,{spd:8,agi:6,str:11, prs:10,rst:11,tck:10,cov:6,cat:5, run:11,pas:6,kon:10,dis:10},"SAM"),
+ LB4:player("Yilmaz",56,{spd:11,agi:10,str:10, prs:13,rst:8,tck:10,cov:5,cat:5, run:8,pas:8,kon:8,dis:8},"OLB"),
+ RET1:player("Costa",19,{spd:13,agi:13,str:6,cat:11,tck:3,rst:3,prs:1,cov:6,run:10,pas:8,kon:10,dis:8},"KR"),
+ DB1:player("Winter",21,{spd:13,agi:11,str:5, cov:11,tck:8,cat:8,rst:5, run:5,pas:11,kon:11,dis:8},"CB"),
+ DB2:player("Mbeki",24,{spd:13,agi:13,str:5, cov:10,tck:6,cat:10,rst:3, run:6,pas:10,kon:8,dis:5},"CB"),
+ DB3:player("Schulz",31,{spd:10,agi:8,str:10, cov:8,tck:11,cat:6,rst:11, run:13,pas:10,kon:10,dis:8},"SS"),
+ DB4:player("Lang",33,{spd:11,agi:10,str:6, cov:11,tck:8,cat:11,rst:6, run:10,pas:15,kon:11,dis:13},"FS"),
+ DB5:player("Roth",29,{spd:11,agi:11,str:5, cov:8,tck:6,cat:8,rst:5, run:5,pas:8,kon:8,dis:8},"CB"),
+ DB6:player("Ivanov",26,{spd:11,agi:10,str:5, cov:6,tck:6,cat:6,rst:5, run:5,pas:6,kon:6,dis:6},"CB"),
+ DB7:player("Frank",38,{spd:10,agi:8,str:8, cov:6,tck:10,cat:6,rst:10, run:8,pas:6,kon:8,dis:8},"SS")};
 
 // ---------- Körper: [Größe in cm, Gewicht in kg] ----------
 const BODY={
@@ -123,19 +123,19 @@ const BODY={
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1,kg:6},RB:{str:2,agi:-1,kg:7},FB:{rbk:2,kg:5},TE:{rbk:2,rte:-1,kg:4},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
- sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1,kg:-3},OL:{pbk:1,rbk:-2,kg:-6},RB:{cat:2,str:-2,kg:-6},TE:{rbk:-2,cat:1,kg:-6}}},
- stars_kraft:{name:"All-Stars Kraft",kicker:"K2",alle:2,mod:{OL:{str:1,kg:6},RB:{str:2,kg:7},FB:{str:1,kg:5},TE:{str:1,kg:4}}},
- stars_tempo:{name:"All-Stars Tempo",kicker:"K3",alle:2,mod:{OL:{agi:1,kg:-6},RB:{spd:1,agi:1,kg:-6},WR:{spd:1,agi:1,kg:-3},QB:{rel:1}}},
- amateure:{name:"Amateure (schwach)",kicker:"K1",alle:-2,mod:{}}};
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
+ stars_kraft:{name:"All-Stars Kraft",kicker:"K2",alle:3,mod:{OL:{str:2,kg:6},RB:{str:3,kg:7},FB:{str:2,kg:5},TE:{str:2,kg:4}}},
+ stars_tempo:{name:"All-Stars Tempo",kicker:"K3",alle:3,mod:{OL:{agi:2,kg:-6},RB:{spd:2,agi:2,kg:-6},WR:{spd:2,agi:2,kg:-3},QB:{rel:2}}},
+ amateure:{name:"Amateure (schwach)",kicker:"K1",alle:-3,mod:{}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
- mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2,kg:8},LB:{rst:3,tck:2,cov:-2,kg:5},DB:{tck:2,rst:2,cov:-1,spd:-1,kg:3}}},
- jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:2,spd:1,rst:-2,dis:-2,kg:-6},LB:{prs:2,spd:1,dis:-2,kg:-4},DB:{dis:-1}}},
- schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:2,spd:1,cat:1,tck:-2},LB:{cov:2,rst:-2},DL:{str:-1,rst:-1}}},
- stars_kraft:{name:"All-Stars Kraft",alle:2,mod:{DL:{str:1,kg:8},LB:{tck:1,kg:5},DB:{tck:1,kg:3}}},
- stars_tempo:{name:"All-Stars Tempo",alle:2,mod:{DL:{spd:1,agi:1,kg:-6},LB:{spd:1,kg:-4},DB:{spd:1,cov:1}}},
- amateure:{name:"Amateure (schwach)",alle:-2,mod:{}}};
+ mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:5,str:3,prs:-3,kg:8},LB:{rst:5,tck:3,cov:-3,kg:5},DB:{tck:3,rst:3,cov:-2,spd:-2,kg:3}}},
+ jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:3,spd:2,rst:-3,dis:-3,kg:-6},LB:{prs:3,spd:2,dis:-3,kg:-4},DB:{dis:-2}}},
+ schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:3,spd:2,cat:2,tck:-3},LB:{cov:3,rst:-3},DL:{str:-2,rst:-2}}},
+ stars_kraft:{name:"All-Stars Kraft",alle:3,mod:{DL:{str:2,kg:8},LB:{tck:2,kg:5},DB:{tck:2,kg:3}}},
+ stars_tempo:{name:"All-Stars Tempo",alle:3,mod:{DL:{spd:2,agi:2,kg:-6},LB:{spd:2,kg:-4},DB:{spd:2,cov:2}}},
+ amateure:{name:"Amateure (schwach)",alle:-3,mod:{}}};
 
 // ---------- Formationen: [Spieler, Reihen hinter der Line, Spalte] ----------
 const OLINE=[["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12]];
@@ -266,36 +266,39 @@ const FRONTS={
 const MOVES={speed:"Speed Rush",bull:"Bull Rush",inside:"Inside Counter"};
 // BALANCE: die Stellschrauben des Spiels. W10 = zehnseitiger Würfel, Zeit in Ticks.
 const B={
+ // Spielerwerte gehen von 1 bis 15; gerechnet wird mit W10, deshalb werden sie umgerechnet: Wert mitte = intern mitteIntern, je Punkt schritt
+ skala:{mitte:8,mitteIntern:6,schritt:.6},
  // Lauftempo in Kästchen pro Tick
- tempo:{basis:.11,jeSchnelligkeit:.025,bonusLbDb:.02},
+ // Zeit über 40 Yards bei Schnelligkeit 1, 8 und 15; Tempo = k / Zeit
+ tempo:{k:1.25,zeit:[5.5,4.8,4.3],bonusLbDb:.01},
  // Wie stark Spielerwerte bei Lauf und Tackle zählen: 1 = voll, 0 = gar nicht.
  // Gedämpft wird der Abstand zum Mittelwert.
  werte:{mitte:7,laufblock:.4,tackle:.7},
  // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
- staerke:{team:.5,flach:.2,tempo:.3},
+ staerke:{team:.5,flach:.12,tempo:.3},
  // Laufblock
- laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.06,
-  abstandWurf:6,patt:3,pancake:9,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
-  betaeubtNachNiederlage:16},
+ laufblock:{schubJePunkt:.005,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.09,
+  abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
+  betaeubtNachNiederlage:22},
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.65,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.07,
+  speedFaktor:.75,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.07,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
- tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:4,reichweite:1.05},
+ tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.2,bonus:4,reichweite:1.05},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
- toss:{fumbleBis:9,tickToss:9,tickHandoff:7},
+ toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass
  pass:{grundwurf:3,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
   fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
-  druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+  druckAbstand:1.7,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
  cpuQb:{wurf:3,druck:5,zuletzt:6},
  // Reaktion der Defense auf Läufe und Fänge
- reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:1},
+ reaktion:{lb:12,db:11,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
@@ -303,7 +306,7 @@ const B={
  // Tackle-Wahl im Testmodus: Zu- oder Abschlag, Fumble wenn W10 + Kraft - Konzentration >= fumbleAb
  hit:{wrap:2,hit:-1,fumbleAb:12},
  // Juke: so weit (in Kästchen) weicht der Läufer dafür nach hinten aus
- juke:{zurueck:.2},
+ juke:{zurueck:0},
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
  ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,abprallInt:14,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
@@ -324,7 +327,7 @@ const B={
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
- reverse:{treffX:1,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:16,stun:22},
+ reverse:{treffX:1,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
  liegen:{pancake:26,tackle:20,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
@@ -430,7 +433,12 @@ function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...p
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
 // ---------- Aufstellung ----------
- // Aufschlag, mit dem ein Team wirklich spielt: gleich starke Gegner heben sich auf
+ // Spielerwert (1 bis 15) in den Wert umrechnen, mit dem gewürfelt wird, und zurück
+const intern=v=>clamp(B.skala.mitteIntern+(v-B.skala.mitte)*B.skala.schritt,1,10);
+const extern=a=>B.skala.mitte+(a-B.skala.mitteIntern)/B.skala.schritt;
+// Zeit über 40 Yards zu einem Schnelligkeitswert
+const sekunden40=v=>{const[langsam,mitte,schnell]=B.tempo.zeit;return v<=8?langsam+(mitte-langsam)*(v-1)/7:mitte+(schnell-mitte)*(v-8)/7};
+// Aufschlag, mit dem ein Team wirklich spielt: gleich starke Gegner heben sich auf
 function staerkePlus(side){
  const o=TEAMS_O[G.teamO].alle||0,d=TEAMS_D[G.teamD].alle||0,h=(side?d-o:o-d)/2,S=B.staerke;
  return h*S.team/(1+Math.abs(h)*S.flach)}
@@ -440,8 +448,8 @@ function line(side,list){
   const pos=id.replace(/\d/,""),data=(side?DEFP:OFFP)[id],a={...data.a};
   const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],mod=team.mod[pos]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
-  for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,10);if(m||rel)a[k]=clamp(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1),1,10)}
-  const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
+  for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1))}
+  const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   const[groesse,gewicht]=BODY[id];
   G.pl.push({id,pos,side,groesse,gewicht:gewicht+(mod.kg||0),key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,zeigen,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
@@ -646,7 +654,7 @@ function snap(){
  if(pl.reverse)startReverse(los);
  startOffense(pl,los);
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
- for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)>>1)?B.playAction.tickBiss:0;
+ for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)/2)?B.playAction.tickBiss:0;
  const cover=team(1).filter(p=>p.man);
  for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.move=d.rush?pickMove(d):null}
  // Zuteilung der O-Line: beim Pass und beim Lauf übernehmen die Tackles die äußersten Rusher
@@ -669,10 +677,10 @@ function reverseHandOff(){
  if(G.carrier!=rb||G.t<T.fruehestens)return false;
  if(dist(rb,wr)>T.reichweite){if(G.t>=T.abbruch)G.reverser=null;return false} // der Receiver kommt nicht an: der RB läuft selbst
  G.reverser=null;
- if(d10()+((rb.a.kon+wr.a.kon)>>1)<=T.fumbleBis){inc(wr,"Fumbles");endDrive("Fumble beim Reverse, die Defense hat den Ball.");return true}
+ if(d10()+((rb.a.kon+wr.a.kon)/2)<=T.fumbleBis){inc(wr,"Fumbles");endDrive("Fumble beim Reverse, die Defense hat den Ball.");return true}
  G.carrier=G.ball=wr;G.gap=G.zielGap;wr.wp=null;
  // wer wenig Disziplin und Run Awareness hat, ist schon unterwegs in die falsche Richtung
- for(const d of team(1))if(!d.eng&&d10()+((d.a.dis+d.a.run)>>1)<T.taeuschung)d.stun=Math.max(d.stun,T.stun);
+ for(const d of team(1))if(!d.eng&&d10()+((d.a.dis+d.a.run)/2)<T.taeuschung)d.stun=Math.max(d.stun,T.stun);
  // die äußeren Linemen auf der neuen Seite ziehen mit nach außen
  const s=G.gap<10.5?-1:1,linie=team(0).filter(o=>o.pos=="OL"&&!o.eng).sort((a,b)=>(b.x-a.x)*s);
  for(const o of linie.slice(0,B.reverse.blocker))o.pull={x:G.gap-s,y:G.los};
@@ -901,7 +909,7 @@ function arrive(){
  // ohne deine Wahl geht nur ein aufmerksamer Verteidiger auf den Ball
  const playBall=near&&(d.playBall||!d.secure&&!defMode()&&d.a.pas>=8);
  if(x>=k&&near){
-  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)>>1)+W.vorteilFaenger;
+  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)/2)+W.vorteilFaenger;
   if(def>off){
    if(playBall&&def-off>=W.abstandInt&&d10()+d.a.cat>=W.fangInt)return interception(d,`${d.label} fängt den Ball ab!`);
    G.thrower=null;inc(d,"Abgewehrt");fx(d,"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
@@ -947,7 +955,7 @@ function handOff(){
  const T=B.toss;
  if(G.carrier||G.t!=(G.playdef.draw?B.draw.tick:G.play=="toss"?T.tickToss:T.tickHandoff))return false;
  const r=G.runner,qb=G.pl[0];
- if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)>>1)<=T.fumbleBis){
+ if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)/2)<=T.fumbleBis){
   const o=nearest(r,team(0).filter(free)),d=nearest(r,team(1).filter(free));
   if(o&&(!d||d10()+dist(d,r)<d10()+dist(o,r))){G.carrier=G.ball=r;say("Toss gewackelt, aber gesichert!")}
   else{inc(r,"Fumbles");endDrive("Fumble beim Toss, die Defense hat den Ball.");return true}}
@@ -976,7 +984,7 @@ function tackleAttempts(c,holder){
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style){
  if(move)fx(c,move);
- const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1;
  if(move=="juke"){c.y+=B.juke.zurueck;c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){
@@ -1180,7 +1188,7 @@ function cpuFourth(){
  const togo=yd(G.n-G.fd),verzweifelt=G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0;
  if(verzweifelt&&(lead("a")<-3||G.n>14))return"go";
  // kicken, wenn der eigene Kicker wenigstens jeden zweiten trifft
- if(G.n<=18&&fgChance({a:OFFP[teamKicker()].a})>=50)return"fg";
+ if(G.n<=18&&fgChance({a:Object.fromEntries(Object.entries(OFFP[teamKicker()].a).map(([k,v])=>[k,intern(v)]))})>=50)return"fg";
  if(verzweifelt||togo<=1.5&&G.n<=22)return"go";
  return"punt"}
 function kneel(){G.t=20;G.carrier=null;G.gain=-1;finish("Der QB kniet ab.",G.n+.4)}
@@ -1405,7 +1413,7 @@ function landPunt(){
   return y<ENDZONE?deadPunt("Der Ball rollt in die Endzone, Touchback.",32):deadPunt("Der Ball bleibt liegen.",40-(y-ENDZONE))}
  ret.x=land.x;ret.y=land.y;G.ball=ret;
  const cover=team(0).filter(free),near=nearest(ret,cover),bedraengt=near&&dist(near,ret)<1.8;
- const sicher=d10()+((ret.a.cat+ret.a.kon)>>1)>=P.fangAb+(bedraengt&&call!="fair"?P.fangBedraengt:0);
+ const sicher=d10()+((ret.a.cat+ret.a.kon)/2)>=P.fangAb+(bedraengt&&call!="fair"?P.fangBedraengt:0);
  if(!sicher){
   if(near&&dist(near,ret)<3){fx(ret,"broke");return deadPunt(`Muff! ${near.label} sichert den Ball für das Punt-Team.`,40-(land.y-ENDZONE),true)}
   ret.stun=8}
@@ -1668,7 +1676,7 @@ function koLand(){
  if(aus)return koDead("Der Kickoff geht ins Aus.",24);
  if(land.y<0||call=="knie"){inc(k,"KO Touchbacks");return koDead("Touchback.",30)}
  ret.x=land.x;ret.y=land.y;G.ball=ret;
- const near=nearest(ret,team(0).filter(free)),sicher=d10()+((ret.a.cat+ret.a.kon)>>1)>=B.st.fangAb;
+ const near=nearest(ret,team(0).filter(free)),sicher=d10()+((ret.a.cat+ret.a.kon)/2)>=B.st.fangAb;
  if(!sicher){
   if(near&&dist(near,ret)<3){fx(ret,"broke");return koDead(`Muff! ${near.label} sichert den Ball für das Kickoff-Team.`,Math.max(.4,land.y-ENDZONE),true)}
   ret.stun=8}
@@ -1752,7 +1760,7 @@ const erfolg=k=>{const e=coachErfolg[angreifer()+k];return e?e.summe/(e.n+2):0};
 function staerke(side,positionen,attrs){
  const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],daten=side?DEFP:OFFP;let s=0,n=0;
  for(const pos of positionen)for(const id of Object.keys(daten).filter(k=>k.replace(/\d/,"")==pos))for(const a of attrs)
-  if(daten[id].a[a]!=null){s+=clamp(daten[id].a[a]+(team.alle||0)+(team.mod[pos]?.[a]||0),1,10);n++}
+  if(daten[id].a[a]!=null){s+=intern(daten[id].a[a]+(team.alle||0)+(team.mod[pos]?.[a]||0));n++}
  return n?s/n:5}
 // positiv = Vorteil der Offense; rush: positiv = der Pass Rush ist überlegen
 const vergleich=()=>({
@@ -2085,7 +2093,7 @@ function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p
 // ---------- Spielerprofil ----------
 const attrGroups=p=>GROUPS.map(([name,keys])=>{
  const w=p.zeigen||p.a,l=keys.filter(k=>w[k]!=null);
- return l.length?`<h3>${name}</h3><dl>${l.map(k=>`<dt>${ATTR[k]}</dt><dd>${w[k]}</dd>`).join("")}</dl>`:""}).join("");
+ return l.length?`<h3>${name}</h3><dl>${l.map(k=>`<dt>${ATTR[k]}</dt><dd>${w[k]}${k=="spd"?` <small>${sekunden40(w[k]).toFixed(1).replace(".",",")} s</small>`:""}</dd>`).join("")}</dl>`:""}).join("");
 function profile(){
  const key=G.sel?.key||G.hover,p=G.pl.find(q=>q.key==key),box=$("info");
  box.hidden=!p||vy(p.y)<cam||vy(p.y)>cam+ROWS;if(box.hidden)return;

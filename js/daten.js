@@ -1,6 +1,6 @@
 // DATEN: Attribute, Spieler, Teams, Formationen, Spielzüge, Deckungen. Keine Logik.
 
-// ---------- Attribute (1–10) ----------
+// ---------- Attribute (1–15, Bedeutung in docs/werte.md) ----------
 const ATTR={spd:"Schnelligkeit",agi:"Agilität",str:"Kraft",
  run:"Run Awareness",pas:"Pass Awareness",kon:"Konzentration",dis:"Disziplin",
  rbk:"Run Blocking",pbk:"Pass Blocking",prs:"Pass Rush",rst:"Run Stuffing",
@@ -15,43 +15,43 @@ const GROUPS=[["Physis",["spd","agi","str"]],
 // ---------- Spieler ----------
 const player=(name,nr,a,role)=>({name,nr,a,role});
 const OFFP={
- P1:player("Frost",4,{spd:4,agi:5,str:5,arm:7,acc:6,cat:6,pbk:2,rbk:2,run:5,pas:5,kon:7,dis:7},"P"),
- K1:Object.assign(player("Reyes",3,{spd:4,agi:5,str:4,arm:7,acc:8,kon:8,dis:7},"K"),{art:"ausgewogen"}),
- K2:Object.assign(player("Bauer",7,{spd:4,agi:4,str:6,arm:10,acc:5,kon:6,dis:6},"K"),{art:"Kraft"}),
- K3:Object.assign(player("Ito",9,{spd:5,agi:6,str:3,arm:5,acc:10,kon:9,dis:8},"K"),{art:"präzise"}),
- QB:player("Brandt",12,{spd:5,agi:6,str:5, acc:7,arm:7,rel:7, run:5,pas:9,kon:9,dis:8}),
- RB:player("Okafor",22,{spd:9,agi:8,str:7, cat:7,rbk:5,pbk:4,rte:6, run:8,pas:5,kon:7,dis:6}),
- FB:player("Huber",44,{spd:5,agi:4,str:8, rbk:8,pbk:7,cat:4,rte:4, run:7,pas:5,kon:8,dis:8}),
- TE1:player("Lindner",87,{spd:6,agi:5,str:7, cat:7,rbk:7,pbk:6,rte:7, run:7,pas:7,kon:8,dis:8}),
- TE2:player("Moreau",84,{spd:5,agi:4,str:8, cat:5,rbk:8,pbk:7,rte:4, run:7,pas:5,kon:6,dis:7}),
- WR1:player("Sommer",11,{spd:10,agi:7,str:3, cat:7,rbk:3,rte:6, run:4,pas:6,kon:5,dis:5}),
- WR2:player("Kaya",80,{spd:8,agi:8,str:5, cat:9,rbk:5,rte:9, run:6,pas:8,kon:9,dis:8}),
- WR3:player("Petit",14,{spd:8,agi:10,str:3, cat:8,rbk:3,rte:10, run:5,pas:9,kon:8,dis:7}),
- WR4:player("Nowak",18,{spd:8,agi:6,str:5, cat:6,rbk:6,rte:6, run:5,pas:6,kon:6,dis:6}),
- WR5:player("Jansen",83,{spd:9,agi:6,str:4, cat:5,rbk:4,rte:5, run:4,pas:4,kon:5,dis:4}),
- OL1:player("Berger",72,{spd:4,agi:6,str:7, rbk:6,pbk:9, run:7,pas:8,kon:7,dis:7},"LT"),
- OL2:player("Adeyemi",66,{spd:5,agi:5,str:8, rbk:9,pbk:6, run:8,pas:6,kon:7,dis:6},"LG"),
- OL3:player("Kraus",55,{spd:3,agi:3,str:8, rbk:8,pbk:7, run:9,pas:10,kon:9,dis:9},"C"),
- OL4:player("Rossi",63,{spd:3,agi:2,str:10, rbk:9,pbk:6, run:8,pas:5,kon:6,dis:5},"RG"),
- OL5:player("Weber",77,{spd:3,agi:4,str:9, rbk:7,pbk:8, run:7,pas:6,kon:7,dis:7},"RT")};
+ P1:player("Frost",4,{spd:5,agi:6,str:6,arm:10,acc:8,cat:8,pbk:1,rbk:1,run:6,pas:6,kon:10,dis:10},"P"),
+ K1:Object.assign(player("Reyes",3,{spd:5,agi:6,str:5,arm:10,acc:11,kon:11,dis:10},"K"),{art:"ausgewogen"}),
+ K2:Object.assign(player("Bauer",7,{spd:5,agi:5,str:8,arm:15,acc:6,kon:8,dis:8},"K"),{art:"Kraft"}),
+ K3:Object.assign(player("Ito",9,{spd:6,agi:8,str:3,arm:6,acc:15,kon:13,dis:11},"K"),{art:"präzise"}),
+ QB:player("Brandt",12,{spd:6,agi:8,str:6, acc:10,arm:10,rel:10, run:6,pas:13,kon:13,dis:11}),
+ RB:player("Okafor",22,{spd:13,agi:11,str:10, cat:10,rbk:6,pbk:5,rte:8, run:11,pas:6,kon:10,dis:8}),
+ FB:player("Huber",44,{spd:6,agi:5,str:11, rbk:11,pbk:10,cat:5,rte:5, run:10,pas:6,kon:11,dis:11}),
+ TE1:player("Lindner",87,{spd:8,agi:6,str:10, cat:10,rbk:10,pbk:8,rte:10, run:10,pas:10,kon:11,dis:11}),
+ TE2:player("Moreau",84,{spd:6,agi:5,str:11, cat:6,rbk:11,pbk:10,rte:5, run:10,pas:6,kon:8,dis:10}),
+ WR1:player("Sommer",11,{spd:15,agi:10,str:3, cat:10,rbk:3,rte:8, run:5,pas:8,kon:6,dis:6}),
+ WR2:player("Kaya",80,{spd:11,agi:11,str:6, cat:13,rbk:6,rte:13, run:8,pas:11,kon:13,dis:11}),
+ WR3:player("Petit",14,{spd:11,agi:15,str:3, cat:11,rbk:3,rte:15, run:6,pas:13,kon:11,dis:10}),
+ WR4:player("Nowak",18,{spd:11,agi:8,str:6, cat:8,rbk:8,rte:8, run:6,pas:8,kon:8,dis:8}),
+ WR5:player("Jansen",83,{spd:13,agi:8,str:5, cat:6,rbk:5,rte:6, run:5,pas:5,kon:6,dis:5}),
+ OL1:player("Berger",72,{spd:5,agi:8,str:10, rbk:8,pbk:13, run:10,pas:11,kon:10,dis:10},"LT"),
+ OL2:player("Adeyemi",66,{spd:6,agi:6,str:11, rbk:13,pbk:8, run:11,pas:8,kon:10,dis:8},"LG"),
+ OL3:player("Kraus",55,{spd:3,agi:3,str:11, rbk:11,pbk:10, run:13,pas:15,kon:13,dis:13},"C"),
+ OL4:player("Rossi",63,{spd:3,agi:1,str:15, rbk:13,pbk:8, run:11,pas:6,kon:8,dis:6},"RG"),
+ OL5:player("Weber",77,{spd:3,agi:5,str:13, rbk:10,pbk:11, run:10,pas:8,kon:10,dis:10},"RT")};
 const DEFP={
- DL1:player("Falk",91,{cov:2,spd:7,agi:7,str:7, prs:8,rst:5,tck:6, run:6,pas:6,kon:6,dis:6},"DE"),
- DL2:player("Tanaka",93,{cov:2,spd:3,agi:2,str:10, prs:4,rst:9,tck:7, run:8,pas:4,kon:6,dis:7},"NT"),
- DL3:player("Stein",97,{cov:2,spd:4,agi:4,str:9, prs:7,rst:7,tck:7, run:6,pas:5,kon:6,dis:6},"DT"),
- DL4:player("Diallo",99,{cov:2,spd:8,agi:8,str:6, prs:9,rst:5,tck:6, run:6,pas:8,kon:7,dis:5},"DE"),
- DL5:player("Voigt",95,{cov:2,spd:3,agi:3,str:8, prs:5,rst:7,tck:6, run:5,pas:5,kon:5,dis:5},"DT"),
- LB1:player("Arslan",52,{spd:8,agi:8,str:5, prs:7,rst:6,tck:7,cov:7,cat:5, run:6,pas:7,kon:7,dis:6},"WILL"),
- LB2:player("Keller",54,{spd:6,agi:5,str:7, prs:5,rst:8,tck:9,cov:6,cat:5, run:10,pas:8,kon:8,dis:9},"MIKE"),
- LB3:player("Santos",58,{spd:6,agi:5,str:8, prs:7,rst:8,tck:7,cov:5,cat:4, run:8,pas:5,kon:7,dis:7},"SAM"),
- LB4:player("Yilmaz",56,{spd:8,agi:7,str:7, prs:9,rst:6,tck:7,cov:4,cat:4, run:6,pas:6,kon:6,dis:6},"OLB"),
- RET1:player("Costa",19,{spd:9,agi:9,str:5,cat:8,tck:3,rst:3,prs:2,cov:5,run:7,pas:6,kon:7,dis:6},"KR"),
- DB1:player("Winter",21,{spd:9,agi:8,str:4, cov:8,tck:6,cat:6,rst:4, run:4,pas:8,kon:8,dis:6},"CB"),
- DB2:player("Mbeki",24,{spd:9,agi:9,str:4, cov:7,tck:5,cat:7,rst:3, run:5,pas:7,kon:6,dis:4},"CB"),
- DB3:player("Schulz",31,{spd:7,agi:6,str:7, cov:6,tck:8,cat:5,rst:8, run:9,pas:7,kon:7,dis:6},"SS"),
- DB4:player("Lang",33,{spd:8,agi:7,str:5, cov:8,tck:6,cat:8,rst:5, run:7,pas:10,kon:8,dis:9},"FS"),
- DB5:player("Roth",29,{spd:8,agi:8,str:4, cov:6,tck:5,cat:6,rst:4, run:4,pas:6,kon:6,dis:6},"CB"),
- DB6:player("Ivanov",26,{spd:8,agi:7,str:4, cov:5,tck:5,cat:5,rst:4, run:4,pas:5,kon:5,dis:5},"CB"),
- DB7:player("Frank",38,{spd:7,agi:6,str:6, cov:5,tck:7,cat:5,rst:7, run:6,pas:5,kon:6,dis:6},"SS")};
+ DL1:player("Falk",91,{cov:1,spd:10,agi:10,str:10, prs:11,rst:6,tck:8, run:8,pas:8,kon:8,dis:8},"DE"),
+ DL2:player("Tanaka",93,{cov:1,spd:3,agi:1,str:15, prs:5,rst:13,tck:10, run:11,pas:5,kon:8,dis:10},"NT"),
+ DL3:player("Stein",97,{cov:1,spd:5,agi:5,str:13, prs:10,rst:10,tck:10, run:8,pas:6,kon:8,dis:8},"DT"),
+ DL4:player("Diallo",99,{cov:1,spd:11,agi:11,str:8, prs:13,rst:6,tck:8, run:8,pas:11,kon:10,dis:6},"DE"),
+ DL5:player("Voigt",95,{cov:1,spd:3,agi:3,str:11, prs:6,rst:10,tck:8, run:6,pas:6,kon:6,dis:6},"DT"),
+ LB1:player("Arslan",52,{spd:11,agi:11,str:6, prs:10,rst:8,tck:10,cov:10,cat:6, run:8,pas:10,kon:10,dis:8},"WILL"),
+ LB2:player("Keller",54,{spd:8,agi:6,str:10, prs:6,rst:11,tck:13,cov:8,cat:6, run:15,pas:11,kon:11,dis:13},"MIKE"),
+ LB3:player("Santos",58,{spd:8,agi:6,str:11, prs:10,rst:11,tck:10,cov:6,cat:5, run:11,pas:6,kon:10,dis:10},"SAM"),
+ LB4:player("Yilmaz",56,{spd:11,agi:10,str:10, prs:13,rst:8,tck:10,cov:5,cat:5, run:8,pas:8,kon:8,dis:8},"OLB"),
+ RET1:player("Costa",19,{spd:13,agi:13,str:6,cat:11,tck:3,rst:3,prs:1,cov:6,run:10,pas:8,kon:10,dis:8},"KR"),
+ DB1:player("Winter",21,{spd:13,agi:11,str:5, cov:11,tck:8,cat:8,rst:5, run:5,pas:11,kon:11,dis:8},"CB"),
+ DB2:player("Mbeki",24,{spd:13,agi:13,str:5, cov:10,tck:6,cat:10,rst:3, run:6,pas:10,kon:8,dis:5},"CB"),
+ DB3:player("Schulz",31,{spd:10,agi:8,str:10, cov:8,tck:11,cat:6,rst:11, run:13,pas:10,kon:10,dis:8},"SS"),
+ DB4:player("Lang",33,{spd:11,agi:10,str:6, cov:11,tck:8,cat:11,rst:6, run:10,pas:15,kon:11,dis:13},"FS"),
+ DB5:player("Roth",29,{spd:11,agi:11,str:5, cov:8,tck:6,cat:8,rst:5, run:5,pas:8,kon:8,dis:8},"CB"),
+ DB6:player("Ivanov",26,{spd:11,agi:10,str:5, cov:6,tck:6,cat:6,rst:5, run:5,pas:6,kon:6,dis:6},"CB"),
+ DB7:player("Frank",38,{spd:10,agi:8,str:8, cov:6,tck:10,cat:6,rst:10, run:8,pas:6,kon:8,dis:8},"SS")};
 
 // ---------- Körper: [Größe in cm, Gewicht in kg] ----------
 const BODY={
@@ -67,19 +67,19 @@ const BODY={
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1,kg:6},RB:{str:2,agi:-1,kg:7},FB:{rbk:2,kg:5},TE:{rbk:2,rte:-1,kg:4},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
- sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1,kg:-3},OL:{pbk:1,rbk:-2,kg:-6},RB:{cat:2,str:-2,kg:-6},TE:{rbk:-2,cat:1,kg:-6}}},
- stars_kraft:{name:"All-Stars Kraft",kicker:"K2",alle:2,mod:{OL:{str:1,kg:6},RB:{str:2,kg:7},FB:{str:1,kg:5},TE:{str:1,kg:4}}},
- stars_tempo:{name:"All-Stars Tempo",kicker:"K3",alle:2,mod:{OL:{agi:1,kg:-6},RB:{spd:1,agi:1,kg:-6},WR:{spd:1,agi:1,kg:-3},QB:{rel:1}}},
- amateure:{name:"Amateure (schwach)",kicker:"K1",alle:-2,mod:{}}};
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
+ stars_kraft:{name:"All-Stars Kraft",kicker:"K2",alle:3,mod:{OL:{str:2,kg:6},RB:{str:3,kg:7},FB:{str:2,kg:5},TE:{str:2,kg:4}}},
+ stars_tempo:{name:"All-Stars Tempo",kicker:"K3",alle:3,mod:{OL:{agi:2,kg:-6},RB:{spd:2,agi:2,kg:-6},WR:{spd:2,agi:2,kg:-3},QB:{rel:2}}},
+ amateure:{name:"Amateure (schwach)",kicker:"K1",alle:-3,mod:{}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
- mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2,kg:8},LB:{rst:3,tck:2,cov:-2,kg:5},DB:{tck:2,rst:2,cov:-1,spd:-1,kg:3}}},
- jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:2,spd:1,rst:-2,dis:-2,kg:-6},LB:{prs:2,spd:1,dis:-2,kg:-4},DB:{dis:-1}}},
- schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:2,spd:1,cat:1,tck:-2},LB:{cov:2,rst:-2},DL:{str:-1,rst:-1}}},
- stars_kraft:{name:"All-Stars Kraft",alle:2,mod:{DL:{str:1,kg:8},LB:{tck:1,kg:5},DB:{tck:1,kg:3}}},
- stars_tempo:{name:"All-Stars Tempo",alle:2,mod:{DL:{spd:1,agi:1,kg:-6},LB:{spd:1,kg:-4},DB:{spd:1,cov:1}}},
- amateure:{name:"Amateure (schwach)",alle:-2,mod:{}}};
+ mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:5,str:3,prs:-3,kg:8},LB:{rst:5,tck:3,cov:-3,kg:5},DB:{tck:3,rst:3,cov:-2,spd:-2,kg:3}}},
+ jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:3,spd:2,rst:-3,dis:-3,kg:-6},LB:{prs:3,spd:2,dis:-3,kg:-4},DB:{dis:-2}}},
+ schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:3,spd:2,cat:2,tck:-3},LB:{cov:3,rst:-3},DL:{str:-2,rst:-2}}},
+ stars_kraft:{name:"All-Stars Kraft",alle:3,mod:{DL:{str:2,kg:8},LB:{tck:2,kg:5},DB:{tck:2,kg:3}}},
+ stars_tempo:{name:"All-Stars Tempo",alle:3,mod:{DL:{spd:2,agi:2,kg:-6},LB:{spd:2,kg:-4},DB:{spd:2,cov:2}}},
+ amateure:{name:"Amateure (schwach)",alle:-3,mod:{}}};
 
 // ---------- Formationen: [Spieler, Reihen hinter der Line, Spalte] ----------
 const OLINE=[["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12]];

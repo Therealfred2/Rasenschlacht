@@ -14,7 +14,7 @@ function snap(){
  if(pl.reverse)startReverse(los);
  startOffense(pl,los);
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
- for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)>>1)?B.playAction.tickBiss:0;
+ for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)/2)?B.playAction.tickBiss:0;
  const cover=team(1).filter(p=>p.man);
  for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.move=d.rush?pickMove(d):null}
  // Zuteilung der O-Line: beim Pass und beim Lauf übernehmen die Tackles die äußersten Rusher
@@ -37,10 +37,10 @@ function reverseHandOff(){
  if(G.carrier!=rb||G.t<T.fruehestens)return false;
  if(dist(rb,wr)>T.reichweite){if(G.t>=T.abbruch)G.reverser=null;return false} // der Receiver kommt nicht an: der RB läuft selbst
  G.reverser=null;
- if(d10()+((rb.a.kon+wr.a.kon)>>1)<=T.fumbleBis){inc(wr,"Fumbles");endDrive("Fumble beim Reverse, die Defense hat den Ball.");return true}
+ if(d10()+((rb.a.kon+wr.a.kon)/2)<=T.fumbleBis){inc(wr,"Fumbles");endDrive("Fumble beim Reverse, die Defense hat den Ball.");return true}
  G.carrier=G.ball=wr;G.gap=G.zielGap;wr.wp=null;
  // wer wenig Disziplin und Run Awareness hat, ist schon unterwegs in die falsche Richtung
- for(const d of team(1))if(!d.eng&&d10()+((d.a.dis+d.a.run)>>1)<T.taeuschung)d.stun=Math.max(d.stun,T.stun);
+ for(const d of team(1))if(!d.eng&&d10()+((d.a.dis+d.a.run)/2)<T.taeuschung)d.stun=Math.max(d.stun,T.stun);
  // die äußeren Linemen auf der neuen Seite ziehen mit nach außen
  const s=G.gap<10.5?-1:1,linie=team(0).filter(o=>o.pos=="OL"&&!o.eng).sort((a,b)=>(b.x-a.x)*s);
  for(const o of linie.slice(0,B.reverse.blocker))o.pull={x:G.gap-s,y:G.los};
@@ -269,7 +269,7 @@ function arrive(){
  // ohne deine Wahl geht nur ein aufmerksamer Verteidiger auf den Ball
  const playBall=near&&(d.playBall||!d.secure&&!defMode()&&d.a.pas>=8);
  if(x>=k&&near){
-  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)>>1)+W.vorteilFaenger;
+  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)/2)+W.vorteilFaenger;
   if(def>off){
    if(playBall&&def-off>=W.abstandInt&&d10()+d.a.cat>=W.fangInt)return interception(d,`${d.label} fängt den Ball ab!`);
    G.thrower=null;inc(d,"Abgewehrt");fx(d,"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
@@ -315,7 +315,7 @@ function handOff(){
  const T=B.toss;
  if(G.carrier||G.t!=(G.playdef.draw?B.draw.tick:G.play=="toss"?T.tickToss:T.tickHandoff))return false;
  const r=G.runner,qb=G.pl[0];
- if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)>>1)<=T.fumbleBis){
+ if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)/2)<=T.fumbleBis){
   const o=nearest(r,team(0).filter(free)),d=nearest(r,team(1).filter(free));
   if(o&&(!d||d10()+dist(d,r)<d10()+dist(o,r))){G.carrier=G.ball=r;say("Toss gewackelt, aber gesichert!")}
   else{inc(r,"Fumbles");endDrive("Fumble beim Toss, die Defense hat den Ball.");return true}}
@@ -344,7 +344,7 @@ function tackleAttempts(c,holder){
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style){
  if(move)fx(c,move);
- const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1;
  if(move=="juke"){c.y+=B.juke.zurueck;c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){

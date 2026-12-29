@@ -1,35 +1,38 @@
 // BALANCE: die Stellschrauben des Spiels. W10 = zehnseitiger Würfel, Zeit in Ticks.
 const B={
+ // Spielerwerte gehen von 1 bis 15; gerechnet wird mit W10, deshalb werden sie umgerechnet: Wert mitte = intern mitteIntern, je Punkt schritt
+ skala:{mitte:8,mitteIntern:6,schritt:.6},
  // Lauftempo in Kästchen pro Tick
- tempo:{basis:.11,jeSchnelligkeit:.025,bonusLbDb:.02},
+ // Zeit über 40 Yards bei Schnelligkeit 1, 8 und 15; Tempo = k / Zeit
+ tempo:{k:1.25,zeit:[5.5,4.8,4.3],bonusLbDb:.01},
  // Wie stark Spielerwerte bei Lauf und Tackle zählen: 1 = voll, 0 = gar nicht.
  // Gedämpft wird der Abstand zum Mittelwert.
  werte:{mitte:7,laufblock:.4,tackle:.7},
  // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
- staerke:{team:.5,flach:.2,tempo:.3},
+ staerke:{team:.5,flach:.12,tempo:.3},
  // Laufblock
- laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.06,
-  abstandWurf:6,patt:3,pancake:9,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
-  betaeubtNachNiederlage:16},
+ laufblock:{schubJePunkt:.005,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.09,
+  abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
+  betaeubtNachNiederlage:22},
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.65,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.07,
+  speedFaktor:.75,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.07,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
- tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:4,reichweite:1.05},
+ tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.2,bonus:4,reichweite:1.05},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
- toss:{fumbleBis:9,tickToss:9,tickHandoff:7},
+ toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass
  pass:{grundwurf:3,weiteBasis:3,weiteJeArm:.45,min:2,max:10,
   fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
-  druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+  druckAbstand:1.7,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
  cpuQb:{wurf:3,druck:5,zuletzt:6},
  // Reaktion der Defense auf Läufe und Fänge
- reaktion:{lb:3,db:8,jeRunAwareness:1.5,overpursuit:1},
+ reaktion:{lb:12,db:11,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
@@ -37,7 +40,7 @@ const B={
  // Tackle-Wahl im Testmodus: Zu- oder Abschlag, Fumble wenn W10 + Kraft - Konzentration >= fumbleAb
  hit:{wrap:2,hit:-1,fumbleAb:12},
  // Juke: so weit (in Kästchen) weicht der Läufer dafür nach hinten aus
- juke:{zurueck:.2},
+ juke:{zurueck:0},
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
  ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,abprallInt:14,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
@@ -58,7 +61,7 @@ const B={
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
- reverse:{treffX:1,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:16,stun:22},
+ reverse:{treffX:1,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
  liegen:{pancake:26,tackle:20,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,

@@ -1,0 +1,49 @@
+# Die Spielerwerte
+
+Alle Werte gehen von **1 bis 15** und messen Spieler **an anderen Profis**. Auch eine 1 ist ein Profisportler.
+
+| Wert | Bedeutung |
+|---|---|
+| 1–3 | deutliche Schwäche |
+| 4–6 | unterdurchschnittlich |
+| 7–9 | Ligaschnitt |
+| 10–12 | Stärke, fällt auf |
+| 13–14 | Elite |
+| 15 | der Beste der Liga |
+
+## Physis (mit ungefähren echten Messwerten als Anker)
+
+| Wert | Schnelligkeit: 40 Yards | Kraft: Bankdrücken 102 kg | Agilität: 3-Cone-Drill |
+|---|---|---|---|
+| 1 | 5,5 s | 10 Wiederholungen | 8,2 s |
+| 8 | 4,8 s | 22 | 7,3 s |
+| 15 | 4,3 s | 35 und mehr | 6,5 s |
+
+Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte bei Kraft und Agilität dienen zur Einordnung.
+
+## Was jeder Wert im Spiel bewirkt
+
+| Wert | Wirkung |
+|---|---|
+| Schnelligkeit | Lauftempo, Speed Rush außen |
+| Agilität | Juke, Edge Rush, Release gegen Press, schneller wieder auf den Beinen |
+| Kraft | Truck, Bull Rush, Schieben im Block, Ball herausschlagen beim harten Tackle |
+| Fangen | Pässe fangen, Interceptions, sichere Punt- und Kick-Returns |
+| Route Running | sich von der Deckung lösen |
+| Tackling | den Ballträger zu Boden bringen |
+| Coverage | am Receiver bleiben, Press, Bälle wegschlagen |
+| Genauigkeit | nötiger Wurf beim Pass, Streuung bei Kicks |
+| Wurfgeschwindigkeit | Flugzeit und Reichweite von Pässen, Weite von Kicks |
+| Wurftempo | wie schnell der Ball nach der Entscheidung wegkommt |
+| Run Blocking | Blocks bei Läufen |
+| Pass Blocking | den Pass Rush aufhalten |
+| Pass Rush | an Blockern vorbei zum QB |
+| Run Stuffing | Blocks bei Läufen abschütteln |
+| Run Awareness | Läufe früh erkennen, Lücken sehen, den richtigen Gegner blocken |
+| Pass Awareness | Deckung lesen, Druck und Blitz bemerken, auf den Ball reagieren |
+| Konzentration | Ballsicherheit und Nerven (Fumbles, Fangen unter Druck, Kicks) |
+| Disziplin | nicht auf Täuschungen hereinfallen, Position halten (später: Strafen) |
+
+## Umrechnung
+
+Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Stelle um (`intern()` in js/regeln.js): 8 entspricht 6, jeder Punkt zählt 0,6.

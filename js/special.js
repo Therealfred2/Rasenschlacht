@@ -132,7 +132,7 @@ function landPunt(){
   return y<ENDZONE?deadPunt("Der Ball rollt in die Endzone, Touchback.",32):deadPunt("Der Ball bleibt liegen.",40-(y-ENDZONE))}
  ret.x=land.x;ret.y=land.y;G.ball=ret;
  const cover=team(0).filter(free),near=nearest(ret,cover),bedraengt=near&&dist(near,ret)<1.8;
- const sicher=d10()+((ret.a.cat+ret.a.kon)>>1)>=P.fangAb+(bedraengt&&call!="fair"?P.fangBedraengt:0);
+ const sicher=d10()+((ret.a.cat+ret.a.kon)/2)>=P.fangAb+(bedraengt&&call!="fair"?P.fangBedraengt:0);
  if(!sicher){
   if(near&&dist(near,ret)<3){fx(ret,"broke");return deadPunt(`Muff! ${near.label} sichert den Ball für das Punt-Team.`,40-(land.y-ENDZONE),true)}
   ret.stun=8}

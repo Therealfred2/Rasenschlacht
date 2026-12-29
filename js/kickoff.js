@@ -71,7 +71,7 @@ function koLand(){
  if(aus)return koDead("Der Kickoff geht ins Aus.",24);
  if(land.y<0||call=="knie"){inc(k,"KO Touchbacks");return koDead("Touchback.",30)}
  ret.x=land.x;ret.y=land.y;G.ball=ret;
- const near=nearest(ret,team(0).filter(free)),sicher=d10()+((ret.a.cat+ret.a.kon)>>1)>=B.st.fangAb;
+ const near=nearest(ret,team(0).filter(free)),sicher=d10()+((ret.a.cat+ret.a.kon)/2)>=B.st.fangAb;
  if(!sicher){
   if(near&&dist(near,ret)<3){fx(ret,"broke");return koDead(`Muff! ${near.label} sichert den Ball für das Kickoff-Team.`,Math.max(.4,land.y-ENDZONE),true)}
   ret.stun=8}

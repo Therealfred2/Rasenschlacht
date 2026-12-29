@@ -45,7 +45,7 @@ function cpuFourth(){
  const togo=yd(G.n-G.fd),verzweifelt=G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0;
  if(verzweifelt&&(lead("a")<-3||G.n>14))return"go";
  // kicken, wenn der eigene Kicker wenigstens jeden zweiten trifft
- if(G.n<=18&&fgChance({a:OFFP[teamKicker()].a})>=50)return"fg";
+ if(G.n<=18&&fgChance({a:Object.fromEntries(Object.entries(OFFP[teamKicker()].a).map(([k,v])=>[k,intern(v)]))})>=50)return"fg";
  if(verzweifelt||togo<=1.5&&G.n<=22)return"go";
  return"punt"}
 function kneel(){G.t=20;G.carrier=null;G.gain=-1;finish("Der QB kniet ab.",G.n+.4)}
