@@ -64,16 +64,22 @@ const BODY={
  RET1:[175,82],
  DB1:[183,88],DB2:[180,86],DB3:[185,97],DB4:[183,91],DB5:[178,85],DB6:[188,89],DB7:[185,95]};
 
-// ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
+// ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1},RB:{str:2,agi:-1},FB:{rbk:2},TE:{rbk:2,rte:-1},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
- sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1},OL:{pbk:1,rbk:-2},RB:{cat:2,str:-2},TE:{rbk:-2,cat:1}}}};
+ rammer:{name:"Rammböcke (Lauf)",kicker:"K2",mod:{OL:{rbk:2,str:1,pbk:-1,kg:6},RB:{str:2,agi:-1,kg:7},FB:{rbk:2,kg:5},TE:{rbk:2,rte:-1,kg:4},QB:{acc:-2,arm:-1,pas:-2},WR:{spd:-1,cat:-1,rte:-1,rbk:2}}},
+ sturm:{name:"Sturmvögel (Pass)",kicker:"K3",mod:{QB:{acc:2,arm:2,rel:1,pas:1},WR:{spd:1,cat:1,rte:1,rbk:-1,kg:-3},OL:{pbk:1,rbk:-2,kg:-6},RB:{cat:2,str:-2,kg:-6},TE:{rbk:-2,cat:1,kg:-6}}},
+ stars_kraft:{name:"All-Stars Kraft",kicker:"K2",alle:2,mod:{OL:{str:1,kg:6},RB:{str:2,kg:7},FB:{str:1,kg:5},TE:{str:1,kg:4}}},
+ stars_tempo:{name:"All-Stars Tempo",kicker:"K3",alle:2,mod:{OL:{agi:1,kg:-6},RB:{spd:1,agi:1,kg:-6},WR:{spd:1,agi:1,kg:-3},QB:{rel:1}}},
+ amateure:{name:"Amateure (schwach)",kicker:"K1",alle:-2,mod:{}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
- mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2},LB:{rst:3,tck:2,cov:-2},DB:{tck:2,rst:2,cov:-1,spd:-1}}},
- jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:2,spd:1,rst:-2,dis:-2},LB:{prs:2,spd:1,dis:-2},DB:{dis:-1}}},
- schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:2,spd:1,cat:1,tck:-2},LB:{cov:2,rst:-2},DL:{str:-1,rst:-1}}}};
+ mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:3,str:2,prs:-2,kg:8},LB:{rst:3,tck:2,cov:-2,kg:5},DB:{tck:2,rst:2,cov:-1,spd:-1,kg:3}}},
+ jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:2,spd:1,rst:-2,dis:-2,kg:-6},LB:{prs:2,spd:1,dis:-2,kg:-4},DB:{dis:-1}}},
+ schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:2,spd:1,cat:1,tck:-2},LB:{cov:2,rst:-2},DL:{str:-1,rst:-1}}},
+ stars_kraft:{name:"All-Stars Kraft",alle:2,mod:{DL:{str:1,kg:8},LB:{tck:1,kg:5},DB:{tck:1,kg:3}}},
+ stars_tempo:{name:"All-Stars Tempo",alle:2,mod:{DL:{spd:1,agi:1,kg:-6},LB:{spd:1,kg:-4},DB:{spd:1,cov:1}}},
+ amateure:{name:"Amateure (schwach)",alle:-2,mod:{}}};
 
 // ---------- Formationen: [Spieler, Reihen hinter der Line, Spalte] ----------
 const OLINE=[["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12]];
