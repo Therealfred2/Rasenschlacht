@@ -146,7 +146,8 @@ function draw(){
  drawRunPath(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
- for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down)tropfen(g,X(p.x),Y(p.y));
+ for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down)tropfen(g,X(p.x)+(p.skills&&G.phase=="pre"?cell*.75:0),Y(p.y));
+ for(const p of G.pl)abzeichen(g,p,X(p.x),Y(p.y));
  drawSymbols(g);
  if(G.air)drawBall(g);
  g.textBaseline="alphabetic"}
@@ -201,7 +202,7 @@ function helmet(g,p,x,y){
  g.fillStyle=schrift;if(!p.down)g.fillText(p.nr,-dir*r*.12,-r*.22);
  g.restore()}
 // Symbole: kurz nach einer Aktion, bei Rushern solange sie ihren Move ausführen
-const SYM={speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
+const SYM={speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",rip:"↑",swim:"≈",club:"✚",spin:"⟳",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
 const fx=(p,k)=>p.fx={k,until:(G.t||0)+9};
 function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p.fx.k];if(p.down)return;
  if(p.pull)return SYM.pull;if(p.side&&G.pass&&p.move&&!G.air&&!G.carrier)return SYM[p.move]}

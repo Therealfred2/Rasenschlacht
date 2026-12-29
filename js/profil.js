@@ -7,6 +7,10 @@ function profile(){
  box.hidden=!p||vy(p.y)<cam||vy(p.y)>cam+ROWS;if(box.hidden)return;
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${clocked()?kraftBalken(p):""}${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
+ if(p.side&&p.skills)box.insertAdjacentHTML("beforeend",`<div class="skills">${skillText(p)}</div>`);
+ if(G.sel?.key==p.key&&p.side&&defMode()&&G.phase=="pre"&&p.rush){
+  const b=el("button",{className:"btn route",textContent:`Technik: ${AKTIONEN[G.technik?.[p.key]]?.name||"automatisch"}`});
+  b.onclick=()=>naechsteTechnik(p);box.append(b)}
  if(G.sel?.key==p.key&&wechselbar(p))box.append(wechselButton(p));
  placeBeside(box,p)}
 // verbleibende Kraft in Prozent; die Werte darunter sind die ausgeruhten
@@ -33,3 +37,11 @@ function routeButton(p){
  const b=el("button",{className:"btn route",textContent:`Route ändern: ${G.routes[p.id]||"Block"}`});
  b.onclick=()=>{const k=Object.keys(ROUTES);G.routes[p.id]=k[(k.indexOf(G.routes[p.id]||"Block")+1)%k.length];render()};
  return b}
+// Abzeichen über dem Helm: welche Handtechniken dieser Spieler gelernt hat. Vor dem Snap, sonst wäre es zu voll.
+const ABZEICHEN={grund:"#cfd6dd",technik:"#ffffff",spezial:"#ffd23f"};
+function abzeichen(g,p,x,y){
+ const l=Object.keys(p.skills||{});if(!l.length||G.phase!="pre")return;
+ const r=cell*.34;g.font=`bold ${Math.round(r*1.7)}px system-ui`;
+ l.forEach((k,i)=>{const bx=x+(i-(l.length-1)/2)*r*2.1,by=y-cell*.82;
+  g.beginPath();g.arc(bx,by,r,0,7);g.fillStyle=ABZEICHEN[AKTIONEN[k].gruppe];g.fill();g.strokeStyle="#10202e";g.lineWidth=1;g.stroke();
+  g.fillStyle="#10202e";g.fillText(SYM[k],bx,by+.5)})}

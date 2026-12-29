@@ -16,6 +16,8 @@ const B={
   betaeubtNachNiederlage:22},
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
+ // Handtechniken: ohne = Abzug ohne Skill, jeStufe = Bonus je Stufe, jeWert = je Punkt Wertunterschied, leichter = Gewicht von Belohnung und Preis
+ skills:{ohne:1.5,jeStufe:.7,jeWert:.2,leichter:.5},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
   speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.045,

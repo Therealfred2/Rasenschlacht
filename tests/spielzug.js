@@ -3,7 +3,7 @@
 const {seite}=require('./helfer');
 const BLEIBT=`mode pl ball phase set sel hover closed pid play routes dirs oform ofilter tipOff noEdges note
  n dn fd los off nextOff newDrive aim score drive st book runs teamO teamD
- pts to quarter clock running warned warnung muede ruht hand huddle plan poss first two try timeouts result
+ pts to quarter clock running warned warnung muede ruht hand technik huddle plan poss first two try timeouts result
  dstat dsel dbluff dcall call spec look lookSpec`.split(/\s+/);
 (async()=>{const {b,p,err}=await seite();
 const fehlt=await p.evaluate(BLEIBT=>{still();startwert(11);
