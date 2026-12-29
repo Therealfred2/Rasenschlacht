@@ -310,7 +310,7 @@ function tackle(d,c,move,style){
  if(move=="juke"){c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){
-  fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=1;
+  fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;
   // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
   if(!qbHinten())c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
   if(c.y<ENDZONE){touchdown();return true}

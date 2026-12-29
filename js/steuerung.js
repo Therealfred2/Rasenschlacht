@@ -9,7 +9,7 @@ const HUMAN_OFF={
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(why,o)},
  // fragt nach Juke oder Truck und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter",()=>then("juke")],["Truck: bei Misserfolg noch 2,5 Yards",()=>then("truck")]])},
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter",()=>then("juke")],["Truck: bei Misserfolg noch ein halber Yard",()=>then("truck")]])},
  beforeSnap(){}};
 const CPU_OFF={
  pass(list,why){cpuPass(list.filter(x=>!x.p.down),G.t>=G.playdef.first+B.pass.letzteFrage,why.startsWith("Druck"))},

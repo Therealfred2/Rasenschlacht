@@ -22,7 +22,7 @@ const B={
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
- tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
+ tackle:{truckSchub:.2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass
