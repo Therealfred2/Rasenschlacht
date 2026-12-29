@@ -7,7 +7,7 @@ const r=await p.evaluate(([N,aenderung,geduld])=>{still();startwert(31);
  Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move});
  // Quote nach Wurfweite: kurz unter 10, mittel unter 20, sonst tief
  const zonen={kurz:[0,0],mittel:[0,0],tief:[0,0]},werfen=window.throwTo;let zone=null;
- window.throwTo=(p,k)=>{const y=wurfweite(p);zone=y<10?"kurz":y<20?"mittel":"tief";werfen(p,k)};
+ window.throwTo=(p,k)=>{const y=(G.los-p.y)*2.5;zone=y<10?"kurz":y<20?"mittel":"tief";werfen(p,k)};
  // geduldig: die erste Gelegenheit ohne Druck wird abgewartet
  if(geduld)HUMAN_OFF.pass=(list,why)=>G.t<G.playdef.first+B.pass.frageAlle&&!why.startsWith("Druck")?go():CPU_OFF.pass(list,why);
  const sum=k=>Object.values(G.st||{}).reduce((a,v)=>a+(v[k]||0),0),KEYS=["Passversuche","Pässe komplett","Passing Yards","Sacks kassiert","Interceptions"];
