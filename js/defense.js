@@ -101,4 +101,5 @@ function setMode(mode){
  if(mode=="game")return startGame();
  if(mode=="st")return startSpecial();
  if(mode=="fg")return startFg();
+ if(mode=="ko")return startKo();
  if(mode=="def"){G.dstat={plays:0,yards:0,sacks:0,turnovers:0,td:0};G.dsel={front:"43",cover:"c3",pressure:"none"};G.dbluff=null;setupDefense()}else render()}

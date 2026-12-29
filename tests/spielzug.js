@@ -16,6 +16,7 @@ const fehlt=await p.evaluate(BLEIBT=>{window.setInterval=()=>1;window.clearInter
   setMode("def");snap();spiele();merke();
   setMode("drill");choose(pick(PLAYS).id);lineUp();snap();spiele();merke();
   setMode("st");snapPunt(false);spiele();merke();
+  setMode("ko");kickoff();for(let t=0;(G.phase=="live"||G.phase=="ask")&&t<200;t++){if(G.phase=="ask")G.options[0][1]();else(G.flipped?tick:koTick)()}merke();
   setMode("fg");snapFg(false);for(let t=0;G.phase=="live"&&t<100;t++)fgTick();merke();
   setMode("game");kickoffGame();startPunt();snapPunt(false);spiele();merke()}
  return[...felder].filter(k=>!(k in SPIELZUG())&&!BLEIBT.includes(k))},BLEIBT);

@@ -10,13 +10,15 @@ function rating(s){
  return fmt((teil((n(s,"Pässe komplett")/a-.3)*5)+teil((n(s,"Passing Yards")/a-3)*.25)+teil(n(s,"Pass TD")/a*20)+teil(2.375-n(s,"INT geworfen")/a*25))/6*100)}
 // [Titel, Seite, hat Werte?, Rangfolge, [Spaltenkopf, Wert]...]
 const STATS=[
+ ["Kickoffs",0,s=>s["Kickoffs"],s=>n(s,"Kickoffs"),[["Kicks",s=>n(s,"Kickoffs")],["Touchbacks",s=>n(s,"KO Touchbacks")],["Onside geholt",s=>n(s,"Onside geholt")]]],
+ ["Kickoff Returns",1,s=>s["KO Returns"],s=>n(s,"KO Return Yards"),[["Returns",s=>n(s,"KO Returns")],["Yards",s=>fmt(n(s,"KO Return Yards"))],["Ø",s=>schnitt(n(s,"KO Return Yards"),n(s,"KO Returns"))],["TD",s=>n(s,"Return TD")]]],
  ["Kicking",0,s=>s["FG Versuche"]||s["PAT Versuche"],s=>n(s,"FG gut")*3+n(s,"PAT gut"),[
   ["FG",s=>`${n(s,"FG gut")}/${n(s,"FG Versuche")}`],["Lang",s=>s["FG Lang"]!=null?String(s["FG Lang"]):"–"],["PAT",s=>`${n(s,"PAT gut")}/${n(s,"PAT Versuche")}`],["Geblockt",s=>n(s,"Geblockt")]]],
  ["Punting",0,s=>s["Punts"],s=>n(s,"Punt Yards"),[
   ["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))],
   ["Netto",s=>fmt(n(s,"Netto Yards"))],["Netto Ø",s=>schnitt(n(s,"Netto Yards"),n(s,"Punts"))],["Lang",s=>s["Punt Lang"]!=null?fmt(s["Punt Lang"]):"–"],
   ["Inside 20",s=>n(s,"Inside 20")],["Touchbacks",s=>n(s,"Touchbacks")],["Geblockt",s=>n(s,"Geblockt")]]],
- ["Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]],
+ ["Punt Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]],
  ["Passing",0,s=>s["Passversuche"]||s["Sacks kassiert"],s=>n(s,"Passing Yards"),[
   ["Komp/Vers",s=>`${n(s,"Pässe komplett")}/${n(s,"Passversuche")}`],["Yards",s=>fmt(n(s,"Passing Yards"))],["Ø",s=>schnitt(n(s,"Passing Yards"),n(s,"Passversuche"))],
   ["TD",s=>n(s,"Pass TD")],["INT",s=>n(s,"INT geworfen")],["Sacks",s=>n(s,"Sacks kassiert")],["Lang",s=>s["Pass Lang"]!=null?fmt(s["Pass Lang"]):"–"],["Rating",rating]]],

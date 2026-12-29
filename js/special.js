@@ -2,7 +2,7 @@
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stMode=()=>G.mode=="st"||G.mode=="fg"||!!G.punting||!!G.kicking;
+const stMode=()=>G.mode=="st"||G.mode=="ko"||G.mode=="fg"||!!G.punting||!!G.kicking;
 const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
@@ -187,6 +187,7 @@ function stOver(text){
   const erreicht=/TOUCHDOWN|First Down/.test(text);
   G.puntResult={fake:true,first:erreicht,td:/TOUCHDOWN/.test(text),safety:/Safety/.test(text)};
   say(`${msg} ${erreicht?"Der Fake klappt, First Down!":"Der Fake scheitert."}`)}
+ else if(G.ko)return koReturnEnde(text,msg);
  else{
   const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
   if(c){inc(c,"Returns");inc(c,"Return Yards",y)}
@@ -196,6 +197,7 @@ function stOver(text){
  if(G.punting||G.kicking)return puntDone();
  render()}
 function specialControls(){
+ if(G.play=="ko")return koControls();
  if(fgMode())return fgControls();
  if(G.phase=="post"&&!G.punting)return btn("Nächster Punt",newPunt,"go");
  if(G.phase!="pre")return;
