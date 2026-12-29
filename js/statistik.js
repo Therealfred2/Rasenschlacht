@@ -14,7 +14,7 @@ const STATS=[
   ["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))],
   ["Netto",s=>fmt(n(s,"Netto Yards"))],["Netto Ø",s=>schnitt(n(s,"Netto Yards"),n(s,"Punts"))],["Lang",s=>s["Punt Lang"]!=null?fmt(s["Punt Lang"]):"–"],
   ["Inside 20",s=>n(s,"Inside 20")],["Touchbacks",s=>n(s,"Touchbacks")],["Geblockt",s=>n(s,"Geblockt")]]],
- ["Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))]]],
+ ["Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]],
  ["Passing",0,s=>s["Passversuche"]||s["Sacks kassiert"],s=>n(s,"Passing Yards"),[
   ["Komp/Vers",s=>`${n(s,"Pässe komplett")}/${n(s,"Passversuche")}`],["Yards",s=>fmt(n(s,"Passing Yards"))],["Ø",s=>schnitt(n(s,"Passing Yards"),n(s,"Passversuche"))],
   ["TD",s=>n(s,"Pass TD")],["INT",s=>n(s,"INT geworfen")],["Sacks",s=>n(s,"Sacks kassiert")],["Lang",s=>s["Pass Lang"]!=null?fmt(s["Pass Lang"]):"–"],["Rating",rating]]],

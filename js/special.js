@@ -1,8 +1,8 @@
-// SPECIAL TEAMS (Testmodus): Punt und Punt Return.
+// SPECIAL TEAMS: Punt und Punt Return, als Testmodus und im ganzen Spiel (G.punting).
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stMode=()=>G.mode=="st";
+const stMode=()=>G.mode=="st"||!!G.punting;
 const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
@@ -17,7 +17,9 @@ const eigene=n=>n>20?`eigenen ${fmt(yd(40-n))}`:n<20?`gegnerischen ${fmt(yd(n))}
 function startSpecial(){Object.assign(G,{st:{},note:""});newPunt()}
 function newPunt(){
  clearInterval(timer);
- Object.assign(G,{punt:null,result:null,frei:null,wind:null,askBall:false,newDrive:false,gain:0,phase:"pre",set:true,flipped:false,play:"punt",n:stSetup.spot,fd:Math.max(0,stSetup.spot-2),dn:4,off:0,nextOff:0,pl:[],carrier:null,air:null,read:null,sel:null,t:0,playdef:{}});
+ // im Spiel gelten der echte Ort und die echte Distanz
+ const spot=G.punting?G.n:stSetup.spot,fd=G.punting?G.fd:Math.max(0,spot-2);
+ Object.assign(G,{punt:null,result:null,frei:null,wind:null,askBall:false,newDrive:false,gain:0,phase:"pre",set:true,flipped:false,play:"punt",n:spot,fd,aim:"normal",two:false,dn:4,off:0,nextOff:0,pl:[],carrier:null,air:null,read:null,sel:null,t:0,playdef:{}});
  paint(stSetup.role=="punt");
  line(0,PUNT_TEAM);G.cpuFront=pickFront();line(1,RETURN_TEAMS[stSetup.role=="return"?stSetup.front:G.cpuFront]);
  for(const p of G.pl)fillSkills(p);
@@ -31,10 +33,32 @@ function pickFront(){const r=rnd();return r<.25?"block":r<.85?"return":"sicher"}
 // „Nächster Punt“ startet ohne Modus-Wechsel: newPunt muss alles vom letzten Punt zurücksetzen
 function goPunt(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
 
+// ---------- Im ganzen Spiel ----------
+function startPunt(text=""){
+ G.punting=true;stSetup.role=G.poss=="h"?"punt":"return";newPunt();
+ if(text){say(`${text} ${$("msg").textContent}`);render()}}
+// wertet den Punt aus: Punkte, Uhr und wer als Nächstes wo den Ball hat
+function puntDone(){
+ const o=G.poss,d=other(o),r=G.result,m=$("msg").textContent,ball=(poss,n,off=0)=>({poss,n,off});
+ const secs=B.uhr.kick+(G.flipped||G.play=="fake"?Math.max(0,Math.round((G.t-(G.flipped?30:0))/10)):0);
+ G.clock=Math.max(0,G.clock-secs);G.running=false;G.newDrive=false;G.plan=null;G.kicked=false;
+ const touchdown=wer=>{G.pts[wer]+=6;G.try=wer;say(`${m} ${wer=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);render()};
+ if(r.fake){
+  if(r.td)return touchdown(o);
+  if(r.safety){G.pts[d]+=2;G.plan=ball(d,26)}
+  else G.plan=r.first?ball(o,G.n,G.nextOff):ball(d,40-G.n)}
+ else{
+  if(r.td)return touchdown(d);
+  if(r.behalten)G.plan=ball(o,r.n);
+  else if(r.safety){G.pts[o]+=2;G.plan=ball(o,26)}
+  else G.plan=r.fumble?ball(o,40-r.n):ball(d,r.n)}
+ endOfPlay("")}
+
 // ---------- Snap ----------
 function snapPunt(fake){
- G.kick=stSetup.role=="punt"?stSetup.kick:(r=>r<.55?"weit":r<.85?"hoch":"aus")(rnd());
- if(stSetup.role=="return")fake=rnd()<B.st.fakeChance;
+ // nahe der gegnerischen Endzone puntet der Computer hoch oder ins Aus
+ G.kick=stSetup.role=="punt"?stSetup.kick:(r=>G.punting&&G.n<=22?r<.5?"aus":"hoch":r<.55?"weit":r<.85?"hoch":"aus")(rnd());
+ if(stSetup.role=="return")fake=(!G.punting||G.n-G.fd<=1.5)&&rnd()<B.st.fakeChance;
  G.t=0;G.sel=G.hover=null;G.los=losY();G.gap=null;G.pass=false;G.run=false;G.contact=false;G.thrower=null;G.wind=null;G.askBall=false;G.gain=0;
  for(const p of G.pl){p.eng=null;p.target=null;p.stun=0;p.cool=0;p.next=0;p.pull=null;p.wp=null;p.route=null;p.man=null;p.zone=null;p.rush=false;p.move=null}
  const rusher=stSetup.role=="return"?stSetup.front:null;
@@ -131,13 +155,17 @@ function deadPunt(text,n,behalten){
  recordPunt(n,{touchback:/Touchback/.test(text)});
  const wer=behalten?"Das Punt-Team":"Das Return-Team";
  say(`${text} Punt ${fmt(Math.max(0,G.punt.yards))} Yards. ${wer} beginnt an der ${eigene(behalten?40-n:n)}.`);
- G.result={n:behalten?40-n:n,behalten:!!behalten};render()}
+ G.result={n:behalten?40-n:n,behalten:!!behalten};
+ if(G.punting)return puntDone();
+ render()}
 function blockedPunt(r){
  inc(r,"Geblockte Punts");fx(r,"shed");clearInterval(timer);G.phase="post";
  const spot=stPlayer("P1").y-ENDZONE,td=d10()>=B.st.blockTdAb,p=stPlayer("P1");
  inc(p,"Punts");inc(p,"Geblockt");inc(p,"Netto Yards",yd(G.n+(td?0:clamp(40-spot,1,39))-40));
  say(`${r.label} blockt den Punt! ${td?"TOUCHDOWN für das Return-Team!":`Das Return-Team übernimmt an der gegnerischen ${fmt(yd(40-Math.min(40,spot)))}.`}`);
- G.result={n:clamp(40-spot,1,39),td};render()}
+ G.result={n:clamp(40-spot,1,39),td};
+ if(G.punting)return puntDone();
+ render()}
 
 // ---------- Return ----------
 // Feld um 180 Grad drehen und die Seiten tauschen
@@ -155,23 +183,27 @@ function stOver(text){
  clearInterval(timer);G.phase="post";
  const msg=text.replace(/ \+\d+ Punkte\./,"").replace(/ [+-]?[\d,]+ Yards(, First Down!|\.)/,"").replace(" Turnover on Downs.","");
  if(G.play=="fake"){
-  const erreicht=/TOUCHDOWN|First Down/.test(text)||G.n<=stSetup.spot-2;
+  const erreicht=/TOUCHDOWN|First Down/.test(text);
+  G.result={fake:true,first:erreicht,td:/TOUCHDOWN/.test(text),safety:/Safety/.test(text)};
   say(`${msg} ${erreicht?"Der Fake klappt, First Down!":"Der Fake scheitert."}`)}
  else{
   const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
   if(c){inc(c,"Returns");inc(c,"Return Yards",y)}
   recordPunt(td?0:c?c.y-ENDZONE:G.n,{returned:true});
+  G.result={n:td?0:c?c.y-ENDZONE:G.n,td,fumble:/Fumble/.test(text),safety:/Safety/.test(text)};
   say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
+ if(G.punting)return puntDone();
  render()}
 function specialControls(){
- if(G.phase=="post")return btn("Nächster Punt",newPunt,"go");
+ if(G.phase=="post"&&!G.punting)return btn("Nächster Punt",newPunt,"go");
  if(G.phase!="pre")return;
  const set=(k,v)=>()=>{stSetup[k]=v;newPunt()};
- chips("Rolle",[["Du puntest",stSetup.role=="punt",set("role","punt")],["Du returnst",stSetup.role=="return",set("role","return")]]);
- chips("Ball",[[32,"eigene 20"],[26,"eigene 35"],[20,"Mittellinie"]].map(([n,l])=>[l,stSetup.spot==n,set("spot",n)]));
+ if(!G.punting){chips("Rolle",[["Du puntest",stSetup.role=="punt",set("role","punt")],["Du returnst",stSetup.role=="return",set("role","return")]]);
+ chips("Ball",[[32,"eigene 20"],[26,"eigene 35"],[20,"Mittellinie"]].map(([n,l])=>[l,stSetup.spot==n,set("spot",n)]))}
  if(stSetup.role=="punt"){
   chips("Punt",Object.entries(KICKS).map(([k,l])=>[l,stSetup.kick==k,()=>{stSetup.kick=k;render()}]));
-  btn("Punt!",()=>snapPunt(false),"go");btn("Fake: laufen",()=>snapPunt(true))}
+  btn("Punt!",()=>snapPunt(false),"go");btn("Fake: laufen",()=>snapPunt(true));
+  if(G.punting)btn("Zurück zum Playbook",()=>{G.punting=false;nextDown()})}
  else{
   chips("Aufstellung",Object.entries(FRONTS_ST).map(([k,l])=>[l,stSetup.front==k,set("front",k)]));
   btn("Snap!",()=>snapPunt(false),"go")}}

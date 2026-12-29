@@ -85,7 +85,7 @@ function readPanel(){
 function preSnapControls(){
  if(G.set)readPanel();
  const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
- if(G.dn==4&&!drillMode()&&!G.two)buttons.push(["Punt",()=>{G.kicked=true;G.t=0;endDrive("Punt.")}]);
+ if(G.dn==4&&!drillMode()&&!G.two)buttons.push(["Punt",()=>{if(gameMode())return startPunt();G.kicked=true;G.t=0;endDrive("Punt.")}]);
  if(gameMode()&&!G.two&&!G.set&&G.quarter%2==0&&lead("h")>0&&G.dn<4)buttons.push(["Abknien",kneel]);
  if(G.n<=18&&!G.two)buttons.push(["Field Goal",kick]);
  snapBar(playName(pl),"off",pl.id,buttons);
@@ -139,7 +139,7 @@ function draw(){
  const focus=G.air||(G.phase=="pre"?{y:losY()}:G.carrier||G.ball);
  // die Kamera fährt während des Spielzugs mit, statt zu springen
  const ziel=clamp(vy(focus.y)-(G.flipped?11:17),0,48-ROWS);
- cam=G.mode=="st"&&G.phase!="pre"?cam+clamp(ziel-cam,-.7,.7):ziel;
+ cam=stMode()&&G.phase!="pre"?cam+clamp(ziel-cam,-.7,.7):ziel;
  drawField(g,w);
  if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
  drawRunPath(g);
@@ -233,7 +233,7 @@ function render(ticking){
  if(defMode()&&!stMode()){const s=G.dstat;$("s").textContent=`Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
  if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
  if(gameMode())$("s").textContent=gameStatus();
- if(stMode())$("s").textContent=stStatus();
+ if(G.mode=="st")$("s").textContent=stStatus();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

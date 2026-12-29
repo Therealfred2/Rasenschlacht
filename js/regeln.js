@@ -107,7 +107,7 @@ function credit(g){const c=G.carrier;if(!c)return;
  if(G.thrower){inc(G.thrower,"Passing Yards",g);hoch(G.thrower,"Pass Lang",g);inc(c,"Receiving Yards",g);hoch(c,"Fang Lang",g)}
  else{inc(c,"Carries");inc(c,"Rushing Yards",g);hoch(c,"Lauf Lang",g)}}
 function over(text){clearInterval(timer);G.phase="post";
- if(G.mode=="st")return stOver(text);
+ if(stMode())return stOver(text);
  if(defMode())countDefense(text);
  if(G.n0!=null){const b=G.book[G.pid]||={n:0,y:0};b.n++;b.y+=G.gain||0;if(G.play!="pass")G.runs++;G.n0=null}
  say(`${text} (Defense: ${callName()}${G.bluff?", "+BLUFFS[G.bluff]:""})`);
@@ -118,13 +118,13 @@ function finish(text,spot){
  const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;
  // der nächste Ball liegt auf Höhe des Ballträgers, höchstens an der Hashmark; ohne Ballträger (unvollständig) bleibt er liegen
  const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null);
- if(holder)G.nextOff=clamp(holder.x+G.off-10.5,-HASH,HASH);if(G.mode!="st")credit(yd(gain));G.gain=yd(gain);
+ if(holder)G.nextOff=clamp(holder.x+G.off-10.5,-HASH,HASH);if(!stMode()||G.play=="fake")credit(yd(gain));G.gain=yd(gain);
  if(n>39.98)return endDrive(`${text} Safety.`,-2);
  G.n=n;
  if(n<=G.fd+.01){G.dn=1;G.fd=Math.max(0,n-4);return over(`${text} ${signed(yd(gain))} Yards, First Down!`)}
  if(G.dn==4)return endDrive(`${text} Turnover on Downs.`);
  G.dn++;over(`${text} ${signed(yd(gain))} Yards.`)}
-function touchdown(){G.gain=yd(G.n);if(G.mode!="st")credit(yd(G.n));inc(G.carrier,G.thrower?"Rec TD":"Rush TD");if(G.thrower)inc(G.thrower,"Pass TD");endDrive(`TOUCHDOWN durch ${G.carrier.label}!`,7)}
+function touchdown(){G.gain=yd(G.n);if(!stMode()||G.play=="fake")credit(yd(G.n));inc(G.carrier,G.flipped?"Return TD":G.thrower?"Rec TD":"Rush TD");if(G.thrower)inc(G.thrower,"Pass TD");endDrive(`TOUCHDOWN durch ${G.carrier.label}!`,7)}
 function endDrive(text,points=0){G.nextOff=0;G.score+=points;G.newDrive=true;over(text+(points>0?` +${points} Punkte.`:""))}
 function next(){
  if(defMode()){if(G.newDrive){G.newDrive=false;G.nextOff=0;G.n=30;G.dn=1;G.fd=26}return setupDefense()}

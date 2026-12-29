@@ -11,7 +11,7 @@
 | js/defense.js | Defense-Testmodus und Computer-Offense |
 | js/drill.js | Two-Minute Drill mit Spieluhr |
 | js/spiel.js | Ganzes Spiel: Ballwechsel, Viertel, Uhr |
-| js/special.js | Special Teams: Punt und Punt Return |
+| js/special.js | Special Teams: Punt und Punt Return (Testmodus und ganzes Spiel) |
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/anzeige.js | Feld, Playbook, Profil, Eingaben |
