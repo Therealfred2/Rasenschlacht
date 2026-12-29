@@ -107,7 +107,7 @@ function kickPunt(){
  const punter=stPlayer("P1"),r=nearest(punter,team(1).filter(free));
  if(r&&dist(r,punter)<B.st.blockReichweite)return blockedPunt(r);
  const a=punter.a,k=G.kick,wurf=d10(),shank=wurf+a.pge<B.st.shankUnter;
- let yards=k=="weit"?36+a.pst+wurf*1.3:k=="hoch"?30+a.pst+wurf:24+a.pst+wurf*1.4;
+ let yards=k=="weit"?29+a.pst*2+wurf*1.3:k=="hoch"?23+a.pst*2+wurf:17+a.pst*2+wurf*1.4;
  if(shank)yards=18+wurf;
  const aus=k=="aus"&&!shank&&d10()+a.pge>=B.st.ausAb;
  const x=aus?(punter.x<10.5?.3:20.7):clamp(10.5+(rnd()-.5)*(k=="aus"?15:11),1,20),y=G.los-yards/2.5;
