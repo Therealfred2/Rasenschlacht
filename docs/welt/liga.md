@@ -1,63 +1,65 @@
-# Die Königliche Rasenliga
+# Die Kurierliga
+
+Amtlich: „Fortgesetzte Kurierübung der acht Kesselbezirke“. Der Krieg ist seit neunzehn Jahren vorbei, die Übung nicht.
 
 ## Worum es geht
 
-Acht Fraktionen spielen um die **Zuteilung**. Der Tabellenplatz bestimmt, wie viel Dampf ihre Viertel im nächsten Winter erhalten.
+Im Krieg wurde der Trupp zuerst versorgt, der am zuverlässigsten zustellte. Diese Regel gilt noch. Der Tabellenplatz bestimmt die **Dringlichkeitsstufe** des ganzen Bezirks für das nächste Jahr, also die Reihenfolge, in der seine Anträge bearbeitet werden: auf Kohle, Ärzte, Reparaturen, Schulen.
 
-| Platz | Zuteilung | Was das bedeutet |
+| Platz | Stufe | Was das bedeutet |
 |---|---|---|
-| 1 | Volldruck | Alles läuft, sogar die Straßenlaternen |
-| 2–4 | Betriebsdruck | Werkstätten und Wohnungen sind warm |
-| 5–7 | Sparflamme | Heizung am Abend, Maschinen stehen jede zweite Schicht |
-| 8 | Kaltstellung | Notventil. Eine warme Halle je Viertel, mehr nicht |
+| 1 | Sofort | Der Arzt kommt noch am selben Tag |
+| 2–4 | Dringlich | Bearbeitung in Wochen |
+| 5–7 | Regulär | Bearbeitung in Monaten |
+| 8 | Zurückgestellt | Anträge werden angenommen und abgelegt |
 
-Darum jubelt in der Kesselmark niemand „nur“ über ein Spiel. Wer in der letzten Minute an der Ein-Yard-Linie gestoppt wird, kennt die Leute, die deswegen frieren.
+Niemand bestraft den Achten. Man kommt nur nicht dazu. Ein gebrochenes Rohr bleibt dann eben ein Jahr gebrochen, und wer in dieser Zeit krank wird, ist es außerhalb der Bearbeitungsfrist.
 
 ## Die Saison
 
 - **Sieben Spieltage**, jeder gegen jeden einmal, zusammen 28 Spiele.
-- **Das Königsmaß:** Die beiden Ersten spielen zum Schluss um den Volldruck. Die Königsloge ist reserviert, beheizt und seit neunzehn Jahren leer.
-- **Die Kalte Partie:** Am selben Tag spielen Siebter und Achter gegeneinander. Der Verlierer wird kaltgestellt. Dieses Spiel hat mehr Zuschauer als das Finale.
+- **Die Zustellung:** Das Finale der beiden Ersten. Der Sieger trägt eine Depeschentasche zum Schloss und legt sie vor die Tür des Königs. Am nächsten Morgen ist sie jedes Mal weg. Niemand gibt zu, sie genommen zu haben.
+- **Die Rückstellung:** Am selben Tag spielen Siebter und Achter gegeneinander. Der Verlierer wird zurückgestellt. Dieses Spiel hat mehr Zuschauer als das Finale.
 
 ## Schiedsrichter
 
-Die Spiele leiten die **Eichmeister** vom Amt für Maß und Rasen. Sie tragen Zylinder, führen die Originalkette von damals mit und gelten als unbestechlich, weil jede Bestechung ein Formular in dreifacher Ausfertigung verlangt.
+Die Spiele leiten die **Feldprüfer**, früher Offiziere der Kurierschule. Sie messen mit der alten Pfostenkette und gelten als unbestechlich, weil jede Bestechung ein Formular in vierfacher Ausfertigung verlangt.
 
-Strafen heißen bei ihnen **Ordnungswidrigkeiten**:
+Strafen heißen bei ihnen **Dienstvergehen**:
 
 | Football | Amtliche Bezeichnung |
 |---|---|
-| False Start | Vorzeitige Dienstaufnahme |
-| Offside | Unbefugtes Betreten |
+| False Start | Aufbruch vor Befehl |
+| Offside | Unerlaubter Grenzübertritt |
 | Holding | Festhalten ohne Haftbefehl |
-| Pass Interference | Störung des Luftverkehrs |
-| Personal Foul | Ungebührliches Verhalten gegenüber einem Untertan |
+| Pass Interference | Behinderung der Zustellung |
+| Personal Foul | Ungebührliches Verhalten gegenüber einem Steuerzahler |
 
 Das passt zu den geplanten Penalties (#4).
 
 ## Ausrüstung
 
-Erlaubt sind Lederhelme mit Messingbügel, Schulterplatten aus Kesselblech und Druckanzeigen am Handgelenk. **Verboten** ist alles, was selbst Kraft liefert: Kessel am Mann, Federstiefel, Greifhandschuhe. Vor jedem Spiel wird geeicht. Die Alchemisten werden zweimal geeicht.
+Lederhelme und wattierte Kuriermäntel stammen noch aus dem Krieg, dazu Schulterplatten aus Kesselblech. **Verboten** ist alles, was selbst Kraft liefert: Kessel am Mann, Federstiefel, Greifhandschuhe. Die Goldmacher werden zweimal geprüft.
 
 ## Wetter
 
-Die Hallen haben Glasdächer, aber selten vollständige. Vorschläge für Wind und Wetter (#18):
+Vorschläge für Wind und Wetter (#18), jeweils mit einem Bezirk als Ursache:
 
 | Wetter | Ursache | Mögliche Wirkung |
 |---|---|---|
-| Druckwind | Überdruck wird abgelassen | verschiebt Kicks, Punts und lange Pässe |
-| Ascheregen | Westwind vom Hüttenwerk | Ball wird glatt, mehr Fumbles |
-| Kesselnebel | undichte Rohre unter dem Rasen | tiefe Pässe schwerer zu lesen |
-| Kaltstellung | Heizung unter dem Rasen fällt aus | gefrorener Boden, weniger Halt |
+| Druckwind | der Hebekessel lässt Gas ab | verschiebt Kicks, Punts und lange Pässe |
+| Ascheregen | Westwind vom Hammerkessel | Ball wird glatt, mehr Fumbles |
+| Gelber Nebel | der Retortenkessel „lüftet“ | tiefe Pässe schwerer zu lesen |
+| Rohrbruch | Leck am Pumpkessel, seit Monaten gemeldet | weicher Boden, weniger Halt |
 
 ## Außerhalb der Tabelle
 
-- **Königliche Auswahl Kraft** und **Königliche Auswahl Tempo** (im Spiel: All-Stars): die Besten aller Fraktionen, einmal im Jahr zum Geburtstag des Königs.
-- **Der Landsturm** (im Spiel: Amateure): Bäcker, Lehrer und ein Dorfpfarrer. Er tritt an, wenn eine Fraktion Testspiele braucht, und hat noch nie abgesagt.
+- **Königliche Auswahl Kraft** und **Königliche Auswahl Tempo** (im Spiel: All-Stars): die Besten aller Bezirke, einmal im Jahr zum Geburtstag des Königs. Sein Platz bleibt frei.
+- **Der Landsturm** (im Spiel: Amateure): Bäcker, Lehrer und Lokführer aus den Provinzen. Sie reisen drei Tage an, verlieren und bekommen die Fahrt nicht erstattet. Sie kommen jedes Jahr wieder.
 
 ## Rivalitäten
 
-- **Garde-Falken gegen Rammböcke:** das älteste Spiel. Es geht immer noch um den Streifen Rasen.
+- **Garde-Falken gegen Rammböcke:** Im letzten Kriegswinter hielt die Garde das Schloss, und die Hüttenwerker hielten die Front. Beide finden, der andere hatte es leichter.
 - **Die Jäger gegen Die Mauer:** Die einen haben die Hälfte der anderen verhaftet.
-- **Sturmvögel gegen Goldmacher:** Ein Luftschiff ist explodiert. Beide Seiten nennen die jeweils andere als Ursache.
+- **Sturmvögel gegen Goldmacher:** Ein Luftschiff ist explodiert. Beide nennen die jeweils andere Seite als Ursache.
 - **Die Schatten gegen Amtsschimmel:** Die einen wissen alles, die anderen haben es abgelegt.

@@ -1,65 +1,73 @@
-# Die acht Fraktionen
+# Die acht Kessel und ihre Teams
 
 Falken, Rammböcke, Sturmvögel, Mauer, Jäger und Schatten gibt es schon im Spiel, bisher aber jeweils nur als Offense **oder** Defense. Neu sind Goldmacher und Amtsschimmel.
 
-| Team | Fraktion | Stil | Im Spiel |
-|---|---|---|---|
-| Garde-Falken | Königliche Garde | ausgeglichen | Offense „Falken“, Defense „Ausgeglichen“ |
-| Rammböcke | Hüttenwerker | Lauf, Kraft | Offense |
-| Sturmvögel | Luftschiffer | Pass, Tempo | Offense |
-| Die Mauer | Zuchthaus Eisenwall | gegen den Lauf | Defense |
-| Die Jäger | Steuerfahndung | Pass Rush | Defense |
-| Die Schatten | Geheimpolizei | Coverage | Defense |
-| Goldmacher | Alchemistenclan | Risiko, große Spielzüge | neu |
-| Amtsschimmel | Beamtenschaft | Übersicht, wenig Fehler | neu |
+| Team | Kessel | Fraktion | Stil | Im Spiel |
+|---|---|---|---|---|
+| Garde-Falken | Schlosskessel | Königliche Garde | ausgeglichen | Offense „Falken“, Defense „Ausgeglichen“ |
+| Rammböcke | Hammerkessel | Hüttenwerker | Lauf, Kraft | Offense |
+| Sturmvögel | Hebekessel | Luftschiffer | Pass, Tempo | Offense |
+| Die Mauer | Pumpkessel | Zuchthaus Eisenwall | gegen den Lauf | Defense |
+| Die Jäger | Münzkessel | Steuerfahndung | Pass Rush | Defense |
+| Die Schatten | Postkessel | Geheimpolizei | Coverage | Defense |
+| Goldmacher | Retortenkessel | Alchemistenclan | Risiko, große Spielzüge | neu |
+| Amtsschimmel | Aktenkessel | Beamtenschaft | Übersicht, wenig Fehler | neu |
 
 ## Garde-Falken
+**Kessel:** Der **Schlosskessel** heizt vierhundert leere Zimmer. Einen Winter lang schlug jemand vor, die Wärme an das Armenhospital nebenan abzugeben. Der Vorschlag liegt dem König zur Unterschrift vor.
 **Fraktion:** Die Königliche Garde bewacht ein Schloss, dessen Bewohner niemand mehr sieht. Sie marschiert trotzdem täglich auf.
 **Heimspiel:** der Exerzierplatz. Der Rasen wird mit dem Lineal geschnitten.
 **Stärke:** keine Schwäche. **Schwäche:** keine Stärke, die ein Spiel allein entscheidet.
-**Spruch:** „Befehl ist Befehl. Auch der falsche.“
+**Spruch:** „Befehl ist Befehl. Auch der letzte.“
 
 ## Rammböcke
-**Fraktion:** Die Hüttenwerker schmieden die Rohre, durch die der Dampf der anderen fließt. Ihr eigenes Viertel, die Nordstadt, war schon dreimal kaltgestellt.
-**Heimspiel:** die alte Gießhalle, die einzige warme Halle der Nordstadt.
+**Kessel:** Der **Hammerkessel** treibt Walzen und Dampfhämmer. Jede Schiene und jedes Rohr der Stadt kommt von hier. Er steht nie still, auch nicht, wenn jemand hineingerät. Dafür gibt es ein Formular.
+**Fraktion:** Die Hüttenwerker. Im Krieg stellten sie die meisten Kuriertrupps und bekamen die wenigsten zurück.
+**Heimspiel:** die alte Gießhalle.
 **Stärke:** Lauf, Blocks, Gewicht. **Schwäche:** Pässe. Der QB wirft, wie man Kohle schaufelt.
 **Spruch:** „Vier Versuche, drei Yards. Das reicht.“
 
 ## Sturmvögel
-**Fraktion:** Die Luftschiffer sind die Einzigen, die noch die Sonne sehen. Das merkt man ihnen an, und sie erzählen es auch jedem.
+**Kessel:** Der **Hebekessel** erzeugt das Traggas für die Luftschiffe. Der ganze Bezirk ist auf Leichtigkeit gebaut, man schraubt dort Möbel am Boden fest.
+**Fraktion:** Die Luftschiffer sind die Einzigen, die noch blauen Himmel sehen. Sie sehen auch, wie weit das Grau inzwischen reicht. Im Bericht nennen sie es „Sicht eingeschränkt“.
 **Heimspiel:** ein Landefeld mit Ankermast mitten in der Tribüne.
 **Stärke:** Passspiel, schnelle und fangsichere Receiver. **Schwäche:** leicht, im Lauf harmlos.
 **Spruch:** „Unten ist für andere.“
 
 ## Die Mauer
-**Fraktion:** Das Zuchthaus Eisenwall. Der Direktor stellte eine Mannschaft auf, weil das Zuchthaus sonst keinen Dampf bekäme. Seither ist es der einzige Ort im Land, in den Leute im Winter freiwillig wollen. Wer Meister wird, bekommt ein Jahr erlassen. Manche haben schon mehr Titel als Jahre und bleiben für die anderen.
+**Kessel:** Der **Pumpkessel** im Zuchthaus Eisenwall hebt das Trinkwasser und drückt das Abwasser hinaus. Bedient wird er von Häftlingen. Darum richtet sich die Zahl der Verurteilungen nach dem Wasserverbrauch, und in trockenen Sommern sind die Gerichte streng.
+**Fraktion:** Die Häftlinge. Spieler bekommen pro Sieg einen Tag erlassen. Nach Niederlagen wird der Tag wieder aufgeschlagen, mit Bearbeitungsgebühr.
 **Heimspiel:** der Gefängnishof. Auswärtsfans werden beim Einlass und beim Auslass gezählt.
 **Stärke:** Run Stuffing, Kraft, Tackling. **Schwäche:** Coverage und Tempo.
 **Spruch:** „Hier kommt keiner durch. Wir haben es selbst versucht.“
 
 ## Die Jäger
+**Kessel:** Der **Münzkessel** prägt das Geld. Geheizt wird mit allem, was gepfändet und nicht verkauft wurde: Stühle, Geigen, Kinderbetten. Man weiß dort immer, wie es dem Land geht. In schlechten Jahren brennt er am besten.
 **Fraktion:** Die Königliche Steuerfahndung wird nach Köpfen bezahlt. Der gegnerische Quarterback zählt als Kopf.
 **Heimspiel:** der Hof der Pfandkammer, zwischen beschlagnahmten Klavieren.
 **Stärke:** Pass Rush, Tempo in der Front. **Schwäche:** Disziplin. Sie sind oft da, bevor der Bescheid zugestellt ist.
 **Spruch:** „Sie haben da noch etwas offen.“
 
 ## Die Schatten
-**Fraktion:** Das Stille Amt ist die Geheimpolizei und bestreitet, eine Mannschaft zu haben. Sie steht deshalb auf dem Spielplan als „– –“.
+**Kessel:** Der **Postkessel** treibt die Rohrpost der ganzen Stadt. Sein Dampf ist außerdem genau richtig, um Umschläge zu öffnen und wieder zu schließen.
+**Fraktion:** Das Stille Amt, die Geheimpolizei. Es bestreitet, eine Mannschaft zu haben, und steht deshalb als „– –“ auf dem Spielplan. Es liest alles und greift selten ein. Wer um Hilfe schreibt, kann sicher sein, dass es jemand weiß.
 **Heimspiel:** wird den Gästen am Spieltag mitgeteilt.
 **Stärke:** Coverage, hier Beschattung genannt. **Schwäche:** Tackling. Zugreifen ist eine andere Abteilung.
 **Spruch:** keiner. Aber sie kennen Ihren.
 
 ## Goldmacher
-**Fraktion:** Der Alchemistenclan, sieben zerstrittene Familien und ein gemeinsames Labor. Gold haben sie nie gemacht, dafür Leuchtfarbe, Backpulver und den Krater am Südufer. Ihre Stärkungsmittel sind erlaubt, solange der Eichmeister nicht weiß, was er misst.
-**Heimspiel:** der Krater. Die Akustik ist hervorragend.
+**Kessel:** Der **Retortenkessel** kocht Arznei, Farbe, Dünger und Gift, oft am selben Tag. Was übrig bleibt, geht in die Helle. Die Arznei gegen den Husten verkauft derselbe Bezirk, der ihn verursacht.
+**Fraktion:** Der Alchemistenclan, sieben zerstrittene Familien und ein gemeinsames Labor. Gold haben sie nie gemacht, dafür Leuchtfarbe, Backpulver und den Krater am Südufer. Neue Stärkungsmittel probieren sie zuerst an der eigenen Mannschaft aus.
+**Heimspiel:** der Krater. Der Rasen leuchtet nachts, der Platzwart auch.
 **Stärke:** Tempo, Wendigkeit, tiefe Pässe, Interceptions. **Schwäche:** Genauigkeit, Ballsicherheit, Disziplin.
 **Spruch:** „Beim nächsten Versuch klappt es.“
 
 ## Amtsschimmel
-**Fraktion:** Die Beamtenschaft verwaltet die Zuteilung und spielt selbst darum mit. Einen Interessenkonflikt hat sie geprüft und verneint.
+**Kessel:** Der **Aktenkessel** treibt die Stempel-, Rechen- und Schreibautomaten, darunter den, der für den König unterschreibt. Der Saal ist abgeschlossen. Den Schlüssel gibt es nur gegen Unterschrift des Königs. Sie wäre leicht zu bekommen, aber niemand hat je gefragt.
+**Fraktion:** Die Beamtenschaft vergibt die Dringlichkeitsstufen und spielt selbst darum mit. Einen Interessenkonflikt hat sie geprüft und verneint.
 **Heimspiel:** der Innenhof des Zentralarchivs. Vor dem Anpfiff wird eine Nummer gezogen.
 **Stärke:** Übersicht, Konzentration, Disziplin. **Schwäche:** Tempo und Kraft. Alles dauert.
-**Spruch:** „Das haben wir schon immer so gespielt.“
+**Spruch:** „Dafür sind wir nicht zuständig.“
 
 ---
 

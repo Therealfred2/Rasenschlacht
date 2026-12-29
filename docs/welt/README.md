@@ -1,19 +1,21 @@
 # Die Welt von Rasenschlacht
 
-Die **Kesselmark** ist ein Königreich aus Dampf, Ruß und Vorschriften. Alles hängt an einem einzigen riesigen Kessel unter der Hauptstadt. Wer wie viel Dampf bekommt, entscheidet seit einem Schreibfehler der Rasen.
+Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln, ihren Akten und ihrer Hauptstadt. Der König ist seit neunzehn Jahren verschwunden, der Betrieb läuft weiter. Und jede Woche tragen elf Kuriere eine Ledertasche durch elf andere, weil niemand den Befehl aufgehoben hat.
 
 | Datei | Inhalt |
 |---|---|
-| [welt.md](welt.md) | Staat, Kessel, Völker und warum Football gespielt wird |
-| [liga.md](liga.md) | Königliche Rasenliga: Saison, Zuteilung, Schiedsrichter, Wetter |
-| [fraktionen.md](fraktionen.md) | Acht Teams mit Stärken, Schwächen und Wertevorschlägen |
+| [welt.md](welt.md) | Land, Hauptstadt, Verwaltung, König, Völker und warum Football gespielt wird |
+| [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
+| [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [stars.md](stars.md) | Zehn Starspieler |
 
 ## Leitlinien
 
-- **Ton:** Die Lage ist düster, die Verwaltung ist absurd, die Spieler sind heldenhaft. Witze gehen auf Kosten der Vorschriften, nie auf Kosten derer, die frieren.
-- **Teams sind Fraktionen, keine Völker.** In jedem Team spielen Menschen, Zwerge, Elfen und Orks.
-- **Dampf ist Kulisse, kein Regelwerk.** Auf dem Feld zählen Körper und Köpfe. Die Spielregeln bleiben Football.
-- **Eigenständig bleiben:** keine Kriegsgötter, keine Dampfpanzer, kein Football als Ersatz für Krieg, keine Orks als grölende Schläger.
+- **Gleichgültige Grausamkeit:** Das System hasst niemanden. Es ist nur nicht zuständig. Es gibt keinen Oberschurken, sondern Fristen, Formulare und Leute, die ihre Arbeit machen.
+- **Ton:** Die Lage ist düster, die Verwaltung absurd, die Spieler sind heldenhaft. Witze gehen auf Kosten der Vorschriften, nie auf Kosten der Betroffenen.
+- **Teams sind Fraktionen, keine Völker.** Jedes Team gehört zu einem Kessel. In jedem spielen Menschen, Zwerge, Elfen und Orks.
+- **Der König ist das große Rätsel,** nicht die Kessel. Die sind Technik und Heimat.
+- **Dampf ist Kulisse, kein Regelwerk.** Die Spielregeln bleiben Football.
+- **Eigenständig bleiben:** keine Kriegsgötter, keine Dampfpanzer, keine Orks als grölende Schläger. Football stammt aus dem Krieg, ersetzt ihn aber nicht.
 
-Stand: erste Fassung. Alles hier ist Text, im Spiel ist noch nichts davon umgesetzt.
+Stand: zweite Fassung. Alles hier ist Text, im Spiel ist noch nichts davon umgesetzt.
