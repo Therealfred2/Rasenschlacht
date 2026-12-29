@@ -8,6 +8,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [hauptstadt.md](hauptstadt.md) | Königsdruck: acht Bezirke, Alltag, Treffpunkte und Stadien |
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
+| [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
 | [stars.md](stars.md) | Zehn Starspieler |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 
