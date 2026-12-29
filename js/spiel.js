@@ -9,10 +9,16 @@ const other=c=>c=="h"?"a":"h";
 const lead=c=>G.pts[c]-G.pts[other(c)];
 const lastTwo=()=>(G.quarter==2||G.quarter==4)&&G.clock<=B.spiel.schlussPhase;
 const CLUB={h:{name:"Du",color:"#f28c28"},a:{name:"Gegner",color:"#4b3fa8"}};
+// Two-Minute Warning: je einmal im 2. und 4. Viertel hält die Uhr beim Erreichen der Schlussphase an.
+// vorher: Stand der Uhr, bevor die Zeit abgezogen wurde
+function twoMinute(vorher){
+ const s=B.spiel.schlussPhase;
+ if(!gameMode()||!lastTwo()||G.warned==G.quarter||vorher<=s)return false;
+ G.warned=G.quarter;G.warnung=true;G.running=false;return true}
 function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
 
 function startGame(){
- Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,huddle:true,plan:null,aim:"normal",pl:[],
+ Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,warned:0,warnung:false,huddle:true,plan:null,aim:"normal",pl:[],
   dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
  G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
  say("Stell die Teams ein und starte mit dem Anstoß.");render()}
@@ -53,7 +59,7 @@ function kneel(){G.t=20;G.carrier=null;G.gain=-1;finish("Der QB kniet ab.",G.n+.
 function gameOver(text){
  const secs=G.kicked?B.uhr.kick:Math.max(B.uhr.minSpielzug,Math.round(G.t/10));G.kicked=false;
  const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null),o=G.poss,d=other(o);
- G.clock=Math.max(0,G.clock-secs);
+ const vorher=G.clock;G.clock=Math.max(0,G.clock-secs);
  let extra="";G.plan=null;
  if(G.two)return finishTry(/TOUCHDOWN/.test(text)?2:0);
  if(G.newDrive){
@@ -66,6 +72,7 @@ function gameOver(text){
   else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
  else G.running=!!holder&&!/ins Aus/.test(text)||/kniet/.test(text);
+ if(G.clock>0&&twoMinute(vorher))extra=" Two-Minute Warning!";
  endOfPlay(extra)}
 // Viertelende und Hinweis, wie es weitergeht
 function endOfPlay(extra){
@@ -92,6 +99,7 @@ function cpuTry(){
 // weiter zum nächsten Spielzug; choice: hurry, huddle, timeout
 function gameNext(choice){
  let text="";
+ G.warnung=false;
  if(G.plan)return G.plan.kickoff?startKickoff(G.plan.kickoff,"",G.plan.n):startPossession(G.plan,"");
  const mine=G.poss=="h";
  if(choice=="timeout"){G.to.h--;G.running=false;text="Timeout."}
@@ -100,8 +108,9 @@ function gameNext(choice){
   if(mine&&G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0&&G.to.a){G.to.a--;G.running=false;text="Der Gegner nimmt ein Timeout."}
   else{
    const s=mine?(choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle):lastTwo()&&lead("a")<0?B.uhr.noHuddle:B.uhr.huddle;
-   G.clock-=s;
-   if(G.clock<=0)return clockOut()}}
+   const vorher=G.clock;G.clock-=s;
+   if(twoMinute(vorher)){G.clock=B.spiel.schlussPhase;text="Two-Minute Warning! Die Uhr steht."}
+   else if(G.clock<=0)return clockOut()}}
  G.huddle=choice!="hurry";nextDown(text)}
 // die Uhr läuft zwischen zwei Spielzügen ab
 function clockOut(){
@@ -111,9 +120,10 @@ function clockOut(){
  if(G.quarter==3){G.to={h:3,a:3};return startKickoff(G.first,"Halbzeit.")}
  G.huddle=true;nextDown("Viertelende.")}
 function gameSpike(){
- G.clock-=B.uhr.spike;G.dn++;G.running=false;
+ const vorher=G.clock;G.clock-=B.uhr.spike;G.dn++;G.running=false;G.warnung=false;
+ const warnung=twoMinute(vorher);
  if(G.clock<=0)return clockOut();
- G.huddle=false;nextDown("Spike. Die Uhr steht.")}
+ G.huddle=false;nextDown(`${warnung?"Two-Minute Warning! ":""}Spike. Die Uhr steht.`)}
 function gameControls(){
  if(G.phase=="setup"){
   chips("Viertel",Object.entries(QUARTERS).map(([k,l])=>[l,spielSetup.qlen==k,()=>{spielSetup.qlen=+k;startGame()}]));

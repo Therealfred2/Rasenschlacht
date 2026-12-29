@@ -233,9 +233,15 @@ function routeButton(p){
 const drillStatus=()=>`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
 const defStatus=()=>{const s=G.dstat;return `Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`};
 const offStatus=()=>{const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;return `${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"")};
+// Schlussphase: rote Spielstandzeile; das Banner zur Warnung bleibt bis zum nächsten Snap oder bis man es antippt
+function schlussAnzeige(){
+ const b=$("warnung");if(G.phase=="live")G.warnung=false;
+ $("s").classList.toggle("schluss",drillMode()||gameMode()&&G.phase!="over"&&lastTwo());
+ b.hidden=!(gameMode()&&G.warnung);
+ if(!b.hidden){b.lastElementChild.textContent=`${G.quarter}. Viertel · ${clockText(G.clock)} · Die Uhr steht`;b.onclick=()=>{G.warnung=false;b.hidden=true}}}
 const statusText=()=>gameMode()?gameStatus():stMode()?ART[spielart()].status():drillMode()?drillStatus():defMode()?defStatus():offStatus();
 function render(ticking){
- $("s").textContent=statusText();
+ $("s").textContent=statusText();schlussAnzeige();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
