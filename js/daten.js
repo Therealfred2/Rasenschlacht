@@ -32,11 +32,11 @@ const OFFP={
  OL4:player("Rossi",63,{spd:3,agi:2,str:10, rbk:9,pbk:6, run:8,pas:5,kon:6,dis:5},"RG"),
  OL5:player("Weber",77,{spd:3,agi:4,str:9, rbk:7,pbk:8, run:7,pas:6,kon:7,dis:7},"RT")};
 const DEFP={
- DL1:player("Falk",91,{spd:7,agi:7,str:7, prs:8,rst:5,tck:6, run:6,pas:6,kon:6,dis:6},"DE"),
- DL2:player("Tanaka",93,{spd:3,agi:2,str:10, prs:4,rst:9,tck:7, run:8,pas:4,kon:6,dis:7},"NT"),
- DL3:player("Stein",97,{spd:4,agi:4,str:9, prs:7,rst:7,tck:7, run:6,pas:5,kon:6,dis:6},"DT"),
- DL4:player("Diallo",99,{spd:8,agi:8,str:6, prs:9,rst:5,tck:6, run:6,pas:8,kon:7,dis:5},"DE"),
- DL5:player("Voigt",95,{spd:3,agi:3,str:8, prs:5,rst:7,tck:6, run:5,pas:5,kon:5,dis:5},"DT"),
+ DL1:player("Falk",91,{cov:2,spd:7,agi:7,str:7, prs:8,rst:5,tck:6, run:6,pas:6,kon:6,dis:6},"DE"),
+ DL2:player("Tanaka",93,{cov:2,spd:3,agi:2,str:10, prs:4,rst:9,tck:7, run:8,pas:4,kon:6,dis:7},"NT"),
+ DL3:player("Stein",97,{cov:2,spd:4,agi:4,str:9, prs:7,rst:7,tck:7, run:6,pas:5,kon:6,dis:6},"DT"),
+ DL4:player("Diallo",99,{cov:2,spd:8,agi:8,str:6, prs:9,rst:5,tck:6, run:6,pas:8,kon:7,dis:5},"DE"),
+ DL5:player("Voigt",95,{cov:2,spd:3,agi:3,str:8, prs:5,rst:7,tck:6, run:5,pas:5,kon:5,dis:5},"DT"),
  LB1:player("Arslan",52,{spd:8,agi:8,str:5, prs:7,rst:6,tck:7,cov:7,cat:5, run:6,pas:7,kon:7,dis:6},"WILL"),
  LB2:player("Keller",54,{spd:6,agi:5,str:7, prs:5,rst:8,tck:9,cov:6,cat:5, run:10,pas:8,kon:8,dis:9},"MIKE"),
  LB3:player("Santos",58,{spd:6,agi:5,str:8, prs:7,rst:8,tck:7,cov:5,cat:4, run:8,pas:5,kon:7,dis:7},"SAM"),
