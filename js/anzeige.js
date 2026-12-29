@@ -98,7 +98,7 @@ function preSnapControls(){
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
 function modeSwitch(){
  $("mode").innerHTML="";
- for(const[mode,label]of[["game","Ganzes Spiel"],["off","Offense üben"],["def","Defense üben"],["drill","Two-Minute Drill"],["st","Punt testen"],["fg","Field Goal testen"],["ko","Kickoff testen"]]){
+ for(const[mode,[label]]of Object.entries(MODI)){
   const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
@@ -120,7 +120,7 @@ function controls(){
  modeSwitch();$("ctl").innerHTML="";
  if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
  if(gameMode()&&["setup","post","over"].includes(G.phase))return gameControls();
- if(stMode()&&G.phase!="ask")return specialControls();
+ if(stMode()&&G.phase!="ask")return ART[spielart()].knoepfe();
  if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
  if(drillMode()&&(G.phase=="post"||G.phase=="over"))return drillControls();
  if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
@@ -230,15 +230,12 @@ function routeButton(p){
  return b}
 
 // ---------- Aktualisieren und Eingaben ----------
+const drillStatus=()=>`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
+const defStatus=()=>{const s=G.dstat;return `Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`};
+const offStatus=()=>{const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;return `${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"")};
+const statusText=()=>gameMode()?gameStatus():stMode()?ART[spielart()].status():drillMode()?drillStatus():defMode()?defStatus():offStatus();
 function render(ticking){
- const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;
- $("s").textContent=`${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"");
- if(defMode()&&!stMode()){const s=G.dstat;$("s").textContent=`Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`}
- if(drillMode())$("s").textContent=`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
- if(gameMode())$("s").textContent=gameStatus();
- if(G.mode=="st")$("s").textContent=stStatus();
- if(G.mode=="fg")$("s").textContent=fgStatus();
- if(koMode())$("s").textContent=koStatus();
+ $("s").textContent=statusText();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);

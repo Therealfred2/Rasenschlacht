@@ -7,7 +7,6 @@ const KO_COVER=[["OL1",-.5,1],["OL2",-.5,3],["OL3",-.5,5],["OL4",-.5,7],["OL5",-
 const KO_RETURN={
  return:[["DL1",-5,4],["DL2",-5,7],["DL4",-5,10],["DL5",-5,13],["LB1",-5,16],["LB2",-13,6],["LB3",-13,14],["DB1",-17,8],["DB2",-17,12],["DB3",-10,10],["RET1",-25,10]],
  hands:[["DB1",-4.5,3],["DB2",-4.5,6],["DB3",-4.5,9],["DB4",-4.5,11],["DB5",-4.5,14],["DB6",-4.5,17],["LB1",-7,5],["LB2",-7,10],["LB3",-7,15],["DL1",-12,10],["RET1",-25,10]]};
-const koMode=()=>G.mode=="ko";
 const koKicker=()=>stPlayer(koSetup.kicker);
 
 function startKo(){Object.assign(G,{st:{},note:""});newKo()}
@@ -21,7 +20,6 @@ function newKo(){
  for(const p of G.pl)fillSkills(p);
  G.ball=koKicker();
  say(koSetup.role=="punt"?`Kickoff von der eigenen ${fmt(yd(40-G.n))}. Wähle deinen Kick.`:`Der Gegner kickt von seiner ${fmt(yd(40-G.n))}. Wähle deine Aufstellung.`);render()}
-function goKo(){G.phase="live";render();clearInterval(timer);timer=setInterval(()=>{koTick();render(true)},110)}
 function kickoff(){
  // in der Schlussphase: wer zurückliegt, kickt onside, und der Führende rechnet damit
  const spaet=G.kickingOff&&G.quarter==4&&G.clock<=B.spiel.schlussPhase;
@@ -30,7 +28,7 @@ function kickoff(){
  // der Computer versucht den Onside Kick nur ab und zu
  G.kick=koSetup.role=="punt"?koSetup.kick:(r=>!G.kickingOff?r<.7?"tief":r<.92?"kurz":"onside":spaet&&lead("a")<0?"onside":r<.75?"tief":"kurz")(rnd());
  G.ko={front,call:null,flug:false};G.sel=G.hover=null;G.los=losY();
- say("Anlauf!");render();goKo()}
+ say("Anlauf!");render();anpfiff()}
 function koTick(){
  G.t++;const P=B.ko,k=koKicker(),ret=ret1();
  for(const p of G.pl)if(p.stun>0)p.stun--;
@@ -62,7 +60,7 @@ function koKick(){
 function koFrage(){
  const land=G.ko.land,drin=land.y<ENDZONE;if(land.y<0)return false;
  if(koSetup.role=="return"){
-  const set=c=>()=>{G.ko.call=c;goKo()};
+  const set=c=>()=>{G.ko.call=c;anpfiff()};
   ask(drin?"Der Ball kommt in deiner Endzone runter.":`Der Ball kommt an der eigenen ${fmt(yd(land.y-ENDZONE))} runter.`,
    [["Return",set("return")],drin?["Abknien: Touchback an die 25",set("knie")]:["Fair Catch",set("fair")]]);return true}
  const near=team(0).filter(p=>!p.eng&&dist(p,land)<B.st.bedraengt).length;

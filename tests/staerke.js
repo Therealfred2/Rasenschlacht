@@ -2,7 +2,7 @@
 // Je Paarung: jeder Spielzug viele Male (1. & 10, zufällige Entscheidungen) und viele ganze Spiele, in denen beide Seiten diese Paarung sind.
 // Läuft in Blöcken und speichert jeden Block sofort, ein Abbruch verliert nichts: erneut starten setzt fort.
 // Aufruf: node tests/staerke.js [Versuche je Spielzug] [Spiele je Paarung] [Ergebnisdatei]
-const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),os=require('os');
+const {chromium,path,inDerSeite}=require('./helfer'),fs=require('fs'),os=require('os');
 const PAARE=[["falken","liga"],["stars_kraft","liga"],["stars_tempo","liga"],["falken","stars_kraft"],["falken","stars_tempo"],
  ["stars_kraft","stars_tempo"],["stars_tempo","stars_kraft"],["stars_kraft","stars_kraft"],["stars_tempo","stars_tempo"],["amateure","liga"],["falken","amateure"]];
 const N=+(process.argv[2]??1000),SPIELE=+(process.argv[3]??1000),DATEI=process.argv[4]||path.join(os.tmpdir(),'staerke.jsonl'),BLOCK_N=100,BLOCK_S=50;
@@ -13,7 +13,7 @@ function block({o,d,art,anzahl,seed}){
  // Oberfläche nur dann aufbauen, wenn ein Knopf gebraucht wird: sie kostet sonst über 90 % der Zeit
  const zeichnen=window.render;window.draw=()=>{};window.render=()=>{};
  const pick=l=>l[rnd()*l.length|0],s={},add=(k,v,w=1)=>{const e=s[k]||(s[k]=[0,0,0,0,0]);e[0]+=v;e[1]+=w;e[2]+=v*v;e[3]+=w*w;e[4]+=v*w};
- const play=()=>{let i=0;while((G.phase=="live"||G.phase=="ask")&&i++<900){if(G.phase=="ask")pick(G.options)[1]();else tick()}if(i>=900)add("haenger",1)};
+ const play=()=>{if(!ablaufen(pick))add("haenger",1)};
  const summe=(k,c)=>Object.entries(G.st||{}).reduce((a,[key,v])=>a+(!c||key.endsWith(c)?v[k]||0:0),0);
  const KEYS=["Passversuche","Pässe komplett","Passing Yards","Sacks kassiert","Interceptions","Fumbles","Pancakes","TFL"];
  if(art=="zuege"){
@@ -27,11 +27,10 @@ function block({o,d,art,anzahl,seed}){
  else{
   Object.assign(spielSetup,{myO:o,cpuD:d,cpuO:o,myD:d});
   for(let g=0;g<anzahl;g++){setMode("game");kickoffGame();let i=0,zuege=0;
-   const lauf=(f)=>{let t=0;while((G.phase=="live"||G.phase=="ask")&&t++<900){if(G.phase=="ask")pick(G.options)[1]();else f()}if(t>=900)add("haenger",1)};
    while(G.phase!="over"&&i++<2000){
-    if(G.kickingOff&&G.phase=="pre"){if(G.poss=="h")koSetup.kick=pick(["tief","tief","kurz"]);kickoff();lauf(()=>G.flipped?tick():koTick())}
-    else if(G.kicking&&G.phase=="pre"){snapFg(false);lauf(()=>G.play=="fake"?tick():fgTick())}
-    else if(G.punting&&G.phase=="pre"){snapPunt(false);lauf(()=>G.flipped||G.play=="fake"?tick():puntTick())}
+    if(G.kickingOff&&G.phase=="pre"){if(G.poss=="h")koSetup.kick=pick(["tief","tief","kurz"]);kickoff();play()}
+    else if(G.kicking&&G.phase=="pre"){snapFg(false);play()}
+    else if(G.punting&&G.phase=="pre"){snapPunt(false);play()}
     else if(G.phase=="pre"){
      if(G.poss=="h"){const form=playById(G.pid).form;choose(pick(PLAYS.filter(q=>G.huddle||q.form==form)).id);
       if(G.dn==4&&G.n>16&&G.quarter<4){startPunt();continue}if(G.dn==4&&G.n<=16){startKick();continue}lineUp()}
@@ -70,7 +69,7 @@ function bericht(){
  const offen=jobs.filter(j=>!fertig.has(j.id)),b=await chromium.launch(),err=[];let da=jobs.length-offen.length;
  await Promise.all(Array.from({length:os.cpus().length},async()=>{
   while(offen.length){const j=offen.shift(),p=await b.newPage();p.on('pageerror',e=>err.push(e.message));
-   await p.goto('file://'+path.resolve(__dirname,'../index.html'));
+   await p.goto('file://'+path.resolve(__dirname,'../index.html'));await p.evaluate(inDerSeite);
    const s=await p.evaluate(block,j);fs.appendFileSync(DATEI,JSON.stringify({id:j.id,paar:j.o+" vs "+j.d,s})+'\n');await p.close();
    if(++da%20==0||da==jobs.length)console.error(`${da}/${jobs.length} Blöcke, ${new Date().toISOString().slice(11,19)}`)}}));
  await b.close();bericht();if(err.length)console.log("Fehler:",err.slice(0,3))})();

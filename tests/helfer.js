@@ -1,0 +1,18 @@
+// Gemeinsames für alle Tests: Seite öffnen und in der Seite Spielzüge ablaufen lassen.
+const {chromium}=require('playwright'),path=require('path');
+
+// läuft in der Seite
+function inDerSeite(){
+ // Uhr anhalten und nicht zeichnen
+ window.still=()=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{}};
+ // Spielzug bis zum Ende rechnen. waehle: Antwort auf Zwischenfragen, je: nach jedem Schritt. false = hängt
+ window.ablaufen=(waehle=l=>l[rnd()*l.length|0],je)=>{let t=0;
+  while((G.phase=="live"||G.phase=="ask")&&t++<900){if(G.phase=="ask")waehle(G.options)[1]();else(typeof takt=="function"?takt():tick)();je?.()}
+  return G.phase!="live"&&G.phase!="ask"}}
+
+// datei: relativ zum Projektordner oder absolut
+async function seite(datei='index.html',opts){
+ const b=await chromium.launch(),p=await b.newPage(opts),err=[];p.on('pageerror',e=>err.push(e.message));
+ await p.goto('file://'+path.resolve(__dirname,'..',datei));await p.evaluate(inDerSeite);
+ return{b,p,err}}
+module.exports={seite,inDerSeite,chromium,path};

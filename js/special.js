@@ -2,7 +2,6 @@
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stMode=()=>G.mode=="st"||G.mode=="ko"||G.mode=="fg"||!!G.kickingOff||!!G.punting||!!G.kicking;
 const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
@@ -32,7 +31,6 @@ function fillSkills(p){const a=p.a,m=Math.round((a.str+a.agi)/2);
  p.a={rbk:m,pbk:m,rst:m,prs:m,tck:ST_TCK[p.pos]??5,cov:4,cat:4,rte:4,run:5,pas:5,kon:6,dis:6,...a}}
 function pickFront(){const r=rnd();return r<.25?"block":r<.85?"return":"sicher"}
 // „Nächster Punt“ startet ohne Modus-Wechsel: newPunt muss alles vom letzten Punt zurücksetzen
-function goPunt(){G.phase="live";render();clearInterval(timer);timer=setInterval(()=>{puntTick();render(true)},110)}
 
 // ---------- Im ganzen Spiel ----------
 function startPunt(text=""){
@@ -67,7 +65,7 @@ function snapPunt(fake){
  if(fake)return fakePunt();
  // ab und zu bleibt ein Rusher ungeblockt
  if(rnd()<B.st.frei[rusher||G.cpuFront]){const l=team(1).filter(p=>p.rush);G.frei=l[rnd()*l.length|0];G.frei.sp*=1.35}
- G.carrier=null;G.ball=stPlayer("P1");say("Snap zum Punter!");render();goPunt()}
+ G.carrier=null;G.ball=stPlayer("P1");say("Snap zum Punter!");render();anpfiff()}
 // Fake: der Personal Protector läuft selbst
 function fakePunt(){
  const fb=stPlayer("FB");G.play="fake";G.gap=rnd()<.5?7.5:13.5;G.carrier=G.ball=fb;G.run=true;G.caught=0;
@@ -121,7 +119,7 @@ const ret1=()=>stPlayer("RET1");
 function callCatch(){
  const ret=ret1(),land=G.punt.land,near=team(0).filter(p=>!p.eng&&dist(p,land)<B.st.bedraengt).length;
  if(stSetup.role=="return"){
-  const set=c=>()=>{G.punt.call=c;goPunt()};
+  const set=c=>()=>{G.punt.call=c;anpfiff()};
   ask(`Der Ball kommt an der eigenen ${fmt(yd(land.y-ENDZONE))} runter, ${near} Verfolger in der Nähe.`,[["Return",set("return")],["Fair Catch",set("fair")],["Rollen lassen",set("roll")]]);return true}
  G.punt.call=land.y<ENDZONE+4?"roll":near?"fair":"return";return false}
 function landPunt(){
@@ -196,9 +194,7 @@ function stOver(text){
   say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
  if(G.punting||G.kicking)return puntDone();
  render()}
-function specialControls(){
- if(G.play=="ko")return koControls();
- if(fgMode())return fgControls();
+function puntControls(){
  if(G.phase=="post"&&!G.punting)return btn("Nächster Punt",newPunt,"go");
  if(G.phase!="pre")return;
  const set=(k,v)=>()=>{stSetup[k]=v;newPunt()};

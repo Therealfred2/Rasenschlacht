@@ -7,7 +7,6 @@ const FG_DEF={
  block:[["DL1",-1,6.5],["DL2",-1,8.5],["DL3",-1,10],["DL4",-1,11.5],["DL5",-1,13.5],["LB1",-1,7.5],["LB3",-1,12.5],["DB1",-1,5],["DB2",-1,15],["LB2",-3,10],["DB3",-6,10]],
  normal:[["DL1",-1,7],["DL2",-1,9],["DL4",-1,11],["DL5",-1,13],["LB1",-2,8],["LB2",-2,10],["LB3",-2,12],["DB1",-1,3],["DB2",-1,17],["DB3",-6,7],["DB4",-6,13]],
  fake:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-2,6],["LB2",-3,10],["LB3",-2,14],["DB1",-2,2],["DB2",-2,18],["DB3",-5,6],["DB4",-5,14],["DB5",-9,10]]};
-const fgMode=()=>G.mode=="fg"||!!G.kicking;
 const kickYards=()=>Math.round(yd(G.n)+17);
 // Streuung am Tor (in Kästchen): wächst mit der Weite, sinkt mit der Genauigkeit; Winkel und Nervosität kommen dazu
 function fgStreuung(k){const P=B.fg;
@@ -38,7 +37,6 @@ function newFg(){
  G.ball=stPlayer("OL3");
  const k=kicker(),was=G.pat?"Extrapunkt":`Field Goal aus ${kickYards()} Yards`;
  say(fgSetup.role=="kick"?`${was}. ${k.name} trifft etwa zu ${fgChance(k)} %, wenn niemand blockt.`:`Der Gegner versucht: ${was}. Wähle deine Aufstellung.`);render()}
-function goFg(){G.phase="live";render();clearInterval(timer);timer=setInterval(()=>{fgTick();render(true)},110)}
 function snapFg(fake){
  const front=fgSetup.role=="block"?fgSetup.front:G.cpuFront;
  if(fgSetup.role=="block")fake=!G.pat&&(!G.kicking||G.n-G.fd<=1.5)&&rnd()<B.fg.fakeChance;
@@ -46,7 +44,7 @@ function snapFg(fake){
  for(const p of team(1))p.rush=p.pos=="DL"||p.y>G.los-1.5;
  if(fake)return fakeFg();
  if(rnd()<B.fg.frei[front]){const l=team(1).filter(p=>p.rush);G.frei=l[rnd()*l.length|0];G.frei.sp*=1.5}
- G.ball=stPlayer("P1");say("Snap zum Holder!");render();goFg()}
+ G.ball=stPlayer("P1");say("Snap zum Holder!");render();anpfiff()}
 // Fake: der Holder läuft selbst
 function fakeFg(){
  const h=stPlayer("P1");G.play="fake";G.gap=rnd()<.5?6.5:14.5;G.carrier=G.ball=h;G.run=true;

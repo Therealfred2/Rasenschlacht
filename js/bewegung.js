@@ -79,7 +79,9 @@ function pressCoverage(cover){
   if(a>b+P.vorsprung){d.man.stun=P.dauer;notes.push(`${d.man.label} wird an der Line aufgehalten.`)}
   else if(b>a+P.vorsprung){d.stun=P.dauer;notes.push(`${d.man.label} ist an der Line frei durch.`)}}
  return notes}
-function go(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{tick();render(true)},110)}
+function go(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{takt()();render(true)},110)}
+// wie go(), zeigt vorher aber die Aufstellung beim Start
+function anpfiff(){G.phase="live";render();go()}
 function ask(text,options){G.phase="ask";clearInterval(timer);say(text);G.options=options;render()}
 
 // ---------- Laufen ----------

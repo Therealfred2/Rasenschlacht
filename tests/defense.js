@@ -1,9 +1,8 @@
 // Spielt jede Kombination aus Front, Deckung und Druck mit zufälligen Entscheidungen.
 // Aufruf: node tests/defense.js [Versuche je Kombination]
-const {chromium}=require('playwright'),path=require('path');
-(async()=>{const N=+process.argv[2]||12,b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
-await p.goto('file://'+path.resolve(__dirname,'../index.html'));
-const r=await p.evaluate(N=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{};
+const {seite}=require('./helfer');
+(async()=>{const N=+process.argv[2]||12,{b,p,err}=await seite();
+const r=await p.evaluate(N=>{still();
  startwert(99);let seed=99;Math.random=()=>{seed=(seed*48271)%2147483647;return seed/2147483647};
  setMode("def");const groups={},bad={hang:0,spieler:0,verdeckt:0,auftrag:0};let combos=0,i=0;
  for(const front in FRONTS)for(const cover in COVERS)for(const pressure in PRESSURES){combos++;
@@ -13,7 +12,7 @@ const r=await p.evaluate(N=>{window.setInterval=()=>1;window.clearInterval=()=>{
    if(d.some((a,j)=>d.slice(j+1).some(c=>dist(a,c)<.5)))bad.verdeckt++;
    const before=G.dstat.turnovers,sacks=G.dstat.sacks;snap();
    if(team(1).some(v=>!v.rush&&!v.man&&!v.zone&&!v.spy))bad.auftrag++;
-   let t=0;while((G.phase=="live"||G.phase=="ask")&&t++<600){if(G.phase=="ask")G.options[Math.random()*G.options.length|0][1]();else tick()}
+   ablaufen(l=>l[Math.random()*l.length|0]);
    if(G.phase!="post"){bad.hang++;continue}
    for(const key of["Front "+FRONTS[front].name,"Deckung "+COVERS[cover][0],"Druck "+PRESSURES[pressure].name]){
     const g=groups[key]||={n:0,y:0,to:0,s:0};g.n++;g.y+=G.gain||0;g.to+=G.dstat.turnovers-before;g.s+=G.dstat.sacks-sacks}}}

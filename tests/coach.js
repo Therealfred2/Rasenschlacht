@@ -1,8 +1,7 @@
 // Passen die Vorschläge des Coaches zur Lage, und wechseln sie? Aufruf: node tests/coach.js
-const {chromium}=require('playwright'),path=require('path');
-(async()=>{const b=await chromium.launch(),p=await b.newPage(),err=[];p.on('pageerror',e=>err.push(e.message));
-await p.goto('file://'+path.resolve(__dirname,'../index.html'));
-const out=await p.evaluate(()=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{};
+const {seite}=require('./helfer');
+(async()=>{const {b,p,err}=await seite();
+const out=await p.evaluate(()=>{still();
  setMode("off");setup();
  const zeilen=[],fehler=[],lagen=[["1. & 10",1,26,22],["3. & 1",3,26,25.6],["3. & 15",3,26,20],["2. & 5",2,26,24],["Goal Line",2,1.5,0],["eigene Endzone",1,37,33]];
  for(const[name,dn,n,fd]of lagen){Object.assign(G,{dn,n,fd});const arten={},plays=new Set();

@@ -14,6 +14,9 @@ async function shots(b,file){
   await p.evaluate(()=>{G.sel=G.pl[1];render()});await snapshot(id+' Profil');
   await p.evaluate(()=>{snap();for(let i=0;i<12&&G.phase=="live";i++)tick();render()});await snapshot(id+' läuft');
  }
+ for(const m of['game','off','def','drill','st','fg','ko']){await p.evaluate(m=>{startwert(21);setMode(m)},m);await snapshot(m+' Start')}
+ for(const[m,f]of[['st',()=>snapPunt(false)],['fg',()=>snapFg(false)],['ko',()=>kickoff()],['def',()=>snap()],['game',()=>kickoffGame()]]){
+  await p.evaluate(([m,f])=>{startwert(22);setMode(m);eval('('+f+')()');for(let i=0;i<200&&G.phase=="live";i++){if(G.flipped||!(G.punting||G.kicking||G.kickingOff||m=="st"||m=="fg"||m=="ko"))tick();else if(m=="ko"||G.kickingOff)koTick();else if(m=="fg")fgTick();else puntTick()}render()},[m,f.toString()]);await snapshot(m+' nach dem Snap')}
  await p.close();return{out,err}}
 (async()=>{const b=await chromium.launch(),a=await shots(b,process.argv[2]),n=await shots(b,process.argv[3]);
  const diff=a.out.filter(([name,png,text],i)=>!png.equals(n.out[i][1])||text!==n.out[i][2]).map(x=>x[0]);
