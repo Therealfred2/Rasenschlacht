@@ -4,6 +4,7 @@
 |---|---|
 | js/daten.js | Spieler, Teams, Formationen, Spielzüge, Deckungen |
 | js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
+| js/spielzug.js | Was nur für einen Spielzug gilt, zurückgesetzt an einer Stelle |
 | js/regeln.js | Spielstand, Aufstellung, Downs, Punkte |
 | js/deckung.js | Aufgaben der Defense: Deckungen und Druck |
 | js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
@@ -24,6 +25,7 @@
     node tests/bluff.js                        # Bluffs ohne Sprünge, echte Deckung?
     node tests/drill.js                        # Two-Minute Drills ohne Hänger? Wie oft ins Aus?
     node tests/zufall.js                       # gleicher Startwert = gleiches Spiel?
+    node tests/spielzug.js                     # ist jedes Feld in G als bleibend oder je Spielzug eingeordnet?
     node tests/spiel.js                        # ganze Spiele ohne Hänger?
     node tests/special.js                      # Punts ohne Hänger? Ergebnisse je Punt-Art
 

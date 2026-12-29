@@ -22,7 +22,7 @@ function kickoffGame(){
 // neuer Ballbesitz
 function startPossession(plan,text){
  G.poss=plan.poss;G.n=clamp(plan.n,.8,39.96);G.dn=1;G.fd=Math.max(0,G.n-4);G.nextOff=plan.off||0;
- G.running=false;G.huddle=true;G.newDrive=false;G.plan=null;G.two=!!plan.two;G.try=null;G.punting=G.flipped=false;G.punt=null;G.air=null;G.sel=null;G.aim="normal";
+ G.running=false;G.huddle=true;G.newDrive=false;G.plan=null;G.two=!!plan.two;G.try=null;G.sel=null;G.aim="normal";
  const mine=G.poss=="h";G.teamO=mine?spielSetup.myO:spielSetup.cpuO;G.teamD=mine?spielSetup.cpuD:spielSetup.myD;paint(mine);
  nextDown(text)}
 // der nächste Versuch desselben Drives

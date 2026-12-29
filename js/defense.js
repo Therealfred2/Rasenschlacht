@@ -62,7 +62,7 @@ function cpuPlay(){
  return any(CATS[r<.45?0:r<.75?1:2])}
 // vor dem Snap: die Offense stellt sich auf, du siehst nur das Personal
 function setupDefense(){
- clearInterval(timer);G.off=G.nextOff;G.phase="pre";G.set=true;G.read=null;G.pl=[];
+ clearInterval(timer);neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=true;G.pl=[];
  const pl=cpuPlay();G.pid=pl.id;G.play=pl.type;G.routes={...pl.routes};
  if(pl.gaps)G.dirs[pl.id]=rnd()*pl.gaps.length|0;
  line(0,FORM[0][pl.form][1]);G.ball=G.pl[0];placeDefense();

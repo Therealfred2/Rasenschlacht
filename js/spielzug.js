@@ -1,0 +1,13 @@
+// SPIELZUG: alles, was nur für einen Spielzug gilt, wird hier und nur hier zurückgesetzt.
+// Neues Feld in G, das einen Spielzug nicht überleben soll? Hier eintragen (tests/spielzug.js prüft das).
+const SPIELZUG=()=>({
+ // vor dem Snap
+ def:null,read:null,bluff:null,
+ // während des Spielzugs
+ t:0,carrier:null,air:null,wind:null,run:false,pass:false,gap:null,contact:false,thrower:null,hurried:false,askBall:false,
+ qbStart:null,playdef:{},runner:null,options:null,
+ // Ergebnis, das nach dem Spielzug ausgewertet wird
+ gain:0,n0:null,turnSpot:null,kicked:false,
+ // Punt und Return
+ punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null});
+const neuerSpielzug=()=>Object.assign(G,SPIELZUG());

@@ -2,10 +2,10 @@
 
 // ---------- Snap ----------
 function snap(){
- G.sel=G.hover=null;G.gain=0;G.wind=null;
+ G.sel=G.hover=null;
  dropDisguise();offCtl().beforeSnap();
  const los=losY();
- Object.assign(G,{phase:"live",t:0,los,carrier:null,air:null,pass:G.play=="pass",gap:null,hurried:false,contact:false,thrower:null,run:false});
+ Object.assign(G,{phase:"live",los});
  const qb=G.pl[0];G.ball=qb;G.qbStart={x:qb.x,y:qb.y};
  const pl=playById(G.pid);G.playdef=pl;G.n0=G.n;G.runner=back();
  G.gap=pl.gaps?fit(pl.gaps[dirOf(pl)][1]):null;G.pass=pl.type=="pass";
