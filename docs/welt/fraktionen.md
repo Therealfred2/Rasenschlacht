@@ -63,7 +63,7 @@ Falken, Rammböcke, Sturmvögel, Mauer, Jäger und Schatten gibt es schon im Spi
 **Spruch:** „Beim nächsten Versuch klappt es.“
 
 ## Amtsschimmel
-**Kessel:** Der **Aktenkessel** treibt die Stempel-, Rechen- und Schreibautomaten, darunter den, der für den König unterschreibt. Der Saal ist abgeschlossen. Den Schlüssel gibt es nur gegen Unterschrift des Königs. Sie wäre leicht zu bekommen, aber niemand hat je gefragt.
+**Kessel:** Der **Aktenkessel** treibt die Stempel-, Rechen- und Schreibautomaten, darunter den, der für den König unterschreibt. Der Saal ist abgeschlossen. Ein Antrag auf den Schlüssel wurde vor Jahren gestellt, geprüft und unterschrieben. Die Genehmigung liegt zur Abholung bereit, im Saal.
 **Fraktion:** Die Beamtenschaft vergibt die Dringlichkeitsstufen und spielt selbst darum mit. Einen Interessenkonflikt hat sie geprüft und verneint.
 **Heimspiel:** der Innenhof des Zentralarchivs. Vor dem Anpfiff wird eine Nummer gezogen.
 **Stärke:** Übersicht, Konzentration, Disziplin. **Schwäche:** Tempo und Kraft. Alles dauert.

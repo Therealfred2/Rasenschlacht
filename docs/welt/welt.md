@@ -40,18 +40,20 @@ Die Beamten hinter diesen Bescheiden sind höflich, müde und oft selbst betroff
 
 ## Der verschwundene König
 
-**König Ottomar IV.** zog im letzten Kriegswinter selbst an die Front. Seit neunzehn Jahren hat ihn niemand gesehen. Seine Erlasse kommen trotzdem täglich, unterschrieben von einem Automaten am Aktenkessel. Das Schloss wird geheizt, die Tafel gedeckt, der Teller unberührt abgetragen.
+Im letzten Kriegswinter zog sich **König Ottomar IV.** in sein Arbeitszimmer zurück. Seit neunzehn Jahren hat ihn niemand gesehen. Die Tür öffnet nur auf seinen Befehl, und davor steht die Garde.
 
-Bekannt ist nur: Kurz vor seinem Verschwinden diktierte er einen **letzten Befehl**. Vier Ausfertigungen gingen hinaus, mit vier Kurieren. Keine kam an.
+Regiert wird trotzdem. Die Automaten am Aktenkessel unterschreiben täglich in seinem Namen, was den Vorschriften entspricht. Alles Neue wird ihm persönlich vorgelegt, durch eine Klappe in der Tür. Eine Antwort ist noch nie gekommen. Das Schloss wird geheizt, das Essen durch die Klappe gereicht und der Teller unberührt abgetragen.
+
+Bekannt ist außerdem, dass er kurz vorher einen **letzten Befehl** diktiert hat. Veröffentlicht wurde er nie.
 
 Was man sich erzählt:
 
-1. **Er ist gefallen.** Das Amt weiß es, kann den Tod aber nicht eintragen, weil dafür die Unterschrift des Königs fehlt.
-2. **Er hat abgedankt.** Das war der letzte Befehl, und jemand hat dafür gesorgt, dass er nicht ankommt.
+1. **Er ist tot.** Das Amt weiß es, kann den Tod aber nicht eintragen, weil dafür die Unterschrift des Königs fehlt.
+2. **Er hat abgedankt.** Das war der letzte Befehl, und jemand hält ihn zurück.
 3. **Er lebt in der Stadt,** unter anderem Namen, und stellt Anträge wie jeder andere. Bisher wurden alle abgelehnt.
-4. **Es gab ihn zuletzt gar nicht mehr.** Der Automat unterschreibt schon länger, als man zugibt.
+4. **Er denkt nach.** Das ist die amtliche Auskunft.
 
-Die Antwort bleibt offen. Vier verschollene Ausfertigungen eignen sich gut als roter Faden für die spätere Kampagne.
+Die Wahrheit steht in [geheimnis.md](geheimnis.md) (Spoiler).
 
 ## Warum Football gespielt wird
 

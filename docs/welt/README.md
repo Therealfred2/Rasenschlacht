@@ -8,14 +8,15 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [stars.md](stars.md) | Zehn Starspieler |
+| [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, und Ideen für die Kampagne |
 
 ## Leitlinien
 
 - **Gleichgültige Grausamkeit:** Das System hasst niemanden. Es ist nur nicht zuständig. Es gibt keinen Oberschurken, sondern Fristen, Formulare und Leute, die ihre Arbeit machen.
 - **Ton:** Die Lage ist düster, die Verwaltung absurd, die Spieler sind heldenhaft. Witze gehen auf Kosten der Vorschriften, nie auf Kosten der Betroffenen.
 - **Teams sind Fraktionen, keine Völker.** Jedes Team gehört zu einem Kessel. In jedem spielen Menschen, Zwerge, Elfen und Orks.
-- **Der König ist das große Rätsel,** nicht die Kessel. Die sind Technik und Heimat.
+- **Der König ist das große Rätsel,** nicht die Kessel. Die sind Technik und Heimat. Die Auflösung steht nur in `geheimnis.md`.
 - **Dampf ist Kulisse, kein Regelwerk.** Die Spielregeln bleiben Football.
 - **Eigenständig bleiben:** keine Kriegsgötter, keine Dampfpanzer, keine Orks als grölende Schläger. Football stammt aus dem Krieg, ersetzt ihn aber nicht.
 
-Stand: zweite Fassung. Alles hier ist Text, im Spiel ist noch nichts davon umgesetzt.
+Stand: dritte Fassung. Alles hier ist Text, im Spiel ist noch nichts davon umgesetzt.

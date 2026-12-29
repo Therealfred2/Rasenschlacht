@@ -43,4 +43,4 @@ Laborgehilfe und einziger Überlebender von Versuchsreihe neun. Seitdem kann er 
 
 ## Kraus, C, Nr. 55
 **Amtsschimmel, Ork** · Pass Awareness 15, Run Awareness 13, Konzentration 13, Disziplin 13
-Notar, Archivar und das Gedächtnis der Behörde. Als junger Schreiber stand er im Zimmer, als der König seinen letzten Befehl diktierte. Er kennt ihn Wort für Wort. In neunzehn Jahren hat ihn niemand danach gefragt, und ungefragt darf er nicht aussagen. Jeden Abend sagt er ihn sich einmal vor.
+Notar, Archivar und das Gedächtnis der Behörde. Als junger Schreiber stand er im Zimmer, als der König seinen letzten Befehl diktierte. „Den Rest mache ich selbst“, sagte der König und schickte ihn hinaus. Kraus kennt den Befehl Wort für Wort. In neunzehn Jahren hat ihn niemand danach gefragt, und ungefragt darf er nicht aussagen. Jeden Abend sagt er ihn sich einmal vor.
