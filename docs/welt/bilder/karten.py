@@ -30,7 +30,7 @@ def figur(t):
             for i in range(2):
                 y=kn+(fo-26-kn)*(.22+.42*i);o.append(f'<path d="M{x(24)},{y} L{x(hi+3)},{y} L{x(hi+2)},{y+11} L{x(24)},{y+11}Z" fill="{t["ringel"]}"/>')
         o.append(P(f'M{x(20)},{fo-34} L{x(hi+4)},{fo-34} L{x(hi+30)},{fo-4} Q{x(hi+34)},{fo+12} {x(hi+18)},{fo+12} L{x(18)},{fo+12} Z',LED))
-        o.append(R(min(x(20),x(hi+4)),fo-36,hi-16,9,"#cdb482" if t.get("schlicht") else BR,1,2))
+        o.append(R(min(x(20),x(hi+4)),fo-36,hi-16,9,BR,1,2))
     hy=wa+20
     # linker Arm (haengt), rechter Arm haelt den Ball
     o.append(P(f'M{cx-sh+6},{top+34} Q{cx-sh-arm-26},{(top+wa)/2} {cx-sh-arm+2},{wa-14} L{cx-sh+arm*.6},{wa-14} Q{cx-sh+4},{(top+wa)/2+10} {cx-sh+arm+12},{top+60} Z',t.get("aermel",m)))
@@ -46,8 +46,7 @@ def figur(t):
     o.append(f'<path d="M{cx+22},{top-30} L{cx+260},{top-30} V{wa+40} H{cx+hi*.25} Q{cx+hi+10},{(top+wa)/2} {cx+22},{top-30}Z" fill="#000" opacity=".2"/></g>')
     if t.get("nr"):o.append(T(cx-12,(top+wa)/2+34,t["nr"],88 if t["bau"]!="elf" else 74,t["nrfarbe"],"'DejaVu Serif',Georgia,serif",f'font-weight="700" stroke="{INK}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"'))
     o.append(P(f'M{cx-hi-13},{wa-10} Q{cx},{wa+8} {cx+hi+13},{wa-10} L{cx+hi+15},{wa+12} Q{cx},{wa+30} {cx-hi-15},{wa+12} Z',LE))
-    if t.get("schlicht"):o.append(L(f'M{cx-2},{wa+12} q-18,20 -10,44 M{cx+2},{wa+12} q16,16 12,36',INK,11)+L(f'M{cx-2},{wa+12} q-18,20 -10,44 M{cx+2},{wa+12} q16,16 12,36',"#cdb482",5)+f'<ellipse cx="{cx}" cy="{wa+10}" rx="13" ry="11" fill="#cdb482" {S}/>')
-    else:o.append(R(cx-19,wa-6,38,28,BR,1,3)+R(cx-9,wa+2,18,12,LED,1,2))
+    o.append(R(cx-19,wa-6,38,28,BR,1,3)+R(cx-9,wa+2,18,12,LED,1,2))
     o.append(t.get("guertel",lambda b:"")(b))
     # Hals und Kopf
     hy=top-k*.95
@@ -86,14 +85,9 @@ def figur(t):
     o.append(P(f'M{cx+sh-6},{top+34} Q{cx+sh+arm+34},{(top+wa)/2} {cx+sh+arm-2},{by+34} Q{cx+sh+6},{by+52} {cx+sh-14},{by+30} Q{cx+sh+2},{by-20} {cx+sh-arm-12},{top+60} Z',t.get("aermel",m)))
     o.append(f'<g transform="translate({bx},{by+16}) rotate(-34) scale(.88)">'+P('M-58,0 Q0,-58 58,0 Q0,58 -58,0Z',"#8b4a22")+L('M-34,-20 Q-26,0 -34,20 M34,-20 Q26,0 34,20',"#f0dfb8",4)+R(-13,-10,26,20,BR,1,3)+C(0,0,4,INK,0)+L('M-44,-6 Q0,-46 44,-6',"#fff",3,'opacity=".25"')+'</g>')
     o.append(P(f'M{cx+sh+arm-2},{by+30} q4,26 -{arm},36 q-{arm*.9},10 -{arm*1.6},-2 q-8,-14 6,-20 q{arm*.6},2 {arm},-20 Z',LE))
-    if t.get("schlicht"):  # ohne Platten: runde Schulter mit Naht
-        for q in(-1,1):
-            x=lambda v:cx+q*v
-            o.append(P(f'M{x(sh*.5)},{top+4} Q{x(sh+8)},{top-6} {x(sh+arm*.72)},{top+66} Q{x(sh+6)},{top+88} {x(sh-22)},{top+78} Q{x(sh-14)},{top+40} {x(sh*.5)},{top+4}Z',m))
-            o.append(L(f'M{x(sh*.56)},{top+13} Q{x(sh-22)},{top+42} {x(sh-15)},{top+72}',"#55585c",2.5,'stroke-dasharray="7 6"'))
     # Schulterplatten aus Kesselblech
     pl=t.get("platte","#7d8286");g=t.get("pgr",1)
-    for q in(() if t.get("schlicht") else (-1,1)):
+    for q in(-1,1):
         x=lambda v:cx+q*v
         o.append(P(f'M{x(sh*.42)},{top+6} Q{x(sh*.8)},{top-34*g} {x(sh+30*g)},{top+10} Q{x(sh+44*g)},{top+44*g} {x(sh+34*g)},{top+62*g} Q{x(sh)},{top+34*g} {x(sh*.5)},{top+44} Z',pl))
         o.append(P(f'M{x(sh+38*g)},{top+44*g} Q{x(sh+44*g)},{top+72*g} {x(sh+30*g)},{top+88*g} Q{x(sh+4)},{top+64*g} {x(sh*.72)},{top+62*g} L{x(sh*.7)},{top+40} Q{x(sh+6)},{top+34*g} {x(sh+38*g)},{top+44*g}Z',pl))
@@ -200,6 +194,7 @@ def v_mauer(b):
     x=300-b["sh"]-14;y=b["top"]+98;o=""
     for i in range(4):o+=L(f'M{x+i*8},{y} v24',"#f3ead2",3.5)
     o+=L(f'M{x-5},{y+19} L{x+30},{y+4}',"#f3ead2",3.5)
+    for i in range(3):o+=f'<ellipse cx="{300-b["hi"]-4+i*4}" cy="{b["wa"]+26+i*22}" rx="{8 if i%2 else 11}" ry="15" fill="none" stroke="{INK}" stroke-width="11"/><ellipse cx="{300-b["hi"]-4+i*4}" cy="{b["wa"]+26+i*22}" rx="{8 if i%2 else 11}" ry="15" fill="none" stroke="#a9aeb1" stroke-width="5"/>'
     return o
 def k_kappe(c,y,k):  # alte Football-Lederkappe: Kreuznaht, Flicken, Kinnriemen
     n='stroke-dasharray="6 6"'
@@ -211,7 +206,7 @@ def g_zopf(c,y,k):
     o=""
     for q in(-1,1):
         for i in range(5):o+=f'<ellipse cx="{c+q*(k*1.02+i*2)}" cy="{y+k*.72+i*19}" rx="{14-i}" ry="13" fill="#b5532a" {S}/>'
-        o+=R(c+q*(k*1.02+10)-9,y+k*.72+90,18,11,"#cdb482",1,2)
+        o+=R(c+q*(k*1.02+10)-9,y+k*.72+90,18,11,BR,1,2)
     return o
 def h_mantel(b):return P(f'M{300-b["hi"]-6},{b["wa"]-20} L{300-b["hi"]-60},{b["fo"]-50} L292,{b["kn"]+10} L308,{b["kn"]+10} L{300+b["hi"]+60},{b["fo"]-50} L{300+b["hi"]+6},{b["wa"]-20}Z',"#8f5c10")
 def v_gurtm(b):
@@ -276,7 +271,7 @@ teams=[
  dict(id="falken",name="GARDE-FALKEN",ort="Schlosskessel · Schlossinsel",bau="mensch",haupt="#1f3a7a",zweit="#f3f1ea",hose="#f3f1ea",strumpf="#1b1a22",nr="12",nrfarbe="#f3f1ea",platte=BR,himmel=("#5f77a8","#c9cfda"),bg=bg_schloss,brust=v_falke,kopf=k_falke,bart=("kaiser","#4b2f1c"),helm="#23232b",w=w_falke),
  dict(id="rammer",name="RAMMBÖCKE",ort="Hammerkessel · Hammerfeld",bau="ork",haupt="#b23c1c",zweit="#2a2523",hose="#4a4038",strumpf="#2a2523",nr="63",nrfarbe="#efe4d2",platte="#5d6163",pgr=1.25,himmel=("#7a2f1c","#e08a46"),bg=bg_huette,brust=russ,vorn=v_schurz,bart=("walross","#3b3431"),kopf=k_ramm,w=w_ramm),
  dict(id="sturm",name="STURMVÖGEL",ort="Hebekessel · Hohenanker",bau="elf",haupt="#86c5ec",zweit="#f2cf63",hose="#e9dfc8",strumpf="#f2cf63",ringel="#5b9cc6",nr="11",nrfarbe="#fbf8ee",platte="#c9a26a",pgr=.8,himmel=("#3f8fc9","#cfe6ee"),bg=bg_himmel,brust=v_gurt,hinten=h_schal,vorn=v_schal,bart=("menjou","#c9973f"),kopf=k_brille("#bfe6f7"),w=w_sturm),
- dict(id="mauer",name="DIE MAUER",ort="Pumpkessel · Eisenwall",bau="zwerg",haupt="#9b9ea3",zweit="#7a4a3a",hose="#75787c",strumpf="#9b9ea3",ringel="#7a4a3a",nr="90",nrfarbe="#f3ead2",schlicht=1,buegel=0,helm="#8a5f3d",kopf=k_kappe,bart=("zwirbel","#b5532a"),himmel=("#8a949b","#c6cbcb"),bg=bg_mauer,brust=b_mauer,vorn=v_mauer,gesicht=g_zopf,w=w_mauer),
+ dict(id="mauer",name="DIE MAUER",ort="Pumpkessel · Eisenwall",bau="zwerg",haupt="#9b9ea3",zweit="#7a4a3a",hose="#75787c",strumpf="#9b9ea3",ringel="#7a4a3a",nr="90",nrfarbe="#f3ead2",platte="#4d5154",pgr=1.1,buegel=0,helm="#8a5f3d",kopf=k_kappe,bart=("zwirbel","#b5532a"),himmel=("#8a949b","#c6cbcb"),bg=bg_mauer,brust=b_mauer,vorn=v_mauer,gesicht=g_zopf,w=w_mauer),
  dict(id="jaeger",name="DIE JÄGER",ort="Münzkessel · Pfandwinkel",bau="ork",haupt="#d08a1c",zweit="#3a2416",hose="#3a2416",strumpf="#d9c08a",nr="99",nrfarbe="#fbf1d6",platte="#8a6425",himmel=("#a8692a","#f0cf8e"),bg=bg_pfand,hinten=h_mantel,brust=v_gurtm,vorn=v_brief,bart=("kaiser","#26201d"),kopf=k_feder,helm=LED,w=w_jaeger),
  dict(id="schatten",name="– –",ort="Postkessel · kein Eintrag",bau="elf",haupt="#1b1a22",zweit="#6c6f85",hose="#23222c",strumpf="#1b1a22",nr=None,platte="#33323f",pgr=.85,himmel=("#17161f","#4a4a5e"),bg=bg_rohr,hinten=h_umhang,vorn=v_kragen,kopf=k_schatten,helm="#26252f",buegel=0,w=w_schatten),
  dict(id="gold",name="GOLDMACHER",ort="Retortenkessel · Südufer",bau="mensch",haupt="#7b35b0",zweit="#c6e03a",hose="#d8cfb4",strumpf="#c6e03a",ringel="#7b35b0",nr="14",nrfarbe="#eaff6a",platte="#4f8a80",himmel=("#3b1c57","#c58fd0"),bg=bg_labor,brust=b_fleck,hinten=h_dampf,vorn=v_flasch,bart=("versengt","#7a3d1c"),kopf=k_brille("#c6e03a"),w=w_gold),

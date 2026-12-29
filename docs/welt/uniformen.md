@@ -6,7 +6,7 @@ Erste Concept Art, gestaltet wie Sammelbilder aus Zigarettenschachteln. Sie ist 
 
 ## Was alle gemeinsam haben
 
-Die Ausrüstung ist umgebaute Kurierkleidung aus dem Krieg: ein gesteppter Mantel, auf Hüftlänge gekürzt, Kniehosen, Lederhandschuhe und ein Lederhelm mit Messingbügel. Darüber liegen Schulterplatten aus Kesselblech, nur nicht bei der Mauer. Jeder Bezirk fertigt sie aus dem, was er hat, und daran erkennt man die Herkunft auch ohne Farbe.
+Die Ausrüstung ist umgebaute Kurierkleidung aus dem Krieg: ein gesteppter Mantel, auf Hüftlänge gekürzt, Kniehosen, Lederhandschuhe und ein Lederhelm mit Messingbügel, nur bei der Mauer eine einfache Lederkappe. Darüber liegen Schulterplatten aus Kesselblech. Jeder Bezirk fertigt sie aus dem, was er hat, und daran erkennt man die Herkunft auch ohne Farbe.
 
 **Orks** sind in dieser Welt nicht grün, sondern steingrau.
 
@@ -34,7 +34,7 @@ Ohne Schnurrbart gilt man in der Kesselmark als unvollständig angezogen. Jeder 
 | Garde-Falken | Gardeblau `#1f3a7a` | Weiß `#f3f1ea` | poliertes Messing | Falke, die Krone schwebt über ihm |
 | Rammböcke | Rostrot `#b23c1c` | Rußschwarz `#2a2523` | übergroß, dicker Stahl | Widderkopf |
 | Sturmvögel | Himmelblau `#86c5ec` | Sonnengelb `#f2cf63` | Leder und Leichtholz | Vogel vor der Sonne |
-| Die Mauer | Zuchthausgrau `#9b9ea3` | Ziegelbraun `#7a4a3a` | keine | Mauer, in der ein Stein fehlt |
+| Die Mauer | Zuchthausgrau `#9b9ea3` | Ziegelbraun `#7a4a3a` | rohes Eisen | Mauer, in der ein Stein fehlt |
 | Die Jäger | Münzgold `#d08a1c` | Lederbraun `#3a2416` | Altmessing | Münze mit Geweih |
 | Die Schatten | Schwarz `#1b1a22` | Straßengrau `#6c6f85` | geschwärzt, klappern nicht | ein Siegel ohne Prägung |
 | Goldmacher | Violett `#7b35b0` | Säuregrün `#c6e03a` | angelaufenes Kupfer | Kolben mit Sprung |
@@ -58,7 +58,7 @@ Haltegurte wie auf dem Luftschiff, Fliegerbrille, gelber Schal. Der Schal ist be
 ### Die Mauer
 ![](bilder/mauer.svg)
 
-Anstaltskleidung mit ziegelbraunen Streifen. Die Rückennummer ist das Ende der Häftlingsnummer. Auf dem Ärmel stehen Striche: Manche zählen Tage, manche Tackles. Metall ist verboten, deshalb gibt es weder Schulterplatten noch Helmbügel oder Schnallen, sondern nur eine geflickte Lederkappe mit Kinnriemen und eine Kordel als Gürtel. Schutzausrüstung ist beantragt. Bis dahin gilt die Mauer als die einzige Mannschaft, die man nach dem Zusammenprall fragt, ob es *dem anderen* gut geht.
+Anstaltskleidung mit ziegelbraunen Streifen. Die Rückennummer ist das Ende der Häftlingsnummer. Auf dem Ärmel stehen Striche: Manche zählen Tage, manche Tackles. Die Schulterplatten schmieden die Häftlinge selbst aus alten Pumpenteilen. Nur für den Kopf reicht es nicht: Statt eines Helms gibt es eine geflickte Lederkappe mit Kinnriemen. Richtige Helme sind beantragt. Am Gürtel hängt ein Stück Kette, das niemand mehr abnimmt, weil der Antrag länger dauert als die Strafe.
 
 ### Die Jäger
 ![](bilder/jaeger.svg)
