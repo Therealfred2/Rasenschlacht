@@ -18,7 +18,8 @@ function sketch(pl){
   if(r&&ROUTES[r]){const d=col<10?-1:1;path([[x,y],...ROUTES[r](d).map(([a,b])=>[x+a*6,y+b*2])],"#fff")}
   const gx=pl.gaps&&pl.gaps[dirOf(pl)][1],pu=gx&&(pulls(pl,gx)[id]??pulls(pl,gx)[pos]);
   if(pu)path([[x,y],[X(pu),48],[X(pu),36]],COLOR.qb);
-  if(gx&&pos=="RB")path([[x,y],[X(gx),48],[X(gx),22]],COLOR.qb);
+  if(pl.reverse){const s=gx<10.5?1:-1;if(pos=="RB")path([[x,y],[X(10.5+s*3),66],[X(10.5+s*6),56]],"#ddd");if(id==(s>0?"WR2":"WR1"))path([[x,y],[X(10.5+s*3),66],[X(gx),52],[X(gx),24]],COLOR.qb)}
+  else if(gx&&pos=="RB")path([[x,y],[X(gx),48],[X(gx),22]],COLOR.qb);
   g.beginPath();g.arc(x,y,2.8,0,7);g.fillStyle=pos=="QB"?COLOR.qb:COLOR.offense;g.fill()}
  return c}
 function card(pl){

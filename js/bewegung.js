@@ -10,7 +10,8 @@ function snap(){
  Object.assign(G,{phase:"live",los});
  const qb=G.pl[0];G.ball=qb;G.qbStart={x:qb.x,y:qb.y};
  const pl=playById(G.pid);G.playdef=pl;G.n0=G.n;G.runner=back();
- G.gap=pl.gaps?fit(pl.gaps[dirOf(pl)][1]):null;G.pass=pl.type=="pass";
+ G.gap=pl.gaps?fit(pl.gaps[dirOf(pl)][1]):null;G.pass=pl.type=="pass"||!!pl.draw; // der Draw sieht erst wie ein Pass aus
+ if(pl.reverse)startReverse(los);
  startOffense(pl,los);
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
  for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)>>1)?B.playAction.tickBiss:0;
@@ -24,6 +25,26 @@ function snap(){
  if(pl.type=="toss")tossBlockers(los);
  const notes=pressCoverage(cover);
  coachZug++;say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");render();go()}
+// Reverse: zuerst geht alles zur falschen Seite; der Receiver von der Zielseite gegenüber holt den Ball ab
+function startReverse(los){
+ const seite=G.gap<10.5?1:-1; // von hier kommt der Receiver
+ G.reverser=team(0).filter(p=>p.pos=="WR"&&(p.x-10.5)*seite>0).sort((a,b)=>Math.abs(a.x-10.5)-Math.abs(b.x-10.5))[0]||null;
+ if(!G.reverser)return;
+ G.zielGap=G.gap;G.gap=fit(10.5+seite*6);G.treff={x:fit(10.5+seite*B.reverse.treffX),y:los+B.reverse.treffY}}
+// die Übergabe an den Receiver; true, wenn der Spielzug dabei endet
+function reverseHandOff(){
+ const T=B.reverse,rb=G.runner,wr=G.reverser;
+ if(G.carrier!=rb||G.t<T.fruehestens)return false;
+ if(dist(rb,wr)>T.reichweite){if(G.t>=T.abbruch)G.reverser=null;return false} // der Receiver kommt nicht an: der RB läuft selbst
+ G.reverser=null;
+ if(d10()+((rb.a.kon+wr.a.kon)>>1)<=T.fumbleBis){inc(wr,"Fumbles");endDrive("Fumble beim Reverse, die Defense hat den Ball.");return true}
+ G.carrier=G.ball=wr;G.gap=G.zielGap;wr.wp=null;
+ // wer wenig Disziplin und Run Awareness hat, ist schon unterwegs in die falsche Richtung
+ for(const d of team(1))if(!d.eng&&d10()+((d.a.dis+d.a.run)>>1)<T.taeuschung)d.stun=Math.max(d.stun,T.stun);
+ // die äußeren Linemen auf der neuen Seite ziehen mit nach außen
+ const s=G.gap<10.5?-1:1,linie=team(0).filter(o=>o.pos=="OL"&&!o.eng).sort((a,b)=>(b.x-a.x)*s);
+ for(const o of linie.slice(0,B.reverse.blocker))o.pull={x:G.gap-s,y:G.los};
+ say("Reverse!");return false}
 // Pulls und Routen
 function startOffense(pl,los){
  const pull=pl.gaps?pulls(pl,G.gap):{};
@@ -144,10 +165,13 @@ function steer(p){
  return best}
 function offense(p){
  const qb=G.pl[0],c=G.carrier,pd=G.playdef;
- if(p==c){const gx=G.gap;const t=gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,.95);
+ if(p==c&&!(G.reverser&&p==G.runner)){const gx=G.gap,aussen=G.playdef.reverse&&gx!=null&&Math.abs(p.x-gx)>2&&p.y>G.los;
+  const t=aussen?{x:gx,y:Math.max(G.los+1.5,p.y-1)}:gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,.95);
   if(clocked()&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
  if(p.eng)return;
  if(p.pull){moveTo(p,p.pull,p.pos=="OL"?1.8:1.2);if(dist(p,p.pull)<.5)p.pull=null;return}
+ if(G.reverser&&(p==G.reverser||p==G.runner))return moveTo(p,G.treff);
+ if(pd.draw&&p==G.runner&&!c)return; // wartet auf den Ball
  if(pd.fake&&p==G.runner&&G.t<10)return moveTo(p,{x:qb.x,y:G.los+1});
  if(pd.screen&&p.pos=="OL"&&G.t>8&&!G.run)return moveTo(p,{x:G.runner.x+(p.x-10.5),y:G.los-.5},1.4);
  if(pd.screen&&p.pos=="OL"&&G.run)return block(p);
@@ -253,14 +277,15 @@ function arrive(){
  if(playBall&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
  if(near&&dist(d,p)<P.interceptAbstand&&x<=1&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
  finish(`Pass unvollständig (${x}, nötig ${k}+).`,G.n)}
-function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Interceptions");inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
+function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
 
 // ---------- Takt ----------
 function tick(){
  G.t++;const qb=G.pl[0];
  if(G.wind&&--G.wind.left<=0)launch();
  if(G.playdef.screen&&G.t==9)for(const o of team(0))if(o.pos=="OL"&&o.eng){o.eng.cool=0;release(o,o.eng)}
- if(!G.pass&&handOff())return;
+ if((!G.pass||G.playdef.draw&&!G.carrier)&&handOff())return;
+ if(G.reverser&&reverseHandOff())return;
  if(G.askBall){G.askBall=false;if(defCtl().throwInAir())return}
  for(const p of G.pl){p.px=p.x;p.py=p.y}
  for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+3}
@@ -274,7 +299,7 @@ function tick(){
  if(c&&c.y<ENDZONE)return touchdown();
  if(c&&!inBounds(c.x))return finish(`${c.label} geht ins Aus.`,c.y-ENDZONE);
  if(tackleAttempts(c,holder))return;
- if(G.pass&&!c&&!G.wind){
+ if(G.pass&&!c&&!G.wind&&!G.playdef.draw){
   const P=B.pass,h=cover(qb),first=G.playdef.first;
   if(h<P.druckAbstand+qb.a.pas*P.druckJeAwareness&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
   if(G.t>=first&&(G.t-first)%P.frageAlle==0)return askPass(G.t<first+P.letzteFrage?"Wohin mit dem Ball?":"Jetzt oder nie!")}
@@ -286,12 +311,17 @@ function tick(){
 // Übergabe an den Läufer; true, wenn der Spielzug dabei endet
 function handOff(){
  const T=B.toss;
- if(G.carrier||G.t!=(G.play=="toss"?T.tickToss:T.tickHandoff))return false;
+ if(G.carrier||G.t!=(G.playdef.draw?B.draw.tick:G.play=="toss"?T.tickToss:T.tickHandoff))return false;
  const r=G.runner,qb=G.pl[0];
  if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)>>1)<=T.fumbleBis){
   const o=nearest(r,team(0).filter(free)),d=nearest(r,team(1).filter(free));
   if(o&&(!d||d10()+dist(d,r)<d10()+dist(o,r))){G.carrier=G.ball=r;say("Toss gewackelt, aber gesichert!")}
   else{inc(r,"Fumbles");endDrive("Fumble beim Toss, die Defense hat den Ball.");return true}}
+ if(G.playdef.draw){
+  // Linebacker und Backs waren in der Passdeckung, ungeduldige Rusher sind schon vorbei
+  G.pass=false;G.caught=G.t-B.draw.lese;
+  for(const d of team(1))if(d.rush&&!d.eng&&d10()+d.a.run<B.draw.erkennen)d.stun=Math.max(d.stun,B.draw.stun);
+  say("Draw!")}
  G.carrier=G.ball=r;G.run=true;return defCtl().handOff()}
 // Spieler schieben sich auseinander
 function separate(){

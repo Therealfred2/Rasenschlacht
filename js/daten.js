@@ -159,6 +159,14 @@ Object.assign(CONCEPTS,{
  pcorner:T("Post-Corner","Erst nach innen täuschen, dann zur Ecke.",{WR1:"Post-Corner",WR2:"Dig",WR3:"Post-Corner",WR4:"Curl",TE1:"Out",TE2:"Flat",FB:"Flat",RB:"Swing"}),
  mills:T("Mills","Dig lockt den Safety, Post dahinter.",{WR1:"Post",WR2:"Go",WR3:"Dig",WR4:"Dig",TE1:"Dig",TE2:"Flat",RB:"Swing"}),
  yankee:T("Yankee","Play Action mit tiefer Post und Crosser.",{WR1:"Post",WR2:"Over",TE1:"Over",TE2:"Drag",RB:"Fake"},{fake:true,first:14})});
+// Trickläufe
+Object.assign(CONCEPTS,{
+ draw:{name:"Draw",cat:"Lauf",type:"run",draw:true,tip:"Der QB geht zurück wie beim Pass und übergibt spät. Gut gegen Pass Rush, bei langem Weg.",
+  gaps:[["Links innen",9],["Mitte",10.5],["Rechts innen",12]],routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go",TE1:"Go"}},
+ reverse:{name:"Reverse",cat:"Lauf",type:"run",reverse:true,tip:"Der RB läuft zur einen Seite und gibt den Ball an einen entgegenkommenden Receiver. Viel Raum oder großer Verlust.",
+  gaps:[["Reverse nach links",3.5],["Reverse nach rechts",17.5]]}});
+// in welchen Formationen (Nummern wie in FORM[0]) es sie gibt: Draw braucht den RB, der Reverse Receiver auf beiden Seiten
+const TRICKS={draw:[3,6,7,8,9,10],reverse:[2,3,4,6,7,8,9,10]};
 const HEAVY="zone ozone power counter toss slant dig boot pa cross paover pcorner yankee",
  UNDER="zone ozone counter toss quick slant dig comeback pa boot levels sail curlflat outs cross paover sluggo mills pcorner yankee",
  GUN="zone ozone counter slant hitch mesh screen comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
@@ -167,7 +175,7 @@ const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback
  "zone ozone power toss slant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
  "zone counter quick mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
-const PLAYS=BOOK.flatMap((list,form)=>{const ids=list.split(" ");
+const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});
 
 // ---------- Deckungen ----------

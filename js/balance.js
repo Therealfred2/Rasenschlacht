@@ -50,6 +50,9 @@ const B={
  fg:{weiteBasis:36,weiteJeKraft:2,streuung:.09,jeGenauigkeit:.005,winkel:.08,jeNerven:.05,kickTick:13,flugTicks:14,blockReichweite:1.8,
   frei:{block:.09,normal:.025,fake:.005},fakeChance:.06,blockTdAb:9},
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
+ // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
+ draw:{tick:11,lese:-6,erkennen:15,stun:14},
+ reverse:{treffX:1,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:16,stun:22},
  liegen:{pancake:26,tackle:20,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,

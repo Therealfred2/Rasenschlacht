@@ -96,7 +96,7 @@ function countDefense(text){
  if(/Interception|Fumble/.test(text))s.turnovers++;
  if(/TOUCHDOWN/.test(text))s.td++}
 function setMode(mode){
- clearInterval(timer);newGame();paint(true);G.mode=mode;
+ clearInterval(timer);newGame();paint(true);coachVergessen();G.mode=mode;
  if(mode=="drill")return startDrill();
  if(mode=="game")return startGame();
  if(mode=="st")return startSpecial();

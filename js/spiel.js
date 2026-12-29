@@ -17,6 +17,7 @@ function startGame(){
  G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
  say("Stell die Teams ein und starte mit dem Anstoß.");render()}
 function kickoffGame(){
+ coachVergessen();
  G.first=rnd()<.5?"h":"a";
  startKickoff(other(G.first),`Münzwurf: ${G.first=="h"?"Du empfängst":"Der Gegner empfängt"} zuerst.`)}
 // neuer Ballbesitz

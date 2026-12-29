@@ -105,6 +105,7 @@ function edges(){
 // ---------- Ende eines Spielzugs ----------
 function credit(g){const c=G.carrier;if(!c)return;
  if(c==G.pl[0]&&c.down&&c.y>G.los)return; // ein Sack ist kein Lauf
+ coachMerke(g);
  if(G.thrower){inc(G.thrower,"Passing Yards",g);hoch(G.thrower,"Pass Lang",g);inc(c,"Receiving Yards",g);hoch(c,"Fang Lang",g)}
  else{inc(c,"Carries");inc(c,"Rushing Yards",g);hoch(c,"Lauf Lang",g)}}
 function over(text){clearInterval(timer);G.phase="post";
