@@ -64,7 +64,7 @@ S=[
   tx="Meldete als Ventilwärterin elf Mal einen Riss im Rohr. Nach der Explosion bekam sie die Rechnung und holte sich das Geld zurück. Heute spürt sie im Boden, wohin der Lauf geht."),
  dict(id="diallo",n="Diallo",pos="Defensive End",nr=99,t="jaeger",bau="ork",mass="193 cm, 116 kg",
   w=[("Pass Rush",13),("Tempo",11),("Agilität",11),("Disziplin",6)],
-  po=dict(armL=(48,142),armR=(40,-40),beinL=(30,6),beinR=(16,18),neig=-4,dx=30,extra=zettel),bart=("kaiser","#26201d"),
+  po=dict(armL=(48,142),armR=(40,-40),beinL=(30,6),beinR=(16,18),neig=-4,dx=46,extra=zettel),bart=("kaiser","#26201d"),
   tx="Vergisst keine Schuld, auch keine kleine. Jedem Quarterback nennt er beim Aufhelfen den offenen Betrag, auf den Pfennig genau. Er hatte noch nie unrecht."),
  dict(id="yilmaz",n="Yilmaz",pos="Outside Linebacker",nr=56,t="jaeger",bau="mensch",haut="#c08a5e",mass="193 cm, 113 kg",
   w=[("Pass Rush",13),("Tempo",11),("Tackling",10),("Disziplin",8)],
