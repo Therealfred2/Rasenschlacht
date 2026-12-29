@@ -1,0 +1,56 @@
+// PASS: Wurfweite, nötiger Wurf, Ausholen, Flug und Ankunft, dazu die Entscheidung des Computer-QB.
+const cover=r=>{const d=nearest(r,team(1).filter(free));return d?dist(r,d):99};
+// Wurfweite in Yards, Höchstweite des QB und ob r überhaupt erreichbar ist
+const wurfweite=r=>dist(G.pl[0],r)*2.5;
+const hoechstweite=()=>B.pass.hoechstBasis+extern(G.pl[0].a.arm)*B.pass.hoechstJeArm;
+const erreichbar=r=>wurfweite(r)<=hoechstweite();
+// nötiger Wurf für einen Pass auf r: Weite (ein stärkerer Arm macht die Stufen länger), Deckung, Druck und die Genauigkeit für diese Weite
+function need(r){
+ const qb=G.pl[0],c=cover(r),h=cover(qb),P=B.pass;
+ const d=nearest(r,team(1).filter(free)),duel=c<3&&d?Math.round((d.a.cov-r.a.rte)/3):0;
+ const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.kurzBis?0:yards<P.mittelBis?P.mittelPlus:P.tiefPlus);
+ const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
+ const deckung=c<1.4?2:c<3?1:0,druck=h<1.5?2:h<3?1:0;
+ const pocket=team(1).some(d=>d.rush&&d.eng&&dist(d,qb)<2)?1:0,unterwegs=dist(qb,G.qbStart)>3.5?1:0;
+ return clamp(P.grundwurf+weite+deckung+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
+function askPass(why){
+ const list=team(0).filter(p=>p.route&&!p.down&&erreichbar(p)).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
+ offCtl().pass(list,why)}
+const throwAway=()=>(inc(G.pl[0],"Passversuche"),finish(`${G.pl[0].name} wirft den Ball weg.`,G.n));
+// erst ausholen (Wurftempo), dann fliegt der Ball (Wurfgeschwindigkeit)
+function throwTo(p,k){G.wind={p,k,left:Math.max(1,Math.round((11-G.pl[0].a.rel)*.8))};say(`${G.pl[0].name} holt aus: ${p.label}, braucht ${k}+.`);go()}
+function launch(){
+ const{p,k}=G.wind,qb=G.pl[0];G.wind=null;fx(qb,"throw");
+ if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;
+ G.air={p,k,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)))};G.thrower=qb;inc(qb,"Passversuche");inc(p,"Ziele");G.askBall=true}
+function arrive(){
+ const{p,k}=G.air,x=d10(),P=B.pass,W=B.ball;G.air=null;
+ const d=nearest(p,team(1).filter(free)),near=d&&dist(d,p)<W.reichweite;
+ // ohne deine Wahl geht nur ein aufmerksamer Verteidiger auf den Ball
+ const playBall=near&&(d.playBall||!d.secure&&!defMode()&&d.a.pas>=8);
+ if(x>=k&&near){
+  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)/2)+W.vorteilFaenger;
+  if(def>off){
+   if(playBall&&def-off>=W.abstandInt&&d10()+d.a.cat>=W.fangInt)return interception(d,`${d.label} fängt den Ball ab!`);
+   G.thrower=null;inc(d,"Abgewehrt");fx(d,"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
+  if(playBall)d.stun=W.freiNachFehler}
+ if(x>=k){fx(p,"catch");inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;G.run=true;G.caught=G.t-10;p.wp=null;say(`${p.label} fängt (${x}, nötig ${k}+).`);return}
+ G.thrower=null;
+ if(playBall&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
+ if(near&&dist(d,p)<P.interceptAbstand&&x<=1&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
+ finish(`Pass unvollständig (${x}, nötig ${k}+).`,G.n)}
+function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
+
+// ---------- Computer-QB ----------
+function cpuPass(list,last,pressed){
+ const value=({p,k})=>((G.los-p.y)*2.5<15?1:B.cpuQb.tiefMut)*((11-k)/10)**B.cpuQb.vorsicht*(B.cpuQb.sockel+Math.min(12,Math.max(0,G.los-p.y)));
+ const Q=B.cpuQb;
+ // Geduld: früh im Spielzug und ohne Druck nimmt er nur, was deutlich leichter ist
+ const wartet=!pressed&&G.t<G.playdef.first+Q.geduld?Q.abschlag:0;
+ const grenze=pressed?Q.druck:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-wartet;
+ // erst die machbaren Würfe aussuchen, davon den wertvollsten
+ const best=list.filter(o=>o.k<=grenze).sort((a,b)=>value(b)-value(a))[0];
+ if(best)return throwTo(best.p,best.k);
+ if(last&&d10()<=G.pl[0].a.pas)return throwAway();
+ if(!list.length||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
+ return go()}
