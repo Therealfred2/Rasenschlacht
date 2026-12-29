@@ -50,7 +50,7 @@ h2{font-size:14px;margin:10px 0 4px}
 <div id="field"><canvas id="cv" aria-label="Spielfeld"></canvas><div id="info" role="tooltip" hidden></div></div>
 <p id="msg" aria-live="polite"></p>
 <div id="ctl"></div>
-<details id="stats"><summary>Statistik</summary><div id="statsBody"></div><p>Im „Ganzen Spiel“ spielst du abwechselnd Offense und Defense über vier Viertel. Kickoffs, Punts, Field Goals und Extrapunkte werden gespielt. Nach einem Touchdown wählst du Extrapunkt oder Two-Point Conversion, nach einer Safety gibt es einen Freikick von der eigenen 20.</p><p>Unter „Punt testen“ puntest du (weit, hoch oder ins Aus, oder du fakest) oder du returnst: Aufstellung wählen, dann Return, Fair Catch oder Rollen lassen, unterwegs Juke oder Truck.</p><p>Im ganzen Spiel spielst du Punts, Returns, Field Goals und Extrapunkte selbst, jedes Team mit seinem Kicker. Außerdem wählst du nach einem Touchdown zwischen Extrapunkt und Two-Point Conversion.</p><p>Unter „Field Goal testen“ wählst du Weite, Hashmark und Kicker. Der Kick hängt an Schusskraft, Genauigkeit und Konzentration.</p><p>Unter „Kickoff testen“ kickst du tief, kurz und hoch oder Onside. Beim Return wählst du die Aufstellung, dann Return, Fair Catch oder Abknien.</p></details>
+<details id="stats"><summary>Statistik</summary><div id="statsBody"></div><p>Im „Ganzen Spiel“ spielst du abwechselnd Offense und Defense über vier Viertel. Kickoffs, Punts, Field Goals und Extrapunkte werden gespielt. Nach einem Touchdown wählst du Extrapunkt oder Two-Point Conversion, nach einer Safety gibt es einen Freikick von der eigenen 20.</p><p>Unter „Punt testen“ puntest du (weit, hoch oder ins Aus, oder du fakest) oder du returnst: Aufstellung wählen, dann Return, Fair Catch oder Rollen lassen, unterwegs Juke oder Truck.</p><p>Im ganzen Spiel spielst du Punts, Returns, Field Goals und Extrapunkte selbst, jedes Team mit seinem Kicker. Außerdem wählst du nach einem Touchdown zwischen Extrapunkt und Two-Point Conversion.</p><p>Unter „Field Goal testen“ wählst du Weite, Hashmark und Kicker. Der Kick hängt an Schusskraft, Genauigkeit und Konzentration.</p><p>Unter „Kickoff testen“ kickst du tief, kurz und hoch oder Onside. Beim Return wählst du die Aufstellung, dann Return, Fair Catch oder Abknien.</p><p>Gewicht zählt: Wer mit mehr Wucht (Gewicht mal Tempo) in ein Tackle läuft, bricht es eher und fällt noch nach vorn. Schwere Blocker und Rusher sind schwerer zu verschieben, stehen aber langsamer wieder auf.</p></details>
 <details><summary>So wird gespielt</summary><p>Wähle Formation und Spielzug (oder einen Vorschlag des Coaches) und tippe auf „Aufstellen“. Mit ☆ merkst du dir Favoriten. Dann stellt sich die Defense auf, und du kannst noch auf einen Spielzug mit gleicher Formation wechseln. Beim Pass änderst du Routen: Receiver antippen und im Profil auf „Route ändern“ tippen. Ein zweiter Tipp auf den Spieler schließt das Profil. Bei Läufen wählst du vorher auch die Richtung. Nach dem Aufstellen zeigt dir der QB, was er liest. Seine Vermutung zur Deckung kann falsch sein, je niedriger seine Pass Awareness ist. Die Defense kann bluffen: Beim Show Blitz rücken Linebacker vor und lassen sich dann fallen, beim getarnten Blitz kommen sie von hinten, und bei der getarnten Deckung stellt sie sich anders auf, als sie spielt. Nach dem „Snap!“ läuft das Spiel von selbst und hält an, wenn du entscheiden musst. „5+“ heißt: Der W10 muss mindestens 5 zeigen. Welche Deckung die Defense gespielt hat, erfährst du nach dem Spielzug. Du hast 4 Drives.</p><p>Kampf um den Ball: Ist ein Verteidiger nah am Fänger, würfeln beide darum (Coverage gegen Fangen und Konzentration). Unter „Defense üben“ siehst du erst die Aufstellung des Gegners, setzt dann deine Ansage aus Front, Deckung und Druck zusammen und entscheidest nach dem Snap, welche Lücke dein Linebacker angreift, ob er auf den Ball geht und wie er tackelt.</p><p>Symbole über den Helmen: » Speed Rush, ▲ Bull Rush oder Truck, ↩ Inside Counter, ! durchgebrochen, ⇢ pullt, ✸ Pancake, ↝ Juke, ✱ Tackle gebrochen, ✕ Tackle, ➶ Wurf, ✓ Fang.</p><p>Im „Two-Minute Drill“ hast du 2:00 und 3 Timeouts, um einen Rückstand aufzuholen. Die Uhr steht bei unvollständigem Pass, Spike und wenn der Ballträger ins Aus geht. Vor dem Snap legst du fest, ob er das Aus sucht.</p></details>
 </main>
 <script>
@@ -108,6 +108,17 @@ const DEFP={
  DB5:player("Roth",29,{spd:8,agi:8,str:4, cov:6,tck:5,cat:6,rst:4, run:4,pas:6,kon:6,dis:6},"CB"),
  DB6:player("Ivanov",26,{spd:8,agi:7,str:4, cov:5,tck:5,cat:5,rst:4, run:4,pas:5,kon:5,dis:5},"CB"),
  DB7:player("Frank",38,{spd:7,agi:6,str:6, cov:5,tck:7,cat:5,rst:7, run:6,pas:5,kon:6,dis:6},"SS")};
+
+// ---------- Körper: [Größe in cm, Gewicht in kg] ----------
+const BODY={
+ P1:[188,98],K1:[183,88],K2:[191,104],K3:[178,82],
+ QB:[191,101],RB:[180,98],FB:[185,112],TE1:[196,115],TE2:[198,120],
+ WR1:[183,84],WR2:[188,95],WR3:[178,83],WR4:[193,97],WR5:[185,87],
+ OL1:[198,140],OL2:[193,143],OL3:[191,137],OL4:[196,152],OL5:[198,144],
+ DL1:[196,121],DL2:[188,153],DL3:[193,141],DL4:[193,116],DL5:[191,139],
+ LB1:[185,103],LB2:[188,112],LB3:[191,115],LB4:[193,113],
+ RET1:[175,82],
+ DB1:[183,88],DB2:[180,86],DB3:[185,97],DB4:[183,91],DB5:[178,85],DB6:[188,89],DB7:[185,95]};
 
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
 const TEAMS_O={
@@ -253,17 +264,18 @@ const B={
  // Gedämpft wird der Abstand zum Mittelwert.
  werte:{mitte:7,laufblock:.4,tackle:.7},
  // Laufblock
- laufblock:{schubJePunkt:.008,maxZurueck:-.05,maxVor:.06,
+ laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:-.05,maxVor:.06,
   abstandWurf:6,patt:3,pancake:9,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
   betaeubtNachNiederlage:8},
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.65,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,insideTempo:.07,
+  speedFaktor:.65,speedJePunkt:.02,bullBasis:.065,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.07,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
- tackle:{bonus:3,reichweite:.95},
+ // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
+ tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:3,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:7},
  // Pass
@@ -296,7 +308,7 @@ const B={
  fg:{weiteBasis:36,weiteJeKraft:2,streuung:.09,jeGenauigkeit:.005,winkel:.08,jeNerven:.05,kickTick:13,flugTicks:14,blockReichweite:1.8,
   frei:{block:.09,normal:.025,fake:.005},fakeChance:.06,blockTdAb:9},
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
- liegen:{pancake:26,tackle:20,jeAgi:1.3},
+ liegen:{pancake:26,tackle:20,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
   onside:{return:.26,hands:.09}},
@@ -381,7 +393,8 @@ function line(side,list){
   const mod=(side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO]).mod[pos]||{};
   for(const k in mod)if(a[k]!=null)a[k]=clamp(a[k]+mod[k],1,10);
   const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  G.pl.push({id,pos,side,key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
+  const[groesse,gewicht]=BODY[id];
+  G.pl.push({id,pos,side,groesse,gewicht,key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
@@ -570,7 +583,7 @@ function duel(d,c){
 // BEWEGUNG: alles, was nach dem Snap passiert.
 
 // zu Boden gehen; wer beweglich ist, steht schneller wieder auf (Ballträger und QB bleiben liegen)
-function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round(B.liegen[art]-p.a.agi*B.liegen.jeAgi))}
+function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round(B.liegen[art]-p.a.agi*B.liegen.jeAgi+(p.gewicht-B.liegen.normalKg)*B.liegen.jeKg))}
 // ---------- Snap ----------
 function snap(){
  G.sel=G.hover=null;
@@ -657,14 +670,14 @@ function drive(o){
  const d=o.eng,qb=G.pl[0],R=B.rush;
  const push=(p,dx,dy)=>{p.x=runX(p.x+dx);p.y=runY(p.y+dy)};
  if(!protecting()){ // Lauf: der Stärkere arbeitet sich langsam durch
-  const L=B.laufblock,v=clamp((o.a.rbk+o.a.str-d.a.rst-d.a.str)*L.schubJePunkt*B.werte.laufblock,L.maxZurueck,L.maxVor),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
+  const L=B.laufblock,v=clamp((o.a.rbk+o.a.str-d.a.rst-d.a.str)*L.schubJePunkt*B.werte.laufblock+(o.gewicht-d.gewicht)*L.schubJeKg,L.maxZurueck,L.maxVor),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
   push(o,dx/l*v,dy/l*v);push(d,dx/l*v,dy/l*v);return}
  d.since++;
  if(d.since==R.insideNach&&d.move=="inside"&&d10()+d.a.pas>d10()+o.a.pas+1){
   release(o,d);d.beat=o;o.stun=6;d.cool=G.t+6;fx(d,"shed");say(`${d.label} geht innen vorbei!`);return}
  if(d.since>R.moveWechselNach){d.move=pickMove(d,d.move);d.since=0;d.turned=false}
  let v=d.move=="speed"?d.sp*(R.speedFaktor+(d.a.spd+d.a.agi-o.a.agi-o.a.pbk)*R.speedJePunkt)
-  :d.move=="bull"?R.bullBasis+(d.a.str-o.a.str)*R.bullJeKraft+(d.a.prs-o.a.pbk)*R.bullJeRush:R.insideTempo;
+  :d.move=="bull"?R.bullBasis+(d.gewicht-o.gewicht)*R.bullJeKg+(d.a.str-o.a.str)*R.bullJeKraft+(d.a.prs-o.a.pbk)*R.bullJeRush:R.insideTempo;
  v=clamp(v,R.minTempo,R.maxTempo);
  if(d.boost>0){v*=1.8;d.boost--}else if(d.boost<0){v=0;d.boost++}
  const t=aim(d),dx=t.x-d.x,dy=t.y-d.y,l=Math.hypot(dx,dy)||1;
@@ -672,6 +685,8 @@ function drive(o){
  const qx=qb.x-d.x,qy=qb.y-d.y,q=Math.hypot(qx,qy)||1;
  moveTo(o,{x:d.x+qx/q*.85,y:d.y+qy/q*.85},1.15);
  if(dist(o,d)>R.abgehaengtAb){release(o,d);d.beat=o;o.stun=5;d.cool=G.t+6;d.turned=true;fx(d,"shed");say(`${d.label} ist außen herum!`)}}
+// Wucht: Gewicht mal aktuelles Tempo
+const wucht=p=>p.gewicht*(p.v||0);
 // gedämpfter Spielerwert für Laufblock und Tackle
 const damped=(v,weight)=>B.werte.mitte+(v-B.werte.mitte)*weight;
 const blockValue=v=>damped(v,B.werte.laufblock),tackleValue=v=>damped(v,B.werte.tackle);
@@ -692,7 +707,7 @@ function runContest(o){
  if(m<L.patt)return;
  if(m>=L.pancake){release(o,d);umwerfen(lose,"pancake");inc(win,"Pancakes");fx(win,"pancake");say(`Pancake! ${win.label} legt ${lose.label} flach (${roll(x)}:${roll(y)}).`);return}
  if(win==d){release(o,d);o.stun=L.betaeubtNachNiederlage;d.cool=G.t+L.betaeubtNachNiederlage;return}
- const k=(m<L.grossAb?L.schiebenKlein:L.schiebenGross)*clamp(1+(win.a.str-lose.a.str)*.1*B.werte.laufblock,.5,1.6),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
+ const k=(m<L.grossAb?L.schiebenKlein:L.schiebenGross)*clamp(1+(win.a.str-lose.a.str)*.1*B.werte.laufblock+(win.gewicht-lose.gewicht)*L.kJeKg,.5,1.6),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
  for(const p of[o,d]){p.x=runX(p.x+dx/l*k);p.y=runY(p.y+dy/l*k)}}
 
 // ---------- Offense ----------
@@ -829,11 +844,13 @@ function tick(){
  if(G.playdef.screen&&G.t==9)for(const o of team(0))if(o.pos=="OL"&&o.eng){o.eng.cool=0;release(o,o.eng)}
  if(!G.pass&&handOff())return;
  if(G.askBall){G.askBall=false;if(defCtl().throwInAir())return}
+ for(const p of G.pl){p.px=p.x;p.py=p.y}
  for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+3}
   if(p.stun>0){p.stun--;continue}if(!p.down)(p.side?defense:offense)(p)}
  for(const o of team(0))if(o.eng)drive(o);
  for(const o of team(0))if(o.eng&&G.t>=o.next)contest(o);
  separate();
+ for(const p of G.pl)p.v=Math.hypot(p.x-p.px,p.y-p.py);
  if(G.air){const a=G.air;a.age++;a.x+=(a.to.x-a.x)/a.left;a.y+=(a.to.y-a.y)/a.left;if(--a.left<=0)arrive();return}
  const c=G.carrier,holder=c||qb;
  if(c&&c.y<ENDZONE)return touchdown();
@@ -879,9 +896,11 @@ function tackle(d,c,move,style){
  if(move)fx(c,move);
  const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))>>1,y=d10()+tackleValue(run)-1;
  if(move=="juke"){c.y+=1;c.x=setX(c.x+(c.x>=d.x?1:-1))}
- const hit=B.hit[style]||0;
- if(x+B.tackle.bonus+hit+(d.secure?B.ball.sichern:0)>=y){
+ const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
+ if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){
   fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=1;
+  // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
+  if(!qbHinten())c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
   if(c.y<ENDZONE){touchdown();return true}
   if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
   else if(c.y>G.los)inc(d,"TFL");
@@ -1895,7 +1914,7 @@ const attrGroups=p=>GROUPS.map(([name,keys])=>{
 function profile(){
  const key=G.sel?.key||G.hover,p=G.pl.find(q=>q.key==key),box=$("info");
  box.hidden=!p||vy(p.y)<cam||vy(p.y)>cam+ROWS;if(box.hidden)return;
- box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}${attrGroups(p)}${statLine(p)}`;
+ box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  placeBeside(box,p)}
 // Das Profil darf den Spieler nie verdecken: darunter oder darüber, sonst seitlich, sonst unter ihm über den Feldrand hinaus

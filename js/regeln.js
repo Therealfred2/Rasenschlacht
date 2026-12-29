@@ -47,7 +47,8 @@ function line(side,list){
   const mod=(side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO]).mod[pos]||{};
   for(const k in mod)if(a[k]!=null)a[k]=clamp(a[k]+mod[k],1,10);
   const sp=B.tempo.basis+a.spd*B.tempo.jeSchnelligkeit+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  G.pl.push({id,pos,side,key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
+  const[groesse,gewicht]=BODY[id];
+  G.pl.push({id,pos,side,groesse,gewicht,key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}

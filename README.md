@@ -30,6 +30,7 @@
     node tests/spielzug.js                     # ist jedes Feld in G als bleibend oder je Spielzug eingeordnet?
     node tests/fieldgoal.js                    # angezeigte Chance = gemessene Trefferquote?
     node tests/kickoff.js                      # Kickoffs ohne Hänger? Feldposition je Kick
+    node tests/koerper.js                      # hat jeder Größe und Gewicht? Wucht bei den Tackles
     node tests/spiel.js                        # ganze Spiele ohne Hänger?
     node tests/special.js                      # Punts ohne Hänger? Ergebnisse je Punt-Art
 

@@ -53,6 +53,17 @@ const DEFP={
  DB6:player("Ivanov",26,{spd:8,agi:7,str:4, cov:5,tck:5,cat:5,rst:4, run:4,pas:5,kon:5,dis:5},"CB"),
  DB7:player("Frank",38,{spd:7,agi:6,str:6, cov:5,tck:7,cat:5,rst:7, run:6,pas:5,kon:6,dis:6},"SS")};
 
+// ---------- Körper: [Größe in cm, Gewicht in kg] ----------
+const BODY={
+ P1:[188,98],K1:[183,88],K2:[191,104],K3:[178,82],
+ QB:[191,101],RB:[180,98],FB:[185,112],TE1:[196,115],TE2:[198,120],
+ WR1:[183,84],WR2:[188,95],WR3:[178,83],WR4:[193,97],WR5:[185,87],
+ OL1:[198,140],OL2:[193,143],OL3:[191,137],OL4:[196,152],OL5:[198,144],
+ DL1:[196,121],DL2:[188,153],DL3:[193,141],DL4:[193,116],DL5:[191,139],
+ LB1:[185,103],LB2:[188,112],LB3:[191,115],LB4:[193,113],
+ RET1:[175,82],
+ DB1:[183,88],DB2:[180,86],DB3:[185,97],DB4:[183,91],DB5:[178,85],DB6:[188,89],DB7:[185,95]};
+
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",kicker:"K1",mod:{}},
