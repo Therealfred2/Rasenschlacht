@@ -66,6 +66,11 @@ def figur(t):
     if t["bau"]=="ork":
         for q in(-1,1):o.append(P(f'M{cx+q*k*.42},{hy+k*.78} l{q*3},{-k*.32} l{-q*k*.17},{k*.3} Z',"#f3ead2"))
     o.append(t.get("gesicht",lambda c,y,k:"")(cx,hy,k))
+    # Schnurrbart: liegt auf dem Gesicht, aber unter Helm, Kinnriemen und Buegel
+    if t.get("bart"):
+        o.append(schnurrbart(cx,hy,k,*t["bart"]))
+        if t["bau"]=="ork":
+            for q in(-1,1):o.append(f'<path d="M{cx+q*k*.62},{hy+k*.98} Q{cx+q*k*.7},{hy+k*.7} {cx+q*k*.6},{hy+k*.44} Q{cx+q*k*.42},{hy+k*.68} {cx+q*k*.34},{hy+k*.98}Z" fill="#f3ead2" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
     # Helm
     hf=t.get("helm",LE)
     o.append(P(f'M{cx-k*1.02},{hy+2} Q{cx-k*1.08},{hy-k*1.12} {cx},{hy-k*1.14} Q{cx+k*1.08},{hy-k*1.12} {cx+k*1.02},{hy+2} Q{cx},{hy-k*.28} {cx-k*1.02},{hy+2} Z',hf))
@@ -75,11 +80,7 @@ def figur(t):
         o.append(P(f'M{cx+q*k*1.02},{hy-4} L{cx+q*k*.72},{hy-6} L{cx+q*k*.74},{hy+k*.55} Q{cx+q*k*.9},{hy+k*.7} {cx+q*k*1.03},{hy+k*.42} Z',hf))
         o.append(riv([(cx+q*k*.88,hy+k*.3)]))
     o.append(t.get("kopf",lambda c,y,k:"")(cx,hy,k))
-    if t.get("buegel",1):o.append(L(f'M{cx-k*.85},{hy+k*.5} Q{cx},{hy+k*.78} {cx+k*.85},{hy+k*.5}',INK,12)+L(f'M{cx-k*.85},{hy+k*.5} Q{cx},{hy+k*.78} {cx+k*.85},{hy+k*.5}',BR,6))
-    if t.get("bart"):
-        o.append(schnurrbart(cx,hy,k,*t["bart"]))
-        if t["bau"]=="ork":
-            for q in(-1,1):o.append(f'<path d="M{cx+q*k*.62},{hy+k*.98} Q{cx+q*k*.7},{hy+k*.7} {cx+q*k*.6},{hy+k*.44} Q{cx+q*k*.42},{hy+k*.68} {cx+q*k*.34},{hy+k*.98}Z" fill="#f3ead2" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    if t.get("buegel",1):o.append(L(f'M{cx-k*.85},{hy+k*.34} Q{cx},{hy+k*.58} {cx+k*.85},{hy+k*.34}',INK,12)+L(f'M{cx-k*.85},{hy+k*.34} Q{cx},{hy+k*.58} {cx+k*.85},{hy+k*.34}',BR,6))
     # rechter Arm mit Ball
     by=(top+wa)/2+52;bx=cx+sh*.72+26
     o.append(P(f'M{cx+sh-6},{top+34} Q{cx+sh+arm+34},{(top+wa)/2} {cx+sh+arm-2},{by+34} Q{cx+sh+6},{by+52} {cx+sh-14},{by+30} Q{cx+sh+2},{by-20} {cx+sh-arm-12},{top+60} Z',t.get("aermel",m)))
@@ -146,27 +147,27 @@ def k_falke(c,y,k):return P(f'M{c-9},{y-k*1.1} h18 l-3,-16 h-12Z',BR)+C(c,y-k*1.
 def schnurrbart(c,y,k,art,f):
     """Schnurrbaerte: kaiser, walross, zwirbel, menjou, versengt, buerste"""
     def h(d):return P(d,f)
-    m=y+k*.52;o=""
+    m=y+k*.58;o=""
     X=lambda q,v:c+q*k*v
     Y=lambda v:m+k*v
     if art=="kaiser":
-        for q in(-1,1):o+=h(f'M{c},{Y(-.02)} Q{X(q,.3)},{Y(-.12)} {X(q,.62)},{Y(.1)} Q{X(q,.92)},{Y(.14)} {X(q,.98)},{Y(-.36)} Q{X(q,1.14)},{Y(.34)} {X(q,.6)},{Y(.36)} Q{X(q,.25)},{Y(.36)} {c},{Y(.2)}Z')
+        for q in(-1,1):o+=h(f'M{c},{Y(-.04)} Q{X(q,.22)},{Y(-.12)} {X(q,.42)},{Y(.06)} Q{X(q,.6)},{Y(.08)} {X(q,.64)},{Y(-.24)} Q{X(q,.8)},{Y(.26)} {X(q,.42)},{Y(.3)} Q{X(q,.18)},{Y(.32)} {c},{Y(.17)}Z')
     elif art=="walross":
         o=h(f'M{c},{Y(-.06)} Q{X(-1,.5)},{Y(-.16)} {X(-1,.72)},{Y(.2)} L{X(-1,.7)},{Y(.62)} L{X(-1,.5)},{Y(.46)} L{X(-1,.36)},{Y(.64)} L{X(-1,.18)},{Y(.44)} L{c},{Y(.58)} L{X(1,.18)},{Y(.44)} L{X(1,.36)},{Y(.64)} L{X(1,.5)},{Y(.46)} L{X(1,.7)},{Y(.62)} L{X(1,.72)},{Y(.2)} Q{X(1,.5)},{Y(-.16)} {c},{Y(-.06)}Z')
         o+=L(f'M{c},{Y(.04)} V{Y(.3)} M{X(-1,.3)},{Y(.08)} L{X(-1,.36)},{Y(.36)} M{X(1,.3)},{Y(.08)} L{X(1,.36)},{Y(.36)}',INK,2,'opacity=".5"')
     elif art=="zwirbel":
         for q in(-1,1):
-            d=f'M{X(q,.08)},{Y(.1)} C{X(q,.5)},{Y(.0)} {X(q,.7)},{Y(.52)} {X(q,1.12)},{Y(.36)} C{X(q,1.5)},{Y(.2)} {X(q,1.42)},{Y(-.26)} {X(q,1.16)},{Y(-.2)} C{X(q,.98)},{Y(-.14)} {X(q,1.04)},{Y(.1)} {X(q,1.2)},{Y(.04)}'
+            d=f'M{X(q,.08)},{Y(.1)} C{X(q,.45)},{Y(.04)} {X(q,.7)},{Y(.44)} {X(q,1.12)},{Y(.34)} C{X(q,1.56)},{Y(.2)} {X(q,1.54)},{Y(-.28)} {X(q,1.3)},{Y(-.24)} C{X(q,1.12)},{Y(-.2)} {X(q,1.16)},{Y(.06)} {X(q,1.32)},{Y(.0)}'
             o+=L(d,INK,15)+L(d,f,8)
         for q in(-1,1):o+=h(f'M{c},{Y(-.04)} Q{X(q,.34)},{Y(-.12)} {X(q,.66)},{Y(.24)} Q{X(q,.5)},{Y(.46)} {c},{Y(.24)}Z')
     elif art=="menjou":
-        for q in(-1,1):o+=h(f'M{X(q,.05)},{Y(.1)} Q{X(q,.3)},{Y(.04)} {X(q,.66)},{Y(.22)} Q{X(q,.3)},{Y(.24)} {X(q,.05)},{Y(.2)}Z')
+        for q in(-1,1):o+=h(f'M{X(q,.03)},{Y(.02)} Q{X(q,.3)},{Y(-.06)} {X(q,.68)},{Y(.2)} Q{X(q,.3)},{Y(.26)} {X(q,.03)},{Y(.2)}Z').replace('stroke-width="4"','stroke-width="2.5"')
     elif art=="versengt":
-        o=h(f'M{c},{Y(-.02)} Q{X(-1,.3)},{Y(-.12)} {X(-1,.62)},{Y(.1)} Q{X(-1,.95)},{Y(.1)} {X(-1,1.1)},{Y(-.4)} Q{X(-1,1.2)},{Y(.36)} {X(-1,.6)},{Y(.36)} Q{X(-1,.25)},{Y(.36)} {c},{Y(.2)}Z')
-        o+=h(f'M{c},{Y(-.02)} Q{X(1,.24)},{Y(-.1)} {X(1,.4)},{Y(.02)} L{X(1,.34)},{Y(.12)} L{X(1,.48)},{Y(.16)} L{X(1,.36)},{Y(.24)} L{X(1,.42)},{Y(.34)} Q{X(1,.2)},{Y(.34)} {c},{Y(.2)}Z')
-        o+=''.join(C(X(1,.58+i*.17),Y(.02-i*.2),4+i*2,"#8d8d86",0).replace("/>",' opacity=".8"/>') for i in range(3))
+        o=h(f'M{c},{Y(-.04)} Q{X(-1,.22)},{Y(-.12)} {X(-1,.42)},{Y(.06)} Q{X(-1,.6)},{Y(.08)} {X(-1,.64)},{Y(-.24)} Q{X(-1,.8)},{Y(.26)} {X(-1,.42)},{Y(.3)} Q{X(-1,.18)},{Y(.32)} {c},{Y(.17)}Z')
+        o+=h(f'M{c},{Y(-.04)} Q{X(1,.18)},{Y(-.1)} {X(1,.32)},{Y(.0)} L{X(1,.26)},{Y(.08)} L{X(1,.38)},{Y(.13)} L{X(1,.27)},{Y(.2)} L{X(1,.32)},{Y(.29)} Q{X(1,.14)},{Y(.3)} {c},{Y(.17)}Z')
+        o+=''.join(C(X(1,.46+i*.1),Y(.08-i*.1),3+i,"#8d8d86",0).replace("/>",' opacity=".8"/>') for i in range(3))
     elif art=="buerste":
-        o=h(f'M{X(-1,.12)},{Y(-.02)} H{X(1,.12)} L{X(1,.62)},{Y(.34)} H{X(-1,.62)}Z')+L(' '.join(f'M{X(1,v)},{Y(.12)} V{Y(.3)}' for v in(-.34,-.17,0,.17,.34)),INK,2,'opacity=".5"')
+        o=h(f'M{X(-1,.12)},{Y(-.02)} H{X(1,.12)} L{X(1,.62)},{Y(.34)} H{X(-1,.62)}Z')+L(' '.join(f'M{X(1,v)},{Y(.2)} V{Y(.32)}' for v in(-.4,-.24,-.08,.08,.24,.4)),INK,1.8,'opacity=".45"')
     return o
 def v_schurz(b):return P(f'M{300-b["hi"]+6},{b["wa"]+14} Q300,{b["wa"]+32} {300+b["hi"]-6},{b["wa"]+14} L{300+b["hi"]+2},{b["kn"]-20} L282,{b["kn"]+2} L{300-b["hi"]-2},{b["kn"]-26}Z',LED)+riv([(300-b["hi"]+18,b["wa"]+36),(300+b["hi"]-18,b["wa"]+36)])+L(f'M330,{b["wa"]+50} l14,26 l-10,4 l12,24',"#8d5a38",3)
 def k_ramm(c,y,k):
@@ -275,7 +276,7 @@ teams=[
  dict(id="jaeger",name="DIE JÄGER",ort="Münzkessel · Pfandwinkel",bau="ork",haupt="#d08a1c",zweit="#3a2416",hose="#3a2416",strumpf="#d9c08a",nr="99",nrfarbe="#fbf1d6",platte="#8a6425",himmel=("#a8692a","#f0cf8e"),bg=bg_pfand,hinten=h_mantel,brust=v_gurtm,vorn=v_brief,bart=("kaiser","#26201d"),kopf=k_feder,helm=LED,w=w_jaeger),
  dict(id="schatten",name="– –",ort="Postkessel · kein Eintrag",bau="elf",haupt="#1b1a22",zweit="#6c6f85",hose="#23222c",strumpf="#1b1a22",nr=None,platte="#33323f",pgr=.85,himmel=("#17161f","#4a4a5e"),bg=bg_rohr,hinten=h_umhang,vorn=v_kragen,kopf=k_schatten,helm="#26252f",buegel=0,w=w_schatten),
  dict(id="gold",name="GOLDMACHER",ort="Retortenkessel · Südufer",bau="mensch",haupt="#7b35b0",zweit="#c6e03a",hose="#d8cfb4",strumpf="#c6e03a",ringel="#7b35b0",nr="14",nrfarbe="#eaff6a",platte="#4f8a80",himmel=("#3b1c57","#c58fd0"),bg=bg_labor,brust=b_fleck,hinten=h_dampf,vorn=v_flasch,bart=("versengt","#7a3d1c"),kopf=k_brille("#c6e03a"),w=w_gold),
- dict(id="amt",name="AMTSSCHIMMEL",ort="Aktenkessel · Registratur",bau="ork",haupt="#efe4c6",zweit="#22406b",hose="#2b2b33",strumpf="#efe4c6",ringel="#22406b",nr="55",nrfarbe="#2d5288",platte="#a78f5a",pgr=.9,himmel=("#b79a62","#efe0b8"),bg=bg_akten,brust=b_amt,vorn=v_amt,kopf=k_schirm,gesicht=g_brille,bart=("buerste","#d8d2c8"),w=w_amt)]
+ dict(id="amt",name="AMTSSCHIMMEL",ort="Aktenkessel · Registratur",bau="ork",haupt="#efe4c6",zweit="#22406b",hose="#2b2b33",strumpf="#efe4c6",ringel="#22406b",nr="55",nrfarbe="#2d5288",platte="#a78f5a",pgr=.9,himmel=("#b79a62","#efe0b8"),bg=bg_akten,brust=b_amt,vorn=v_amt,kopf=k_schirm,gesicht=g_brille,bart=("buerste","#80552f"),w=w_amt)]
 
 def karte(t,n):
     a,z=t["himmel"];i=t["id"]
