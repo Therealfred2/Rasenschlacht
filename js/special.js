@@ -88,7 +88,7 @@ function kickPunt(){
  const aus=k=="aus"&&!shank&&d10()+a.acc>=B.st.ausAb;
  const x=aus?(punter.x<10.5?.3:20.7):clamp(10.5+(rnd()-.5)*(k=="aus"?15:11),1,20),y=G.los-yards/2.5;
  const hang=Math.round((k=="hoch"?B.st.hangHoch:k=="weit"?B.st.hangWeit:B.st.hangAus)*(shank?.6:1));
- G.punt={land:{x,y},yards,aus,call:null};
+ G.punt={land:{x,y},yards,aus,call:null,spot:G.n};
  G.air={p:ret1(),to:{x,y},x:punter.x,y:punter.y,age:0,left:hang};G.ball=punter;fx(punter,"throw");inc(punter,"Punts");
  say(shank?"Der Punt ist dem Punter über den Spann gerutscht!":`Punt! ${KICKS[k]}.`)}
 const ret1=()=>stPlayer("RET1");
@@ -100,8 +100,7 @@ function callCatch(){
   ask(`Der Ball kommt an der eigenen ${fmt(yd(land.y-ENDZONE))} runter, ${near} Verfolger in der Nähe.`,[["Return",set("return")],["Fair Catch",set("fair")],["Rollen lassen",set("roll")]]);return true}
  G.punt.call=land.y<ENDZONE+4?"roll":near?"fair":"return";return false}
 function landPunt(){
- const{land,aus,call,yards}=G.punt,ret=ret1(),punter=stPlayer("P1"),P=B.st;G.air=null;
- inc(punter,"Punt Yards",Math.round(yards*10)/10);
+ const{land,aus,call}=G.punt,ret=ret1(),punter=stPlayer("P1"),P=B.st;G.air=null;
  if(land.y<ENDZONE)return deadPunt("Touchback.",32);
  const n=40-(land.y-ENDZONE); // Abstand des Return-Teams zur gegnerischen Endzone
  if(aus)return deadPunt("Der Punt geht ins Aus.",n);
@@ -117,15 +116,26 @@ function landPunt(){
  fx(ret,"catch");
  if(call=="fair")return deadPunt("Fair Catch.",n);
  startReturn(sicher)}
+// Punter-Statistik, wenn der Ball tot ist. n = Abstand des Return-Teams zur Endzone, in die es läuft.
+// Netto: vom Snap-Punkt bis dort, wo das Return-Team beginnt (ein Touchback zieht 20 Yards ab).
+function recordPunt(n,{returned,touchback}={}){
+ const p=stPlayer("P1"),spot=G.punt.spot,netto=yd(spot+n-40);
+ // Brutto ohne Return: bis zum toten Ball; beim Touchback bis zur Goal Line
+ if(!returned)G.punt.yards=touchback?yd(spot):netto;
+ const brutto=Math.round(G.punt.yards*10)/10;
+ inc(p,"Punt Yards",brutto);inc(p,"Netto Yards",netto);hoch(p,"Punt Lang",brutto);
+ if(touchback)inc(p,"Touchbacks");else if(n>32)inc(p,"Inside 20")}
 // Ball tot: n = Abstand des neuen Offense-Teams zur Endzone
 function deadPunt(text,n,behalten){
  clearInterval(timer);G.phase="post";G.air=null;
+ recordPunt(n,{touchback:/Touchback/.test(text)});
  const wer=behalten?"Das Punt-Team":"Das Return-Team";
  say(`${text} Punt ${fmt(Math.max(0,G.punt.yards))} Yards. ${wer} beginnt an der ${eigene(behalten?40-n:n)}.`);
  G.result={n:behalten?40-n:n,behalten:!!behalten};render()}
 function blockedPunt(r){
  inc(r,"Geblockte Punts");fx(r,"shed");clearInterval(timer);G.phase="post";
- const spot=stPlayer("P1").y-ENDZONE,td=d10()>=B.st.blockTdAb;
+ const spot=stPlayer("P1").y-ENDZONE,td=d10()>=B.st.blockTdAb,p=stPlayer("P1");
+ inc(p,"Punts");inc(p,"Geblockt");inc(p,"Netto Yards",yd(G.n+(td?0:clamp(40-spot,1,39))-40));
  say(`${r.label} blockt den Punt! ${td?"TOUCHDOWN für das Return-Team!":`Das Return-Team übernimmt an der gegnerischen ${fmt(yd(40-Math.min(40,spot)))}.`}`);
  G.result={n:clamp(40-spot,1,39),td};render()}
 
@@ -150,6 +160,7 @@ function stOver(text){
  else{
   const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
   if(c){inc(c,"Returns");inc(c,"Return Yards",y)}
+  recordPunt(td?0:c?c.y-ENDZONE:G.n,{returned:true});
   say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
  render()}
 function specialControls(){

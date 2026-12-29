@@ -10,7 +10,10 @@ function rating(s){
  return fmt((teil((n(s,"Pässe komplett")/a-.3)*5)+teil((n(s,"Passing Yards")/a-3)*.25)+teil(n(s,"Pass TD")/a*20)+teil(2.375-n(s,"INT geworfen")/a*25))/6*100)}
 // [Titel, Seite, hat Werte?, Rangfolge, [Spaltenkopf, Wert]...]
 const STATS=[
- ["Punting",0,s=>s["Punts"],s=>n(s,"Punt Yards"),[["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))]]],
+ ["Punting",0,s=>s["Punts"],s=>n(s,"Punt Yards"),[
+  ["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))],
+  ["Netto",s=>fmt(n(s,"Netto Yards"))],["Netto Ø",s=>schnitt(n(s,"Netto Yards"),n(s,"Punts"))],["Lang",s=>s["Punt Lang"]!=null?fmt(s["Punt Lang"]):"–"],
+  ["Inside 20",s=>n(s,"Inside 20")],["Touchbacks",s=>n(s,"Touchbacks")],["Geblockt",s=>n(s,"Geblockt")]]],
  ["Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))]]],
  ["Passing",0,s=>s["Passversuche"]||s["Sacks kassiert"],s=>n(s,"Passing Yards"),[
   ["Komp/Vers",s=>`${n(s,"Pässe komplett")}/${n(s,"Passversuche")}`],["Yards",s=>fmt(n(s,"Passing Yards"))],["Ø",s=>schnitt(n(s,"Passing Yards"),n(s,"Passversuche"))],

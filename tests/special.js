@@ -18,5 +18,11 @@ const out=await p.evaluate(N=>{window.setInterval=()=>1;window.clearInterval=()=
  const spiele=()=>{let t=0;while((G.phase=="live"||G.phase=="ask")&&t++<900){if(G.phase=="ask")pick(G.options)[1]();else if(G.flipped||G.play=="fake")tick();else puntTick()}};
  for(const role of["punt","return"]){stSetup.role=role;setMode("st");
   for(let i=0;i<N;i++){snapPunt(false);spiele();if(G.phase!="post"||G.pl.some(q=>!isFinite(q.x+q.y))){hang++;break}newPunt()}}
- return{rows,hang}},N);
-console.log(out.rows.join("\n"));console.log("Hänger",out.hang,JSON.stringify(err.slice(0,3)));await b.close();process.exit(err.length||out.hang?1:0)})();
+ // Punter-Statistik: Netto = Brutto minus Return minus 20 je Touchback (ohne Blocks)
+ const statfehler=[];stSetup.role="punt";setMode("st");stSetup.kick="weit";
+ for(let i=0;i<N;i++){snapPunt(false);spiele();
+  const s=G.st["0P1"],r=G.st["1RET1"]||{},v=k=>s?.[k]||0;
+  if(s&&!v("Geblockt")&&G.play!="fake"){const soll=v("Punt Yards")-(r["Return Yards"]||0)-20*v("Touchbacks");if(Math.abs(soll-v("Netto Yards"))>1.5){statfehler.push([i,soll,v("Netto Yards"),document.getElementById("msg").textContent]);break}}
+  if(v("Inside 20")+v("Touchbacks")>v("Punts")){statfehler.push("zu viele");break}newPunt()}
+ return{rows,hang,statfehler}},N);
+console.log(out.rows.join("\n"));console.log("Hänger",out.hang,JSON.stringify(err.slice(0,3)),"Statistikfehler",JSON.stringify(out.statfehler));await b.close();process.exit(err.length||out.hang||out.statfehler.length?1:0)})();
