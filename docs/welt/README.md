@@ -9,7 +9,10 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
-| [stars.md](stars.md) | Zehn Starspieler |
+| [stars.md](stars.md) | Sechzehn Starspieler, zwei je Team |
+| [figuren.md](figuren.md) | Trainer, Bewohner, Sprecher, Schiedsrichter |
+| [geschichte.md](geschichte.md) | Zeittafel, Siebenwinterkrieg, Kuriere |
+| [provinzen.md](provinzen.md) | Fünf Landstriche und der Landsturm |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 
 ## Leitlinien
