@@ -53,14 +53,17 @@ Einen Schurken gibt es nicht. Die Spitzen der Verwaltung wissen, dass etwas nich
 
 ---
 
-# Vorschlag für die Kampagne (noch nicht entschieden)
+# Die Kampagne
 
 ## Der Weg ins Zimmer
 Im Krieg galt das **Kurierrecht**: Wer eine Depesche mit dem Vermerk „eigenhändig“ trägt, dem öffnet jeder Posten und jede Tür. Die Karte dafür steckt noch immer in den Automaten, weil die Übung nie beendet wurde. Der Sieger des Finales bringt jedes Jahr eine Tasche zur Tür. Noch nie hat jemand „eigenhändig“ darauf geschrieben.
 
 So löst am Ende der Football selbst das Rätsel. Unterwegs sammelt man die Teile: Kraus nennt den Wortlaut, Brandt bricht sein Schweigen, und in den Archiven findet sich das Kurierrecht.
 
-## Drei mögliche Enden
+## Drei Enden
+
+Der Spieler entscheidet im Arbeitszimmer selbst:
+
 1. **Einwerfen.** Die Kessel gehen aus. Der Himmel wird langsam klar, aber Wärme, Wasser und Arbeit fallen weg, und die Liga ist Geschichte.
 2. **Liegen lassen.** Alles bleibt, wie es ist. Man weiß jetzt nur, warum.
 3. **Die fehlende Karte stanzen.** Im Zimmer liegt das Siegel. Wer die Karte schreibt, bestimmt, wem die Automaten künftig gehorchen. Zum Beispiel sich selbst.
