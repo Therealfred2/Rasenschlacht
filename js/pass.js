@@ -46,8 +46,7 @@ function cpuPass(list,last,pressed){
  const Q=B.cpuQb,T=Q.tiefSpiel,tiefSpiel=G.playdef.cat=="Tiefer Pass",weit=p=>(G.los-p.y)*2.5;
  const value=({p,k})=>(weit(p)<15||tiefSpiel?1:Q.tiefMut)*((11-k)/10)**Q.vorsicht*(Q.sockel+Math.min(tiefSpiel?T.deckel:12,Math.max(0,G.los-p.y)));
  // Geduld: früh im Spielzug und ohne Druck nimmt er nur, was deutlich leichter ist
- const wartet=!pressed&&G.t<G.playdef.first+Q.geduld?Q.abschlag:0;
- const grenze=pressed?Q.druck:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-wartet;
+ const grenze=pressed?Q.druck:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-Q.abschlag;
  // bei tiefen Spielzügen lässt er den tiefen Routen erst Zeit und übersieht so lange die kurzen
  const hofft=tiefSpiel&&!pressed&&!last&&G.t<G.playdef.first+T.warte;
  const gut=o=>tiefSpiel&&weit(o.p)>=T.ab&&o.k<=T.wurf||!hofft&&o.k<=grenze;

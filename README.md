@@ -21,7 +21,8 @@
 | js/coach.js | Vorschläge des Coaches für Offense und Defense |
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
-| js/anzeige.js | Feld, Playbook, Profil, Eingaben |
+| js/profil.js | Spielerprofil mit Werten, Kraft und Knöpfen |
+| js/anzeige.js | Feld, Playbook, Eingaben |
 
     python3 build.py ziel.html        # eine Datei zum Veröffentlichen
     bash tests/alle.sh                # alle schnellen Tests
