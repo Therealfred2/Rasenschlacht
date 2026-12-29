@@ -85,7 +85,7 @@ Sie stellen die Mehrheit und schreiben die Vorschriften. Ihr Talent ist, sich an
 *Auf dem Feld:* auf jeder Position zu finden.
 
 ### Zwerge
-Sie **spüren Druck**. Ein Zwerg legt die Hand an ein Rohr und weiß, was drei Straßen weiter los ist. Darum sind sie die Ventilwärter der Stadt, an allen acht Kesseln, seit Generationen. Sie wissen als Erste, wenn etwas nicht stimmt, und schreiben eine Meldung. Die Ventilwärter führen eine Liste aller Unglücke, vor denen sie gewarnt haben. Sie ist vollständig.
+Sie **spüren Druck**. Ein Zwerg legt die Hand an ein Rohr und weiß, was drei Straßen weiter los ist. Darum sind sie die Ventilwärter der Stadt, an allen acht Kesseln, seit Generationen. Sie wissen als Erste, wenn etwas nicht stimmt, und schreiben eine Meldung. Die Ventilwärter führen eine Liste aller Unglücke, vor denen sie gewarnt haben. Sie ist vollständig. Ihre gezwirbelten Schnurrbärte, auf die Zwerge und Zwerginnen gleichermaßen stolz sind, zittern bei steigendem Druck.
 *Auf dem Feld:* klein, schwer, kaum umzuwerfen, früh am Lauf. Langsam und mit kurzen Armen.
 
 ### Elfen

@@ -39,7 +39,7 @@ Das passt zu den geplanten Penalties (#4).
 
 ## Ausrüstung
 
-Lederhelme und wattierte Kuriermäntel stammen noch aus dem Krieg, dazu Schulterplatten aus Kesselblech. **Verboten** ist alles, was selbst Kraft liefert: Kessel am Mann, Federstiefel, Greifhandschuhe. Die Goldmacher werden zweimal geprüft.
+Lederhelme und wattierte Kuriermäntel stammen noch aus dem Krieg, dazu Schulterplatten aus Kesselblech. Nur die Mauer spielt in einfachen Lederkappen, denn Häftlinge dürfen kein Metall tragen. **Verboten** ist alles, was selbst Kraft liefert: Kessel am Mann, Federstiefel, Greifhandschuhe. Die Goldmacher werden zweimal geprüft.
 
 ## Wetter
 

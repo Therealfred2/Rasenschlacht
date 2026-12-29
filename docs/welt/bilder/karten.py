@@ -30,7 +30,7 @@ def figur(t):
             for i in range(2):
                 y=kn+(fo-26-kn)*(.22+.42*i);o.append(f'<path d="M{x(24)},{y} L{x(hi+3)},{y} L{x(hi+2)},{y+11} L{x(24)},{y+11}Z" fill="{t["ringel"]}"/>')
         o.append(P(f'M{x(20)},{fo-34} L{x(hi+4)},{fo-34} L{x(hi+30)},{fo-4} Q{x(hi+34)},{fo+12} {x(hi+18)},{fo+12} L{x(18)},{fo+12} Z',LED))
-        o.append(R(min(x(20),x(hi+4)),fo-36,hi-16,9,BR,1,2))
+        o.append(R(min(x(20),x(hi+4)),fo-36,hi-16,9,"#cdb482" if t.get("schlicht") else BR,1,2))
     hy=wa+20
     # linker Arm (haengt), rechter Arm haelt den Ball
     o.append(P(f'M{cx-sh+6},{top+34} Q{cx-sh-arm-26},{(top+wa)/2} {cx-sh-arm+2},{wa-14} L{cx-sh+arm*.6},{wa-14} Q{cx-sh+4},{(top+wa)/2+10} {cx-sh+arm+12},{top+60} Z',t.get("aermel",m)))
@@ -46,7 +46,8 @@ def figur(t):
     o.append(f'<path d="M{cx+22},{top-30} L{cx+260},{top-30} V{wa+40} H{cx+hi*.25} Q{cx+hi+10},{(top+wa)/2} {cx+22},{top-30}Z" fill="#000" opacity=".2"/></g>')
     if t.get("nr"):o.append(T(cx-12,(top+wa)/2+34,t["nr"],88 if t["bau"]!="elf" else 74,t["nrfarbe"],"'DejaVu Serif',Georgia,serif",f'font-weight="700" stroke="{INK}" stroke-width="7" paint-order="stroke" stroke-linejoin="round"'))
     o.append(P(f'M{cx-hi-13},{wa-10} Q{cx},{wa+8} {cx+hi+13},{wa-10} L{cx+hi+15},{wa+12} Q{cx},{wa+30} {cx-hi-15},{wa+12} Z',LE))
-    o.append(R(cx-19,wa-6,38,28,BR,1,3)+R(cx-9,wa+2,18,12,LED,1,2))
+    if t.get("schlicht"):o.append(L(f'M{cx-2},{wa+12} q-18,20 -10,44 M{cx+2},{wa+12} q16,16 12,36',INK,11)+L(f'M{cx-2},{wa+12} q-18,20 -10,44 M{cx+2},{wa+12} q16,16 12,36',"#cdb482",5)+f'<ellipse cx="{cx}" cy="{wa+10}" rx="13" ry="11" fill="#cdb482" {S}/>')
+    else:o.append(R(cx-19,wa-6,38,28,BR,1,3)+R(cx-9,wa+2,18,12,LED,1,2))
     o.append(t.get("guertel",lambda b:"")(b))
     # Hals und Kopf
     hy=top-k*.95
@@ -76,14 +77,23 @@ def figur(t):
         o.append(riv([(cx+q*k*.88,hy+k*.3)]))
     o.append(t.get("kopf",lambda c,y,k:"")(cx,hy,k))
     if t.get("buegel",1):o.append(L(f'M{cx-k*.85},{hy+k*.5} Q{cx},{hy+k*.78} {cx+k*.85},{hy+k*.5}',INK,12)+L(f'M{cx-k*.85},{hy+k*.5} Q{cx},{hy+k*.78} {cx+k*.85},{hy+k*.5}',BR,6))
+    if t.get("bart"):
+        o.append(schnurrbart(cx,hy,k,*t["bart"]))
+        if t["bau"]=="ork":
+            for q in(-1,1):o.append(f'<path d="M{cx+q*k*.62},{hy+k*.98} Q{cx+q*k*.7},{hy+k*.7} {cx+q*k*.6},{hy+k*.44} Q{cx+q*k*.42},{hy+k*.68} {cx+q*k*.34},{hy+k*.98}Z" fill="#f3ead2" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
     # rechter Arm mit Ball
     by=(top+wa)/2+52;bx=cx+sh*.72+26
     o.append(P(f'M{cx+sh-6},{top+34} Q{cx+sh+arm+34},{(top+wa)/2} {cx+sh+arm-2},{by+34} Q{cx+sh+6},{by+52} {cx+sh-14},{by+30} Q{cx+sh+2},{by-20} {cx+sh-arm-12},{top+60} Z',t.get("aermel",m)))
     o.append(f'<g transform="translate({bx},{by+16}) rotate(-34) scale(.88)">'+P('M-58,0 Q0,-58 58,0 Q0,58 -58,0Z',"#8b4a22")+L('M-34,-20 Q-26,0 -34,20 M34,-20 Q26,0 34,20',"#f0dfb8",4)+R(-13,-10,26,20,BR,1,3)+C(0,0,4,INK,0)+L('M-44,-6 Q0,-46 44,-6',"#fff",3,'opacity=".25"')+'</g>')
     o.append(P(f'M{cx+sh+arm-2},{by+30} q4,26 -{arm},36 q-{arm*.9},10 -{arm*1.6},-2 q-8,-14 6,-20 q{arm*.6},2 {arm},-20 Z',LE))
+    if t.get("schlicht"):  # ohne Platten: runde Schulter mit Naht
+        for q in(-1,1):
+            x=lambda v:cx+q*v
+            o.append(P(f'M{x(sh*.5)},{top+4} Q{x(sh+8)},{top-6} {x(sh+arm*.72)},{top+66} Q{x(sh+6)},{top+88} {x(sh-22)},{top+78} Q{x(sh-14)},{top+40} {x(sh*.5)},{top+4}Z',m))
+            o.append(L(f'M{x(sh*.56)},{top+13} Q{x(sh-22)},{top+42} {x(sh-15)},{top+72}',"#55585c",2.5,'stroke-dasharray="7 6"'))
     # Schulterplatten aus Kesselblech
     pl=t.get("platte","#7d8286");g=t.get("pgr",1)
-    for q in(-1,1):
+    for q in(() if t.get("schlicht") else (-1,1)):
         x=lambda v:cx+q*v
         o.append(P(f'M{x(sh*.42)},{top+6} Q{x(sh*.8)},{top-34*g} {x(sh+30*g)},{top+10} Q{x(sh+44*g)},{top+44*g} {x(sh+34*g)},{top+62*g} Q{x(sh)},{top+34*g} {x(sh*.5)},{top+44} Z',pl))
         o.append(P(f'M{x(sh+38*g)},{top+44*g} Q{x(sh+44*g)},{top+72*g} {x(sh+30*g)},{top+88*g} Q{x(sh+4)},{top+64*g} {x(sh*.72)},{top+62*g} L{x(sh*.7)},{top+40} Q{x(sh+6)},{top+34*g} {x(sh+38*g)},{top+44*g}Z',pl))
@@ -139,7 +149,31 @@ def bg_akten():
 # ---------- Beigaben ----------
 def v_falke(b):return P(f'M{300-b["sh"]+14},{b["top"]+10} L{300+b["hi"]-6},{b["wa"]+20} h28 L{300-b["sh"]+56},{b["top"]}Z',"#f3f1ea")+P(f'M{300+b["sh"]-14},{b["top"]+10} L{300-b["hi"]+6},{b["wa"]+20} h-28 L{300+b["sh"]-56},{b["top"]}Z',"#f3f1ea")
 def k_falke(c,y,k):return P(f'M{c-9},{y-k*1.1} h18 l-3,-16 h-12Z',BR)+C(c,y-k*1.62,13,BR)+f'<path d="M{c-30},{y-k*.42} L{c-20},{y-k*.86} L{c-9},{y-k*.62} L{c},{y-k*.94} L{c+9},{y-k*.62} L{c+20},{y-k*.86} L{c+30},{y-k*.42} Q{c},{y-k*.6} {c-30},{y-k*.42}Z" fill="{BR}" {S}/>'
-def g_bart(c,y,k):return P(f'M{c},{y+k*.55} Q{c-k*.3},{y+k*.42} {c-k*.66},{y+k*.62} Q{c-k*.3},{y+k*.8} {c},{y+k*.66} Q{c+k*.3},{y+k*.8} {c+k*.66},{y+k*.62} Q{c+k*.3},{y+k*.42} {c},{y+k*.55}Z',"#4b2f1c")
+def schnurrbart(c,y,k,art,f):
+    """Schnurrbaerte: kaiser, walross, zwirbel, menjou, versengt, buerste"""
+    def h(d):return P(d,f)
+    m=y+k*.52;o=""
+    X=lambda q,v:c+q*k*v
+    Y=lambda v:m+k*v
+    if art=="kaiser":
+        for q in(-1,1):o+=h(f'M{c},{Y(-.02)} Q{X(q,.3)},{Y(-.12)} {X(q,.62)},{Y(.1)} Q{X(q,.92)},{Y(.14)} {X(q,.98)},{Y(-.36)} Q{X(q,1.14)},{Y(.34)} {X(q,.6)},{Y(.36)} Q{X(q,.25)},{Y(.36)} {c},{Y(.2)}Z')
+    elif art=="walross":
+        o=h(f'M{c},{Y(-.06)} Q{X(-1,.5)},{Y(-.16)} {X(-1,.72)},{Y(.2)} L{X(-1,.7)},{Y(.62)} L{X(-1,.5)},{Y(.46)} L{X(-1,.36)},{Y(.64)} L{X(-1,.18)},{Y(.44)} L{c},{Y(.58)} L{X(1,.18)},{Y(.44)} L{X(1,.36)},{Y(.64)} L{X(1,.5)},{Y(.46)} L{X(1,.7)},{Y(.62)} L{X(1,.72)},{Y(.2)} Q{X(1,.5)},{Y(-.16)} {c},{Y(-.06)}Z')
+        o+=L(f'M{c},{Y(.04)} V{Y(.3)} M{X(-1,.3)},{Y(.08)} L{X(-1,.36)},{Y(.36)} M{X(1,.3)},{Y(.08)} L{X(1,.36)},{Y(.36)}',INK,2,'opacity=".5"')
+    elif art=="zwirbel":
+        for q in(-1,1):
+            d=f'M{X(q,.08)},{Y(.1)} C{X(q,.5)},{Y(.0)} {X(q,.7)},{Y(.52)} {X(q,1.12)},{Y(.36)} C{X(q,1.5)},{Y(.2)} {X(q,1.42)},{Y(-.26)} {X(q,1.16)},{Y(-.2)} C{X(q,.98)},{Y(-.14)} {X(q,1.04)},{Y(.1)} {X(q,1.2)},{Y(.04)}'
+            o+=L(d,INK,15)+L(d,f,8)
+        for q in(-1,1):o+=h(f'M{c},{Y(-.04)} Q{X(q,.34)},{Y(-.12)} {X(q,.66)},{Y(.24)} Q{X(q,.5)},{Y(.46)} {c},{Y(.24)}Z')
+    elif art=="menjou":
+        for q in(-1,1):o+=h(f'M{X(q,.05)},{Y(.1)} Q{X(q,.3)},{Y(.04)} {X(q,.66)},{Y(.22)} Q{X(q,.3)},{Y(.24)} {X(q,.05)},{Y(.2)}Z')
+    elif art=="versengt":
+        o=h(f'M{c},{Y(-.02)} Q{X(-1,.3)},{Y(-.12)} {X(-1,.62)},{Y(.1)} Q{X(-1,.95)},{Y(.1)} {X(-1,1.1)},{Y(-.4)} Q{X(-1,1.2)},{Y(.36)} {X(-1,.6)},{Y(.36)} Q{X(-1,.25)},{Y(.36)} {c},{Y(.2)}Z')
+        o+=h(f'M{c},{Y(-.02)} Q{X(1,.24)},{Y(-.1)} {X(1,.4)},{Y(.02)} L{X(1,.34)},{Y(.12)} L{X(1,.48)},{Y(.16)} L{X(1,.36)},{Y(.24)} L{X(1,.42)},{Y(.34)} Q{X(1,.2)},{Y(.34)} {c},{Y(.2)}Z')
+        o+=''.join(C(X(1,.58+i*.17),Y(.02-i*.2),4+i*2,"#8d8d86",0).replace("/>",' opacity=".8"/>') for i in range(3))
+    elif art=="buerste":
+        o=h(f'M{X(-1,.12)},{Y(-.02)} H{X(1,.12)} L{X(1,.62)},{Y(.34)} H{X(-1,.62)}Z')+L(' '.join(f'M{X(1,v)},{Y(.12)} V{Y(.3)}' for v in(-.34,-.17,0,.17,.34)),INK,2,'opacity=".5"')
+    return o
 def v_schurz(b):return P(f'M{300-b["hi"]+6},{b["wa"]+14} Q300,{b["wa"]+32} {300+b["hi"]-6},{b["wa"]+14} L{300+b["hi"]+2},{b["kn"]-20} L282,{b["kn"]+2} L{300-b["hi"]-2},{b["kn"]-26}Z',LED)+riv([(300-b["hi"]+18,b["wa"]+36),(300+b["hi"]-18,b["wa"]+36)])+L(f'M330,{b["wa"]+50} l14,26 l-10,4 l12,24',"#8d5a38",3)
 def k_ramm(c,y,k):
     o=""
@@ -166,13 +200,18 @@ def v_mauer(b):
     x=300-b["sh"]-14;y=b["top"]+98;o=""
     for i in range(4):o+=L(f'M{x+i*8},{y} v24',"#f3ead2",3.5)
     o+=L(f'M{x-5},{y+19} L{x+30},{y+4}',"#f3ead2",3.5)
-    for i in range(3):o+=f'<ellipse cx="{300-b["hi"]-4+i*4}" cy="{b["wa"]+26+i*22}" rx="{8 if i%2 else 11}" ry="15" fill="none" stroke="{INK}" stroke-width="11"/><ellipse cx="{300-b["hi"]-4+i*4}" cy="{b["wa"]+26+i*22}" rx="{8 if i%2 else 11}" ry="15" fill="none" stroke="#a9aeb1" stroke-width="5"/>'
     return o
+def k_kappe(c,y,k):  # alte Football-Lederkappe: Kreuznaht, Flicken, Kinnriemen
+    n='stroke-dasharray="6 6"'
+    o=P(f'M{c-k*.17},{y-k*1.13} L{c+k*.17},{y-k*1.13} L{c+k*.2},{y-k*.14} L{c-k*.2},{y-k*.14}Z',"#74492b")
+    o+=L(f'M{c-k*.1},{y-k*1.05} L{c-k*.12},{y-k*.2} M{c+k*.1},{y-k*1.05} L{c+k*.12},{y-k*.2}',"#e6cfa4",2.5,n)
+    o+=P(f'M{c+k*.42},{y-k*.82} l{k*.3},{k*.1} l{-k*.05},{k*.3} l{-k*.32},{-k*.08}Z',"#a87a4f")
+    return o+L(f'M{c-k*.8},{y+k*.5} Q{c-k*.7},{y+k*1.12} {c},{y+k*1.16} Q{c+k*.7},{y+k*1.12} {c+k*.8},{y+k*.5}',INK,10)+L(f'M{c-k*.8},{y+k*.5} Q{c-k*.7},{y+k*1.12} {c},{y+k*1.16} Q{c+k*.7},{y+k*1.12} {c+k*.8},{y+k*.5}',"#74492b",5)
 def g_zopf(c,y,k):
     o=""
     for q in(-1,1):
         for i in range(5):o+=f'<ellipse cx="{c+q*(k*1.02+i*2)}" cy="{y+k*.72+i*19}" rx="{14-i}" ry="13" fill="#b5532a" {S}/>'
-        o+=R(c+q*(k*1.02+10)-9,y+k*.72+90,18,11,BR,1,2)
+        o+=R(c+q*(k*1.02+10)-9,y+k*.72+90,18,11,"#cdb482",1,2)
     return o
 def h_mantel(b):return P(f'M{300-b["hi"]-6},{b["wa"]-20} L{300-b["hi"]-60},{b["fo"]-50} L292,{b["kn"]+10} L308,{b["kn"]+10} L{300+b["hi"]+60},{b["fo"]-50} L{300+b["hi"]+6},{b["wa"]-20}Z',"#8f5c10")
 def v_gurtm(b):
@@ -234,14 +273,14 @@ def w_gold():return P('M-9,-38 H9 V-12 L32,30 Q34,38 24,38 H-24 Q-34,38 -32,30 L
 def w_amt():return P('M-18,34 Q-20,6 -4,-6 L-26,4 Q-36,2 -32,-8 L-8,-28 L-6,-42 L6,-30 Q30,-18 26,34Z',"#fbf5e2")+C(-6,-17,3,INK,0)+L('M8,-26 Q24,-8 18,22',"#8f2f25",5)+L('M-29,-3 l5,2',INK,2)
 
 teams=[
- dict(id="falken",name="GARDE-FALKEN",ort="Schlosskessel · Schlossinsel",bau="mensch",haupt="#1f3a7a",zweit="#f3f1ea",hose="#f3f1ea",strumpf="#1b1a22",nr="12",nrfarbe="#f3f1ea",platte=BR,himmel=("#5f77a8","#c9cfda"),bg=bg_schloss,brust=v_falke,kopf=k_falke,gesicht=g_bart,helm="#23232b",w=w_falke),
- dict(id="rammer",name="RAMMBÖCKE",ort="Hammerkessel · Hammerfeld",bau="ork",haupt="#b23c1c",zweit="#2a2523",hose="#4a4038",strumpf="#2a2523",nr="63",nrfarbe="#efe4d2",platte="#5d6163",pgr=1.25,himmel=("#7a2f1c","#e08a46"),bg=bg_huette,brust=russ,vorn=v_schurz,kopf=k_ramm,w=w_ramm),
- dict(id="sturm",name="STURMVÖGEL",ort="Hebekessel · Hohenanker",bau="elf",haupt="#86c5ec",zweit="#f2cf63",hose="#e9dfc8",strumpf="#f2cf63",ringel="#5b9cc6",nr="11",nrfarbe="#fbf8ee",platte="#c9a26a",pgr=.8,himmel=("#3f8fc9","#cfe6ee"),bg=bg_himmel,brust=v_gurt,hinten=h_schal,vorn=v_schal,kopf=k_brille("#bfe6f7"),w=w_sturm),
- dict(id="mauer",name="DIE MAUER",ort="Pumpkessel · Eisenwall",bau="zwerg",haupt="#9b9ea3",zweit="#7a4a3a",hose="#75787c",strumpf="#9b9ea3",ringel="#7a4a3a",nr="90",nrfarbe="#f3ead2",platte="#4d5154",pgr=1.1,himmel=("#8a949b","#c6cbcb"),bg=bg_mauer,brust=b_mauer,vorn=v_mauer,gesicht=g_zopf,w=w_mauer),
- dict(id="jaeger",name="DIE JÄGER",ort="Münzkessel · Pfandwinkel",bau="ork",haupt="#d08a1c",zweit="#3a2416",hose="#3a2416",strumpf="#d9c08a",nr="99",nrfarbe="#fbf1d6",platte="#8a6425",himmel=("#a8692a","#f0cf8e"),bg=bg_pfand,hinten=h_mantel,brust=v_gurtm,vorn=v_brief,kopf=k_feder,helm=LED,w=w_jaeger),
+ dict(id="falken",name="GARDE-FALKEN",ort="Schlosskessel · Schlossinsel",bau="mensch",haupt="#1f3a7a",zweit="#f3f1ea",hose="#f3f1ea",strumpf="#1b1a22",nr="12",nrfarbe="#f3f1ea",platte=BR,himmel=("#5f77a8","#c9cfda"),bg=bg_schloss,brust=v_falke,kopf=k_falke,bart=("kaiser","#4b2f1c"),helm="#23232b",w=w_falke),
+ dict(id="rammer",name="RAMMBÖCKE",ort="Hammerkessel · Hammerfeld",bau="ork",haupt="#b23c1c",zweit="#2a2523",hose="#4a4038",strumpf="#2a2523",nr="63",nrfarbe="#efe4d2",platte="#5d6163",pgr=1.25,himmel=("#7a2f1c","#e08a46"),bg=bg_huette,brust=russ,vorn=v_schurz,bart=("walross","#3b3431"),kopf=k_ramm,w=w_ramm),
+ dict(id="sturm",name="STURMVÖGEL",ort="Hebekessel · Hohenanker",bau="elf",haupt="#86c5ec",zweit="#f2cf63",hose="#e9dfc8",strumpf="#f2cf63",ringel="#5b9cc6",nr="11",nrfarbe="#fbf8ee",platte="#c9a26a",pgr=.8,himmel=("#3f8fc9","#cfe6ee"),bg=bg_himmel,brust=v_gurt,hinten=h_schal,vorn=v_schal,bart=("menjou","#c9973f"),kopf=k_brille("#bfe6f7"),w=w_sturm),
+ dict(id="mauer",name="DIE MAUER",ort="Pumpkessel · Eisenwall",bau="zwerg",haupt="#9b9ea3",zweit="#7a4a3a",hose="#75787c",strumpf="#9b9ea3",ringel="#7a4a3a",nr="90",nrfarbe="#f3ead2",schlicht=1,buegel=0,helm="#8a5f3d",kopf=k_kappe,bart=("zwirbel","#b5532a"),himmel=("#8a949b","#c6cbcb"),bg=bg_mauer,brust=b_mauer,vorn=v_mauer,gesicht=g_zopf,w=w_mauer),
+ dict(id="jaeger",name="DIE JÄGER",ort="Münzkessel · Pfandwinkel",bau="ork",haupt="#d08a1c",zweit="#3a2416",hose="#3a2416",strumpf="#d9c08a",nr="99",nrfarbe="#fbf1d6",platte="#8a6425",himmel=("#a8692a","#f0cf8e"),bg=bg_pfand,hinten=h_mantel,brust=v_gurtm,vorn=v_brief,bart=("kaiser","#26201d"),kopf=k_feder,helm=LED,w=w_jaeger),
  dict(id="schatten",name="– –",ort="Postkessel · kein Eintrag",bau="elf",haupt="#1b1a22",zweit="#6c6f85",hose="#23222c",strumpf="#1b1a22",nr=None,platte="#33323f",pgr=.85,himmel=("#17161f","#4a4a5e"),bg=bg_rohr,hinten=h_umhang,vorn=v_kragen,kopf=k_schatten,helm="#26252f",buegel=0,w=w_schatten),
- dict(id="gold",name="GOLDMACHER",ort="Retortenkessel · Südufer",bau="mensch",haupt="#7b35b0",zweit="#c6e03a",hose="#d8cfb4",strumpf="#c6e03a",ringel="#7b35b0",nr="14",nrfarbe="#eaff6a",platte="#4f8a80",himmel=("#3b1c57","#c58fd0"),bg=bg_labor,brust=b_fleck,hinten=h_dampf,vorn=v_flasch,kopf=k_brille("#c6e03a"),w=w_gold),
- dict(id="amt",name="AMTSSCHIMMEL",ort="Aktenkessel · Registratur",bau="ork",haupt="#efe4c6",zweit="#22406b",hose="#2b2b33",strumpf="#efe4c6",ringel="#22406b",nr="55",nrfarbe="#2d5288",platte="#a78f5a",pgr=.9,himmel=("#b79a62","#efe0b8"),bg=bg_akten,brust=b_amt,vorn=v_amt,kopf=k_schirm,gesicht=g_brille,w=w_amt)]
+ dict(id="gold",name="GOLDMACHER",ort="Retortenkessel · Südufer",bau="mensch",haupt="#7b35b0",zweit="#c6e03a",hose="#d8cfb4",strumpf="#c6e03a",ringel="#7b35b0",nr="14",nrfarbe="#eaff6a",platte="#4f8a80",himmel=("#3b1c57","#c58fd0"),bg=bg_labor,brust=b_fleck,hinten=h_dampf,vorn=v_flasch,bart=("versengt","#7a3d1c"),kopf=k_brille("#c6e03a"),w=w_gold),
+ dict(id="amt",name="AMTSSCHIMMEL",ort="Aktenkessel · Registratur",bau="ork",haupt="#efe4c6",zweit="#22406b",hose="#2b2b33",strumpf="#efe4c6",ringel="#22406b",nr="55",nrfarbe="#2d5288",platte="#a78f5a",pgr=.9,himmel=("#b79a62","#efe0b8"),bg=bg_akten,brust=b_amt,vorn=v_amt,kopf=k_schirm,gesicht=g_brille,bart=("buerste","#d8d2c8"),w=w_amt)]
 
 def karte(t,n):
     a,z=t["himmel"];i=t["id"]
