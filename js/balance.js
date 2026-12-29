@@ -28,7 +28,7 @@ const B={
  // Pass
  pass:{grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
   frei:5,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
-  fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
+  fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
  cpuQb:{geduld:27,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:5,zuletzt:6},
@@ -41,7 +41,6 @@ const B={
  // Tackle-Wahl im Testmodus: Zu- oder Abschlag, Fumble wenn W10 + Kraft - Konzentration >= fumbleAb
  hit:{wrap:2,hit:-1,fumbleAb:12},
  // Juke: so weit (in Kästchen) weicht der Läufer dafür nach hinten aus
- juke:{zurueck:0},
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
  ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:11,abprallInt:14,fangIntFehlwurf:15,sichern:2,freiNachFehler:6},
