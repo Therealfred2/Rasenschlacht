@@ -2,7 +2,7 @@
 // Bis zum Fang läuft eine eigene Simulation. Beim Fang wird das Feld gedreht, damit das Return-Team wie eine
 // Offense nach oben läuft und Blocks, Tackles, Jukes und Seitenaus aus dem normalen Spiel gelten.
 
-const stSetup={role:"punt",spot:26,kick:"weit",front:"return"};
+const stSetup={punter:"P1",role:"punt",spot:26,kick:"weit",front:"return"};
 const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
 const PUNT_TEAM=[["P1",5.5,10],["FB",2.5,9],["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12],["TE1",0,13],["TE2",0,7],["WR1",0,1],["WR2",0,19]];
@@ -11,6 +11,7 @@ const RETURN_TEAMS={
  return:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["DL5",-1,14],["LB1",-5,7],["LB3",-5,13],["DB1",-2,1],["DB2",-2,19],["DB3",-9,6],["DB4",-9,14],["RET1",-17,10]],
  sicher:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-3,7],["LB2",-4,10],["LB3",-3,13],["DB1",-2,1],["DB2",-2,19],["DB3",-6,6],["DB4",-6,14],["RET1",-17,10]]};
 const stPlayer=id=>G.pl.find(p=>p.id==id);
+const punterId=()=>G.mode=="st"?stSetup.punter:TEAMS_O[G.teamO].punter;
 const eigene=n=>n>20?`eigenen ${fmt(yd(40-n))}`:n<20?`gegnerischen ${fmt(yd(n))}`:"Mittellinie";
 
 function startSpecial(){Object.assign(G,{st:{},note:""});newPunt()}
@@ -201,6 +202,7 @@ function puntControls(){
  if(!G.punting){chips("Rolle",[["Du puntest",stSetup.role=="punt",set("role","punt")],["Du returnst",stSetup.role=="return",set("role","return")]]);
  chips("Ball",[[32,"eigene 20"],[26,"eigene 35"],[20,"Mittellinie"]].map(([n,l])=>[l,stSetup.spot==n,set("spot",n)]))}
  if(stSetup.role=="punt"){
+  if(!G.punting)chips("Punter",["P1","P2","P3"].map(id=>[`${OFFP[id].name} (${OFFP[id].art})`,stSetup.punter==id,set("punter",id)]));
   chips("Punt",Object.entries(KICKS).map(([k,l])=>[l,stSetup.kick==k,()=>{stSetup.kick=k;render()}]));
   btn("Punt!",()=>snapPunt(false),"go");btn("Fake: laufen",()=>snapPunt(true));
   if(G.punting)btn("Zurück zum Playbook",()=>{G.punting=false;nextDown()})}

@@ -52,12 +52,12 @@ function staerkePlus(side){
 function line(side,list){
  const los=losY();
  for(const[id,row,col]of list){
-  const pos=id.replace(/\d/,""),data=(side?DEFP:OFFP)[id],a={...data.a};
+  const pos=id.replace(/\d/,""),wer=id=="P1"?punterId():id,data=(side?DEFP:OFFP)[wer],a={...data.a};
   const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],mod=team.mod[pos]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1))}
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  const[groesse,gewicht]=BODY[id];
+  const[groesse,gewicht]=BODY[wer];
   G.pl.push({id,pos,side,groesse,gewicht:gewicht+(mod.kg||0),key:side+id+(G.mode=="game"?"|"+(side?other(G.poss):G.poss):""),a,zeigen,name:data.name,nr:data.nr,label:`${data.role||pos} ${data.name}`,tag:data.role,
    sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
