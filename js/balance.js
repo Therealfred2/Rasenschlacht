@@ -18,22 +18,22 @@ const B={
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.07,
+  speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.06,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
  tackle:{jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
- toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
+ toss:{fumbleBis:9,tickToss:9,tickHandoff:7},
  // Pass
  pass:{grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
-  frei:8,stufe:9,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:20,mittelPlus:0,tiefPlus:2,min:2,max:10,
+  frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:20,mittelPlus:0,tiefPlus:2,min:2,max:10,
   fangenNeutral:7,dropAbstand:1.6,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
- cpuQb:{tiefMut:.8,vorsicht:1,sockel:6,wurf:5,druck:5,zuletzt:6},
+ cpuQb:{geduld:9,abschlag:1,tiefMut:.45,vorsicht:1,sockel:4,wurf:5,druck:5,zuletzt:6},
  // Reaktion der Defense auf Läufe und Fänge
- reaktion:{lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
+ reaktion:{lb:15,db:11,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
@@ -44,7 +44,7 @@ const B={
  juke:{zurueck:0},
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
- ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:15,abprallInt:14,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
+ ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:7,fangInt:11,abprallInt:14,fangIntFehlwurf:17,sichern:2,freiNachFehler:6},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,
