@@ -5,6 +5,8 @@ const B={
  // Wie stark Spielerwerte bei Lauf und Tackle zählen: 1 = voll, 0 = gar nicht.
  // Gedämpft wird der Abstand zum Mittelwert.
  werte:{mitte:7,laufblock:.4,tackle:.7},
+ // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
+ staerke:{team:.5,flach:.2,tempo:.3},
  // Laufblock
  laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:-.05,maxVor:.06,
   abstandWurf:6,patt:3,pancake:9,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
