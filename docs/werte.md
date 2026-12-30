@@ -149,6 +149,8 @@ Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4),
 
 Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug hat 1 Abzug mehr (`B.tackle.jeWeitererMove`).
 
+Tackles, Moves und Techniken kosten Ausdauer, Spezialitäten am meisten (`B.muede`).
+
 ## Positions-Skills
 
 Ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.

@@ -41,6 +41,7 @@ function arrive(){
  // wem das Ziel angekreidet wird: wer am Ball ist, sonst sein Manndecker, sonst der nächste in Reichweite
  const decker=near?d:team(1).find(o=>o.man==p)||(d&&dist(d,p)<P.zustaendig?d:null);
  if(decker)inc(decker,"Targets");
+ if(swat||loose)anstrengen(d,B.muede.einsatz);
  let einhand=false;
  if(x>=k&&near){
   const def=d10()+d.a.cov+(playBall?W.aufDenBall:0)+(swat?W.aufDenBall+aktionsBonus(d,"swat"):0)+(q=="schlecht"?1:0),off=d10()+((p.a.cat+p.a.kon)/2)+W.vorteilFaenger+fangDuell(p,d,q);
@@ -49,7 +50,7 @@ function arrive(){
    if(playBall&&!tief&&def-off>=W.abstandInt-hawk-intLeichter&&d10()+d.a.cat>=W.fangInt-2*hawk-intLeichter)return interception(d,`${d.label} fängt den Ball ab!`);
    einhand=kannAktion(p,"onehand")&&def-off<=F.einhandKnapp&&d10()+p.a.cat+aktionsBonus(p,"onehand")>=F.einhandAb;
    if(!einhand){G.thrower=null;inc(d,"Abgewehrt");fx(d,swat?"swat":"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
-   fx(p,"onehand")}
+   fx(p,"onehand");anstrengen(p,B.muede.einsatz)}
   if(playBall)d.stun=W.freiNachFehler}
  if(x>=k){
   if(loose){
@@ -57,7 +58,7 @@ function arrive(){
    d.stun=W.freiNachFehler}
   return gefangen(p,decker,einhand?`${p.label} fängt mit einer Hand!`:`${p.label} fängt (${x}, nötig ${k}+).`,sicher?`${p.label} sichert den Ball (${x}, nötig ${k}+).`:tief&&`${p.label} holt den Ball knapp über dem Rasen (${x}, nötig ${k}+).`)}
  // knapp daneben: wer hechten kann, holt ihn noch, liegt dann aber
- if(k-x<=F.diveKnapp&&kannAktion(p,"diving")&&d10()+p.a.cat+aktionsBonus(p,"diving")>=F.diveAb){fx(p,"diving");return gefangen(p,decker,"",`Diving Catch von ${p.label}!`)}
+ if(k-x<=F.diveKnapp&&kannAktion(p,"diving")&&d10()+p.a.cat+aktionsBonus(p,"diving")>=F.diveAb){fx(p,"diving");anstrengen(p,B.muede.einsatz);return gefangen(p,decker,"",`Diving Catch von ${p.label}!`)}
  G.thrower=null;
  if(playBall&&!tief&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
  if(near&&!tief&&dist(d,p)<P.interceptAbstand&&x-(A.fang[q]||0)<=(q=="schlecht"?2:1)&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
@@ -68,7 +69,7 @@ function arrive(){
 function gefangen(p,decker,text,liegt){
  inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;p.fang=Math.max(0,p.y-ENDZONE);if(decker)inc(decker,"Catches allowed");G.run=true;G.caught=G.t-10;p.wp=null;
  // YAC Attack: kurzer Antritt, und der erste Tackle wird schwerer
- const yac=skillStufe(p,"yac");if(yac&&!liegt){p.antritt=yac*B.wirkung.yacTicks;p.frisch=yac;fx(p,"yac")}
+ const yac=skillStufe(p,"yac");if(yac&&!liegt){p.antritt=yac*B.wirkung.yacTicks;p.frisch=yac;anstrengen(p,B.muede.einsatz);fx(p,"yac")}
  if(!liegt){if(!p.fx||p.fx.until<=G.t)fx(p,"catch");return say(yac?`${text} YAC Attack!`:text)}
  if(p.y<ENDZONE)return touchdown();
  p.down=true;finish(liegt,p.y-ENDZONE)}

@@ -136,6 +136,7 @@ const roll=v=>v.toLocaleString("de-DE",{maximumFractionDigits:1});
 function contest(o){if(protecting())passContest(o);else runContest(o)}
 function passContest(o){
  const d=o.eng,P=B.passblock,help=blockHelp(o,d,1.6,"pbk"),k=waehleAktion(d,o),A=AKTIONEN[k],c=waehleKonter(o,d,k);
+ anstrengen(d,B.muede.technik[A.gruppe]);anstrengen(o,B.muede.technik[KONTER[c].gruppe]);
  if(c=="cut"){o.next=G.t+P.abstandWurf;return cutBlock(o,d)}
  const x=d10()+o.a.pbk+help+konterBonus(o,d,k,c),y=d10()+d.a.prs+aktionsBonus(d,k)+vorteil(d,o,k)+B.skills.ausgleich,m=x-y;o.next=G.t+P.abstandWurf;fx(d,k);
  if(m<=P.durchbruch+A.durch*B.skills.leichter){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;say(`${d.label} ist mit ${A.name} durch!`)}
@@ -308,10 +309,10 @@ function tackleAttempts(c,holder){
 // Pocket Presence: der QB spürt den Rusher und weicht einmal je Spielzug aus
 function entwischt(qb,d){
  const s=skillStufe(qb,"pocket");if(!s||!G.pass||qb.entwischt||rnd()>=s*B.wirkung.pocket)return false;
- qb.entwischt=true;qb.x=setX(qb.x+(qb.x>=d.x?1.3:-1.3));d.cool=G.t+10;fx(qb,"pocket");say(`${qb.label} weicht ${d.label} in der Pocket aus!`);return true}
+ qb.entwischt=true;anstrengen(qb,B.muede.einsatz);qb.x=setX(qb.x+(qb.x>=d.x?1.3:-1.3));d.cool=G.t+10;fx(qb,"pocket");say(`${qb.label} weicht ${d.label} in der Pocket aus!`);return true}
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style){
- if(move)fx(c,move);
+ anstrengen(d,B.muede.tackle);if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
  const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck)+skillStufe(d,"wrap")*B.wirkung.wrap,run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves++*B.tackle.jeWeitererMove:0);c.frisch=0;
  if(move=="juke"||move=="wirbel"){c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);

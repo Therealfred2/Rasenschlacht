@@ -5,6 +5,8 @@ const MUEDE_WERTE=["spd","agi","spr","str","rbk","pbk","prs","rst","tck","cat","
 const ermuedung=key=>clocked()&&G.muede?.[key]||0;
 // Abzug in Punkten (Skala 1-15): bis ab nichts, bei 100 der volle Abzug
 const muedeMalus=m=>Math.max(0,m-B.muede.ab)/(100-B.muede.ab)*B.muede.malus;
+// Tackles, Moves und Techniken kosten zusätzlich Kraft (Beträge in B.muede)
+const anstrengen=(p,menge)=>p.arbeit+=menge;
 // nach einem Spielzug: wer auf dem Feld stand, wird müder; alle anderen ruhen sich auf der Bank aus
 function ermueden(){
  if(!clocked())return;
