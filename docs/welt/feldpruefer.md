@@ -24,7 +24,7 @@ Wer zu keinem Bezirk gehört, hat aber auch keine Dringlichkeitsstufe. Wird ein 
 
 ![Dienstvorschrift 7, Tafel III](bilder/feldpruefer/anzug.svg)
 
-Schwarzer Rock, weißes Hemd und als Besatz **Eichgrün** `#2f9a68`, eine Farbe, die kein Team tragen darf. Benannt ist sie nach dem Eichen, nicht nach der Eiche. An die erinnert sich kaum noch jemand.
+Rock und Zylinder in sehr dunklem Grün `#18251e`, das im Qualm schwarz wirkt, dazu ein weißes Hemd und als Besatz **Eichgrün** `#2f9a68`, eine Farbe, die kein Team tragen darf. Benannt ist sie nach dem Eichen, nicht nach der Eiche. An die erinnert sich kaum noch jemand.
 
 Der grüne Streifen läuft über beide Ärmel. Mit ausgestreckten Armen ist ein Feldprüfer genau einen Klafter breit und wird jährlich nachgeeicht. Wer im Alter schrumpft, bekommt längere Handschuhe.
 

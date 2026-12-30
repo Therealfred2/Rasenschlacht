@@ -4,7 +4,7 @@ import karten as K, stars as S
 from portraet import *
 from trainer import rock,wange,tafel
 OUT=sys.argv[1] if len(sys.argv)>1 else "aus"
-TU="#33343d";WS="#f3f1ea";GLAS="#b9d86a";GELB="#f0c63c";ROT="#a3281c";GRUEN="#2f9a68"
+TU="#18251e";WS="#f3f1ea";GLAS="#b9d86a";GELB="#f0c63c";ROT="#a3281c";GRUEN="#2f9a68"
 
 def besatz(p,f=None):
     """Einfarbiger Streifen in Eichgruen. p = vier Ecken oben links, oben rechts, unten rechts, unten links"""
