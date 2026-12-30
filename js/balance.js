@@ -56,6 +56,9 @@ const B={
  // Ballqualität beim Abwurf: weite = Abzug kurz/mittel/tief; fang = Zu- oder Abschlag beim Fangen;
  // spirale = Chance auf eine enge Spirale ohne Skill, mit Stufe I, II, III
  ballart:{weite:[0,1,4],schlechtBis:7,ungenauBis:10,fang:{niedrig:-1,schlecht:-3},spirale:[.1,.3,.45,.6],spiralTempo:.75,spiralFang:1,cpuBall:.15},
+ // YAC: Antritt (Tempo-Plus, Ticks je Stufe) und Bonus gegen den ersten Tackle; pocket: Chance je Stufe, dem Sack zu entwischen;
+ // shed: je Stufe im Laufblock; wrap: je Stufe beim Tackle
+ wirkung:{yacTempo:.2,yacTicks:6,yacTackle:1,pocket:.25,shed:.5,wrap:.7},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,

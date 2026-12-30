@@ -144,3 +144,14 @@ Ohne gelernte Technik gibt es den üblichen Abzug (`skills.ohne`). Zahlen: `B.fa
 ### Ballqualität und Tight Spiral
 
 Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4), Druck und Werfen im Laufen. Bis 7 schlecht (−3 aufs Fangen), bis 10 ungenau (je zur Hälfte hoch oder niedrig), sonst gut. Hoch: Größe, Sprungkraft, High Point zählen doppelt, leichter abzufangen. Niedrig: −1, nicht abzufangen, keine Yards nach dem Fang. **Tight Spiral** (Technik, QB): schneller, +1 aufs Fangen, halb so oft abgefälscht, schwerer abzufangen. Zahlen: `B.ballart`.
+
+## Positions-Skills
+
+Ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.
+
+| Skill | Gruppe | Wirkung je Stufe |
+|---|---|---|
+| YAC Attack | Technik | nach dem Fang ein Antritt, der erste Tackle wird schwerer (nicht bei Sicher fangen und niedrigem Ball) |
+| Pocket Presence | Spezialität | 25 % Chance, einmal je Spielzug dem Sack auszuweichen |
+| Shed | Technik | löst sich beim Lauf eher vom Block |
+| Wrap Up | Technik | Bonus beim Tackle |

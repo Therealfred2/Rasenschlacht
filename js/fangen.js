@@ -67,7 +67,9 @@ function arrive(){
 // Der Fang zählt. liegt: Text, wenn er dabei zu Boden geht und der Spielzug hier endet
 function gefangen(p,decker,text,liegt){
  inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;p.fang=Math.max(0,p.y-ENDZONE);if(decker)inc(decker,"Catches allowed");G.run=true;G.caught=G.t-10;p.wp=null;
- if(!liegt){if(!p.fx||p.fx.until<=G.t)fx(p,"catch");return say(text)}
+ // YAC Attack: kurzer Antritt, und der erste Tackle wird schwerer
+ const yac=skillStufe(p,"yac");if(yac&&!liegt){p.antritt=yac*B.wirkung.yacTicks;p.frisch=yac;fx(p,"yac")}
+ if(!liegt){if(!p.fx||p.fx.until<=G.t)fx(p,"catch");return say(yac?`${text} YAC Attack!`:text)}
  if(p.y<ENDZONE)return touchdown();
  p.down=true;finish(liegt,p.y-ENDZONE)}
 function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}

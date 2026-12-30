@@ -35,7 +35,13 @@ const PASSD={
  deflect:{sym:"Ψ",name:"Deflection",gruppe:"technik"},
  ballhawk:{sym:"◎",name:"Ballhawk",gruppe:"spezial"},
  lockdown:{sym:"▣",name:"Lockdown",gruppe:"spezial"}};
-const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD};
+// Skills einzelner Positionen. Ohne den Skill ändert sich nichts, jede Stufe wirkt (B.wirkung)
+const POSITION={
+ yac:{sym:"➟",name:"YAC Attack",gruppe:"technik"},
+ pocket:{sym:"◇",name:"Pocket Presence",gruppe:"spezial"},
+ shed:{sym:"⤴\uFE0E",name:"Shed",gruppe:"technik"},
+ wrap:{sym:"∩",name:"Wrap Up",gruppe:"technik"}};
+const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION};
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 const kannAktion=(p,k)=>SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0;
 // Zu- oder Abschlag aufs Duell: ohne Skill kostet eine Technik, Stufe 1 hebt das auf, darüber gibt es Boni
