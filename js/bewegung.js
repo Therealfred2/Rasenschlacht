@@ -128,6 +128,10 @@ function drive(o){
  if(dist(o,d)>R.abgehaengtAb){release(o,d);d.beat=o;o.stun=5;d.cool=G.t+6;d.turned=true;fx(d,"shed");say(`${d.label} ist außen herum!`)}}
 // Wucht: Gewicht mal aktuelles Tempo
 const wucht=p=>p.gewicht*(p.v||0);
+// Wer weggeschoben wird, rutscht Stück für Stück (höchstens B.schub.jeTick), statt zu springen
+function schieben(p,x,y){const s=p.schub||={x:0,y:0};s.x+=x;s.y+=y;const l=Math.hypot(s.x,s.y),k=l>B.schub.max?B.schub.max/l:1;s.x*=k;s.y*=k}
+function rutschen(p){const s=p.schub;if(!s)return;const l=Math.hypot(s.x,s.y),k=Math.min(1,B.schub.jeTick/(l||1));
+ p.x=runX(p.x+s.x*k);p.y=runY(p.y+s.y*k);s.x*=1-k;s.y*=1-k;if(Math.hypot(s.x,s.y)<.01)p.schub=null}
 // Schwung: wie schnell er gerade ist, gemessen an seinem Höchsttempo (0 = steht, 1 = Sprint). Zählt für jeden Sprung
 const schwung=p=>clamp((p.v||0)/p.sp,0,1);
 // gedämpfter Spielerwert für Laufblock und Tackle
@@ -144,7 +148,7 @@ function passContest(o){
  if(m<=P.durchbruch+A.durch*B.skills.leichter){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;say(`${d.label} ist mit ${A.name} durch!`)}
  else if(m<=P.druck+A.druck*B.skills.leichter)d.boost=5;
  else if(m>=P.pancake-A.kipp*B.skills.leichter){release(o,d);umwerfen(d,"pancake");inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
- else if(m>=P.anker){d.boost=-A.halt;d.y=runY(d.y-.35)}}
+ else if(m>=P.anker){d.boost=-A.halt;schieben(d,0,-.35)}}
 function runContest(o){
  const d=o.eng,L=B.laufblock,help=blockHelp(o,d,1.4,"rbk");
  const x=d10()+blockValue(o.a.rbk)+help+(o.pulled?skillStufe(o,"pull")*B.wirkung.pull:0),y=d10()+blockValue(d.a.rst)+skillStufe(d,"shed")*B.wirkung.shed,m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
@@ -154,7 +158,7 @@ function runContest(o){
  if(win==d){release(o,d);o.stun=L.betaeubtNachNiederlage;d.cool=G.t+L.betaeubtNachNiederlage;return}
  if(weiterZumLinebacker(o,d))return;
  const k=(1+(win==o?skillStufe(o,"drive")*B.wirkung.drive:0))*(m<L.grossAb?L.schiebenKlein:L.schiebenGross)*clamp(1+(win.a.str-lose.a.str)*.1*B.werte.laufblock+(win.gewicht-lose.gewicht)*L.kJeKg,.5,1.6),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
- for(const p of[o,d]){p.x=runX(p.x+dx/l*k);p.y=runY(p.y+dy/l*k)}}
+ for(const p of[o,d])schieben(p,dx/l*k,dy/l*k)}
 
 // Second Level: der Blocker lässt den gewonnenen Gegner stehen und nimmt sich einen Linebacker vor
 function weiterZumLinebacker(o,d){
@@ -241,7 +245,12 @@ function defense(d){
 function pursue(d,c){
  // wer wenig Disziplin hat, schießt in Laufrichtung über die Lücke hinaus
  const over=!G.pass&&d.pos!="DL"&&c.y>G.los-1&&G.gap!=null?Math.sign(G.gap-c.x)*Math.max(0,8-d.a.dis)*B.reaktion.overpursuit:0;
- moveTo(d,{x:c.x+over,y:c.y-(d.y<c.y-2?1.2:0)})}
+ // Vorhalten: dorthin, wo der Läufer gleich ist
+ const V=B.verfolgen,l=dist(d,c),t=Math.min(l/d.sp,V.vorhaltTicks)*V.vorhalt,vx=clamp(c.x-(c.px??c.x),-c.sp,c.sp),vy=clamp(c.y-(c.py??c.y),-c.sp,c.sp);
+ // nur der Nächste geht direkt drauf, die anderen halten auf ihrer Seite eine Spur daneben, je näher, desto enger
+ const seite=d.x<c.x?-1:1,davor=team(1).filter(e=>e!=d&&free(e)&&dist(e,c)<l);
+ const spur=davor.length?seite*Math.min(1+davor.filter(e=>(e.x<c.x?-1:1)==seite).length,3)*V.spur*clamp((l-V.ab)/3,0,1):0;
+ moveTo(d,{x:c.x+vx*t+over+spur,y:c.y+vy*t-(d.y<c.y-2?V.tiefe:0)})}
 function playZone(d){
  const rec=team(0).filter(o=>o.route);
  // Flat bei Bedarf: erst wenn eine kurze Route nach außen erkannt ist
@@ -267,6 +276,7 @@ function tick(){
   if(p.stun>0){p.stun--;continue}if(!p.down)(p.side?defense:offense)(p)}
  for(const o of team(0))if(o.eng)drive(o);
  for(const o of team(0))if(o.eng&&G.t>=o.next)contest(o);
+ for(const p of G.pl)rutschen(p);
  separate();
  for(const p of G.pl){p.v=Math.hypot(p.x-p.px,p.y-p.py);p.arbeit+=p.v*B.muede.jeWeg+(p.eng?B.muede.jeBlock:0)}
  if(G.air){const a=G.air;a.age++;a.x+=(a.to.x-a.x)/a.left;a.y+=(a.to.y-a.y)/a.left;if(--a.left<=0)arrive();return}
@@ -303,8 +313,9 @@ function separate(){
  for(let i=0;i<G.pl.length;i++)for(let j=i+1;j<G.pl.length;j++){
   const a=G.pl[i],b=G.pl[j];
   if(a.down||b.down||a.eng==b||a==G.carrier||b==G.carrier)continue;
-  const l=dist(a,b);
-  if(l<.8&&l>.01){const k=(.8-l)/2/l,dx=(b.x-a.x)*k,dy=(b.y-a.y)*k;a.x=runX(a.x-dx);a.y-=dy;b.x=runX(b.x+dx);b.y+=dy}}}
+  // Mitspieler ohne Block halten mehr Abstand, damit die Helme nicht übereinander liegen
+  const l=dist(a,b),min=a.side==b.side&&!a.eng&&!b.eng?B.verfolgen.abstand:.8;
+  if(l<min&&l>.01){const k=(min-l)/2/l,dx=(b.x-a.x)*k,dy=(b.y-a.y)*k;a.x=runX(a.x-dx);a.y-=dy;b.x=runX(b.x+dx);b.y+=dy}}}
 
 // ---------- Tackle ----------
 // true, wenn gerade eine Frage offen ist oder der Spielzug vorbei ist

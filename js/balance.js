@@ -62,6 +62,12 @@ const B={
   // Laufblock je Stufe: mehr Schub, Bonus nach dem Pull, Chance zum Linebacker (und wie weit), Pancake schon früher
   drive:.4,driveSchub:.02,pull:1.5,second:.25,secondWeite:4.5,secondHalt:22,flach:1},
  // Diving Tackle: Reichweite (je Stufe mehr) und Abzug gegenüber einem normalen Tackle
+ // Block-Schub: höchstens so weit je Tick, mehr als max staut sich nicht auf
+ schub:{jeTick:.25,max:1.4},
+ // Verfolgen: vorhalt = Anteil der vorausberechneten Strecke (bis vorhaltTicks), spur = seitlicher Abstand ab Entfernung "ab"
+ verfolgen:{vorhalt:.3,vorhaltTicks:8,spur:.9,ab:1.5,tiefe:1.2,abstand:1.05},
+ // Blockwerte, die eine Position nicht hat (Skala 1-15)
+ ohneWert:3,
  // weiteSchwung und schwung: was ein Sprint zum Hechtsprung beiträgt (Reichweite und Wurf)
  dive:{weite:1.1,weiteSchwung:.35,jeStufe:.2,malus:6,schwung:2.5},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
@@ -87,7 +93,7 @@ const B={
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
- reverse:{treffX:1,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
+ reverse:{treffX:2,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
  liegen:{pancake:26,tackle:20,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,

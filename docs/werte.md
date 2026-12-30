@@ -184,3 +184,9 @@ der Computer hechtet mit Skill oder als letzter Mann. Zahlen: `B.dive`.
 - Diving Catch: aus dem Lauf leichter, aus dem Stand schwerer (`B.fangen.diveSchwung`).
 
 Deflections an der Line bleiben davon unberührt.
+
+## Bewegung
+- Block-Schub verteilt sich auf mehrere Ticks (`B.schub`), niemand springt mehr.
+- Verfolger halten auf die vorausberechnete Position zu; nur der Nächste geht direkt drauf, die anderen halten Spuren daneben (`B.verfolgen`).
+- Mitspieler ohne Block halten 1,05 Kästchen Abstand.
+- Positionen ohne `rbk`, `pbk`, `prs` oder `rst` rechnen mit `B.ohneWert`.

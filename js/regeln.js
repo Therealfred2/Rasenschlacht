@@ -59,6 +59,8 @@ function line(side,list){
   const key=side+wer+verein,muede=ermuedung(key),malus=muedeMalus(muede);
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);
    a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1)-(MUEDE_WERTE.includes(k)?malus*(k=="spd"?B.muede.tempo:1):0))}
+  // nicht jede Position hat jeden Blockwert; wer doch in die Lage kommt, ist darin schwach
+  for(const k of["rbk","pbk","prs","rst"])a[k]??=intern(B.ohneWert);
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   const[groesse,gewicht]=BODY[wer],rolle=(side?DEFP:OFFP)[stamm].role;
   G.pl.push({id,pos,side,stammKey:side+stamm+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
