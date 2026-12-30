@@ -16,7 +16,8 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [feldpruefer.md](feldpruefer.md) | Die Schiedsrichter: Herkunft, Anzug, sechs Köpfe |
 | [figuren.md](figuren.md) | Trainer, Bewohner, Sprecher |
 | [geschichte.md](geschichte.md) | Zeittafel, Siebenwinterkrieg, Kuriere |
-| [provinzen.md](provinzen.md) | Fünf Landstriche und der Landsturm |
+| [landkarte.md](landkarte.md) | Amtliche Karte der Kesselmark, nach Bedeutung gezeichnet |
+| [provinzen.md](provinzen.md) | Fünf Landstriche und der Landsturm mit Uniform und Köpfen |
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 

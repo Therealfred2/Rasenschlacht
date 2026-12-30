@@ -96,3 +96,7 @@ Die Teamkarten erzeugt `bilder/karten.py`, die Starkarten `bilder/stars.py` (jew
 ## Die Feldprüfer
 
 Fast schwarzer, dunkelgrüner Rock `#18251e`, Zylinder mit Wasserwaage und Besatz in Eichgrün `#2f9a68`, das kein Team tragen darf. Alles dazu in [feldpruefer.md](feldpruefer.md).
+
+## Der Landsturm
+
+Trikots aus Kornsäcken, Schulterplatten aus Fassdauben und Kochtöpfe als Helme. Alles dazu in [provinzen.md](provinzen.md).
