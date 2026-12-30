@@ -35,6 +35,25 @@ function hechten(d,c){
 function entwischt(qb,d){
  const s=skillStufe(qb,"pocket");if(!s||!G.pass||qb.entwischt||rnd()>=s*B.wirkung.pocket)return false;
  qb.entwischt=true;anstrengen(qb,B.muede.einsatz);qb.x=setX(qb.x+(qb.x>=d.x?1.3:-1.3));d.cool=G.t+10;fx(qb,"pocket");say(`${qb.label} weicht ${d.label} in der Pocket aus!`);return true}
+// ---------- Ballhaltung ----------
+const HALTUNG={locker:"locker in einer Hand",normal:"normal",fest:"fest mit beiden Armen"};
+const STUFEN=["locker","normal","fest"];
+// wie fest der Ball sein sollte: viel Platz = locker, ein Gegner in der Nähe = normal, Gedränge = fest
+function haltungSoll(c){
+ const H=B.halten,nah=G.pl.filter(q=>q.side!=c.side&&!q.down).map(q=>dist(q,c));
+ return nah.filter(l=>l<H.eng).length>=2?"fest":nah.some(l=>l<H.weit)?"normal":"locker"}
+// lockern geht sofort; nachfassen muss man auch wollen: wer wenig Disziplin und Konzentration hat, ist oft zu spät
+function halten(c){
+ const H=B.halten;if(c.sichert){c.halt="fest";return}
+ const ist=STUFEN.indexOf(c.halt||"normal"),soll=STUFEN.indexOf(haltungSoll(c));
+ if(soll<ist)c.halt=STUFEN[soll];
+ else if(soll>ist&&rnd()<H.greift+(c.a.dis+c.a.kon)/2*H.jeWert)c.halt=STUFEN[ist+1];
+ else c.halt=STUFEN[ist]}
+// der QB hält den Ball beim Ausholen offen
+const haltungVon=c=>c==G.pl[0]&&G.pass&&!G.carrier?(G.t>=G.playdef.first?"locker":"normal"):c.halt||"normal";
+// von hinten getroffen, während der Ball locker ist: der gefährlichste Moment
+const vonHinten=(d,c)=>(d.x-c.x)*(c.x-(c.px??c.x))+(d.y-c.y)*(c.y-(c.py??c.y))<0;
+const haltFaktor=(c,d)=>{const h=haltungVon(c);return B.halten.risiko[h]*(h=="locker"&&vonHinten(d,c)?B.halten.hinten:1)};
 // auch beim normalen Tackle geht selten der Ball verloren: öfter beim Sack und beim Truck, seltener bei sicherem Umklammern
 function fumbleChance(c,style,sack){const F=B.fumble;
  return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)}
@@ -56,5 +75,5 @@ function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
  if(c.y<ENDZONE){touchdown();return true}
  if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
  else if(c.y>G.los)inc(d,"TFL");
- if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
+ if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())*haltFaktor(c,d)){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
  finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}
