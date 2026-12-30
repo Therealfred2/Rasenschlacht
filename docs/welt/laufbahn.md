@@ -6,21 +6,29 @@ Jeder Spieler hat ein **Dienstbuch**. Darin steht, was er kann, was ihm wehtut u
 
 > **Stand:** Erfahrung und Verletzungen kommen sicher, Alter vielleicht. Auf- und Abstieg in eigenen Ligen soll technisch möglich sein, entschieden ist er nicht. Alle Regeln und Zahlen hier sind Vorschläge. Sie müssen im Spiel ausprobiert und gemessen werden.
 
-## Erfahrung: Vermerke
+## Erfahrung: Der Besoldungsgrad
 
-Erfahrung heißt amtlich **Dienststunden**. Angerechnet wird nur, was ein Feldprüfer gesehen hat. Wer genug zusammenhat, geht damit in die alte Kurierschule und bekommt einen **Vermerk**: einen Skill oder die nächste Stufe davon. Es gibt drei Stempel übereinander, genau wie die drei Stufen im Spiel.
+Wie erfahren ein Spieler ist, steht in seinem **Besoldungsgrad**, von K 1 bis K 10. Das K steht für Kurier. Zu jedem Grad gehört ein **Dienstgrad**, also der Titel, mit dem man angeredet werden möchte.
+
+| Besoldungsgrad | Dienstgrad | Woran man ihn erkennt |
+|---|---|---|
+| K 1 und K 2 | Anwärter | trägt die Bälle |
+| K 3 und K 4 | Kurier | trägt den Ball |
+| K 5 und K 6 | Oberkurier | sagt anderen, wie man den Ball trägt |
+| K 7 und K 8 | Hauptkurier | wird gefragt, wie man den Ball trägt |
+| K 9 und K 10 | Kurier auf Lebenszeit | hat einen eigenen Haken in der Umkleide |
+
+Mehr Geld gibt es nicht. Die Bezüge sind seit dem Jahr 100 für alle Grade gleich, weil nur der König sie ändern kann. Befördert wird trotzdem gern. In Eisenwall zahlt man ohnehin in Tagen.
+
+**Befördert wird man** für Touchdowns, Fänge, Tackles und gute Blocks, und ein wenig auch dafür, am Ende noch zu stehen. So kommen auch die Leute in der Line voran, von denen nie jemand spricht. Es zählt nur, was ein Feldprüfer gesehen hat.
+
+**Jede Beförderung bringt einen Vermerk:** einen neuen Skill oder die nächste Stufe eines alten. Dafür gibt es drei Stempel nebeneinander, genau wie die drei Stufen im Spiel.
 
 | Stufe | Vermerk | Was der Prüfer sagt |
 |---|---|---|
 | I | bekannt | „Haben Sie das schon einmal gemacht?“ |
 | II | geübt | „Das sieht nach Absicht aus.“ |
 | III | gekonnt | Er sagt nichts und schreibt es auf |
-
-**Dienststunden gibt es** für Touchdowns, Fänge, Tackles und gute Blocks, und eine für alle, die am Ende noch stehen. Am wichtigsten ist die letzte. So lernen auch die Leute in der Line etwas, von denen nie jemand spricht.
-
-Mit den Stunden steigt der **Dienstgrad**. Er bringt nichts außer Ansehen und einer Zeile auf der Karte:
-
-*Anwärter → Kurier → Oberkurier → Hauptkurier → Kurier auf Lebenszeit*
 
 ## Verletzungen: Abwesenheiten
 
@@ -89,7 +97,7 @@ So bleibt von jedem etwas im Team. Und irgendwann hat ein Anwärter einen Vermer
 
 > **Achtung, Spoiler:** Dieser Teil spielt nach dem [Neuanfang](neuanfang.md).
 
-Der rote Stempel lautet [„Amateur, bis auf Weiteres“](neuanfang.md#amateurstatus), und der zweite Teil ist ernst gemeint. Ein neues Team wird durch Dienststunden besser, Spieler für Spieler. Geschenkt bekommt es nichts.
+Der rote Stempel lautet [„Amateur, bis auf Weiteres“](neuanfang.md#amateurstatus), und der zweite Teil ist ernst gemeint. Ein neues Team fängt mit lauter Anwärtern an und wird durch Beförderungen besser, Spieler für Spieler. Geschenkt bekommt es nichts.
 
 Gespielt wird in **Ligen, die der Spieler selbst gründet**. Welche Regeln dort gelten, entscheidet, wer den Antrag ausfüllt. Das Amt für neue Mannschaften fragt nur nach und stempelt.
 
@@ -101,7 +109,7 @@ Die Kurierliga mit ihren acht Mannschaften bleibt davon unberührt.
 
 ## Offen
 
-- Wie viele Dienststunden ein Vermerk kostet und ob das Team sie teilt
+- Wie schnell man befördert wird und ob zehn Grade die richtige Zahl sind
 - Wie oft sich jemand verletzt. Ein Kader von 43 verkraftet einiges, bei manchen Teams aber nicht auf jeder Position
 - Einige Spieler sind älter, als die Tabelle erlaubt, zum Beispiel Hollerbach vom Amtsschimmel und Oma Trudel vom Landsturm. Sie spielen mit Ausnahmegenehmigung
 - Ob es Alter gibt. Ohne Alter braucht das Spiel einen anderen Grund, warum Kader nicht immer stärker werden

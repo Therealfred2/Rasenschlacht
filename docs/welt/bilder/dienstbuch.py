@@ -15,12 +15,12 @@ def buch():
     x=54;o+=D.krone(B/2,50,.95)+tx(B/2,104,"DIENSTBUCH",34,"titel",INK,"m",sp_=5)+tx(B/2,130,"der Fortgesetzten Kurierübung · nicht übertragbar, nicht knicken",15,"buchk",TI,"m")+L(f'M{x},146 H{B-50}',3)+L(f'M{x},152 H{B-50}',1)
     hg,fig=PO.szene("okafor",S.TEAM["rammer"])
     foto=f'<svg x="14" y="14" width="232" height="290" viewBox="40 60 520 650" preserveAspectRatio="xMidYMid slice"><g filter="url(#dbs)">{R(0,0,600,900,"#b9b0a0",0)}<g opacity=".35">{hg}</g>{fig}</g></svg>'
-    li=o+zeile(x+282,176,330,"Name","Okafor",32)+zeile(x+282,234,330,"Bezirk und Mannschaft","Hammerfeld, Rammböcke")+zeile(x+282,292,156,"Volk","Mensch")+zeile(x+456,292,156,"geboren","Jahr 93")+zeile(x+282,350,156,"Dienst","Running Back",22)+zeile(x+456,350,156,"Nummer","22")+zeile(x+282,408,330,"Dienstgrad","Oberkurier",27)
+    li=o+zeile(x+282,176,330,"Name","Okafor",32)+zeile(x+282,234,330,"Bezirk und Mannschaft","Hammerfeld, Rammböcke")+zeile(x+282,292,156,"Volk","Mensch")+zeile(x+456,292,156,"geboren","Jahr 93")+zeile(x+282,350,156,"Dienst","Running Back",22)+zeile(x+456,350,156,"Nummer","22")+zeile(x+282,408,330,"Dienstgrad","Hauptkurier",27)
     y=510;li+=ueber(x,y,612,"Beurteilung")
     for i,(n,w,b) in enumerate((("Schnelligkeit",13,"kommt früher an als der Bescheid"),("Agilität",11,"weicht aus, auch Fragen"),("Übersicht im Lauf",11,"findet die Lücke, bevor sie da ist"))):
         yy=y+40+i*50;li+=tx(x,yy,n,18,"buchf")+tx(x+612,yy,b,15,"buchk",TI,"r")+''.join(f'<rect x="{x+j*41}" y="{yy+10}" width="35" height="13" fill="{"#8f3a22" if j<w else "none"}" stroke="{INK}" stroke-width="1.8"/>' for j in range(15))
-    y=714;li+=ueber(x,y,612,"Dienststunden")
-    li+=f'<rect x="{x}" y="{y+26}" width="612" height="24" fill="none" stroke="{INK}" stroke-width="2.6"/><rect x="{x+3}" y="{y+29}" width="424" height="18" fill="{BR}"/>'+''.join(L(f'M{x+k*61.2:.0f},{y+26} v24',1.4,INK,.6) for k in range(1,10))+tx(x,y+74,"Oberkurier",15,"buchk",TI)+tx(x+306,y+74,"69 von 100",15,"typf",INK,"m")+tx(x+612,y+74,"Hauptkurier",15,"buchk",TI,"r")
+    y=714;li+=ueber(x,y,612,"Besoldungsgrad")+tx(x+612,y,"Bezüge: unverändert seit Jahr 100",15,"buchk",TI,"r")
+    li+=f'<rect x="{x}" y="{y+26}" width="612" height="24" fill="none" stroke="{INK}" stroke-width="2.6"/><rect x="{x+3}" y="{y+29}" width="424" height="18" fill="{BR}"/>'+''.join(L(f'M{x+k*61.2:.0f},{y+26} v24',1.4,INK,.6) for k in range(1,10))+tx(x,y+78,"K 7",24,"titel",INK)+tx(x+306,y+75,"bis zur nächsten Beförderung",15,"buchk",TI,"m")+tx(x+612,y+78,"K 8",24,"titel",TI,"r")
     y=834;li+=ueber(x,y,612,"Besondere Merkmale")
     a,_=ab(x+4,y+42,604,"Legt den Ball immer hinter die Linie. Auch im Training. Auch, wenn schon gepfiffen ist.",24,"hand",BL,ab=1.25,zit=.012);li+=a+tx(B/2,H-34,"2",16,"buch",TI,"m")
     # rechte Seite
