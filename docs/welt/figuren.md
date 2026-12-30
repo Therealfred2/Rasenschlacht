@@ -90,7 +90,7 @@ Die Trainer bilden Reihe B der Kurierbilder, auch sie haben [Rückseiten](bilder
 
 **Konstantin Blech, Stadionsprecher.** Mensch, seit zwölf Jahren die Stimme der Liga. Verletzungen muss er laut Vorschrift als „vorzeitiges Dienstende“ ansagen. Er macht davor eine Pause. Sie ist jedes Mal genau so lang, wie sie sein muss, und das ganze Stadion weiß Bescheid.
 
-**Oberfeldprüferin Walburga Stich.** Orkfrau. Sie leitet die wichtigen Spiele und braucht kein Regelbuch, denn sie war dabei, als es verlesen wurde. Die Kette trägt sie selbst. Einmal fehlten zum First Down zwei Fingerbreit, und es hätte ihrem eigenen Bezirk den Winter gerettet. Sie hat richtig gemessen. Seitdem wohnt sie woanders.
+**Oberfeldprüferin Walburga Stich.** Orkfrau. Sie leitet die wichtigen Spiele und trägt die Kette selbst. Mehr über sie und ihre fünf Kollegen steht in [feldpruefer.md](feldpruefer.md).
 
 **Gernot Taub, Obmann der Ventilwärter.** Zwerg. Er schreibt die Unglücksliste fort. Unter jeder Warnung steht der Tag, an dem sie eintraf. Er sagt, er sei kein Prophet. Er lese nur, was auf dem Zeiger steht.
 

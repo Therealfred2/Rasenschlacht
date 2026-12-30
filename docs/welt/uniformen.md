@@ -92,3 +92,7 @@ Zu Hause wird die Hauptfarbe getragen, auswärts bei ähnlichen Farben die Zweit
 - **Alte Fotografien** für andere Zwecke, etwa Akten, Zeitungen und Fundstücke. Es gibt sie auf [Fotokarton](bilder/fotos/brandt_karton.svg) und mit [Büttenrand](bilder/fotos/brandt_buettenrand.svg). `bilder/foto.py` macht aus jedem Porträt eine solche Aufnahme.
 
 Die Teamkarten erzeugt `bilder/karten.py`, die Starkarten `bilder/stars.py` (jeweils `python3 datei.py zielordner`). Farben, Körperbau und Zubehör stehen dort je Team an einer Stelle.
+
+## Die Feldprüfer
+
+Schwarzer Rock, Zylinder mit Wasserwaage und ein Besatz, der zugleich Messlatte ist. Alles dazu in [feldpruefer.md](feldpruefer.md).

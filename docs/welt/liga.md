@@ -23,7 +23,7 @@ Niemand bestraft den Achten. Man kommt nur nicht dazu. Ein gebrochenes Rohr blei
 
 ## Schiedsrichter
 
-Die Spiele leiten die **Feldprüfer**, früher Offiziere der Kurierschule. Sie messen mit der alten Pfostenkette und gelten als unbestechlich, weil jede Bestechung ein Formular in vierfacher Ausfertigung verlangt.
+Die Spiele leiten die **Feldprüfer**, früher Offiziere der Kurierschule. Sie messen mit der alten Pfostenkette und gelten als unbestechlich, weil jede Bestechung ein Formular in vierfacher Ausfertigung verlangt. Wer sie sind und was sie tragen, steht in [feldpruefer.md](feldpruefer.md).
 
 Strafen heißen bei ihnen **Dienstvergehen**:
 

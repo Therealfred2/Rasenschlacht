@@ -65,13 +65,27 @@ def stempel(x,y,t,u="",f="#a3281c",d=-12,g=34):
 def krone(x,y,s=1,f=INK):return f'<g transform="translate({x},{y}) scale({s})"><path d="M-24,14 L-30,-16 L-13,-2 L0,-24 L13,-2 L30,-16 L24,14Z M-24,19 H24 V25 H-24Z" fill="{f}"/></g>'
 def automat(x,y):return L(f'M{x},{y} q9,-30 21,-6 t19,-5 t20,2 q12,-24 19,0 t25,-7 q17,12 36,-2',3.2,"#22386e")+tx(x+62,y+24,"(Unterschriftsautomat)",12,"buchk",TI_,"m")
 TI_="#4a3524"
+def druckfilter(i,w,h,verz=1.2,korn=4.15,matt=.0,saat=11):
+    """Ungleichmaessige Druckerschwaerze: verz = ausgefranste Kanten, korn kleiner = mehr Fehlstellen, matt kleiner = mehr blasse Zonen"""
+    b=f'x="0" y="0" width="{w}" height="{h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"'
+    return f'<filter id="{i}" {b}><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="{saat}" result="u"/><feDisplacementMap in="SourceGraphic" in2="u" scale="{verz}" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="{saat+1}" result="k"/><feColorMatrix in="k" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 {korn}" result="l"/><feComposite in="d" in2="l" operator="in" result="e"/><feTurbulence type="fractalNoise" baseFrequency=".007 .012" numOctaves="3" seed="{saat+2}" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 {matt}" result="m"/><feComposite in="e" in2="m" operator="in" result="f"/><feColorMatrix in="e" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .7 0" result="z"/><feMerge><feMergeNode in="z"/><feMergeNode in="f"/></feMerge></filter>'
+def bogen_alt(tinte,w,h,ton,seed,verz=1.2,korn=4.15,matt=.0,quer=(),hoch=(),rand=1,flecken=70,dazu="",rau=1.6):
+    """Bedrucktes Blatt mit Altersspuren: Falten, Wasserraender, dunkler Rand, Stockflecken"""
+    o=papier(w,h,ton,seed,rau);i=_p[0];r=random.Random(seed)
+    o+='<defs>'+druckfilter(f"dr{i}",w,h,verz,korn,matt,seed)+f'<filter id="nr{i}" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="{seed}"/><feDisplacementMap in="SourceGraphic" scale="34"/><feGaussianBlur stdDeviation="1.1"/></filter></defs><g clip-path="url(#pp{i})"><g filter="url(#dr{i})">{tinte}</g>'
+    if rand:
+        for d in(f'M{w*.72:.0f},-20 Q{w*.8:.0f},{h*.12:.0f} {w+20},{h*.16:.0f} V-20Z',f'M-20,{h*.8:.0f} Q{w*.12:.0f},{h*.83:.0f} {w*.2:.0f},{h+20} H-20Z'):o+=f'<path d="{d}" fill="#8a6230" fill-opacity=".15" stroke="#7a5526" stroke-width="6" stroke-opacity=".26" filter="url(#nr{i})"/>'
+    fa=[(f'M0,{h*q:.0f} Q{w*.4:.0f},{h*q-3:.0f} {w},{h*q+1:.0f}',0,2.5) for q in quer]+[(f'M{w*q:.0f},0 Q{w*q+3:.0f},{h*.4:.0f} {w*q-1:.0f},{h}',2.5,0) for q in hoch]
+    o+=''.join(f'<path d="{d}" stroke="#fff4d6" stroke-width="2.6" fill="none" opacity=".55"/><path d="{d}" stroke="#4a3214" stroke-width="1.8" fill="none" opacity=".34" transform="translate({a},{b})"/>' for d,a,b in fa)
+    o+=''.join(C(r.uniform(6,w-6),r.uniform(6,h-6),r.uniform(.6,2.4),"#4a3018").replace("/>",f' opacity="{r.uniform(.18,.5):.2f}"/>') for _ in range(flecken))
+    return o+dazu+'</g>'
 def bescheid(w,h,amt,az,datum,an,betreff,text,fuss,seed=1,ton="#efe3c4",extra="",unter=1):
-    o=papier(w,h,ton,seed)+krone(w/2,46,.95)+tx(w/2,96,amt,23,"titel",INK,"m",sp_=1.5)+tx(w/2,119,"Hauptstadt Königsdruck · Schalter 313",14,"buchk",TI_,"m")+L(f'M50,134 H{w-50}',3)+L(f'M50,140 H{w-50}',1)
+    o=krone(w/2,46,.95)+tx(w/2,96,amt,23,"titel",INK,"m",sp_=1.5)+tx(w/2,119,"Hauptstadt Königsdruck · Schalter 313",14,"buchk",TI_,"m")+L(f'M50,134 H{w-50}',3)+L(f'M50,140 H{w-50}',1)
     o+=''.join(R(50+i*(w-100)/3,154,(w-100)/3,46,"none",0)+f'<rect x="{50+i*(w-100)/3}" y="154" width="{(w-100)/3}" height="46" fill="none" stroke="{INK}" stroke-width="1.6"/>'+tx(58+i*(w-100)/3,168,a,10.5,"buch",TI_)+tx(58+i*(w-100)/3,190,b,16.5,"typ",INK,zit=.02,seed=i+seed) for i,(a,b) in enumerate((("Aktenzeichen",az),("Datum",datum),("Zuständig","niemand"))))
     a,y=absatz(50,238,w-100,an,18,"typ",zit=.018,seed=seed);o+=a;o+=tx(50,y+18,"Betr.: "+betreff,18,"typf",zit=.015)+L(f'M50,{y+26} H{50+sch("typf").b("Betr.: "+betreff,18):.0f}',1.8)
     a,y=absatz(50,y+66,w-100,text,20,"typ",ab=1.5,zit=.02,seed=seed+3);o+=a
     if unter:o+=tx(50,y+34,"Im Auftrag des Königs",16,"buchk",TI_)+automat(62,y+82)
-    a,_=absatz(50,h-44,w-100,fuss,12.5,"buchk",TI_);return o+L(f'M50,{h-64} H{w-50}',1)+a+extra
+    a,_=absatz(50,h-44,w-100,fuss,12.5,"buchk",TI_);o+=L(f'M50,{h-64} H{w-50}',1)+a;return bogen_alt(o,w,h,ton,seed,.9,4.3,.12,quer=(1/3,2/3),flecken=34,rand=seed%2)+extra
 def lochung(h):return ''.join(f'<circle cx="22" cy="{y}" r="8" fill="#2a211b" opacity=".75"/>' for y in(h*.4,h*.6))
 
 # ---------- Dokumente ----------
@@ -108,7 +122,7 @@ def klamm():
     b=b+f'<clipPath id="kb"><rect width="640" height="760"/></clipPath><g clip-path="url(#kb)">{br}</g>'
     return 1400,920,lege(a,50,80,-3.5)+lege(b,710,60,2.5)
 def wasser():
-    w,h=760,1060;o=papier(w,h,"#f1e6c8",8)+f'<rect x="26" y="26" width="{w-52}" height="{h-52}" fill="none" stroke="{INK}" stroke-width="7"/><rect x="40" y="40" width="{w-80}" height="{h-80}" fill="none" stroke="{INK}" stroke-width="2"/>'
+    w,h=760,1060;o=f'<rect x="26" y="26" width="{w-52}" height="{h-52}" fill="none" stroke="{INK}" stroke-width="7"/><rect x="40" y="40" width="{w-80}" height="{h-80}" fill="none" stroke="{INK}" stroke-width="2"/>'
     o+=krone(w/2,86,1.1)+tx(w/2,146,"BEKANNTMACHUNG",50,"titel",INK,"m",sp_=2)+tx(w/2,180,"An alle Haushalte in Eisenwall",23,"buchk",INK,"m")+L(f'M70,200 H{w-70}',4)
     o+=tx(w/2,262,"Das Wasser ist heute",36,"buchf",INK,"m")+tx(w/2,346,"VIOLETT",92,"titel","#6b2a96","m",sp_=4)
     o+=tx(w/2,402,"Es besteht kein Anlass zur Sorge.",30,"buchf",INK,"m")+tx(w/2,446,"Bitte kochen Sie es ab, bis es blau ist.",27,"buch",INK,"m")
@@ -118,9 +132,24 @@ def wasser():
         if i<4:o+=L(f'M{x+101},664 h14 m-6,-6 l6,6 l-6,6',3)
     a,y=absatz(84,752,w-168,"Kinder, Kranke und Haustiere trinken bitte zuletzt. Bleibt das Wasser violett, liegt es am Topf. Neue Töpfe sind zu beantragen.",22,"buch",ab=1.4,block=1);o+=a
     o+=tx(84,y+30,"Das Amt für Wasser",22,"buchf")+automat(w-280,y+34)
-    o+=''.join(f'<rect x="{44+i*84}" y="{h-150}" width="84" height="{110 if i not in(1,4) else 24}" fill="#f1e6c8" stroke="{INK}" stroke-width="2" stroke-dasharray="7 5"/>'+(("" if i in(1,4) else f'<g transform="translate({94+i*84},{h-52}) rotate(-90)">'+tx(0,-12,"Beschwerden:",13,"buch")+tx(0,8,"Schalter 313",15,"buchf")+'</g>')) for i in range(8))
+    o+=''.join(f'<rect x="{44+i*84}" y="{h-150}" width="84" height="{110 if i not in(1,4) else 24}" fill="none" stroke="{INK}" stroke-width="2" stroke-dasharray="7 5"/>'+(("" if i in(1,4) else f'<g transform="translate({94+i*84},{h-52}) rotate(-90)">'+tx(0,-12,"Beschwerden:",13,"buch")+tx(0,8,"Schalter 313",15,"buchf")+'</g>')) for i in range(8))
     nz=tx(196,488,"und wenn es grün bleibt??",22,"grob","#22386e",d=-3,zit=.05)
-    return 900,1180,lege(o+nz+C(w/2,18,7,"#5d6163")+C(30,h-24,6,"#5d6163"),70,56,-1.2)
+    r=random.Random(21)
+    # Regen: das Violett laeuft aus, Rost laeuft vom Nagel, Russ von oben
+    lauf=''.join(f'<path d="M{x:.0f},{y0} q{r.uniform(-3,3):.1f},{n*.5:.0f} {r.uniform(-4,4):.1f},{n:.0f}" stroke="#6b2a96" stroke-width="{b:.1f}" stroke-linecap="round" fill="none" opacity="{q:.2f}" filter="url(#lf)"/>' for x,y0,n,b,q in((r.uniform(178,584),r.randint(334,346),r.uniform(30,330)*r.random()+26,r.uniform(2,6.5),r.uniform(.22,.55)) for _ in range(44)))
+    lauf+=''.join(f'<path d="M{x+a},{y} q3,{n/2} {b},{n}" stroke="#8a4a1c" stroke-width="{q}" stroke-linecap="round" fill="none" opacity=".34" filter="url(#lf)"/>' for x,y in((w/2,20),(30,h-22)) for a,b,n,q in((-3,-2,120,6),(3,3,74,4)))
+    lauf+=''.join(f'<path d="M{r.uniform(0,w):.0f},-6 v{r.uniform(120,h):.0f}" stroke="#3b3026" stroke-width="{r.uniform(4,20):.0f}" opacity="{r.uniform(.03,.085):.3f}" filter="url(#lf)"/>' for _ in range(26))+f'<rect width="{w}" height="{h}" fill="url(#bl)"/>'
+    blatt=bogen_alt(o+nz,w,h,"#e6d7b0",8,1.9,3.95,-.12,quer=(.5,),hoch=(.5,),flecken=150,dazu=lauf,rau=3.2)
+    zahn=lambda p:"M"+" L".join(f"{x:.0f},{y:.0f}" for x,y in p)+"Z"
+    # Mauer dahinter; Abrisszettel und eine Ecke fehlen, dort sieht man die Ziegel
+    zi=lambda x0,y0,b,hh:''.join(f'<rect x="{x}" y="{y}" width="86" height="34" rx="3" fill="{r.choice(["#6a3b2c","#74432f","#5d3427","#6f3f30","#573026"])}"/>' for j,y in enumerate(range(y0,y0+hh,40)) for x in range(x0-(j%2)*46,x0+b,92))
+    grund=f'<rect width="900" height="1180" fill="#3a2a22"/>'+zi(0,3,900,1180)+f'<rect width="900" height="1180" filter="url(#alt)" opacity=".8"/>'
+    rest=''.join(f'<path d="M{x},{y} l{a},{b} l{c_},{d} l{e},{f}Z" fill="#cdbb8e" opacity=".8"/>' for x,y,a,b,c_,d,e,f in((20,60,60,-14,14,70,-50,18),(836,300,44,10,-6,90,-34,-20),(20,900,40,20,-10,60,-36,4)))
+    loch=''.join(zahn([(44+i*84+r.uniform(-1,1),h-148+22),(86+i*84,h-148+27),(126+i*84,h-148+21),(127+i*84,h+9),(44+i*84,h+9)]) for i in(1,4))+zahn([(w-88,h+9),(w-74,h-40),(w-52,h-62),(w-40,h-96),(w-14,h-118),(w+9,h-150),(w+9,h+9)])
+    ra=''.join(f'<path d="{d}" fill="none" stroke="#fbf1d6" stroke-width="5"/>' for d in(loch,))
+    maske=f'<mask id="ab" maskUnits="userSpaceOnUse" x="-20" y="-20" width="{w+40}" height="{h+40}"><rect x="-20" y="-20" width="{w+40}" height="{h+40}" fill="#fff"/><path d="{loch}" fill="#000"/></mask>'
+    df=f'<defs>{maske}<clipPath id="in"><rect x="0" y="0" width="{w-1}" height="{h-1}"/></clipPath><filter id="lf" x="-200%" y="-10%" width="500%" height="120%"><feGaussianBlur stdDeviation="1.4"/></filter><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".34"/><stop offset=".45" stop-color="#fff6dc" stop-opacity="0"/><stop offset="1" stop-color="#4a3214" stop-opacity=".22"/></linearGradient></defs>'
+    return 900,1180,df+grund+rest+lege(f'<g mask="url(#ab)">{blatt}<g clip-path="url(#in)">{ra}</g></g>'+C(w/2,18,8,"#4a4038",1)+C(30,h-24,7,"#4a4038",1),70,56,-1.2)
 def rohrpost():
     b=papier(620,640,"#efe6cf",31)
     b+=''.join(L(f'M40,{96+i*46} H580',1,"#8fa7c0",.55) for i in range(12))
@@ -261,7 +290,7 @@ def liste():
     r+=f'<g transform="translate(400,570)">'+C(0,0,36,"#fbf5e2",1).replace('stroke-width="7"','stroke-width="4"')+''.join(L(f'M{30*math.cos(a):.0f},{30*math.sin(a):.0f} L{24*math.cos(a):.0f},{24*math.sin(a):.0f}',2) for a in[math.radians(g) for g in range(-225,50,27)])+L('M0,0 V-24',4,"#a3281c")+C(0,0,4,INK)+'</g>'
     return 1180,800,lege(o+f'<g transform="translate(30,25)">{l}</g><g transform="translate(540,25)">{r}</g>'+F('M520,20 H562 V680 H520Z',"#000",.16)+L('M541,22 V678',2,INK,.5)+Y('M960,18 V120 L974,104 L988,120 V18Z',"#a3281c",w=3),50,46,-1)
 def gesaenge():
-    w,h=1100,640;o=papier(w,h,"#f1e6c8",71)+f'<rect x="20" y="20" width="{w-40}" height="{h-40}" fill="none" stroke="{INK}" stroke-width="4"/>'
+    w,h=1100,640;o=f'<rect x="20" y="20" width="{w-40}" height="{h-40}" fill="none" stroke="{INK}" stroke-width="4"/>'
     o+=tx(w/2,70,"DREI GESÄNGE FÜR DEN STADIONBESUCH",31,"titel",INK,"m",sp_=1)+tx(w/2,98,"zugelassen vom Amt für Lautstärke, Klasse B",17,"buchk",TI_,"m")+L(f'M40,116 H{w-40}',3)+L('M382,130 V600 M728,130 V600',1.8)
     def n(x,y,f):return ''.join(E(x+a,y+b,8,6,f,-20)+L(f'M{x+a+7},{y+b-2} V{y+b-32}',3,f) for a,b in((0,0),(28,-8)))+L(f'M{x+7},{y-34} L{x+35},{y-42}',6,f)
     for x,ti,na,re,ze in((210,"rammer","Gesang der Rammböcke","Im Marschschritt, mit Löffel",["Einmal durch die Mitte,","zweimal durch die Mitte,","dreimal, und wir bitten sehr:","Räumt uns jetzt die Mitte leer!"]),(555,"amt","Gesang der Amtsschimmel","Sitzend, gemurmelt",["Form-blatt sie-ben.","Form-blatt acht.","Ha-ben wir euch","mit-ge-bracht."]),(900,"mauer","Gesang der Mauer","Draußen beginnen, drinnen antworten",["Wie hoch ist die Mauer?","– Zu hoch!","Wie lang ist die Dauer?","– Zu lang!","Und wer kommt vorbei?","– Keiner!"])):
@@ -269,6 +298,10 @@ def gesaenge():
         for i,z in enumerate(ze):o+=tx(x,360+i*(38 if len(ze)<5 else 33),z,22,"buchf" if z.startswith("–") else "buch","#a3281c" if z.startswith("–") else INK,"m")
         if len(ze)<5:o+=n(x-20,566,INK)
     o+=tx(w/2,h-30,"Mitsingen auf eigene Gefahr. Wer den Text kennt, hat ihn nicht von uns.",14,"buchk",TI_,"m")
+    ring=f'<g fill="none" stroke="#7a4a1c" filter="url(#stf)"><ellipse cx="812" cy="520" rx="66" ry="64" stroke-width="9" opacity=".34"/><ellipse cx="814" cy="522" rx="60" ry="58" stroke-width="3" opacity=".3"/></g>'+''.join(F(f'M{x},{y} q{a},-{a} {a*1.6:.0f},2 q{a*.3:.0f},{a} -{a},{a*.9:.0f} q-{a},0 -{a*.6:.0f},-{a*1.1:.0f}Z',"#a8641f",.30) for x,y,a in((902,596,13),(700,586,8),(330,410,9),(60,560,11)))
+    dau='<g transform="translate(52,330) rotate(-14)" fill="none" stroke="#2b2118" opacity=".22" stroke-width="2.4">'+''.join(f'<ellipse rx="{5+i*5}" ry="{7+i*7}" stroke-dasharray="{14+i*4} {2+i%3}"/>' for i in range(6))+'</g>'
+    o=bogen_alt(o,w,h,"#ebdcb4",71,1.4,4.1,-.04,quer=(.5,),hoch=(1/3,2/3),flecken=90,dazu=ring+dau,rau=2.4)
+    o+='<path d="M1100,0 L1034,0 L1100,58Z" fill="#2a211b"/><path d="M1034,0 L1100,58 L1046,50Z" fill="#d3c08f" stroke="#6b4a24" stroke-width="2" stroke-linejoin="round"/>'
     return 1180,730,lege(o,38,40,.8)
 def depesche():
     ta='<g transform="translate(330,360) rotate(-7)">'+L('M-230,-70 C-300,-250 260,-300 240,-60',30)+L('M-230,-70 C-300,-250 260,-300 240,-60',17,"#5d3a1f")+Y('M-250,-90 Q0,-130 250,-90 L262,150 Q240,210 0,214 Q-240,210 -262,150Z',"#7a4a28",[('30,-140 300,-140 300,240 60,240',"#5c3519")])+Y('M-254,-96 Q0,-136 254,-96 L240,60 Q0,130 -240,60Z',"#8f5a33",[('20,-150 300,-150 300,130 40,130',"#6b4022")])+R(-20,60,40,86,LED,1,5)+R(-27,86,54,42,BR,1,5)+f'<path d="M-236,-80 Q0,-118 236,-80 L224,50 Q0,116 -224,50Z" fill="none" stroke="#e0c48e" stroke-width="3" stroke-dasharray="9 8" opacity=".8"/>'+krone(0,-20,1.6,"#4a2c14")+''.join(F(f'M{x},{y} q{a},-22 {a*2},2 q{a*.6},24 -{a},26 q-{a*1.4},2 -{a},-28Z',"#4a3a22",.6) for x,y,a in((-230,120,34),(120,150,40),(-60,176,26),(190,-40,18)))+'</g>'

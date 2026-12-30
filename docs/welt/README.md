@@ -13,7 +13,8 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [stars.md](stars.md) | Sechzehn Starspieler, zwei je Team |
 | [stadtplan.md](stadtplan.md) | Amtlicher Stadtplan, genehmigt unter Vorbehalt |
 | [stadien.md](stadien.md) | Die acht Stadien als Ansichtskarten |
-| [figuren.md](figuren.md) | Trainer, Bewohner, Sprecher, Schiedsrichter |
+| [feldpruefer.md](feldpruefer.md) | Die Schiedsrichter: Herkunft, Anzug, sechs Köpfe |
+| [figuren.md](figuren.md) | Trainer, Bewohner, Sprecher |
 | [geschichte.md](geschichte.md) | Zeittafel, Siebenwinterkrieg, Kuriere |
 | [provinzen.md](provinzen.md) | Fünf Landstriche und der Landsturm |
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
