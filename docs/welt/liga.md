@@ -17,7 +17,7 @@ Niemand bestraft den Achten. Man kommt nur nicht dazu. Ein gebrochenes Rohr blei
 
 ## Die Saison
 
-- **Sieben Spieltage**, jeder gegen jeden einmal, zusammen 28 Spiele.
+- **Sieben Spieltage**, jeder gegen jeden einmal, zusammen 28 Spiele. Der ganze [Spielplan des Jahres 119](spielplan.md) mit allen Terminen steht fest.
 - **Die Zustellung:** Das Finale der beiden Ersten. Der Sieger trägt eine Depeschentasche zum Schloss und legt sie vor die Tür des Königs. Am nächsten Morgen ist sie jedes Mal weg. Niemand gibt zu, sie genommen zu haben.
 - **Die Rückstellung:** Am selben Tag spielen Siebter und Achter gegeneinander. Der Verlierer wird zurückgestellt. Dieses Spiel hat mehr Zuschauer als das Finale.
 

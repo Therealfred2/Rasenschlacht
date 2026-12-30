@@ -70,14 +70,16 @@ Jeder Hinweis ist für sich harmlos. Erst zusammen ergeben sie ein Bild. Wer ein
 
 | Zeitpunkt | Hinweis | Von wem |
 |---|---|---|
-| Vor Spieltag 1 | Der Teller kommt immer unberührt zurück | Pankraz |
-| Spieltag 2 | Der Druck im Arbeitszimmer ändert sich seit neunzehn Jahren nicht | Gernot Taub |
-| Spieltag 3 | Ein neuer Antrag „liegt dem König vor“, zusammen mit allen anderen seit dem Jahr 100 | Theophil Zapf |
-| Spieltag 4 | Der Tag, an dem die Helle klar war | ein Fischer vom Landsturm |
-| Spieltag 5 ★ | **Es gibt keinen Nachfolger, weil die Karte dafür fehlt** | ein Techniker am Aktenkessel |
-| Spieltag 6 ★ | **Der Wortlaut des letzten Befehls** | Kraus, wenn man ihn offiziell fragt |
-| Spieltag 7 ★ | **Das Kurierrecht:** „eigenhändig“ öffnet jede Tür | Oberfeldprüferin Stich, die das alte Regelbuch auswendig kennt |
-| Vor dem Finale | „Er antwortet nicht mehr. Ich grüße trotzdem.“ | Brandt |
+| Vor Spieltag 1 (17. 10.) | Der Teller kommt immer unberührt zurück | Pankraz |
+| Spieltag 2 (24. 10.) | Der Druck im Arbeitszimmer ändert sich seit neunzehn Jahren nicht | Gernot Taub |
+| Spieltag 3 (31. 10.) | Ein neuer Antrag „liegt dem König vor“, zusammen mit allen anderen seit dem Jahr 100 | Theophil Zapf |
+| Spieltag 4 (7. 11.) | Der Tag, an dem die Helle klar war | ein Fischer vom Landsturm |
+| Spieltag 5 ★ (14. 11.) | **Es gibt keinen Nachfolger, weil die Karte dafür fehlt** | ein Techniker am Aktenkessel |
+| Spieltag 6 ★ (21. 11.) | **Der Wortlaut des letzten Befehls** | Kraus, wenn man ihn offiziell fragt |
+| Spieltag 7 ★ (29. 11.) | **Das Kurierrecht:** „eigenhändig“ öffnet jede Tür | Oberfeldprüferin Stich, die das alte Regelbuch auswendig kennt |
+| Vor dem Finale (12. 12.) | „Er antwortet nicht mehr. Ich grüße trotzdem.“ | Brandt |
+
+Die Termine stehen im [Spielplan](spielplan.md). Dort passen einige Orte gut zu den Hinweisen: An Spieltag 1 spielt man auf der Schlossinsel, an Spieltag 4 ist der Landsturm in der Stadt, und an den Spieltagen 3, 5 und 6 ist im Zentralarchiv ein Heimspiel. Weil der Spieler jedes Team führen kann, darf kein Hinweis am Gegner hängen. Wer nicht selbst dort spielt, erfährt ihn zwischen den Spielen.
 
 ## Was hinter der Tür wartet
 

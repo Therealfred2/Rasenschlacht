@@ -8,6 +8,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [hauptstadt.md](hauptstadt.md) | Königsdruck: acht Bezirke, Alltag, Treffpunkte und Stadien |
 | [rohrpost.md](rohrpost.md) | Briefe, Würste und in Notfällen Zwerge |
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
+| [spielplan.md](spielplan.md) | Saison 119: alle 28 Spiele mit Terminen, dazu Zustellung und Rückstellung |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
 | [teams/](teams/README.md) | Kader aller acht Teams: 344 Spieler, je 43, nach Spielweise verteilt |
