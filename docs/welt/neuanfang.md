@@ -1,6 +1,6 @@
 # Der Neuanfang
 
-> **Achtung, Spoiler.** Das kanonische Ende. Setzt [das Geheimnis des Königs](geheimnis.md) und [das Endspiel](endspiel.md) voraus. Der Verlauf und der Thronfolger sind festgelegt, die übrigen Einzelheiten sind Vorschläge.
+> **Achtung, Spoiler.** Das kanonische Ende. Setzt [das Geheimnis des Königs](geheimnis.md) und [das Endspiel](endspiel.md) voraus. Der Verlauf ist festgelegt, und auch, dass von Dohlen Thronfolger wird. Wie und warum er es wird, ist noch offen. Die übrigen Einzelheiten sind Vorschläge.
 
 ![Zeitungen aus aller Welt am Morgen danach](bilder/neuanfang/weltpresse.svg)
 
@@ -45,6 +45,8 @@ Die Kessel dürfen wieder angehen. Es brennen aber nur noch so viele, wie gebrau
 
 ## Der Neffe von jemandem
 
+> **Stand:** Fest steht nur, dass von Dohlen König wird. Wie und warum, wird später entschieden. Der folgende Text ist ein Entwurf.
+
 Ohne König nehmen die Automaten nichts Neues an. Also sucht man einen. Es melden sich zweihundertelf Bewerber. Die Karte, die das prüft, hat noch Ottomar gestanzt, und sie lehnt jeden ab, der sich beworben hat.
 
 Dabei hat es einer seit Jahren gesagt, in jedem Huddle. **Von Dohlen**, Wide Receiver der Garde-Falken, Nummer 88, ist der Neffe von jemandem. Zugehört hat nach dem zweiten Mal niemand mehr. Es war Pankraz, der Tafeldecker, der ihn schließlich fragte: „Von wem denn?“
@@ -59,7 +61,7 @@ Er will das Amt nicht. In seiner Beurteilung steht als einzige Schwäche der Eif
 - Er isst seinen Teller leer. Pankraz steht noch eine Weile in der Küche und sagt nichts.
 - Sonntags spielt er weiter, wenn man ihn aufstellt. Brandt behandelt ihn wie jeden Receiver, der seine Route zu kurz läuft.
 
-> **Im Hinterkopf, nicht festgelegt:** Von Dohlen könnte dieselbe [Dienstnummer](laufbahn.md#die-dienstnummer) haben wie sein Onkel. Die Automaten hielten ihn dann einfach für Ottomar, und ein Verwaltungsfehler brächte das Land wieder in Gang.
+> **Weitere Idee, nicht festgelegt:** Von Dohlen könnte dieselbe [Dienstnummer](laufbahn.md#die-dienstnummer) haben wie sein Onkel. Die Automaten hielten ihn dann einfach für Ottomar, und ein Verwaltungsfehler brächte das Land wieder in Gang.
 
 ## Ein echter Friede
 

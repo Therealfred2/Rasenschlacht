@@ -54,6 +54,6 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 7. **Das beste Ende des Endspiels ist ein Unentschieden.** Beide Seiten müssen zustellen, der Sport stiftet Frieden.
 8. **Jeder Kader hat 43 Spieler.** Die Aufteilung auf die Positionen ist je Team verschieden.
 9. **Das kanonische Ende:** Unentschieden, der letzte Befehl wird ausgeführt, die Kessel gehen vorübergehend aus. Danach ein neuer König, echter Friede mit Varn, und das Kurierspiel wird weltweit bekannt, mit der Kesselmark als Mittelpunkt. Darauf bauen selbstgemachte Teams und Ligen auf.
-10. **Der Thronfolger ist von Dohlen** (Spoiler), Receiver der Garde-Falken. Vor dem Ende der Kampagne deutet nur sein Kadereintrag darauf hin.
+10. **Der Thronfolger ist von Dohlen** (Spoiler), Receiver der Garde-Falken. Wie und warum er es wird, ist noch offen. Vor dem Ende der Kampagne deutet nur sein Kadereintrag darauf hin.
 11. **Neu gegründete Teams haben Amateurstatus.** Sie sind schwächer als die acht Ligateams. Durch Erfahrung können sie besser werden. Gespielt wird in Ligen, die der Spieler selbst gründet. Auf- und Abstieg soll technisch möglich sein, ist aber offen.
 12. **Erfahrung und Verletzungen kommen ins Spiel,** vielleicht auch Alter. Der Rahmen dafür steht in `laufbahn.md`, die Regeln sind Vorschläge.
