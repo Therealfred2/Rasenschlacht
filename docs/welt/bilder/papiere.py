@@ -8,11 +8,14 @@ import karten as K, stars as S, stadien, stadtplan, trainer
 from portraet import *
 OUT=sys.argv[1] if len(sys.argv)>1 else "aus"
 TX='/usr/share/texmf/fonts/opentype/public/';GF='/usr/share/fonts/truetype/google-fonts/'
-DATEI=dict(typ=TX+'lm/lmmono10-regular.otf',typf=TX+'tex-gyre/texgyrecursor-bold.otf',buch=TX+'tex-gyre/texgyreschola-regular.otf',buchf=TX+'tex-gyre/texgyreschola-bold.otf',buchk=TX+'tex-gyre/texgyreschola-italic.otf',hand=TX+'tex-gyre/texgyrechorus-mediumitalic.otf',grob=GF+'ofl/comicrelief/ComicRelief-Regular.ttf',titel=TX+'tex-gyre/texgyrebonum-bold.otf')
+DATEI=dict(typ=TX+'lm/lmmono10-regular.otf',typf=TX+'tex-gyre/texgyrecursor-bold.otf',buch=TX+'tex-gyre/texgyreschola-regular.otf',buchf=TX+'tex-gyre/texgyreschola-bold.otf',buchk=TX+'tex-gyre/texgyreschola-italic.otf',hand=TX+'tex-gyre/texgyrechorus-mediumitalic.otf',grob=GF+'ofl/comicrelief/ComicRelief-Regular.ttf',titel=TX+'tex-gyre/texgyrebonum-bold.otf',
+ frak='/usr/share/fonts/truetype/freefont/FreeSerif.ttf',zeit=TX+'lm/lmroman10-regular.otf',zeitf=TX+'lm/lmroman10-bold.otf',zeitk=TX+'lm/lmroman10-italic.otf')
 class Schrift:
     alle={};glyphen={}
     def __init__(s,k):
         f=TTFont(DATEI[k]);s.k=k;s.gs=f.getGlyphSet();s.cm=f.getBestCmap();s.u=f['head'].unitsPerEm
+        if k=='frak':   # fette Fraktur aus dem mathematischen Zeichenvorrat; Umlautpunkte werden selbst gesetzt
+            s.cm={**s.cm,**{65+i:s.cm[0x1D56C+i] for i in range(26)},**{97+i:s.cm[0x1D586+i] for i in range(26)}};s.cm.update({ord(a):s.cm[ord(b)] for a,b in zip('äöüÄÖÜ','aouAOU')})
     def b(s,t,g):return sum(s.gs[s.cm.get(ord(c),'.notdef')].width for c in t)*g/s.u
 def sch(k):
     if k not in Schrift.alle:Schrift.alle[k]=Schrift(k)
@@ -28,8 +31,11 @@ def tx(x,y,t,g,k="buch",f=INK,an="l",zit=0,sp_=0,d=0,seed=1):
                 p=SVGPathPen(s.gs,ntos=lambda v:f'{v:.0f}');s.gs[n].draw(TransformPen(p,(1,0,0,-1,0,0)));Schrift.glyphen[i]=p.getCommands()
             benutzt.add(i);dy=r.uniform(-zit,zit)*g;dr=r.uniform(-zit,zit)*60
             o+=f'<use href="#{i}" transform="translate({x0:.1f},{y+dy:.1f})'+(f' rotate({dr:.1f})' if zit else '')+f' scale({q:.5f})"/>'
+        if k=='frak' and c in 'äöüÄÖÜ':
+            m=x0+s.gs[n].width*q/2;h=y-g*(.60 if c.islower() else .80);e=g*.052
+            o+=''.join(f'<path d="M{m+a*g*.095:.1f},{h-e:.1f} l{e:.1f},{e:.1f} l{-e:.1f},{e:.1f} l{-e:.1f},{-e:.1f}Z"/>' for a in(-1,1))
         x0+=s.gs[n].width*q+sp_
-    return f'<g fill="{f}"'+(f' transform="rotate({d},{x},{y})"' if d else '')+f'>{o}</g>'
+    return f'<g fill="{f}"'+(f' stroke="{f}" stroke-width="{.018*s.u:.0f}"' if k.startswith('zeit') else '')+(f' transform="rotate({d},{x},{y})"' if d else '')+f'>{o}</g>'
 benutzt=set()
 def absatz(x,y,w,t,g,k="buch",f=INK,ab=1.3,block=0,zit=0,seed=1,ein=0):
     s=sch(k);z=[[]];l=ein
@@ -140,38 +146,38 @@ def kueche():
     te='<g transform="translate(220,640)">'+E(0,0,186,186,"#fbf8ee",0,1)+E(0,0,132,132,"#f1ecdc",0,0)+f'<circle r="132" fill="none" stroke="{INK}" stroke-width="3"/><circle r="172" fill="none" stroke="#1f3a7a" stroke-width="6"/><circle r="162" fill="none" stroke="{BR}" stroke-width="3"/>'+krone(0,0,1.5,"#1f3a7a")+'</g>'+''.join(pf(x,y,d,.6) for x,y,d in((300,748,-150),(330,690,-160)))
     return 1100,900,lege(te,20,-190)+lege(a,510,40,3)+lege(b,470,560,-4)
 def spalte(o,x,y,w,titel,text,g=17,tg=26,unter=None):
-    for i,t in enumerate(titel):o+=tx(x+w/2,y+i*tg*1.1,t,tg,"buchf",INK,"m")
+    for i,t in enumerate(titel):o+=tx(x+w/2,y+i*tg*1.1,t,tg*1.22,"frak",INK,"m")
     y+=len(titel)*tg*1.1-tg*.25
-    if unter:o+=tx(x+w/2,y+6,unter,g-1,"buchk",INK,"m");y+=g+5
-    a,y=absatz(x,y+10,w,text,g,"buch",ab=1.26,block=1,ein=g);return o+a,y
+    if unter:o+=tx(x+w/2,y+6,unter,g-1,"zeitk",INK,"m");y+=g+5
+    a,y=absatz(x,y+10,w,text,g,"zeit",ab=1.26,block=1,ein=g);return o+a,y
 def anzeiger():
     w,h=1200,1640;o=papier(w,h,"#efe8d4",51)
     strich=lambda x1,y1,x2,y2,b=1.6:L(f'M{x1},{y1} L{x2},{y2}',b)
-    o+=tx(50,50,"Preis: 3 Pfennig",16,"buch")+tx(1150,50,"Jahr 119 · Nr. 313",16,"buch",an="r")+tx(600,50,"Geprüft und für wahr befunden",16,"buchk",INK,"m")+strich(50,62,1150,62,2)
-    o+=tx(600,142,"Königsdrucker Anzeiger",82,"titel",INK,"m")+krone(600,176,.7)+strich(50,196,566,196,2)+strich(634,196,1150,196,2)+strich(50,206,1150,206,5)
-    o+=tx(600,264,"RAMMBÖCKE VERSUCHEN PASS",59,"titel",INK,"m")+tx(600,298,"Drei Verteidiger müssen sich setzen",26,"buchk",INK,"m")+strich(50,316,1150,316)
+    o+=tx(50,50,"Preis: 3 Pfennig",16,"zeit")+tx(1150,50,"Jahr 119 · Nr. 313",16,"zeit",an="r")+tx(600,50,"Geprüft und für wahr befunden",16,"zeitk",INK,"m")+strich(50,62,1150,62,2)
+    o+=tx(600,147,"Königsdrucker Anzeiger",107,"frak",INK,"m")+krone(600,176,.7)+strich(50,196,566,196,2)+strich(634,196,1150,196,2)+strich(50,206,1150,206,5)
+    o+=tx(600,268,"Rammböcke versuchen Pass",82,"frak",INK,"m")+tx(600,298,"Drei Verteidiger müssen sich setzen",26,"zeitk",INK,"m")+strich(50,316,1150,316)
     # Stich der Giesshalle
     bild=stadtplan.druck(stadien.giesshalle()).replace("url(#sgb)","url(#t2)").replace(stadtplan.MUSTER,"")
-    o+=f'<svg x="330" y="334" width="820" height="460" viewBox="22 40 856 470" preserveAspectRatio="xMidYMid slice"><rect width="900" height="540" fill="#fff"/>{bild}</svg><rect x="330" y="334" width="820" height="460" fill="none" stroke="{INK}" stroke-width="4"/>'+tx(740,816,"Die Alte Gießhalle vor dem ersten Pass seit Jahren. Stich: Anzeiger",15.5,"buchk",INK,"m")
+    o+=f'<svg x="330" y="334" width="820" height="460" viewBox="22 40 856 470" preserveAspectRatio="xMidYMid slice"><rect width="900" height="540" fill="#fff"/>{bild}</svg><rect x="330" y="334" width="820" height="460" fill="none" stroke="{INK}" stroke-width="4"/>'+tx(740,816,"Die Alte Gießhalle vor dem ersten Pass seit Jahren. Stich: Anzeiger",15.5,"zeitk",INK,"m")
     o,y=spalte(o,50,352,256,["Sport"],"Die Rammböcke liefen gestern einundvierzig Mal durch die Mitte. Beim zweiundvierzigsten Mal warfen sie. Der Ball wurde nicht gefangen, aber drei Verteidiger mussten sich setzen.",18.5,30)
     o,y=spalte(o,50,y+30,256,["Trainerin gelassen"],"Mutter Grobe sprach nach der Partie von einem Versehen. „Seite eins“, sagte sie, „und beim nächsten Mal wieder Seite eins.“ Eine Wiederholung des Passes sei nicht geplant.",16.5,22)
     o+=strich(318,334,318,812)+strich(50,834,1150,834,4)
     y0=868;o+=''.join(strich(x,848,x,1290) for x in(324,602,880))
     o,y=spalte(o,50,y0,262,["Sonne gesichtet"],"Gestern um 12:07 war im Hohenanker vier Minuten lang die Sonne zu sehen. Siebzehn Personen meldeten sie als Brand.",18,27,"Lokales")
-    so=f'<g transform="translate(181,{y+76})">'+C(0,0,30,"#fff",1).replace('stroke-width="7"','stroke-width="4"')+''.join(L(f'M{40*math.cos(a):.0f},{40*math.sin(a):.0f} L{(62 if i%2 else 52)*math.cos(a):.0f},{(62 if i%2 else 52)*math.sin(a):.0f}',3.5) for i,a in enumerate(j*math.pi/8 for j in range(16)))+L('M-9,-5 v5 M9,-5 v5 M-11,10 q11,9 22,0',3)+'</g>';o+=so+tx(181,y+166,"So sah sie ungefähr aus.",15,"buchk",INK,"m")
-    a,_=absatz(50,y+198,262,"Die Feuerwehr rückte aus, traf jedoch zu spät ein.",16,"buch",ab=1.26,block=1,ein=16);o+=a
+    so=f'<g transform="translate(181,{y+76})">'+C(0,0,30,"#fff",1).replace('stroke-width="7"','stroke-width="4"')+''.join(L(f'M{40*math.cos(a):.0f},{40*math.sin(a):.0f} L{(62 if i%2 else 52)*math.cos(a):.0f},{(62 if i%2 else 52)*math.sin(a):.0f}',3.5) for i,a in enumerate(j*math.pi/8 for j in range(16)))+L('M-9,-5 v5 M9,-5 v5 M-11,10 q11,9 22,0',3)+'</g>';o+=so+tx(181,y+166,"So sah sie ungefähr aus.",15,"zeitk",INK,"m")
+    a,_=absatz(50,y+198,262,"Die Feuerwehr rückte aus, traf jedoch zu spät ein.",16,"zeit",ab=1.26,block=1,ein=16);o+=a
     o,y=spalte(o,336,y0,254,["Berichtigung"],"In unserer gestrigen Ausgabe schrieben wir, der König sei wohlauf. Richtig muss es heißen: Es liegen keine gegenteiligen Unterlagen vor.",18,27)
-    o+=f'<rect x="336" y="{y+14}" width="254" height="186" fill="none" stroke="{INK}" stroke-width="4"/>'+tx(463,y+46,"Der Fluss heute",22,"buchf",INK,"m")+''.join(tx(352,y+76+i*27,p,16.5,"buch")+tx(574,y+76+i*27,q,16.5,"buchf",an="r") for i,(p,q) in enumerate((("Morgens","braun"),("Mittags","violett"),("Abends","offen"),("Blau","entfällt"))))
+    o+=f'<rect x="336" y="{y+14}" width="254" height="186" fill="none" stroke="{INK}" stroke-width="4"/>'+tx(463,y+46,"Der Fluss heute",29,"frak",INK,"m")+''.join(tx(352,y+76+i*27,p,16.5,"zeit")+tx(574,y+76+i*27,q,16.5,"zeitf",an="r") for i,(p,q) in enumerate((("Morgens","braun"),("Mittags","violett"),("Abends","offen"),("Blau","entfällt"))))
     o,y=spalte(o,614,y0,254,["Wetter"],"Heute Asche, später nachlassende Asche. Am Nachmittag aus Süden gelber Nebel, bitte nicht einatmen oder nur auf eigene Rechnung.",17,27)
-    o+=f'<svg x="634" y="{y+8}" width="214" height="196" viewBox="80 158 440 403"><rect width="600" height="800" fill="#fff"/>{stadtplan.druck(trainer.grobe(S.TEAM["rammer"])[0])}</svg><rect x="634" y="{y+8}" width="214" height="196" fill="none" stroke="{INK}" stroke-width="3"/>'.replace(stadtplan.MUSTER,"")+tx(741,y+226,"Mutter Grobe (Seite eins)",15.5,"buchk",INK,"m")
+    o+=f'<svg x="634" y="{y+8}" width="214" height="196" viewBox="80 158 440 403"><rect width="600" height="800" fill="#fff"/>{stadtplan.druck(trainer.grobe(S.TEAM["rammer"])[0])}</svg><rect x="634" y="{y+8}" width="214" height="196" fill="none" stroke="{INK}" stroke-width="3"/>'.replace(stadtplan.MUSTER,"")+tx(741,y+226,"Mutter Grobe (Seite eins)",15.5,"zeitk",INK,"m")
     o,y=spalte(o,892,y0,258,["Am Samstag"],"Die Mauer empfängt die Sturmvögel. Die Seite mit der Uhr ist ausverkauft. Gäste werden beim Einlass und beim Auslass gezählt.",17,27,"Vorschau")
     o,y=spalte(o,892,y+30,258,["Neues vom Amt"],"Schalter 313 bleibt auch in dieser Woche zuständig. Wartende werden gebeten, das Warten im Sitzen den Älteren zu überlassen.",17,24)
-    o+=strich(50,1306,1150,1306,5)+tx(600,1338,"KLEINANZEIGEN",25,"titel",INK,"m",sp_=5)+strich(50,1350,1150,1350)
+    o+=strich(50,1306,1150,1306,5)+tx(600,1339,"Kleinanzeigen",36,"frak",INK,"m")+strich(50,1350,1150,1350)
     kl=[(50,262,"Gesucht","Suche Sessel, dunkelgrün, linke Lehne mit Brandfleck, Initialen A. K. eingeritzt. Zahle jeden Preis. R. Kummer, Pfandwinkel","Tausche","Klavier gegen Brennholz. Oder umgekehrt, je nach Winter."),(336,254,"Stelle frei","Ventilwärter gesucht. Gutes Gehör, ruhige Hand, dickes Fell. Eigene Unglücksliste von Vorteil.","Gefunden","Stadtplan. Kann abgeholt werden. Ich weiß nur nicht, wo ich bin."),(614,254,"Verloren","Ein Wald, etwa vierzig Morgen, viel Silberlinde. Hinweise bitte montags in der Registratur. I. S.","Danksagung","Der unbekannten Leserin meiner Briefe: Danke für die Kommas.")]
-    for x,b,t,s,t2,s2 in kl:o+=tx(x,1382,t,19,"buchf");a,y=absatz(x,1406,b,s,16.5,"buch",ab=1.26,block=1);o+=a+tx(x,1514,t2,19,"buchf");a,_=absatz(x,1538,b,s2,16.5,"buch",ab=1.26,block=1);o+=a
+    for x,b,t,s,t2,s2 in kl:o+=tx(x,1383,t,26,"frak");a,y=absatz(x,1406,b,s,16.5,"zeit",ab=1.26,block=1);o+=a+tx(x,1515,t2,26,"frak");a,_=absatz(x,1538,b,s2,16.5,"zeit",ab=1.26,block=1);o+=a
     o+=''.join(strich(x,1360,x,1600) for x in(324,602,880))
-    o+=f'<rect x="894" y="1364" width="254" height="232" fill="{INK}"/><rect x="902" y="1372" width="238" height="216" fill="none" stroke="#efe8d4" stroke-width="2"/>'+tx(1021,1412,"QUILLS",38,"titel","#efe8d4","m",sp_=2)+tx(1021,1440,"Hustenpastillen",23,"buchf","#efe8d4","m")+tx(1021,1474,"Jetzt mit Geschmack",17,"buchk","#efe8d4","m")+tx(1021,1512,"In jeder Dose",16,"buch","#efe8d4","m")+tx(1021,1534,"ein Kurierbild!",20,"buchf","#efe8d4","m")+tx(1021,1572,"Bei Husten nicht anwenden",13.5,"buchk","#efe8d4","m")
-    o+=strich(50,1610,1150,1610,2)+tx(600,1629,"Der Anzeiger erscheint täglich, außer es ist etwas geschehen.",14,"buchk",INK,"m")
+    o+=f'<rect x="894" y="1364" width="254" height="232" fill="{INK}"/><rect x="902" y="1372" width="238" height="216" fill="none" stroke="#efe8d4" stroke-width="2"/>'+tx(1021,1416,"Quills",54,"frak","#efe8d4","m")+tx(1021,1446,"Hustenpastillen",31,"frak","#efe8d4","m")+tx(1021,1474,"Jetzt mit Geschmack",17,"zeitk","#efe8d4","m")+tx(1021,1512,"In jeder Dose",16,"zeit","#efe8d4","m")+tx(1021,1537,"ein Kurierbild!",22,"zeitf","#efe8d4","m")+tx(1021,1572,"Bei Husten nicht anwenden",13.5,"zeitk","#efe8d4","m")
+    o+=strich(50,1610,1150,1610,2)+tx(600,1629,"Der Anzeiger erscheint täglich, außer es ist etwas geschehen.",14,"zeitk",INK,"m")
     return 1260,1710,'<defs>'+stadtplan.MUSTER.replace("<defs>","").replace("</defs>","")+'</defs>'+lege(o+L(f'M0,820 H{w}',2,"#8a6532",.35),28,28)
 def liste():
     o=X('0,0 1080,0 1080,700 0,700',"#3f2a18",r=14)+X('20,16 1060,16 1060,684 20,684',"#5a3c22",r=8,w=3)
