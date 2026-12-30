@@ -16,6 +16,12 @@ Der Plan zeigt die Bezirke mit ihren Kesseln und Stadien, die Ringbahn und die w
 >
 > *i. A. des Königs (Automat)*
 
+## Druckfassung
+
+![Druckfassung in Schwarz-Weiß](bilder/stadtplan_druck.svg)
+
+Für die Bevölkerung gibt es den Plan nur in Schwarz-Weiß, das Stück zu zwei Pfennig. Farbe wurde aus Haushaltsgründen nicht bewilligt und ist mitzudenken. Das farbige Exemplar hängt im Amt für Karten. Besichtigt werden kann es mit einem Stadtplan, auf dem der Weg dorthin eingezeichnet ist.
+
 ## Woran man ihn als amtlich erkennt
 
 - **Die Wälder** sind eingezeichnet. Es gibt sie seit rund hundert Jahren nicht mehr, die Berichtigung folgt.
