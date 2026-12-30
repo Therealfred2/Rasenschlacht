@@ -68,7 +68,8 @@ function gameOver(text){
   // nach dem Touchdown kommt erst der Zusatzversuch, auch wenn die Uhr abgelaufen ist
   if(/TOUCHDOWN/.test(text)){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
   if(/Safety/.test(text)){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
-  else if(/Interception/.test(text)){const spot=(G.turnSpot??G.n);G.plan=wechsel(spot<=.5?32:40-spot)}
+  else if(/Touchdown für die Defense/.test(text)){G.pts[d]+=6;G.try=d;G.turnSpot=null;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+  else if(/Interception|Fumble!/.test(text)&&G.turnSpot!=null){const spot=(G.turnSpot??G.n);G.plan=wechsel(spot<=.5?32:40-spot)}
   else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
  else G.running=!!holder&&!/ins Aus/.test(text)||/kniet/.test(text);

@@ -190,3 +190,12 @@ Deflections an der Line bleiben davon unberührt.
 - Verfolger halten auf die vorausberechnete Position zu; nur der Nächste geht direkt drauf, die anderen halten Spuren daneben (`B.verfolgen`).
 - Mitspieler ohne Block halten 1,05 Kästchen Abstand.
 - Positionen ohne `rbk`, `pbk`, `prs` oder `rst` rechnen mit `B.ohneWert`.
+
+## Freier Ball (Fumble)
+`js/ball.js`, Zahlen in `B.lose`. Auslöser: hartes Tackle (deine Defense), verwackelter Toss, misslungene Reverse-Übergabe.
+- Der Ball springt und rollt, alle laufen hin; wer das Würfeln mit Run Awareness und Konzentration verliert, reagiert später.
+- Wer am Ball ist: Konzentration + Kraft + W10 entscheidet das Gerangel, dann W10 + Konzentration zum Festhalten.
+- Ohne Gegner in der Nähe (`platz`) wird der Ball aufgehoben und gelaufen, sonst wirft sich der Spieler drauf.
+- Offense sichert: nächster Versuch vom Fundort. Defense sichert oder trägt ihn zurück: Ballbesitz wechselt. Erreicht sie die Goal Line, sind es 6 Punkte.
+- Seitenaus: die Offense behält den Ball. Durch die gegnerische Endzone: Touchback.
+- Beim Punt- und Kickoff-Return wirft sich jeder drauf, es gibt keinen zweiten Rücklauf.

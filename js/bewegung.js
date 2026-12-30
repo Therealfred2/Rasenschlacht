@@ -37,7 +37,7 @@ function reverseHandOff(){
  if(G.carrier!=rb||G.t<T.fruehestens)return false;
  if(dist(rb,wr)>T.reichweite){if(G.t>=T.abbruch)G.reverser=null;return false} // der Receiver kommt nicht an: der RB läuft selbst
  G.reverser=null;
- if(d10()+((rb.a.kon+wr.a.kon)/2)<=T.fumbleBis){inc(wr,"Fumbles");endDrive("Fumble beim Reverse, die Defense hat den Ball.");return true}
+ if(d10()+((rb.a.kon+wr.a.kon)/2)<=T.fumbleBis){fumble(rb,"Die Übergabe beim Reverse misslingt!");return true}
  G.carrier=G.ball=wr;G.gap=G.zielGap;wr.wp=null;
  // wer wenig Disziplin und Run Awareness hat, ist schon unterwegs in die falsche Richtung
  for(const d of team(1))if(!d.eng&&d10()+((d.a.dis+d.a.run)/2)<T.taeuschung)d.stun=Math.max(d.stun,T.stun);
@@ -266,6 +266,8 @@ function playZone(d){
 // ---------- Takt ----------
 function tick(){
  G.t++;const qb=G.pl[0];
+ if(G.lose)return loseTick();
+ if(G.zurueck)return zurueckTick();
  if(G.wind&&--G.wind.left<=0&&launch())return;
  if(G.playdef.screen&&G.t==9)for(const o of team(0))if(o.pos=="OL"&&o.eng){o.eng.cool=0;release(o,o.eng)}
  if((!G.pass||G.playdef.draw&&!G.carrier)&&handOff())return;
@@ -298,10 +300,7 @@ function handOff(){
  const T=B.toss;
  if(G.carrier||G.t!=(G.playdef.draw?B.draw.tick:G.play=="toss"?T.tickToss:T.tickHandoff))return false;
  const r=G.runner,qb=G.pl[0];
- if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)/2)<=T.fumbleBis){
-  const o=nearest(r,team(0).filter(free)),d=nearest(r,team(1).filter(free));
-  if(o&&(!d||d10()+dist(d,r)<d10()+dist(o,r))){G.carrier=G.ball=r;say("Toss gewackelt, aber gesichert!")}
-  else{inc(r,"Fumbles");endDrive("Fumble beim Toss, die Defense hat den Ball.");return true}}
+ if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)/2)<=T.fumbleBis){fumble(r,"Der Toss wackelt!");return true}
  if(G.playdef.draw){
   // Linebacker und Backs waren in der Passdeckung, ungeduldige Rusher sind schon vorbei
   G.pass=false;G.caught=G.t-B.draw.lese;
@@ -325,7 +324,7 @@ function tackleAttempts(c,holder){
   if(dist(d,holder)>B.tackle.reichweite){if(c&&kannHechten(d,c)&&hechten(d,c))return true;continue}
   if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode())){duel(d,c);return true}
   if(holder==G.pl[0]&&holder.y>=G.los&&entwischt(holder,d))continue;
-  if(tackle(d,holder))return true}
+  if(tackle(d,holder)||G.lose)return true}
  return false}
 // Diving Tackle: der Läufer ist knapp außer Reichweite und zieht davon. Einmal je Verteidiger und Spielzug
 function kannHechten(d,c){
@@ -353,7 +352,7 @@ function tackle(d,c,move,style,hecht){
   if(c.y<ENDZONE){touchdown();return true}
   if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
   else if(c.y>G.los)inc(d,"TFL");
-  if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb){inc(c,"Fumbles");inc(d,"FF");endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
+  if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
   finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
  if(!move&&!hecht)fx(c,"broke");
  umwerfen(d,"tackle");say(hecht?`${d.label} hechtet ins Leere (${roll(x)}:${roll(y)}).`:`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}

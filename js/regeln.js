@@ -60,7 +60,7 @@ function line(side,list){
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);
    a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1)-(MUEDE_WERTE.includes(k)?malus*(k=="spd"?B.muede.tempo:1):0))}
   // nicht jede Position hat jeden Blockwert; wer doch in die Lage kommt, ist darin schwach
-  for(const k of["rbk","pbk","prs","rst"])a[k]??=intern(B.ohneWert);
+  for(const k of["rbk","pbk","prs","rst","tck"])a[k]??=intern(B.ohneWert);
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   const[groesse,gewicht]=BODY[wer],rolle=(side?DEFP:OFFP)[stamm].role;
   G.pl.push({id,pos,side,stammKey:side+stamm+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
@@ -123,7 +123,7 @@ function credit(g){const c=G.carrier;if(!c)return;
  coachMerke(g);
  if(G.thrower){inc(G.thrower,"Passing Yards",g);hoch(G.thrower,"Pass Lang",g);inc(c,"Receiving Yards",g);hoch(c,"Fang Lang",g);if(c.fang!=null)inc(c,"YAC",Math.round((g-yd(G.n-c.fang))*10)/10)}
  else{inc(c,"Carries");inc(c,"Rushing Yards",g);hoch(c,"Lauf Lang",g)}}
-function over(text){clearInterval(timer);G.phase="post";
+function over(text){G.lose=G.zurueck=null;clearInterval(timer);G.phase="post";
  ermueden();
  if(stMode())return stOver(text);
  if(defMode())countDefense(text);

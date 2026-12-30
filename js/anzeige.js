@@ -150,6 +150,7 @@ function draw(){
  for(const p of G.pl)abzeichen(g,p,X(p.x),Y(p.y));
  drawSymbols(g);
  if(G.air)drawBall(g);
+ if(G.lose)drawLose(g);
  g.textBaseline="alphabetic"}
 function drawField(g,w){
  // der Rasen selbst wird nie gedreht; nur die Farben der Endzonen folgen den Teams
@@ -205,6 +206,11 @@ function drawBall(g){
   g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=farbe;g.fill();g.strokeStyle=COLOR.ink;g.lineWidth=1;g.stroke();
   g.fillStyle=k=="schlecht"?"#fff":COLOR.ink;g.font=`bold ${Math.round(r*1.6)}px system-ui`;g.fillText(SYM[k],x,y+.5)});
  g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
+// der freie Ball hüpft und bekommt einen Ring, damit man ihn im Gedränge findet
+function drawLose(g){
+ const b=G.lose,x=X(b.x),y=Y(b.y),h=Math.abs(Math.sin(b.t*1.3))*cell*.25*(Math.hypot(b.vx,b.vy)>.05?1:0);
+ g.beginPath();g.arc(x,y,cell*.6,0,7);g.strokeStyle="#ffd23f";g.lineWidth=2.5;g.stroke();
+ g.beginPath();g.ellipse(x,y-h,cell*.38,cell*.24,b.t*.9,0,7);g.fillStyle="#7a3f17";g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke()}
 // Seitenansicht: Offense blickt nach rechts, Defense nach links
 function helmet(g,p,x,y){
  const r=cell*.56,dir=(p.side?-1:1)*(G.flipped?-1:1),ring=p==G.sel?"#fff":p==G.carrier||p==G.ball&&!G.air&&!G.carrier?COLOR.qb:null;

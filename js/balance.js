@@ -9,7 +9,7 @@ const B={
  // Gedämpft wird der Abstand zum Mittelwert.
  werte:{mitte:7,laufblock:.4,tackle:.7},
  // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
- staerke:{team:.5,flach:.12,tempo:.3},
+ staerke:{team:.5,flach:.12,tempo:.85},
  // Laufblock
  laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.09,
   abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
@@ -62,6 +62,9 @@ const B={
   // Laufblock je Stufe: mehr Schub, Bonus nach dem Pull, Chance zum Linebacker (und wie weit), Pancake schon früher
   drive:.4,driveSchub:.02,pull:1.5,second:.25,secondWeite:4.5,secondHalt:22,flach:1},
  // Diving Tackle: Reichweite (je Stufe mehr) und Abzug gegenüber einem normalen Tackle
+ // Freier Ball: sprung = wie weit er springt, rollt = Anteil, der je Tick bleibt; frei = so viele Ticks kann ihn keiner fassen.
+ // merken/spaet = wer zu niedrig würfelt, reagiert später; greifen = W10 + Konzentration zum Sichern; platz = so viel Raum braucht es zum Aufheben
+ lose:{sprung:.7,rollt:.8,frei:3,reichweite:.9,ende:45,merken:12,spaet:6,verdutzt:10,greifen:11,daneben:6,platz:1.6,tempo:.85},
  // Block-Schub: höchstens so weit je Tick, mehr als max staut sich nicht auf
  schub:{jeTick:.25,max:1.4},
  // Verfolgen: vorhalt = Anteil der vorausberechneten Strecke (bis vorhaltTicks), spur = seitlicher Abstand ab Entfernung "ab"

@@ -21,8 +21,8 @@ const STATS=[
   ["YAC",s=>fmt(n(s,"YAC"))],["TD",s=>n(s,"Rec TD")],["Lang",s=>s["Fang Lang"]!=null?fmt(s["Fang Lang"]):"–"]]],
  ["Blocking",0,s=>s["Pancakes"]||s["Sacks zugelassen"],s=>n(s,"Pancakes")*10-n(s,"Sacks zugelassen"),[
   ["Pancakes",s=>n(s,"Pancakes")],["Sacks zugelassen",s=>n(s,"Sacks zugelassen")]]],
- ["Defense",1,s=>["Targets","Tackles","Sacks","Interceptions","Abgewehrt","FF","Pancakes"].some(k=>s[k]),s=>n(s,"Tackles")+n(s,"Sacks")*3+n(s,"Interceptions")*5+n(s,"Abgewehrt"),[
-  ["Tackles",s=>n(s,"Tackles")],["for Loss",s=>n(s,"TFL")],["Sacks",s=>n(s,"Sacks")],["INT",s=>n(s,"Interceptions")],["Targets",s=>n(s,"Targets")],["Catches allowed",s=>n(s,"Catches allowed")],["Abgewehrt",s=>n(s,"Abgewehrt")],["FF",s=>n(s,"FF")],["Pancakes",s=>n(s,"Pancakes")]]],
+ ["Defense",1,s=>["Targets","Tackles","Sacks","Interceptions","Abgewehrt","FF","FR","Pancakes"].some(k=>s[k]),s=>n(s,"Tackles")+n(s,"Sacks")*3+n(s,"Interceptions")*5+n(s,"Abgewehrt"),[
+  ["Tackles",s=>n(s,"Tackles")],["for Loss",s=>n(s,"TFL")],["Sacks",s=>n(s,"Sacks")],["INT",s=>n(s,"Interceptions")],["Targets",s=>n(s,"Targets")],["Catches allowed",s=>n(s,"Catches allowed")],["Abgewehrt",s=>n(s,"Abgewehrt")],["FF",s=>n(s,"FF")],["FR",s=>n(s,"FR")],["Def TD",s=>n(s,"Def TD")],["Pancakes",s=>n(s,"Pancakes")]]],
  ["Kickoffs",0,s=>s["Kickoffs"],s=>n(s,"Kickoffs"),[["Kicks",s=>n(s,"Kickoffs")],["Touchbacks",s=>n(s,"KO Touchbacks")],["Onside geholt",s=>n(s,"Onside geholt")]]],
  ["Kicking",0,s=>s["FG Versuche"]||s["PAT Versuche"],s=>n(s,"FG gut")*3+n(s,"PAT gut"),[
   ["FG",s=>`${n(s,"FG gut")}/${n(s,"FG Versuche")}`],["Lang",s=>s["FG Lang"]!=null?String(s["FG Lang"]):"–"],["PAT",s=>`${n(s,"PAT gut")}/${n(s,"PAT Versuche")}`],["Geblockt",s=>n(s,"Geblockt")]]],
