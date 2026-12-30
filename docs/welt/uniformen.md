@@ -95,4 +95,4 @@ Die Teamkarten erzeugt `bilder/karten.py`, die Starkarten `bilder/stars.py` (jew
 
 ## Die Feldprüfer
 
-Schwarzer Rock, Zylinder mit Wasserwaage und ein Besatz, der zugleich Messlatte ist. Alles dazu in [feldpruefer.md](feldpruefer.md).
+Schwarzer Rock, Zylinder mit Wasserwaage und Besatz in Eichgrün `#2f9a68`, das kein Team tragen darf. Alles dazu in [feldpruefer.md](feldpruefer.md).

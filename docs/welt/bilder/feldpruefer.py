@@ -4,16 +4,12 @@ import karten as K, stars as S
 from portraet import *
 from trainer import rock,wange,tafel
 OUT=sys.argv[1] if len(sys.argv)>1 else "aus"
-TU="#33343d";WS="#f3f1ea";GLAS="#b9d86a";GELB="#f0c63c";ROT="#a3281c"
+TU="#33343d";WS="#f3f1ea";GLAS="#b9d86a";GELB="#f0c63c";ROT="#a3281c";GRUEN="#2f9a68"
 
-def skala(p,n,f=INK,quer=0):
-    """Messlatte: weisse Flaeche mit schwarzen Feldern. p = vier Ecken oben links, oben rechts, unten rechts, unten links"""
-    (ax,ay),(bx,by),(cx,cy),(dx,dy)=p;l=lambda a,b,t:a+(b-a)*t;o=X(f'{ax},{ay} {bx},{by} {cx},{cy} {dx},{dy}',WS,r=3,w=6)
-    for i in range(n):
-        a,b=i/n,(i+1)/n;li=lambda t,u:(l(l(ax,dx,t),l(bx,cx,t),u),l(l(ay,dy,t),l(by,cy,t),u))
-        u0,u1=((0,.5) if i%2 else (.5,1));q=[li(a,u0),li(a,u1),li(b,u1),li(b,u0)]
-        o+=F("M"+" L".join(f"{x:.1f},{y:.1f}" for x,y in q)+"Z",f)
-    return o+L(f'M{ax},{ay} L{bx},{by} L{cx},{cy} L{dx},{dy}Z',6)
+def besatz(p,f=None):
+    """Einfarbiger Streifen in Eichgruen. p = vier Ecken oben links, oben rechts, unten rechts, unten links"""
+    f=f or GRUEN;m=[((p[a][0]+p[b][0])/2,(p[a][1]+p[b][1])/2) for a,b in((0,1),(3,2))];t=lambda q:' '.join(f'{x},{y}' for x,y in q)
+    return X(t(p),f,[(t([m[0],p[1],p[2],m[1]]),dkl(f,.2))],3,w=6)
 def zylinder(blase=0,h=0,c=TU):
     """Niedriger Zylinder mit Wasserwaage im Hutband; blase = Lage der Luftblase"""
     o=X(f'212,262 198,{104+h} 402,{104+h} 388,262',c,[(f'320,{60+h} 440,{60+h} 440,280 336,280',dkl(c,.3)),(f'206,{110+h} 232,{110+h} 240,262 214,262',hell(c,.16))],14)
@@ -21,8 +17,8 @@ def zylinder(blase=0,h=0,c=TU):
     return o+E(300+blase,230,15,9,"#f4fbd8",0,1).replace('stroke-width="7"','stroke-width="4"')+L('M280,217 V247 M320,217 V247',3.5)+Y('M146,268 Q150,248 180,252 Q300,228 420,252 Q450,248 454,268 Q456,292 424,288 Q300,250 176,288 Q144,292 146,268Z',c,[('320,220 470,220 470,300 330,300',dkl(c,.3))])
 def amtsrock(b=1.0,abz="kette",schleife=1):
     o=rock(TU,WS,TU,b)
-    a=skala([(196,570),(236,578),(300,800),(262,838)],9)+skala([(404,570),(364,578),(300,800),(338,838)],9)+C(300,826,10,BR,1)
-    for q in(-1,1):a+=skala([(300+q*122,602),(300+q*160,596),(300+q*262,690),(300+q*226,712)],5)
+    a=besatz([(196,570),(236,578),(300,800),(262,838)])+besatz([(404,570),(364,578),(300,800),(338,838)])+C(300,826,10,BR,1)
+    for q in(-1,1):a+=besatz([(300+q*122,602),(300+q*160,596),(300+q*262,690),(300+q*226,712)])
     if schleife:a+=Y('M300,628 L246,598 V662Z M300,628 L354,598 V662Z',INK)+C(300,630,13,INK,1)
     a+=G(marke(abz),442,744,.62,0,0,0)
     return o+f'<g transform="translate({300-300*b},0) scale({b},1)">{a}</g>'
@@ -55,7 +51,7 @@ def hintergrund():
     """Feld bei Dunst: Kreidelinien, Fluchtstaebe, Pfosten"""
     o=R(0,0,600,560,"url(#fg)",0)+strahlen("#fff")+''.join(F(f'M{x},{560} V{y} h{b} V560Z',"#8f8a6c",.45) for x,y,b in((10,300,26),(52,250,18),(96,350,30),(486,270,20),(520,330,34),(566,230,20)))+''.join(C(x,y,q,"#8f8a6c").replace("/>",' opacity=".28"/>') for x,y,q in((40,206,26),(70,170,34),(112,140,28),(570,180,30),(540,140,36)))
     o+=R(0,540,600,300,"#7c9a55",0)+R(0,540,600,20,"#5f7c42",0)+HG+''.join(R(0,y,600,h,"#f6f3e2",0) for y,h in((586,4),(628,7),(690,10)))
-    for x,y,s in((60,560,1.0),(548,560,1.0)):o+=skala([(x-7*s,y-250*s),(x+7*s,y-250*s),(x+7*s,y+20),(x-7*s,y+20)],10)
+    for x,y,s in((60,560,1.0),(548,560,1.0)):o+=besatz([(x-7*s,y-250*s),(x+7*s,y-250*s),(x+7*s,y+20),(x-7*s,y+20)],WS)+besatz([(x-7*s,y-250*s),(x+7*s,y-250*s),(x+7*s,y-190*s),(x-7*s,y-190*s)])
     return o
 
 def stich(t):
@@ -103,11 +99,11 @@ def halm(t):
     o+=nase(404,82,15,h,.5,7)+L('M276,526 H322',7)+L('M322,526 l6,-5',5)+G(bart("menjou",g),0,14,.7,0,300,480)
     o+=zylinder(0,-34)
     # Finger zeigt auf die Linie, in der anderen Hand die Pfeife
-    a=aermel_('-20,880 -20,720 60,660 150,700 170,880')+skala([(66,690),(140,706),(134,742),(56,726)],4)+'<g transform="rotate(-16,104,650)">'+DLf('M136,640 V520',WS)+DLf('M66,650 L44,612',WS)+faust(WS,104,650,1.05,0,1)+L('M126,530 q9,-10 20,0',4)+'</g>'
+    a=aermel_('-20,880 -20,720 60,660 150,700 170,880')+besatz([(66,690),(140,706),(134,742),(56,726)])+'<g transform="rotate(-16,104,650)">'+DLf('M136,640 V520',WS)+DLf('M66,650 L44,612',WS)+faust(WS,104,650,1.05,0,1)+L('M126,530 q9,-10 20,0',4)+'</g>'
     return G(o,14,6)+a
 def zenit(t):
     h="#e2b08c";g="#8a5c34"
-    o=skala([(454,20),(480,20),(512,820),(482,820)],22)+skala([(570,20),(596,20),(640,820),(612,820)],22)+''.join(X(f'{470+i*4},{110+i*118} {590+i*5},{110+i*118} {592+i*5},{132+i*118} {472+i*4},{132+i*118}',"#b98a52",r=3,w=6) for i in range(6))
+    o=besatz([(454,20),(480,20),(512,820),(482,820)],"#9a6c3c")+besatz([(570,20),(596,20),(640,820),(612,820)],"#9a6c3c")+''.join(X(f'{470+i*4},{110+i*118} {590+i*5},{110+i*118} {592+i*5},{132+i*118} {472+i*4},{132+i*118}',"#b98a52",r=3,w=6) for i in range(6))
     k=X('250,470 350,470 366,664 234,664',dkl(h,.2),r=14)+L('M280,560 q-8,30 0,60',5,INK,.4)
     o2=k+amtsrock(.9,"flug",0)+Y('M236,610 Q300,650 364,610 L372,648 Q300,694 228,648Z',"#a34a2c")
     c=ohren("mensch",h)+X('204,262 396,262 404,360 396,410 204,410 196,360',g,r=16)+kopf('216,262 384,262 392,372 390,450 356,540 322,572 278,572 244,540 210,450 208,372',h,26,(300,552,24,12))
@@ -119,7 +115,7 @@ def zenit(t):
     # Fernrohr am rechten Auge, nach oben gerichtet
     f=f'<g transform="translate(352,376) rotate(-34)">'+X('-22,-26 60,-30 60,30 -22,26',BR,[('-30,4 70,4 70,40 -30,40',BRD)],4)+X('60,-36 160,-42 160,42 60,36',LE,[('50,6 170,6 170,50 50,50',LED)],4)+X('160,-50 236,-56 236,56 160,50',BR,[('150,8 250,8 250,66 150,66',BRD)],4)+E(236,0,13,56,"#bfe6f7",0,1)+'</g>'
     o2+=G(c+f,0,-26,1.0,-9,300,560)
-    o2+=X('400,880 412,620 420,400 494,370 536,430 520,660 540,880',TU,[('480,400 620,400 620,900 490,900',dkl(TU,.25))],24)+skala([(414,400),(494,376),(506,410),(426,436)],4)+faust(WS,434,322,1.15,-36)
+    o2+=X('400,880 412,620 420,400 494,370 536,430 520,660 540,880',TU,[('480,400 620,400 620,900 490,900',dkl(TU,.25))],24)+besatz([(414,400),(494,376),(506,410),(426,436)])+faust(WS,434,322,1.15,-36)
     return o+G(o2,-64,18)
 def unruh(t):
     h="#8a5a3e";g="#ece8de";o=X('246,500 354,500 372,620 228,620',dkl(h,.22),r=18)+amtsrock(.94,"zeit")
@@ -131,7 +127,7 @@ def unruh(t):
     o+=zylinder(4)
     v=''
     for x,y,a,b,d in((70,690,3,7,-14),(172,742,3,12,-5),(300,756,2,58,3),(420,722,3,21,10)):v+=L(f'M{x},{y-50} Q{(x+270)/2},{y-110} 250,600',9)+L(f'M{x},{y-50} Q{(x+270)/2},{y-110} 250,600',4,BR)+uhr(x,y,a,b,54,d)
-    v+=faust(WS,250,604,.95,0,1)+aermel_('470,880 480,700 546,640 620,680 640,880')+skala([(490,694),(560,668),(574,700),(502,728)],4)+hand(WS,520,600,1.0,10)
+    v+=faust(WS,250,604,.95,0,1)+aermel_('470,880 480,700 546,640 620,680 640,880')+besatz([(490,694),(560,668),(574,700),(502,728)])+hand(WS,520,600,1.0,10)
     return G(o,10,2)+v
 def kladde(t):
     h="#948d86";o=X('170,460 430,460 480,640 120,640',dkl(h,.2),r=30)+amtsrock(1.2,"proto")
@@ -167,15 +163,15 @@ def figur():
     for q in(-1,1):
         x=lambda *p:' '.join(f'{q*a},{b}' for a,b in p)
         o+=X(x((8,-250),(76,-250),(74,-120),(20,-120)),"#e9e5d8",[(x((46,-260),(90,-260),(90,-100),(50,-100)),"#cfcabb")] if q>0 else [],8)
-        o+=skala([(q*22,-124),(q*70,-124),(q*62,-40),(q*28,-40)],5)
+        o+=besatz([(q*22,-124),(q*70,-124),(q*62,-40),(q*28,-40)])
         o+=X(x((20,-46),(66,-46),(72,-14),(96,2),(94,14),(20,14)),"#2a2521",[(x((20,2),(100,2),(100,20),(20,20)),INK)],9)+X(x((18,-54),(68,-54),(68,-42),(18,-42)),BR,r=3,w=5)
     for q in(-1,1):                                                                                                    # Arme, waagrecht
         x=lambda *p:' '.join(f'{q*a},{b}' for a,b in p)
         o+=G(hand(WS,0,0,.78,0,q<0),q*318,-392,1,q*90,0,0)
         o+=X(x((70,-436),(290,-420),(290,-364),(80,-340)),TU,[(x((60,-376),(300,-386),(300,-350),(60,-330)),dkl(TU,.3))],12)
-        o+=skala([(q*96,-420),(q*96,-396),(q*286,-390),(q*286,-408)],10)+X(x((278,-424),(300,-424),(300,-360),(278,-360)),WS,r=4,w=6)
+        o+=besatz([(q*96,-420),(q*96,-396),(q*286,-390),(q*286,-408)])+X(x((278,-424),(300,-424),(300,-360),(278,-360)),WS,r=4,w=6)
     o+=X('-104,-420 -60,-446 60,-446 104,-420 88,-236 96,-196 -96,-196 -88,-236',TU,[('24,-460 130,-460 130,-180 40,-180',dkl(TU,.25))],16)
-    o+=X('-34,-446 34,-446 6,-262 -6,-262',WS,r=5)+skala([(-46,-446),(-26,-446),(4,-256),(-14,-240)],9)+skala([(46,-446),(26,-446),(-4,-256),(14,-240)],9)
+    o+=X('-34,-446 34,-446 6,-262 -6,-262',WS,r=5)+besatz([(-46,-446),(-26,-446),(4,-256),(-14,-240)])+besatz([(46,-446),(26,-446),(-4,-256),(14,-240)])
     o+=''.join(C(q*36,y,6,BR,1) for q in(-1,1) for y in(-300,-264,-228))+Y('M0,-424 L-26,-438 V-408Z M0,-424 L26,-438 V-408Z',INK,w=4)
     o+=X('-94,-248 94,-248 96,-226 -96,-226',LE,r=4,w=6)+X('-15,-254 15,-254 15,-220 -15,-220',BR,r=3,w=6)
     o+=X('48,-232 84,-232 88,-176 44,-176',GELB,r=4,w=6)+L('M-60,-226 V-190',7,BR)+X('-70,-192 -50,-192 -50,-164 -70,-164',BR,r=4,w=5)
@@ -221,12 +217,9 @@ def karte(i,x):
     o+=f'<g clip-path="url(#fc{sid})">'+hintergrund()+f(None)+'</g>'
     o+=f'<rect x="30" y="30" width="540" height="740" rx="10" fill="none" stroke="{INK}" stroke-width="5"/>'+leiste()
     return o+G(marke(ab),72,826,.82,0,0,0)+T(534,836,f"D{i+1}",26,INK)+T(302,824,n.upper(),33 if len(n)<16 else 25,INK)+T(302,860,f'{ro} · Feldprüfung',20,"#6b4a2a",x2='font-style="italic"')
-def leiste():
-    """Kartenrand als Messlatte"""
-    o=f'<rect x="12" y="12" width="576" height="876" rx="12" fill="none" stroke="{INK}" stroke-width="11"/>'
-    return o+f'<rect x="12" y="12" width="576" height="876" rx="12" fill="none" stroke="{WS}" stroke-width="6" stroke-dasharray="24 24"/>'
+def leiste():return f'<rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{GRUEN}" stroke-width="6"/>'
 def hinten(i,x):
-    sid,n,f,ro,vo,ab,tx,zi=x;fb="#3f4a35"
+    sid,n,f,ro,vo,ab,tx,zi=x;fb="#1f6b48"
     o=rand()+leiste()+f'<rect x="26" y="26" width="548" height="848" rx="8" fill="none" stroke="{fb}" stroke-width="2"/>'+T(300,66,"KÖNIGSDRUCKER KURIERBILDER",23,fb,x2='font-weight="700" letter-spacing="2"')+T(300,92,f"Reihe D · Bild {i+1} von 6",18,"#6b4a2a",x2='font-style="italic"')+L('M60,110 H540',2,fb)
     o+=G(marke(ab),300,200,1.6,0,0,0)+T(300,322,n,33,INK)+T(300,356,f'{ro} · {vo}',21,"#6b4a2a",x2='font-style="italic"');zz=S.umbruch(tx,41)
     for j,l in enumerate(zz):o+=T(300,420+j*33,l,21,INK,x2="")
