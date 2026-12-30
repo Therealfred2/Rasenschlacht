@@ -10,7 +10,7 @@ Varn ist eine **Republik aus zweiundfünfzig kleinen Fürstentümern**. Eine Rep
 
 Regiert wird reihum, jede Woche von jemand anderem. Der **Wochenfürst** trägt die Wochenkrone, die so groß ist, dass sie allen passt, und zieht am Montag feierlich in die Hauptstadt **Reigen** ein. Am Sonntag zieht er feierlich wieder aus. Dazwischen liegen fünf Tage, an denen er viel verspricht und auf seinen Nachfolger verweist.
 
-Das Jahr hat einen Tag mehr als zweiundfünfzig Wochen. An diesem Tag regiert niemand. Es läuft auffallend gut.
+Das Jahr hat einen Tag mehr als zweiundfünfzig Wochen. An diesem Tag regiert niemand. Es läuft auffallend gut, und der Grund dafür trägt [Petrol](#der-dienst).
 
 > In der Kesselmark ist niemand zuständig. In Varn ist es immer jemand: der von nächster Woche.
 
@@ -28,7 +28,19 @@ Benannt wird man nach dem **Fest, an dem man geboren ist**: Laternentag, Siebent
 
 Jedes Fürstentum hat eigene Feste. Aus Höflichkeit feiern alle die Feste aller anderen mit. So kommen im Jahr **342 Feiertage** zusammen. Übrig bleiben zweiundzwanzig graue Tage und der eine ohne Fürst.
 
-Gearbeitet wird trotzdem. Es heißt nur anders. Das Fest der Arbeit dauert sechs Wochen, und niemand hat es je von der Ernte unterscheiden können.
+Das Fest der Arbeit dauert sechs Wochen und fällt mit der Ernte zusammen. Die Soldaten holen das Korn ein, alle anderen singen dazu. Sie sind fest davon überzeugt, dass es hilft.
+
+## Der Dienst
+
+Wer nach einem Fest früh genug aufsteht, sieht sie: Leute in petrolfarbenen Röcken, die Konfetti fegen, Laternen putzen und die Bühne für den Abend umbauen. Es sind **die Soldaten und die Beamten**. In Varn nennt man sie zusammen nur **den Dienst**, und im Grunde sind sie die Einzigen im Land, die arbeiten.
+
+Sie backen, wenn der Bäcker tanzt. Sie melken, flicken Brücken, löschen Feuerwerk und bringen betrunkene Barone nach Hause, jeden in das richtige Fürstentum. Die Beamten führen die Bücher von zweiundfünfzig Regierungen, die alle eine Woche lang glauben, sie hätten etwas entschieden. Gesetze entstehen in der Kanzlei, zwischen vier und sechs Uhr früh. Der Wochenfürst unterschreibt sie nach dem Frühstück, meistens mit einer Blume.
+
+Für den Dienst gilt der Festkalender nicht. Einen freien Tag hat er nie beantragt, denn er müsste ihn selbst bearbeiten. Nur auf einen Tag im Jahr freuen sich dort alle: den **Tag ohne Fürst**. Dann kommt niemand mit einer Idee, und sie schaffen endlich etwas.
+
+Beschwert hat sich noch keiner. Fragt man einen Feldwebel, warum er das macht, sieht er auf die Straße hinunter, wo Kinder einem Drachen nachlaufen. „Einer muss ja“, sagt er dann. „Und schauen Sie, wie es denen gut geht.“
+
+> In der Kesselmark arbeiten alle, und nichts wird fertig. In Varn feiern alle, und es ist immer schon erledigt.
 
 ## Was die Musik übertönt
 
@@ -36,9 +48,9 @@ Seit jeher gilt: **An einem Feiertag darf niemand eine schlechte Nachricht über
 
 Dann kam der Krieg, und mit ihm kamen die Listen. Jeder Wochenfürst sah die Zahlen, erschrak und rief ein Fest aus. Nächste Woche, sagte er, werde man es den Leuten sagen. Das haben im Krieg dreihundertvierundsechzig Wochenfürsten nacheinander gesagt.
 
-Die Listen wurden nie verlesen. Zugestellt wird nur an **grauen Tagen**. Dann schließen die Leute die Fensterläden, setzen sich an den Tisch und warten, ob es klopft. An allen anderen Tagen fragt niemand, warum ein Platz an der Tafel leer bleibt. Man stellt Blumen hin.
+Die Listen wurden nie verlesen. Zugestellt wird nur an **grauen Tagen**, und zwar vom Dienst. Dann schließen die Leute die Fensterläden, setzen sich an den Tisch und warten, ob es klopft. An allen anderen Tagen fragt niemand, warum ein Platz an der Tafel leer bleibt. Man stellt Blumen hin.
 
-Manche tanzen, um zu vergessen. Die meisten tanzen, weil sie es genau wissen.
+Manche tanzen, um zu vergessen. Die meisten tanzen, weil sie es genau wissen. Und der Dienst sorgt dafür, dass die Musik nicht aufhört. In seinen eigenen Reihen fehlen die meisten.
 
 ## Varn und der Krieg
 
@@ -68,9 +80,9 @@ Weil niemand an einem Feiertag von einer Niederlage erfährt, halten sich in Var
 
 <img src="bilder/varn/uniform.svg" width="300" alt="Uniform der Bunten Boten">
 
-Die Auswahl Varns. Jedes Fürstentum stellt einen Spieler, das ergibt zweiundfünfzig, und jeder besteht darauf, Kapitän zu sein. Es wechselt wöchentlich.
+Die Auswahl Varns. Jedes Fürstentum stellt einen Spieler, das ergibt zweiundfünfzig. Fast alle kommen aus dem Dienst, denn beim ersten Training um sechs Uhr früh war sonst niemand da. Kapitän ist offiziell jede Woche ein anderer. Auf dem Feld hört man auf den Center.
 
-**Uniform:** Rock in **Petrol** `#1d5f66` mit goldenen Schnüren, weiße Hosen, versilberte Schulterplatten, auf dem Helm eine weiße Feder. Der Schnitt ist älter als die Republik und erinnert an die [Garde-Falken](uniformen.md). In der Kesselmark hört man das ungern, denn beide Länder hatten einmal denselben Schneider.
+**Uniform:** Der Rock ist der des Dienstes, **Petrol** `#1d5f66`, für den Rasen mit goldenen Schnüren versehen. Dazu, weiße Hosen, versilberte Schulterplatten, auf dem Helm eine weiße Feder. Der Schnitt ist älter als die Republik und erinnert an die [Garde-Falken](uniformen.md). In der Kesselmark hört man das ungern, denn beide Länder hatten einmal denselben Schneider.
 
 Bunt ist nur die **Schärpe**: Jeder trägt die Farbe seines Fürstentums, und wer sie schmutzig macht, schreibt danach einen Brief nach Hause. Vor Täuschungen tauschen die Boten ihre Schärpen untereinander. Bis der Gegner gemerkt hat, wer jetzt wer ist, steht meistens schon jemand in der Endzone.
 
@@ -78,7 +90,7 @@ Bunt ist nur die **Schärpe**: Jeder trägt die Farbe seines Fürstentums, und w
 
 **Defense, „die Tafelrunde“:** Sie weicht zurück, bittet herein und schließt dann hinter dem Gast die Tür. Kurze Läufe lässt sie großzügig zu. Vor der eigenen Endzone hört die Höflichkeit auf. Dort steht Ottfried Frostfest.
 
-## Sechs Köpfe
+## Neun Köpfe
 
 ![Varnische Festbilder](bilder/varn/tafel.svg)
 
@@ -94,7 +106,7 @@ Auch in Varn gibt es Sammelbilder, mit [Rückseiten](bilder/varn/tafel_hinten.sv
 
 *„Morgen? Morgen ist auch ein Feiertag.“*
 
-**Valentin Glockenfest, Zeremonienmeister und Trainer.** Elf. Fürsten wechseln, er bleibt. Er legt die Feiertage fest, und er verwahrt die Listen aus dem Krieg. Er ist der Einzige, der sie ganz gelesen hat. Jeden Abend sieht er nach, ob morgen ein grauer Tag ist, und jeden Abend fällt ihm noch ein Fest ein.
+**Valentin Glockenfest, Zeremonienmeister und Trainer.** Elf. Fürsten wechseln, er bleibt. Als oberster Beamter des Landes legt er die Feiertage fest, und er verwahrt die Listen aus dem Krieg. Er ist der Einzige, der sie ganz gelesen hat. Jeden Abend sieht er nach, ob morgen ein grauer Tag ist, und jeden Abend fällt ihm noch ein Fest ein.
 
 <img src="bilder/varn/laternentag.svg" width="240" alt="Mirabell Laternentag">
 
@@ -119,3 +131,21 @@ Auch in Varn gibt es Sammelbilder, mit [Rückseiten](bilder/varn/tafel_hinten.sv
 *„Wie geht es eigentlich dem Langen?“*
 
 **Jaromir Zwischentag, Grenzposten.** Zwerg. Seit neunzehn Jahren steht er am Grenzstreifen und grüßt hinüber. In den ersten sieben grüßte ein langer Elf zurück, der nie einen Fuß über die Linie setzte. Dann kam ein anderer. Jaromir fragt jeden Neuen mit Handzeichen, wie es dem Langen geht. [Es geht ihm gut.](feldpruefer.md)
+
+<img src="bilder/varn/werktag.svg" width="240" alt="Henrike Werktag">
+
+*„Das ist schon erledigt, Durchlaucht.“*
+
+**Henrike Werktag, Kanzleirätin.** Orkfrau. Sie erledigt die Arbeit von zweiundfünfzig Regierungen und legt den Fürsten die Papiere erst vor, wenn alles getan ist. Auf ihrem Schreibtisch steht eine einzige Papierblume. Ein Fürst aus Winzigen hat sie ihr geschenkt, der einzige, der je gefragt hat, wann sie Feierabend macht. Sie hat die Frage zu den offenen Vorgängen gelegt.
+
+<img src="bilder/varn/kehraus.svg" width="240" alt="Lutz Kehraus">
+
+*„Füße hoch.“*
+
+**Lutz Kehraus, Feldwebel und C.** Mensch. Er fegt nach jedem Fest die Straßen und steht bei den Bunten Boten in der Mitte der Linie. In beiden Fällen räumt er vor anderen auf. Die offiziellen Kapitäne schwenken den Hut, Kehraus sagt leise, wohin es geht. Im Krieg hatte seine Kompanie hundertzwanzig Mann. Heute fegt er für sie mit.
+
+<img src="bilder/varn/vorabend.svg" width="240" alt="Wilma Vorabend">
+
+*„Ich habe Zeit.“*
+
+**Wilma Vorabend, Zustellerin.** Elfe. An grauen Tagen trägt sie die Briefe aus, die sonst niemand bringen darf. Sie klopft leise, wartet, bis jemand sitzt, und bleibt danach auf eine Tasse Tee. Das steht in keiner Vorschrift. Zweiundzwanzig Mal im Jahr geht sie erst nach Mitternacht heim, und am nächsten Morgen hängt sie Girlanden auf.

@@ -39,7 +39,7 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 
 1. **Der Kriegsgegner heißt Varn.** Der Krieg begann, weil ein bezahlter Kohlevertrag auf dem falschen Stapel lag.
 2. **Heute ist das Jahr 119**, gezählt ab dem ersten Kessel.
-3. **In Varn wird ebenfalls gespielt**, als Möglichkeit für später. Varn ist eine Republik aus kleinen Fürstentümern, kaum industrialisiert, bunt und voller Feste.
+3. **In Varn wird ebenfalls gespielt**, als Möglichkeit für später. Varn ist eine Republik aus kleinen Fürstentümern, kaum industrialisiert, bunt und voller Feste. Am Laufen gehalten wird sie von Soldaten und Beamten.
 4. **Frauen und Männer spielen gemeinsam.** Einige vorhandene Spieler sind hier Frauen (Lindner, Yilmaz, Arslan).
 5. **Orks sind steingrau**, nicht grün.
 6. **Der Hinweisplan** für die Saison in `geheimnis.md`.
