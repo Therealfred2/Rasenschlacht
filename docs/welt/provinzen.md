@@ -53,6 +53,12 @@ Trikots werden nicht gestellt, also näht man sie aus **Kornsäcken**. Die Aufsc
 
 Die Feldprüfer lassen alles zu. In der Vorschrift steht nur, dass ein Helm den Kopf bedecken muss, und ein Topf tut das.
 
+### Die Mannschaft
+
+![Mannschaftsfoto vor der Abfahrt](bilder/landsturm/mannschaft.svg)
+
+Dreiundvierzig Leute und ein Schaf ohne Fahrkarte. Der ganze Kader steht in [teams/landsturm.md](teams/landsturm.md). Verwackelt ist Jörg Heimweh. Er hatte den Zug gehört.
+
 ### Fünf Köpfe
 
 ![Reihe E: Der Landsturm](bilder/landsturm/tafel.svg)

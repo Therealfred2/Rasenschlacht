@@ -2,6 +2,7 @@
 import sys,math,random
 import papiere as D, karten as K
 from portraet import *
+from portraet import _n
 from trainer import wange
 from bewohner import an
 tx,ab=D.tx,D.absatz;TI="#4a3524"
@@ -17,8 +18,23 @@ def brief():
     r=random.Random(3);u=lambda x,y,d,c,s=1:an(X('-78,-50 78,-50 78,50 -78,50',c,[('20,-60 90,-60 90,60 30,60',dkl(c,.12))],4,w=6)+L('M-76,-48 L0,14 L76,-48',6)+C(0,10,15,"#a3281c",1).replace('stroke-width="7"','stroke-width="5"'),x,y,d,s)
     return u(8,196,8,"#e6d6ad")+u(-14,138,-12,"#efe3c4")+u(18,84,6,"#e6d6ad")+u(-10,24,-5,"#f7efd8")+u(14,-40,14,"#efe3c4")+u(-6,-112,-9,"#f7efd8")
 def wurst():
-    w=lambda x,y,d,l=150,c="#a8483a",z=0:an(L(f'M{-l/2},0 Q0,26 {l/2},0',52)+L(f'M{-l/2},0 Q0,26 {l/2},0',38,c)+L(f'M{-l/2+6},-9 Q0,14 {l/2-10},-9',7,"#e08a72",.8)+(C(l/2+16,-4,17,"#dfeef0")+L(f'M{l/2+4},-20 q-14,8 -4,16 q-12,8 0,18',6) if z else L(f'M{l/2+22},-6 l14,-9 M{l/2+22},-2 l15,5',6))+L(f'M{-l/2-22},-6 l-14,-9 M{-l/2-22},-2 l-15,5',6),x,y,d)
-    return w(0,206,-4,130)+w(4,140,7,126,"#b9583f")+w(-2,72,-6,130)+w(4,4,5,126,"#8f3a30")+w(-2,-64,-5,130,"#b9583f")+w(-14,-134,6,104,"#a8483a",1)+L('M-20,-262 V-150',7,"#c9b48e")
+    zi=lambda q,l:L(f'M{q*(l/2+22)},-6 l{q*14},-9 M{q*(l/2+22)},-2 l{q*15},5',6)
+    def w(x,y,d,l=150,c="#a8483a"):return an(L(f'M{-l/2},0 Q0,26 {l/2},0',52)+L(f'M{-l/2},0 Q0,26 {l/2},0',38,c)+L(f'M{-l/2+6},-9 Q0,14 {l/2-10},-9',7,"#e08a72",.8)+zi(1,l)+zi(-1,l),x,y,d)
+    def biss(x,y,d,l=140,c="#a8483a"):
+        """Wurst mit echter Bisskante: Umriss berechnet, nichts wird uebermalt"""
+        B=lambda t:(-l/2+l*t,52*t*(1-t));e=.80;n=16;ob=[];un=[]
+        for k in range(n+1):
+            t=e*k/n;px,py=B(t);dx,dy=l,52*(1-2*t);h=math.hypot(dx,dy);ob.append((px+dy/h*22,py-dx/h*22));un.append((px-dy/h*22,py+dx/h*22))
+        (ax,ay),(bx,by)=ob[-1],un[-1];p=f'M{ob[0][0]:.1f},{ob[0][1]:.1f} '+' '.join(f'L{a:.1f},{b:.1f}' for a,b in ob[1:])
+        z=3
+        for k in range(z):   # drei Zahnabdruecke, nach innen gewoelbt
+            x1,y1=ax+(bx-ax)*(k+1)/z,ay+(by-ay)*(k+1)/z;xm,ym=ax+(bx-ax)*(k+.5)/z-13,ay+(by-ay)*(k+.5)/z;p+=f' Q{xm:.1f},{ym:.1f} {x1:.1f},{y1:.1f}'
+        p+=' '+' '.join(f'L{a:.1f},{b:.1f}' for a,b in reversed(un[:-1]))+f' A22,22 0 0 1 {ob[0][0]:.1f},{ob[0][1]:.1f}Z'
+        _n[0]+=1;q=_n[0];kx=(ax+bx)/2
+        o=f'<clipPath id="wb{q}"><path d="{p}"/></clipPath><path d="{p}" fill="{c}"/><g clip-path="url(#wb{q})">'+L(f'M{-l/2+4},-10 Q0,12 {l*.3},-2',7,"#e08a72",.8)
+        o+=E(kx-6,(ay+by)/2,13,25,"#e3a08c",6)+''.join(C(kx-10+a,(ay+by)/2+b,2.2,"#f4d3c4") for a,b in((0,-12),(3,0),(-2,11),(5,8)))+'</g>'
+        return an(o+f'<path d="{p}" fill="none" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'+zi(-1,l),x,y,d)
+    return w(0,206,-4,130)+w(4,140,7,126,"#b9583f")+w(-2,72,-6,130)+w(4,4,5,126,"#8f3a30")+w(-2,-64,-5,130,"#b9583f")+L('M-24,-262 V-146',7,"#c9b48e")+biss(4,-134,6)
 def zwerg():
     h="#c98f6c";z="#b5532a";k=X('60,900 110,690 210,600 390,600 490,690 540,900',"#5c5346",[('310,560 640,560 640,920 380,920',dkl("#5c5346",.25))],34)+X('214,640 386,640 400,900 200,900',"#8a6a3a",r=8)+C(300,700,9,BR,1)+C(300,770,9,BR,1)
     k+=ohren("mensch",h,8)+kopf('204,262 396,262 412,380 436,454 414,560 354,606 246,606 186,560 164,454 188,380',h,38,(300,580,50,18))+wange(214,484,o=.4)+wange(386,484,o=.4)

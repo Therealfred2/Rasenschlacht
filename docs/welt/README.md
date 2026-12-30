@@ -21,6 +21,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [provinzen.md](provinzen.md) | Fünf Landstriche und der Landsturm mit Uniform und Köpfen |
 | [varn.md](varn.md) | Die Republik der Fürstentümer: Feste, Boteln, der Dienst |
 | [teams/varn.md](teams/varn.md) | Kader der Bunten Boten, 43 Spieler |
+| [teams/landsturm.md](teams/landsturm.md) | Kader des Landsturms, 43 Spieler und ein Schaf |
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 | [endspiel.md](endspiel.md) | **Spoiler:** das Grenzspiel gegen Varn, letzter Abschnitt der Kampagne |

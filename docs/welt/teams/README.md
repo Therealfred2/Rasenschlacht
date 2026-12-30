@@ -13,7 +13,7 @@ Acht Teams mit je **43 Spielern**: eine erste Elf für Offense und Defense, dazu
 | [Goldmacher](gold.md) | Alles oder nichts | Ballgier | Zunder, Petit, Jansen | Salpeter, Roth, Elster |
 | [Amtsschimmel](amt.md) | Vier Yards pro Versuch | Genehmigungspflicht | Hollerbach, Berger, Kraus | Frey, Dreyer, Anbei |
 
-Dazu kommt ein neuntes Team, das nicht in der Liga spielt: die [Bunten Boten](varn.md) aus Varn, der Gegner im Endspiel. Auch sie haben 43 Spieler.
+Dazu kommen zwei Mannschaften außerhalb der Liga, ebenfalls mit je 43 Spielern: die [Bunten Boten](varn.md) aus Varn, der Gegner im Endspiel, und der [Landsturm](landsturm.md) aus den Provinzen.
 
 ## So sind die Kader verteilt
 
