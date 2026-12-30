@@ -146,7 +146,7 @@ function draw(){
  drawRunPath(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
- for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down)tropfen(g,X(p.x)+(p.side&&p.skills&&G.phase=="pre"?cell*.75:0),Y(p.y));
+ for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down){const n=G.phase=="pre"?Object.keys(p.skills||{}).length:symbol(p)?1:0;tropfen(g,X(p.x)+(n?cell*(n*.36+.4):0),Y(p.y),aussen(p))}
  for(const p of G.pl)abzeichen(g,p,X(p.x),Y(p.y));
  drawSymbols(g);
  if(G.air)drawBall(g);
@@ -179,7 +179,7 @@ function drawRunPath(g){
  g.moveTo(gx-5,top+6);g.lineTo(gx,top);g.lineTo(gx+5,top+6);g.stroke()}
 function drawSymbols(g){
  for(const p of G.pl){
-  const f=symbol(p);if(!f)continue;const x=X(p.x),y=Y(p.y)-cell*.95;
+  const f=symbol(p);if(!f)continue;const x=X(p.x),y=Y(p.y)+aussen(p)*cell*.95;
   g.fillStyle="#fff";g.strokeStyle=COLOR.ink;g.lineWidth=1;g.beginPath();g.arc(x,y,cell*.38,0,7);g.fill();g.stroke();
   g.fillStyle=COLOR.ink;g.font=`bold ${cell*.55}px system-ui`;g.fillText(f,x,y+.5);g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}}
 function drawBall(g){

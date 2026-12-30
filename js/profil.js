@@ -19,8 +19,10 @@ function wechselButton(p){
  const b=el("button",{className:"btn route",textContent:ersatz?`Zurück: #${stamm.nr} ${stamm.name}`:"Auswechseln"});
  b.onclick=()=>wechsleHand(p);return b}
 const kraftBalken=p=>`<div class="kraft">Kraft ${100-Math.round(p.muede)} %${muedeMalus(p.muede)>=.5?` · Werte −${muedeMalus(p.muede).toFixed(1).replace(".",",")}`:""}<i><b style="width:${100-p.muede}%"></b></i></div>`;
-// Schweißtropfen über dem Helm: dieser Spieler ist müde
-function tropfen(g,x,y){const r=cell*.56,ty=y-r*1.35;g.beginPath();g.moveTo(x,ty-r*.6);g.quadraticCurveTo(x+r*.55,ty+r*.15,x,ty+r*.3);g.quadraticCurveTo(x-r*.55,ty+r*.15,x,ty-r*.6);
+// Wohin Zeichen am Helm gehören, immer weg von der Line: Offense unten (+1), Defense oben (-1)
+const aussen=p=>(p.side?-1:1)*(G.flipped?-1:1);
+// Schweißtropfen neben den anderen Zeichen: dieser Spieler ist müde
+function tropfen(g,x,y,d){const r=cell*.56,ty=y+d*r*1.35;g.beginPath();g.moveTo(x,ty-r*.6);g.quadraticCurveTo(x+r*.55,ty+r*.15,x,ty+r*.3);g.quadraticCurveTo(x-r*.55,ty+r*.15,x,ty-r*.6);
  g.fillStyle="#7fd4ff";g.fill();g.strokeStyle="#0b3a5c";g.lineWidth=1.2;g.stroke()}
 // Das Profil darf den Spieler nie verdecken: darunter oder darüber, sonst seitlich, sonst unter ihm über den Feldrand hinaus
 function placeBeside(box,p){
@@ -42,6 +44,6 @@ const ABZEICHEN={grund:"#cfd6dd",technik:"#ffffff",spezial:"#ffd23f"};
 function abzeichen(g,p,x,y){
  const l=Object.keys(p.skills||{});if(!l.length||G.phase!="pre")return;
  const r=cell*.34;g.font=`bold ${Math.round(r*1.7)}px system-ui`;
- l.forEach((k,i)=>{const bx=x+(i-(l.length-1)/2)*r*2.1,by=y+(p.side?-1:1)*cell*.82; // weg von der Line of Scrimmage
+ l.forEach((k,i)=>{const bx=x+(i-(l.length-1)/2)*r*2.1,by=y+aussen(p)*cell*.82;
   g.beginPath();g.arc(bx,by,r,0,7);g.fillStyle=ABZEICHEN[SKILL[k].gruppe];g.fill();g.strokeStyle="#10202e";g.lineWidth=1;g.stroke();
   g.fillStyle="#10202e";g.fillText(SYM[k],bx,by+.5)})}
