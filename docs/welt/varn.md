@@ -82,7 +82,7 @@ Weil niemand an einem Feiertag von einer Niederlage erfährt, halten sich in Var
 
 Die Auswahl Varns. Jedes Fürstentum stellt einen Spieler, das ergibt zweiundfünfzig. Fast alle kommen aus dem Dienst, denn beim ersten Training um sechs Uhr früh war sonst niemand da. Kapitän ist offiziell jede Woche ein anderer. Auf dem Feld hört man auf den Center.
 
-**Uniform:** Der Rock ist der des Dienstes, **Petrol** `#1d5f66`, für den Rasen mit goldenen Schnüren versehen. Dazu, weiße Hosen, versilberte Schulterplatten, auf dem Helm eine weiße Feder. Der Schnitt ist älter als die Republik und erinnert an die [Garde-Falken](uniformen.md). In der Kesselmark hört man das ungern, denn beide Länder hatten einmal denselben Schneider.
+**Uniform:** Der Rock ist der des Dienstes, **Petrol** `#1d5f66`, für den Rasen mit goldenen Schnüren versehen. Dazu kommen weiße Hosen, versilberte Schulterplatten und auf dem Helm eine weiße Feder. Der Schnitt ist älter als die Republik und erinnert an die [Garde-Falken](uniformen.md). In der Kesselmark hört man das ungern, denn beide Länder hatten einmal denselben Schneider.
 
 Bunt ist nur die **Schärpe**: Jeder trägt die Farbe seines Fürstentums, und wer sie schmutzig macht, schreibt danach einen Brief nach Hause. Vor Täuschungen tauschen die Boten ihre Schärpen untereinander. Bis der Gegner gemerkt hat, wer jetzt wer ist, steht meistens schon jemand in der Endzone.
 
