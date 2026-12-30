@@ -116,3 +116,7 @@ Spieler mit Skills tragen vor dem Snap kleine Abzeichen über dem Helm: weiß f�
 | Cut Block | Spezialität | alles oder nichts: Rusher liegt, oder er ist frei durch |
 
 **Ballträger:** Juke und Truck (Grundaktion), Stiff Arm (Technik: Kraft, aber höheres Fumble-Risiko bei hartem Tackle), Spin Move (Spezialität: am schwersten zu fassen, sonst ein halber Yard Verlust).
+
+## Druck auf den QB (Anzeige)
+
+Beim Passspielzug, solange der QB den Ball hat: rotes **!** (nötiger Wurf +1) oder **!!** (+2 oder mehr) beim QB, rote Pfeile bei den Verursachern (freier Verteidiger näher als 3 Kästchen, oder geblockter Rusher näher als 2, der die Tasche eindrückt). Die Anzeige nutzt dieselbe Rechnung wie der Wurf (`druckAuf` in `pass.js`).

@@ -146,7 +146,7 @@ function draw(){
  drawRunPath(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
- for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down){const n=G.phase=="pre"?Object.keys(p.skills||{}).length:symbol(p)?1:0;tropfen(g,X(p.x)+(n?cell*(n*.36+.4):0),Y(p.y),aussen(p))}
+ for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down){const dr=druckJetzt(),n=G.phase=="pre"?Object.keys(p.skills||{}).length:(symbol(p)?1:0)+(dr&&(p==G.pl[0]||dr.leute.includes(p))?1:0);tropfen(g,X(p.x)+(n?cell*(n*.36+.4):0),Y(p.y),aussen(p))}
  for(const p of G.pl)abzeichen(g,p,X(p.x),Y(p.y));
  drawSymbols(g);
  if(G.air)drawBall(g);
@@ -177,11 +177,26 @@ function drawRunPath(g){
  const gx=X(fit(pd.gaps[dirOf(pd)][1])),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
  g.strokeStyle=COLOR.qb;g.lineWidth=2.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));
  g.moveTo(gx-5,top+6);g.lineTo(gx,top);g.lineTo(gx+5,top+6);g.stroke()}
+// Druck wird nur gezeigt, solange der QB beim Passspielzug den Ball hat
+function druckJetzt(){
+ if(!(G.pass&&!G.playdef.draw&&!G.carrier&&!G.air&&(G.phase=="live"||G.phase=="ask")&&!G.pl[0].down))return null;
+ const d=druckAuf();return d.leute.length?d:null}
+// Rote Zeichen: "!" oder "!!" beim QB, ein Pfeil zum QB bei jedem, der Druck macht
+function drawDruck(g,d){
+ if(!d)return;const qb=G.pl[0],r=cell*.4;
+ for(const p of[qb,...d.leute]){
+  const x=X(p.x)+(symbol(p)?cell*.42:0),y=Y(p.y)+aussen(p)*cell*.95;
+  g.fillStyle="#d81e2c";g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke();g.fillStyle="#fff";
+  if(p==qb){g.font=`bold ${cell*.6}px system-ui`;g.fillText(d.druck+d.pocket>1?"!!":"!",x,y+.5)}
+  else{g.save();g.translate(x,y);g.rotate(Math.atan2(Y(qb.y)-Y(p.y),X(qb.x)-X(p.x)));g.beginPath();g.moveTo(r*.8,0);g.lineTo(-r*.5,-r*.45);g.lineTo(-r*.5,r*.45);g.closePath();g.fill();g.restore()}}
+ g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
 function drawSymbols(g){
+ const druck=druckJetzt();
  for(const p of G.pl){
-  const f=symbol(p);if(!f)continue;const x=X(p.x),y=Y(p.y)+aussen(p)*cell*.95;
+  const f=symbol(p);if(!f)continue;const x=X(p.x)-(druck&&druck.leute.includes(p)?cell*.42:0),y=Y(p.y)+aussen(p)*cell*.95;
   g.fillStyle="#fff";g.strokeStyle=COLOR.ink;g.lineWidth=1;g.beginPath();g.arc(x,y,cell*.38,0,7);g.fill();g.stroke();
-  g.fillStyle=COLOR.ink;g.font=`bold ${cell*.55}px system-ui`;g.fillText(f,x,y+.5);g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}}
+  g.fillStyle=COLOR.ink;g.font=`bold ${cell*.55}px system-ui`;g.fillText(f,x,y+.5);g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
+ drawDruck(g,druck)}
 function drawBall(g){
  g.beginPath();g.ellipse(X(G.air.x),Y(G.air.y),cell*.35,cell*.22,-.7,0,7);g.fillStyle="#7a3f17";g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke()}
 // Seitenansicht: Offense blickt nach rechts, Defense nach links
