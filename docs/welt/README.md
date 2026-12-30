@@ -26,15 +26,15 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 - **Dampf ist Kulisse, kein Regelwerk.** Die Spielregeln bleiben Football.
 - **Eigenständig bleiben:** keine Kriegsgötter, keine Dampfpanzer, keine Orks als grölende Schläger. Football stammt aus dem Krieg, ersetzt ihn aber nicht.
 
-Stand: vierte Fassung. Alles hier sind Texte und Entwürfe, im Spiel ist noch nichts davon umgesetzt.
+Stand: fünfte Fassung. Alles hier sind Texte und Entwürfe, im Spiel ist noch nichts davon umgesetzt.
 
-## Noch nicht bestätigt
+## Festgelegt
 
-Diese größeren Festlegungen sind Vorschläge und warten auf ein Ja oder Nein:
+Diese größeren Festlegungen sind bestätigt (30.12.2026):
 
 1. **Der Kriegsgegner heißt Varn.** Der Krieg begann, weil ein bezahlter Kohlevertrag auf dem falschen Stapel lag.
 2. **Heute ist das Jahr 119**, gezählt ab dem ersten Kessel.
 3. **In Varn wird ebenfalls gespielt**, als Möglichkeit für später.
-4. **Frauen und Männer spielen gemeinsam.** Einige vorhandene Spieler sind hier Frauen (Lindner, Yilmaz).
+4. **Frauen und Männer spielen gemeinsam.** Einige vorhandene Spieler sind hier Frauen (Lindner, Yilmaz, Arslan).
 5. **Orks sind steingrau**, nicht grün.
 6. **Der Hinweisplan** für die Saison in `geheimnis.md`.
