@@ -6,7 +6,7 @@ Im Spiel teilen sich bisher alle Teams denselben Kader. Die Zuordnung hier gilt 
 
 ![Alle Starkarten](bilder/stars/tafel.svg)
 
-Jede Karte hat eine [Rückseite](bilder/stars/tafel_hinten.svg) mit vier Werten als Druckanzeigen. In der Kesselmark liegen die Bilder Quills Hustenpastillen bei.
+Die Vorderseiten zeigen die Stars im Profil, jeweils mit einem Detail aus ihrer Geschichte. Jede Karte hat eine [Rückseite](bilder/stars/tafel_hinten.svg) mit vier Werten als Druckanzeigen. Von allen gibt es außerdem [Aktionsbilder](bilder/stars/aktion/tafel.svg) in ganzer Figur. In der Kesselmark liegen die Bilder Quills Hustenpastillen bei.
 
 ## Hauptmann Brandt, QB, Nr. 12
 <img src="bilder/stars/brandt.svg" width="240" alt="Hauptmann Brandt"> <img src="bilder/stars/brandt_hinten.svg" width="240" alt="Rückseite">

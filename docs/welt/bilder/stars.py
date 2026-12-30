@@ -1,6 +1,7 @@
-"""Zeichnet die 16 Starkarten (Vorder- und Rueckseite). Aufruf: python3 stars.py zielordner"""
+"""Zeichnet die 16 Starkarten: Profilportraet, Rueckseite und Aktionsbild (Unterordner aktion). Aufruf: python3 stars.py zielordner"""
 import sys,os,math,copy
 import karten as K
+import profil
 from karten import P,L,C,R,T,INK,BR,LE,LED,W,H,svg
 OUT=sys.argv[1] if len(sys.argv)>1 else "aus"
 TEAM={t["id"]:t for t in K.teams}
@@ -116,18 +117,25 @@ def spieler(s):
     if s.get("breit"):t["bau"]="mensch_breit"
     return t
 def vorne(s,n):
+    """Profilportraet"""
+    fig,hg=profil.bueste(s,spieler(s));return karte(s,n,hg+fig,.42,0)
+def aktion(s,n):
+    """Ganzkoerper in Pose"""
     t=spieler(s);f=K.figur
     if s.get("schmal"):
         alt=K.B["ork"];K.B["ork"]=K.B["ork_schmal"];fig=f(t,s["po"]);K.B["ork"]=alt
     else:fig=f(t,s["po"])
-    a,z=t["himmel"];i="s"+s["id"];b=TEAM[s["t"]]
+    return karte(s,n,fig,.8,1)
+def karte(s,n,fig,deck,rasen):
+    t=spieler(s)
+    a,z=t["himmel"];i=("a" if rasen else "s")+s["id"];b=TEAM[s["t"]]
     o=f'<defs><linearGradient id="h{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient><clipPath id="c{i}"><rect x="30" y="30" width="540" height="740" rx="10"/></clipPath></defs>'
-    o+=R(0,0,W,H,"#ecdfbf",0,18)+f'<g clip-path="url(#c{i})">'+R(0,0,600,800,f"url(#h{i})",0)+f'<g opacity=".8">{b["bg"]()}</g>'
-    o+=f'<path d="M0,735 Q300,712 600,735 V800 H0Z" fill="#4f7a3f"/>'+''.join(f'<path d="M{x},{746+(x*7)%16} l4,-13 l4,13Z" fill="#83a657"/>' for x in range(34,570,13))
+    o+=R(0,0,W,H,"#ecdfbf",0,18)+f'<g clip-path="url(#c{i})">'+R(0,0,600,800,f"url(#h{i})",0)+f'<g opacity="{deck}">{b["bg"]()}</g>'
+    if rasen:o+=f'<path d="M0,735 Q300,712 600,735 V800 H0Z" fill="#4f7a3f"/>'+''.join(f'<path d="M{x},{746+(x*7)%16} l4,-13 l4,13Z" fill="#83a657"/>' for x in range(34,570,13))
     o+=fig+'</g>'+f'<rect x="30" y="30" width="540" height="740" rx="10" fill="none" stroke="{INK}" stroke-width="5"/><rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{b["zweit"] if s["t"]=="amt" else b["haupt"]}" stroke-width="6"/>'
-    o+=wappen(s["t"],84,90,.78)
+    o+=wappen(s["t"],84,90,.78) if rasen else wappen(s["t"],512,700,.86)
     o+=T(300,825,s["n"].upper(),46 if len(s["n"])<12 else 36,INK)+T(300,860,f'{s["pos"]} · {b["name"].title() if s["t"]!="schatten" else "– –"}',21,"#6b4a2a",x2='font-style="italic"')
-    return o+T(536,72,f"{n}",26,"#fff",x2=f'font-weight="700" stroke="{INK}" stroke-width="5" paint-order="stroke"')
+    return o+T(536 if rasen else 62,72,f"{n}",26,"#fff",x2=f'font-weight="700" stroke="{INK}" stroke-width="5" paint-order="stroke"')
 def wappen(i,x,y,s):
     t=TEAM[i];f=t["zweit"] if i=="amt" else "#d5d2ca" if i=="mauer" else t["haupt"]
     return f'<g transform="translate({x},{y}) scale({s})"><path d="M-50,-50 H50 V14 Q50,46 0,62 Q-50,46 -50,14Z" fill="{f}" {K.S}/>{t["w"]()}</g>'
@@ -161,10 +169,13 @@ def hinten(s,n):
     return o+T(300,856,"Unvollständige Reihen sind anzuzeigen.",16,"#6b4a2a",x2='font-style="italic"')
 if __name__=="__main__":
     os.makedirs(OUT,exist_ok=True);VO=[vorne(s,i+1) for i,s in enumerate(S)];HI=[hinten(s,i+1) for i,s in enumerate(S)]
+    AK=[aktion(s,i+1) for i,s in enumerate(S)]
+    os.makedirs(OUT+"/aktion",exist_ok=True)
+    for s,a in zip(S,AK):open(f'{OUT}/aktion/{s["id"]}.svg',"w").write(svg(W,H,a))
     for s,v,h in zip(S,VO,HI):
         open(f'{OUT}/{s["id"]}.svg',"w").write(svg(W,H,v));open(f'{OUT}/{s["id"]}_hinten.svg',"w").write(svg(W,H,h))
     def tafel(l,sp):
         g=24;ze=-(-len(l)//sp);w=sp*W+(sp+1)*g;h=ze*H+(ze+1)*g
         return svg(w,h,R(0,0,w,h,"#2a211b",0)+''.join(f'<g transform="translate({g+i%sp*(W+g)},{g+i//sp*(H+g)})">{k}</g>' for i,k in enumerate(l)))
-    open(f"{OUT}/tafel.svg","w").write(tafel(VO,4));open(f"{OUT}/tafel_hinten.svg","w").write(tafel(HI,4))
+    open(f"{OUT}/tafel.svg","w").write(tafel(VO,4));open(f"{OUT}/aktion/tafel.svg","w").write(tafel(AK,4));open(f"{OUT}/tafel_hinten.svg","w").write(tafel(HI,4))
     if "hoch" in sys.argv:open(f"{OUT}/hoch1.svg","w").write(tafel(VO[:8],2));open(f"{OUT}/hoch2.svg","w").write(tafel(VO[8:],2));open(f"{OUT}/hoch3.svg","w").write(tafel(HI,2))
