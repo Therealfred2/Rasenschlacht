@@ -10,5 +10,10 @@ const r=await p.evaluate(()=>{still();startwert(12);const fehler=[],soll=(ok,was
  const wahl={},w=window.waehleAktion;window.waehleAktion=(d,o)=>{const k=w(d,o);letzte=AKTIONEN[k].name;soll(kannAktion(d,k),"unerlaubte Aktion");wahl[AKTIONEN[k].name]=(wahl[AKTIONEN[k].name]||0)+1;return k};
  for(let i=0;i<20;i++)for(const pl of PLAYS.filter(q=>q.type=="pass")){newGame();setup();choose(pl.id);lineUp();snap();ablaufen()}
  const d={key:"x",skills:{},a:G.pl[0].a};G.technik={x:"spin"};soll(w(d,d)!="spin","Vorgabe ohne Skill");G.technik={x:"swim"};soll(w(d,d)=="swim","Vorgabe");
+ // Konter und Ballträger-Moves
+ soll(konterPasst("punch","swim",{})&&konterPasst("anchor","club",{move:"bull"})&&!konterPasst("punch","spin",{move:"bull"}),"Konter passen");
+ const stark={skills:{},a:{str:14,agi:5}},flink={skills:{},a:{str:5,agi:12}},kuenstler={skills:{wirbel:2},a:{str:5,agi:12}};
+ soll(besterMove(stark)=="truck"&&besterMove(flink)=="juke"&&besterMove(kuenstler)=="wirbel","bester Move");
+ soll(!kannAktion(flink,"wirbel")&&!kannAktion(flink,"cut")&&kannAktion(flink,"stiff"),"Gruppen Offense");
  return{fehler,wahl,quote:Object.fromEntries(Object.entries(wahl).map(([k,n])=>[k,(100*(z[k]||0)/n).toFixed(1)+" % durch"]))}});
 console.log(JSON.stringify(r),JSON.stringify(err.slice(0,3)));await b.close();process.exit(r.fehler.length||err.length?1:0)})();

@@ -135,8 +135,9 @@ const roll=v=>v.toLocaleString("de-DE",{maximumFractionDigits:1});
 // Würfelwurf eines Duells
 function contest(o){if(protecting())passContest(o);else runContest(o)}
 function passContest(o){
- const d=o.eng,P=B.passblock,help=blockHelp(o,d,1.6,"pbk"),k=waehleAktion(d,o),A=AKTIONEN[k];
- const x=d10()+o.a.pbk+help,y=d10()+d.a.prs+aktionsBonus(d,k)+vorteil(d,o,k),m=x-y;o.next=G.t+P.abstandWurf;fx(d,k);
+ const d=o.eng,P=B.passblock,help=blockHelp(o,d,1.6,"pbk"),k=waehleAktion(d,o),A=AKTIONEN[k],c=waehleKonter(o,d,k);
+ if(c=="cut"){o.next=G.t+P.abstandWurf;return cutBlock(o,d)}
+ const x=d10()+o.a.pbk+help+konterBonus(o,d,k,c),y=d10()+d.a.prs+aktionsBonus(d,k)+vorteil(d,o,k)+B.skills.ausgleich,m=x-y;o.next=G.t+P.abstandWurf;fx(d,k);
  if(m<=P.durchbruch+A.durch*B.skills.leichter){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;say(`${d.label} ist mit ${A.name} durch!`)}
  else if(m<=P.druck+A.druck*B.skills.leichter)d.boost=5;
  else if(m>=P.pancake-A.kipp*B.skills.leichter){release(o,d);umwerfen(d,"pancake");inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
@@ -306,17 +307,17 @@ function tackleAttempts(c,holder){
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style){
  if(move)fx(c,move);
- const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move=="juke"?c.a.agi+1:move=="truck"?c.a.str:((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1;
- if(move=="juke"){c.x=setX(c.x+(c.x>=d.x?1:-1))}
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0);
+ if(move=="juke"||move=="wirbel"){c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){
-  fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;
+  fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
   // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
   if(!qbHinten())c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
   if(c.y<ENDZONE){touchdown();return true}
   if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
   else if(c.y>G.los)inc(d,"TFL");
-  if(style=="hit"&&d10()+d.a.str-c.a.kon>=B.hit.fumbleAb){inc(c,"Fumbles");inc(d,"FF");endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
+  if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb){inc(c,"Fumbles");inc(d,"FF");endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
   finish(`${d.label} ${qbHinten()?"sackt":"tackelt"} ${c.label} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
  if(!move)fx(c,"broke");
  umwerfen(d,"tackle");say(`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}

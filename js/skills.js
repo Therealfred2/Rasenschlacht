@@ -1,4 +1,4 @@
-// SKILLS: Handtechniken im Pass Rush, in drei Gruppen mit höchstens 3 Stufen.
+// SKILLS: Techniken der Pass Rusher, Blocker und Ballträger, in drei Gruppen mit höchstens 3 Stufen.
 // grund: kann jeder. technik: jeder, aber ohne Skill mit Abzug. spezial: nur mit Skill.
 const GRUPPEN_NAME={grund:"Grundaktion",technik:"Technik",spezial:"Spezialität"};
 // vorteil: welche Werte sich messen [Rusher, Blocker]; durch/druck: erleichtert Durchbruch oder Druck;
@@ -8,11 +8,24 @@ const AKTIONEN={
  swim:{name:"Swim",gruppe:"technik",vorteil:["agi","agi"],durch:1,druck:0,kipp:2,halt:4},
  club:{name:"Club",gruppe:"technik",vorteil:["str","pbk"],durch:0,druck:1,kipp:0,halt:9},
  spin:{name:"Spin",gruppe:"spezial",vorteil:["agi","pas"],durch:2,druck:0,kipp:5,halt:7}};
+// Konter der Blocker im Passschutz; gegen: Handtechnik oder Laufweg, gegen den der Konter passt
+const KONTER={
+ anchor:{name:"Anchor",gruppe:"grund",gegen:["rip","bull"]},
+ punch:{name:"Punch",gruppe:"technik",gegen:["swim","club"]},
+ mirror:{name:"Mirror",gruppe:"technik",gegen:["spin","speed","inside"]},
+ cut:{name:"Cut Block",gruppe:"spezial",gegen:[]}};
+// Moves der Ballträger; wert: womit gewürfelt wird
+const LAUFMOVES={
+ juke:{name:"Juke",gruppe:"grund",wert:c=>c.a.agi+1,info:"leichter"},
+ truck:{name:"Truck",gruppe:"grund",wert:c=>c.a.str,info:"bei Misserfolg noch ein halber Yard"},
+ stiff:{name:"Stiff Arm",gruppe:"technik",wert:c=>c.a.str+1,info:"Kraft, Ball nur in einem Arm"},
+ wirbel:{name:"Spin Move",gruppe:"spezial",wert:c=>c.a.agi+2,info:"am schwersten zu fassen, sonst Raumverlust"}};
+const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES};
 const skillStufe=(p,k)=>p.skills?.[k]||0;
-const kannAktion=(p,k)=>AKTIONEN[k].gruppe!="spezial"||skillStufe(p,k)>0;
+const kannAktion=(p,k)=>SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0;
 // Zu- oder Abschlag aufs Duell: ohne Skill kostet eine Technik, Stufe 1 hebt das auf, darüber gibt es Boni
 function aktionsBonus(p,k){
- const s=skillStufe(p,k),g=AKTIONEN[k].gruppe,S=B.skills;
+ const s=skillStufe(p,k),g=SKILL[k].gruppe,S=B.skills;
  return g=="grund"?s*S.jeStufe:s?(s-1)*S.jeStufe:-S.ohne}
 const vorteil=(d,o,k)=>{const[a,b]=AKTIONEN[k].vorteil;return clamp((d.a[a]-o.a[b])*B.skills.jeWert,-1,1)};
 // der Rusher nimmt, was ihm gegen diesen Blocker am meisten verspricht; eine Vorgabe geht vor
@@ -22,8 +35,27 @@ function waehleAktion(d,o){
  let r=rnd()*l.reduce((a,x)=>a+x[1],0);
  for(const[k,w]of l)if((r-=w)<=0)return k;
  return"rip"}
-// Vorgabe für einen eigenen Rusher vor dem Snap: automatisch → Rip → Swim → ...
+// Der Blocker liest die Technik (Pass-Awareness) und nimmt den passenden Konter, sonst sein Bestes
+function waehleKonter(o,d,k){
+ const vor=G.technik?.[o.key];if(vor&&kannAktion(o,vor))return vor;
+ if(kannAktion(o,"cut")&&d.a.prs>o.a.pbk&&rnd()<B.skills.cutQuote)return"cut";
+ const l=Object.keys(KONTER).filter(c=>c!="cut"),liest=d10()+o.a.pas>=B.skills.lesen;
+ const wert=c=>aktionsBonus(o,c)+(liest&&konterPasst(c,k,d)?B.skills.passt:0)+rnd()*.5;
+ return l.map(c=>[c,wert(c)]).sort((a,b)=>b[1]-a[1])[0][0]}
+const konterPasst=(c,k,d)=>KONTER[c].gegen.includes(k)||KONTER[c].gegen.includes(d.move);
+const konterBonus=(o,d,k,c)=>aktionsBonus(o,c)+(konterPasst(c,k,d)?B.skills.passt:0);
+// Cut Block: der Blocker wirft sich an die Beine. Klappt es, liegt der Rusher, sonst ist er frei durch
+function cutBlock(o,d){
+ const x=d10()+o.a.pbk+aktionsBonus(o,"cut"),y=d10()+d.a.agi;fx(o,"cut");release(o,d);
+ if(x>=y){umwerfen(d,"tackle");say(`${o.label} holt ${d.label} mit einem Cut Block von den Beinen.`)}
+ else{d.beat=o;d.turned=true;o.stun=B.passblock.betaeubtNachDurchbruch;d.cool=G.t+B.passblock.betaeubtNachDurchbruch;say(`Cut Block daneben, ${d.label} ist durch!`)}}
+// Welche Techniken dieser Spieler im Passschutz oder Rush einsetzen kann
+const technikenVon=p=>Object.keys(p.side?AKTIONEN:KONTER).filter(k=>kannAktion(p,k));
+// Vorgabe für einen eigenen Spieler vor dem Snap: automatisch → erste Technik → ...
 function naechsteTechnik(p){
- const t=G.technik||={},l=[null,...Object.keys(AKTIONEN).filter(k=>kannAktion(p,k))],n=l[(l.indexOf(t[p.key]||null)+1)%l.length];
+ const t=G.technik||={},l=[null,...technikenVon(p)],n=l[(l.indexOf(t[p.key]||null)+1)%l.length];
  if(n)t[p.key]=n;else delete t[p.key];render()}
-const skillText=p=>Object.entries(p.skills||{}).map(([k,s])=>`${SYM[k]} ${AKTIONEN[k].name} ${"I".repeat(s)} <small>(${GRUPPEN_NAME[AKTIONEN[k].gruppe]})</small>`).join(", ");
+// der Computer nimmt den Move, der ihm am meisten verspricht
+function besterMove(c){
+ return Object.keys(LAUFMOVES).filter(k=>kannAktion(c,k)).map(k=>[k,LAUFMOVES[k].wert(c)+aktionsBonus(c,k)]).sort((a,b)=>b[1]-a[1])[0][0]}
+const skillText=p=>Object.entries(p.skills||{}).map(([k,s])=>`${SYM[k]} ${SKILL[k].name} ${"I".repeat(s)} <small>(${GRUPPEN_NAME[SKILL[k].gruppe]})</small>`).join(", ");

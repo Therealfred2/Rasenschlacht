@@ -17,14 +17,16 @@ const B={
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Handtechniken: ohne = Abzug ohne Skill, jeStufe = Bonus je Stufe, jeWert = je Punkt Wertunterschied, leichter = Gewicht von Belohnung und Preis
- skills:{ohne:1.5,jeStufe:.7,jeWert:.2,leichter:.5},
+ skills:{ohne:1.5,jeStufe:.7,jeWert:.2,leichter:.5,
+  // Blocker: passt = Bonus des richtigen Konters, lesen = W10 + Pass-Awareness ab der er die Technik erkennt, ausgleich = Zuschlag für Rusher
+  passt:.7,lesen:14,cutQuote:.25,ausgleich:.6},
  // Edge Rusher
  rush:{moveWechselNach:16,insideNach:7,
   speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.045,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
- tackle:{truckSchub:.2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
+ tackle:{truckSchub:.2,wirbelVerlust:.2,stiffFumble:2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass

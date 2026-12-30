@@ -8,12 +8,12 @@ const HUMAN_OFF={
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(why,o)},
- // fragt nach Juke oder Truck und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,[["Juke: leichter",()=>then("juke")],["Truck: bei Misserfolg noch ein halber Yard",()=>then("truck")]])},
+ // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k)]))},
  beforeSnap(){}};
 const CPU_OFF={
  pass(list,why){cpuPass(list.filter(x=>!x.p.down),G.t>=G.playdef.first+B.pass.letzteFrage,why.startsWith("Druck"))},
- move(d,c,then){then(c.a.agi>=c.a.str?"juke":"truck")},
+ move(d,c,then){then(besterMove(c))},
  beforeSnap(){cpuAudible()}};
 const HUMAN_DEF={
  handOff:()=>askGap(),

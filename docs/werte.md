@@ -103,3 +103,16 @@ Spieler mit Skills tragen vor dem Snap kleine Abzeichen über dem Helm: weiß f�
 - **Drop:** Ein verfehlter Pass zählt als Drop statt Fehlwurf, wenn höchstens 3 Würfelpunkte fehlten, kein Verteidiger in Reichweite war und W10 + Fangwert des Receivers nicht über 17 liegt. Am Ergebnis des Spielzugs ändert das nichts.
 - **YAC:** Yards vom Fangpunkt bis zum Ende des Spielzugs.
 - **Targets und Catches allowed:** gehen an den Verteidiger am Ball, sonst an den Manndecker, sonst an den nächsten innerhalb von 3 Kästchen (7,5 Yards). Ohne jemanden in der Nähe bekommt sie niemand.
+
+## Offense-Techniken (Branch `skills-offense`)
+
+**Blocker im Passschutz** wählen bei jedem Duell einen Konter. Lesen sie die Technik des Rushers (W10 + Pass-Awareness ab 14), nehmen sie den passenden.
+
+| Konter | Gruppe | passt gegen |
+|---|---|---|
+| Anchor | Grundaktion | Rip, Bull Rush |
+| Punch | Technik | Swim, Club |
+| Mirror | Technik | Spin, Speed Rush, Inside |
+| Cut Block | Spezialität | alles oder nichts: Rusher liegt, oder er ist frei durch |
+
+**Ballträger:** Juke und Truck (Grundaktion), Stiff Arm (Technik: Kraft, aber höheres Fumble-Risiko bei hartem Tackle), Spin Move (Spezialität: am schwersten zu fassen, sonst ein halber Yard Verlust).
