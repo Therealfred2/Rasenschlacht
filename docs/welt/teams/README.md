@@ -15,6 +15,8 @@ Acht Teams mit je **43 Spielern**: eine erste Elf für Offense und Defense, dazu
 
 Dazu kommen zwei Mannschaften außerhalb der Liga, ebenfalls mit je 43 Spielern: die [Bunten Boten](varn.md) aus Varn, der Gegner im Endspiel, und der [Landsturm](landsturm.md) aus den Provinzen.
 
+Nach dem [Neuanfang](../neuanfang.md) (Spoiler) melden sich **Amateurteams** aus aller Welt an: [Klippland](klippland.md), [Hohenstieg](hohenstieg.md) und [Weitsand](weitsand.md). Sie sind schwächer als die Ligateams.
+
 ## So sind die Kader verteilt
 
 Die 43 gilt für alle, die Aufteilung nicht. Sie folgt der Spielweise. Kicker und Punter hat jedes Team je einen.

@@ -71,7 +71,7 @@ def gruendung():
     o+=feld(46,684,628,58,"9","Dem König zur persönlichen Entscheidung vorzulegen")+tx(62,730,"ja / nein",22,"typ")+L('M58,723 H188',3,BL)+tx(210,731,"entfällt, er hat Training",22,"hand",BL,zit=.01)
     a,_=ab(46,h-54,628,"Dieser Antrag gilt als genehmigt, wenn er genehmigt ist. Ein Fluss in gewünschter Farbe ist nicht mehr lieferbar.",13,"buchk",TI);o+=a+L(f'M46,{h-74} H674',1)
     o+=tx(46,790,"Im Auftrag des Königs",16,"buchk",TI)+tx(60,838,"v. Dohlen",40,"hand",BL,zit=.02)+tx(60,864,"(eigenhändig)",13,"buchk",TI)
-    A=D.bogen_alt(o,w,h,"#f1e6c8",31,.8,4.45,.25,quer=(1/3,2/3),flecken=26,rand=0)+D.stempel(486,826,"GENEHMIGT","STEMPEL NEUWERTIG","#1f7a50",-9,42)
+    A=D.bogen_alt(o,w,h,"#f1e6c8",31,.8,4.45,.25,quer=(1/3,2/3),flecken=26,rand=0)+D.stempel(486,826,"GENEHMIGT","STEMPEL NEUWERTIG","#1f7a50",-9,42)+D.stempel(300,898,"AMATEUR","BIS AUF WEITERES","#a3281c",4,31)
     w2,h2=640,760
     o=kopf_(w2,"AMT FÜR NEUE MANNSCHAFTEN","Antrag auf Gründung einer Liga")
     o+=feld(46,200,548,64,"1","Name der Liga","Küstenrunde Klippland",28)+feld(46,264,274,64,"2","Zahl der Mannschaften","sechs, bald sieben",23)+feld(320,264,274,64,"3","Spieltage","bei Niedrigwasser",23)

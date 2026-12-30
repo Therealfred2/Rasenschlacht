@@ -86,6 +86,30 @@ Einen Stempel „Genehmigt“ musste man erst suchen. Er lag originalverpackt in
 
 So wird Königsdruck zum **Mittelpunkt des Sports**. Hier liegt das Regelbuch, hier hängt die Kette, und hier werden Feldprüfer für die ganze Welt ausgebildet. Gernot Lot fährt zum ersten Mal ins Ausland und stellt fest, dass es schief ist. Die Provinzen liefern Bälle, Varn die Musik. Die acht alten Mannschaften gelten überall als die acht alten Mannschaften. Man reist an, um einmal gegen sie zu verlieren.
 
+## Amateurstatus
+
+Genehmigt wird alles. Gut ist es deshalb noch nicht. Jede neue Mannschaft bekommt neben dem grünen Stempel einen roten: **Amateur, bis auf Weiteres**.
+
+Das ist nur gerecht. Die acht Mannschaften aus Königsdruck haben neunzehn Jahre lang jede Woche gespielt, und es ging dabei um Ärzte und Kohle. Die Neuen haben das Regelbuch seit dem Frühstück. Sie sind Fischer, Hirten und Zeitungsausträger, sie trainieren nach Feierabend, und ihre Trainerin ist oft die Mutter von jemandem.
+
+- **Gegen ein Ligateam verlieren sie**, und meistens deutlich. Dafür reisen sie an. Man nennt es Bildungsreise.
+- **Untereinander** sind sie gleich stark. Deshalb gründen sie eigene Ligen, und dort wird es spannend.
+- **Der Landsturm** ist ihr großes Vorbild. Er ist seit neunzehn Jahren Amateur und hat einmal zur Halbzeit geführt.
+
+Schlecht gelaunt macht das niemanden. Zum ersten Mal spielen Leute, für die nichts davon abhängt.
+
+### Drei Beispiele
+
+![Drei Amateurteams](bilder/welt/tafel.svg)
+
+| Team | Land | Offense | Defense | Woran es scheitert |
+|---|---|---|---|---|
+| [Die Nassen Füße](teams/klippland.md) | Klippland, Felsinseln | schnelle kurze Pässe ohne Huddle | hinhalten, bis die Flut kommt | nasse Hände |
+| [Die Schräglage](teams/hohenstieg.md) | Hohenstieg, Berge | Lauf, angeseilt | Lawinenschutz | ebener Boden |
+| [Die Wanderdünen](teams/weitsand.md) | Weitsand, Wüste | sehr weit auseinander, tiefe Pässe | abwarten, bis der Gegner müde ist | Verständigung |
+
+Alle drei haben volle Kader mit 43 Leuten und können als Vorlagen für den Team-Editor dienen.
+
 ## Was das Spiel davon hat
 
 Dieses Ende ist die Grundlage für **selbstgemachte Teams und Ligen**. Sie spielen nach dem Jahr 120, und es braucht keine weitere Erklärung, woher sie kommen.
@@ -96,9 +120,12 @@ Dieses Ende ist die Grundlage für **selbstgemachte Teams und Ligen**. Sie spiel
 | Name, Farben, Wappen | Felder 1 bis 4 des Antrags |
 | Kader | 43 Leute aus allen Völkern, überall auf der Welt gibt es Menschen, Zwerge, Elfen und Orks |
 | Spielweise von Offense und Defense | Feld 5, „Wie gedenken Sie vorzugehen?“ |
+| Stärke eines neuen Teams | Amateurstatus. Im Spiel gibt es die Stufe schon: „Amateure (schwach)“, alle Werte drei Punkte unter der Liga. Neue Teams sollten dort anfangen |
 | Eigene Liga anlegen | Antrag auf Gründung einer Liga |
 | Freundschaftsspiel gegen die acht Teams | „Bildungsreise nach Königsdruck“ |
 | Eigene Teams vor dem Kampagnenende | Man kann sie jederzeit anlegen. Der Antrag trägt dann den Vermerk „vordatiert“ |
+
+**Offen:** Ob ein eigenes Team aufsteigen kann und wie viele Punkte man im Editor verteilen darf. Die Werte der drei Beispielteams müssten im Spiel gemessen werden.
 
 **Für die Stimmung:** Nach diesem Ende darf die Kesselmark anders aussehen. Sonntags ist der Himmel blau, die Helle klar, und an den Rändern der Stadien wachsen junge Linden. Die Verwaltung bleibt trotzdem die Verwaltung. Sie ist nur zum ersten Mal für etwas zuständig, das jemand haben will.
 

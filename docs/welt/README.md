@@ -23,6 +23,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [varn.md](varn.md) | Die Republik der Fürstentümer: Feste, Boteln, der Dienst |
 | [teams/varn.md](teams/varn.md) | Kader der Bunten Boten, 43 Spieler |
 | [teams/landsturm.md](teams/landsturm.md) | Kader des Landsturms, 43 Spieler und ein Schaf |
+| Amateurteams: [Klippland](teams/klippland.md), [Hohenstieg](teams/hohenstieg.md), [Weitsand](teams/weitsand.md) | Drei Beispiele für selbst angelegte Teams, je 43 Spieler |
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 | [endspiel.md](endspiel.md) | **Spoiler:** das Grenzspiel gegen Varn, letzter Abschnitt der Kampagne |
@@ -53,3 +54,4 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 8. **Jeder Kader hat 43 Spieler.** Die Aufteilung auf die Positionen ist je Team verschieden.
 9. **Das kanonische Ende:** Unentschieden, der letzte Befehl wird ausgeführt, die Kessel gehen vorübergehend aus. Danach ein neuer König, echter Friede mit Varn, und das Kurierspiel wird weltweit bekannt, mit der Kesselmark als Mittelpunkt. Darauf bauen selbstgemachte Teams und Ligen auf.
 10. **Der Thronfolger ist von Dohlen** (Spoiler), Receiver der Garde-Falken. Vor dem Ende der Kampagne deutet nur sein Kadereintrag darauf hin.
+11. **Neu gegründete Teams haben Amateurstatus.** Sie sind schwächer als die acht Ligateams.
