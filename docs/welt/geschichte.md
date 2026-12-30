@@ -24,7 +24,7 @@ Gezählt wird seit dem ersten Kessel. Heute ist das **Jahr 119**. Was davor war,
 
 ## Der Siebenwinterkrieg
 
-Die Nachbarrepublik **Varn** kaufte seit Generationen Kohle in der Kesselmark. Im Jahr 92 sollte der Vertrag verlängert werden. Varn schickte ihn unterschrieben und rechtzeitig zurück. Er landete auf dem falschen Stapel.
+Die Nachbarrepublik **[Varn](varn.md)**, ein Bund aus zweiundfünfzig kleinen Fürstentümern, kaufte seit Generationen Kohle in der Kesselmark. Im Jahr 92 sollte der Vertrag verlängert werden. Varn schickte ihn unterschrieben und rechtzeitig zurück. Er landete auf dem falschen Stapel.
 
 Im Winter kam keine Kohle. Varn fragte nach, einmal, zweimal, fünfmal. Alle Schreiben wurden dem Vorgang beigelegt, den niemand fand. In Varn erfroren Leute. Im Jahr 93 überschritten varnische Truppen die Grenze, um die bezahlte Kohle abzuholen.
 
@@ -46,4 +46,4 @@ Im siebten Winter hatte Varn keine Vorräte mehr und die Kesselmark keine Rekrut
 
 Einen Frieden hat niemand unterschrieben. Im Grenzstreifen stehen bis heute auf beiden Seiten Wachposten, die sich täglich grüßen und einander in den Dienstbüchern als „Feind, unverändert“ führen.
 
-**Und in Varn?** Auch dort gab es Kuriere, auch dort wurde geübt. Händler erzählen, dass sie es noch immer tun, auf einem Feld mit etwas anderen Maßen. Die erste Begegnung wäre kein Freundschaftsspiel. Amtlich ist ja noch Krieg.
+**Und in Varn?** Auch dort gab es Kuriere, auch dort wurde geübt. Händler erzählen, dass sie es noch immer tun, auf einem Feld mit etwas anderen Maßen. Die erste Begegnung wäre kein Freundschaftsspiel. Amtlich ist ja noch Krieg. Mehr dazu in [varn.md](varn.md).

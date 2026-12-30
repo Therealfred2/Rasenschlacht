@@ -18,6 +18,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [geschichte.md](geschichte.md) | Zeittafel, Siebenwinterkrieg, Kuriere |
 | [landkarte.md](landkarte.md) | Amtliche Karte der Kesselmark, nach Bedeutung gezeichnet |
 | [provinzen.md](provinzen.md) | Fünf Landstriche und der Landsturm mit Uniform und Köpfen |
+| [varn.md](varn.md) | Die Republik der Fürstentümer: Feste, Boteln, Bunte Boten |
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 
@@ -38,7 +39,7 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 
 1. **Der Kriegsgegner heißt Varn.** Der Krieg begann, weil ein bezahlter Kohlevertrag auf dem falschen Stapel lag.
 2. **Heute ist das Jahr 119**, gezählt ab dem ersten Kessel.
-3. **In Varn wird ebenfalls gespielt**, als Möglichkeit für später.
+3. **In Varn wird ebenfalls gespielt**, als Möglichkeit für später. Varn ist eine Republik aus kleinen Fürstentümern, kaum industrialisiert, bunt und voller Feste.
 4. **Frauen und Männer spielen gemeinsam.** Einige vorhandene Spieler sind hier Frauen (Lindner, Yilmaz, Arslan).
 5. **Orks sind steingrau**, nicht grün.
 6. **Der Hinweisplan** für die Saison in `geheimnis.md`.
