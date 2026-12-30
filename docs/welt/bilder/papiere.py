@@ -145,40 +145,109 @@ def kueche():
     b+=pf(300,232,70)+pf(352,206,74)+pf(404,234,68)+pf(456,204,72,.4)
     te='<g transform="translate(220,640)">'+E(0,0,186,186,"#fbf8ee",0,1)+E(0,0,132,132,"#f1ecdc",0,0)+f'<circle r="132" fill="none" stroke="{INK}" stroke-width="3"/><circle r="172" fill="none" stroke="#1f3a7a" stroke-width="6"/><circle r="162" fill="none" stroke="{BR}" stroke-width="3"/>'+krone(0,0,1.5,"#1f3a7a")+'</g>'+''.join(pf(x,y,d,.6) for x,y,d in((300,748,-150),(330,690,-160)))
     return 1100,900,lege(te,20,-190)+lege(a,510,40,3)+lege(b,470,560,-4)
-def spalte(o,x,y,w,titel,text,g=17,tg=26,unter=None):
-    for i,t in enumerate(titel):o+=tx(x+w/2,y+i*tg*1.1,t,tg*1.22,"frak",INK,"m")
-    y+=len(titel)*tg*1.1-tg*.25
-    if unter:o+=tx(x+w/2,y+6,unter,g-1,"zeitk",INK,"m");y+=g+5
-    a,y=absatz(x,y+10,w,text,g,"zeit",ab=1.26,block=1,ein=g);return o+a,y
+# ---------- Zeitung ----------
+# Im Text markiert | eine erlaubte Trennstelle
+def zeilen(t,w,g,k,ein=0):
+    """Bricht mit Silbentrennung um, gibt Listen von Woertern zurueck"""
+    s=sch(k);z=[[]];l=ein;le=s.b(" ",g)*.8
+    for wo in t.split():
+        rest=wo
+        while True:
+            voll=rest.replace("|","");b=s.b(voll,g)
+            if l+(le if z[-1] else 0)+b<=w:z[-1].append(voll);l+=(le if len(z[-1])>1 else 0)+b;break
+            te=rest.split("|");ok=0
+            for i in range(len(te)-1,0,-1):
+                v="".join(te[:i]);v+="" if v.endswith("-") else "-"
+                if l+(le if z[-1] else 0)+s.b(v,g)<=w:z[-1].append(v);rest="|".join(te[i:]);ok=1;break
+            z.append([]);l=0
+            if not ok and len(z)>400:raise ValueError(wo)
+    return z
+def fluss(x,y0,y1,w,teile,g=15.6):
+    """Fuellt eine Spalte genau von y0 bis y1: erst Durchschuss, dann Abstaende"""
+    def hoehe(ab):
+        h=0
+        for a in teile:
+            if a[0]=="kopf":h+=len(a[1])*a[2]*1.0+4
+            elif a[0]=="unter":h+=g+3
+            elif a[0]=="text":h+=len(zeilen(a[1],w,a[2] if len(a)>2 else g,"zeit",g))*(a[2] if len(a)>2 else g)*ab
+            elif a[0]=="bild":h+=a[1]
+            elif a[0]=="linie":h+=15
+        return h
+    ab=1.08
+    while ab<1.30 and hoehe(ab+.005)<y1-y0:ab+=.005
+    rest=y1-y0-hoehe(ab);n=max(1,sum(a[0] in("bild","linie") for a in teile)*2);lu=rest/n;o="";y=y0
+    if rest<-2 or lu>16:print("  Spalte bei",x,"Rest",round(rest),"je Luecke",round(lu,1))
+    for a in teile:
+        if a[0]=="kopf":
+            for t in a[1]:o+=tx(x+w/2,y+a[2]*.80,t,a[2],"frak",INK,"m");y+=a[2]
+            y+=4
+        elif a[0]=="unter":o+=tx(x+w/2,y+g*.8,a[1],g,"zeitk",INK,"m");y+=g+3
+        elif a[0]=="text":
+            q=a[2] if len(a)>2 else g;z=zeilen(a[1],w,q,"zeit",q);s=sch("zeit")
+            for i,l in enumerate(z):
+                e=q if i==0 else 0;yy=y+q*.82
+                if i<len(z)-1 and len(l)>1:
+                    f=(w-e-sum(s.b(b,q) for b in l))/(len(l)-1);xx=x+e
+                    for b in l:o+=tx(xx,yy,b,q,"zeit",zit=.006,seed=int(y)+i);xx+=s.b(b,q)+f
+                else:o+=tx(x+e,yy," ".join(l),q,"zeit",zit=.006,seed=int(y)+i)
+                y+=q*ab
+        elif a[0]=="bild":y+=lu;o+=f'<g transform="translate({x},{y:.1f})">{a[2]}</g>';y+=a[1]+lu
+        elif a[0]=="linie":y+=lu;o+=L(f'M{x+w*.3},{y+6:.1f} H{x+w*.7}',1.8)+f'<path d="M{x+w/2-6},{y+6:.1f} l6,-5 l6,5 l-6,5Z" fill="{INK}"/>';y+=15+lu
+    return o
+PRESSE='''<filter id="presse" x="0" y="0" width="1200" height="1640" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="11" result="welle"/><feDisplacementMap in="SourceGraphic" in2="welle" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7" result="k"/><feColorMatrix in="k" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 4.05" result="korn"/><feComposite in="d" in2="korn" operator="in" result="e"/>
+<feTurbulence type="fractalNoise" baseFrequency=".0065 .011" numOctaves="3" seed="23" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.4 0 0 -.16" result="matt"/><feComposite in="e" in2="matt" operator="in" result="f1"/>
+<feColorMatrix in="e" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .68 0" result="grund"/><feMerge><feMergeNode in="grund"/><feMergeNode in="f1"/></feMerge></filter>
+<filter id="durch" x="0" y="0" width="1200" height="1640" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.5"/></filter>
+<filter id="nass" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="34"/><feGaussianBlur stdDeviation="1.1"/></filter>'''
 def anzeiger():
-    w,h=1200,1640;o=papier(w,h,"#efe8d4",51)
+    w,h=1200,1640;blatt=papier(w,h,"#dfcb9c",51,2.6);o=""
     strich=lambda x1,y1,x2,y2,b=1.6:L(f'M{x1},{y1} L{x2},{y2}',b)
-    o+=tx(50,50,"Preis: 3 Pfennig",16,"zeit")+tx(1150,50,"Jahr 119 · Nr. 313",16,"zeit",an="r")+tx(600,50,"Geprüft und für wahr befunden",16,"zeitk",INK,"m")+strich(50,62,1150,62,2)
-    o+=tx(600,147,"Königsdrucker Anzeiger",107,"frak",INK,"m")+krone(600,176,.7)+strich(50,196,566,196,2)+strich(634,196,1150,196,2)+strich(50,206,1150,206,5)
-    o+=tx(600,268,"Rammböcke versuchen Pass",82,"frak",INK,"m")+tx(600,298,"Drei Verteidiger müssen sich setzen",26,"zeitk",INK,"m")+strich(50,316,1150,316)
-    # Stich der Giesshalle
-    bild=stadtplan.druck(stadien.giesshalle()).replace("url(#sgb)","url(#t2)").replace(stadtplan.MUSTER,"")
-    o+=f'<svg x="330" y="334" width="820" height="460" viewBox="22 40 856 470" preserveAspectRatio="xMidYMid slice"><rect width="900" height="540" fill="#fff"/>{bild}</svg><rect x="330" y="334" width="820" height="460" fill="none" stroke="{INK}" stroke-width="4"/>'+tx(740,816,"Die Alte Gießhalle vor dem ersten Pass seit Jahren. Stich: Anzeiger",15.5,"zeitk",INK,"m")
-    o,y=spalte(o,50,352,256,["Sport"],"Die Rammböcke liefen gestern einundvierzig Mal durch die Mitte. Beim zweiundvierzigsten Mal warfen sie. Der Ball wurde nicht gefangen, aber drei Verteidiger mussten sich setzen.",18.5,30)
-    o,y=spalte(o,50,y+30,256,["Trainerin gelassen"],"Mutter Grobe sprach nach der Partie von einem Versehen. „Seite eins“, sagte sie, „und beim nächsten Mal wieder Seite eins.“ Eine Wiederholung des Passes sei nicht geplant.",16.5,22)
-    o+=strich(318,334,318,812)+strich(50,834,1150,834,4)
-    y0=868;o+=''.join(strich(x,848,x,1290) for x in(324,602,880))
-    o,y=spalte(o,50,y0,262,["Sonne gesichtet"],"Gestern um 12:07 war im Hohenanker vier Minuten lang die Sonne zu sehen. Siebzehn Personen meldeten sie als Brand.",18,27,"Lokales")
-    so=f'<g transform="translate(181,{y+76})">'+C(0,0,30,"#fff",1).replace('stroke-width="7"','stroke-width="4"')+''.join(L(f'M{40*math.cos(a):.0f},{40*math.sin(a):.0f} L{(62 if i%2 else 52)*math.cos(a):.0f},{(62 if i%2 else 52)*math.sin(a):.0f}',3.5) for i,a in enumerate(j*math.pi/8 for j in range(16)))+L('M-9,-5 v5 M9,-5 v5 M-11,10 q11,9 22,0',3)+'</g>';o+=so+tx(181,y+166,"So sah sie ungefähr aus.",15,"zeitk",INK,"m")
-    a,_=absatz(50,y+198,262,"Die Feuerwehr rückte aus, traf jedoch zu spät ein.",16,"zeit",ab=1.26,block=1,ein=16);o+=a
-    o,y=spalte(o,336,y0,254,["Berichtigung"],"In unserer gestrigen Ausgabe schrieben wir, der König sei wohlauf. Richtig muss es heißen: Es liegen keine gegenteiligen Unterlagen vor.",18,27)
-    o+=f'<rect x="336" y="{y+14}" width="254" height="186" fill="none" stroke="{INK}" stroke-width="4"/>'+tx(463,y+46,"Der Fluss heute",29,"frak",INK,"m")+''.join(tx(352,y+76+i*27,p,16.5,"zeit")+tx(574,y+76+i*27,q,16.5,"zeitf",an="r") for i,(p,q) in enumerate((("Morgens","braun"),("Mittags","violett"),("Abends","offen"),("Blau","entfällt"))))
-    o,y=spalte(o,614,y0,254,["Wetter"],"Heute Asche, später nachlassende Asche. Am Nachmittag aus Süden gelber Nebel, bitte nicht einatmen oder nur auf eigene Rechnung.",17,27)
-    o+=f'<svg x="634" y="{y+8}" width="214" height="196" viewBox="80 158 440 403"><rect width="600" height="800" fill="#fff"/>{stadtplan.druck(trainer.grobe(S.TEAM["rammer"])[0])}</svg><rect x="634" y="{y+8}" width="214" height="196" fill="none" stroke="{INK}" stroke-width="3"/>'.replace(stadtplan.MUSTER,"")+tx(741,y+226,"Mutter Grobe (Seite eins)",15.5,"zeitk",INK,"m")
-    o,y=spalte(o,892,y0,258,["Am Samstag"],"Die Mauer empfängt die Sturmvögel. Die Seite mit der Uhr ist ausverkauft. Gäste werden beim Einlass und beim Auslass gezählt.",17,27,"Vorschau")
-    o,y=spalte(o,892,y+30,258,["Neues vom Amt"],"Schalter 313 bleibt auch in dieser Woche zuständig. Wartende werden gebeten, das Warten im Sitzen den Älteren zu überlassen.",17,24)
-    o+=strich(50,1306,1150,1306,5)+tx(600,1339,"Kleinanzeigen",36,"frak",INK,"m")+strich(50,1350,1150,1350)
-    kl=[(50,262,"Gesucht","Suche Sessel, dunkelgrün, linke Lehne mit Brandfleck, Initialen A. K. eingeritzt. Zahle jeden Preis. R. Kummer, Pfandwinkel","Tausche","Klavier gegen Brennholz. Oder umgekehrt, je nach Winter."),(336,254,"Stelle frei","Ventilwärter gesucht. Gutes Gehör, ruhige Hand, dickes Fell. Eigene Unglücksliste von Vorteil.","Gefunden","Stadtplan. Kann abgeholt werden. Ich weiß nur nicht, wo ich bin."),(614,254,"Verloren","Ein Wald, etwa vierzig Morgen, viel Silberlinde. Hinweise bitte montags in der Registratur. I. S.","Danksagung","Der unbekannten Leserin meiner Briefe: Danke für die Kommas.")]
-    for x,b,t,s,t2,s2 in kl:o+=tx(x,1383,t,26,"frak");a,y=absatz(x,1406,b,s,16.5,"zeit",ab=1.26,block=1);o+=a+tx(x,1515,t2,26,"frak");a,_=absatz(x,1538,b,s2,16.5,"zeit",ab=1.26,block=1);o+=a
-    o+=''.join(strich(x,1360,x,1600) for x in(324,602,880))
-    o+=f'<rect x="894" y="1364" width="254" height="232" fill="{INK}"/><rect x="902" y="1372" width="238" height="216" fill="none" stroke="#efe8d4" stroke-width="2"/>'+tx(1021,1416,"Quills",54,"frak","#efe8d4","m")+tx(1021,1446,"Hustenpastillen",31,"frak","#efe8d4","m")+tx(1021,1474,"Jetzt mit Geschmack",17,"zeitk","#efe8d4","m")+tx(1021,1512,"In jeder Dose",16,"zeit","#efe8d4","m")+tx(1021,1537,"ein Kurierbild!",22,"zeitf","#efe8d4","m")+tx(1021,1572,"Bei Husten nicht anwenden",13.5,"zeitk","#efe8d4","m")
-    o+=strich(50,1610,1150,1610,2)+tx(600,1629,"Der Anzeiger erscheint täglich, außer es ist etwas geschehen.",14,"zeitk",INK,"m")
-    return 1260,1710,'<defs>'+stadtplan.MUSTER.replace("<defs>","").replace("</defs>","")+'</defs>'+lege(o+L(f'M0,820 H{w}',2,"#8a6532",.35),28,28)
+    ohne=lambda t:stadtplan.druck(t).replace(stadtplan.MUSTER,"")
+    o+=tx(46,48,"Preis: 3 Pfennig",16,"zeit")+tx(1154,48,"Jahr 119 · Nr. 313",16,"zeit",an="r")+tx(600,48,"Geprüft und für wahr befunden",16,"zeitk",INK,"m")+strich(46,60,1154,60,2)
+    o+=tx(600,145,"Königsdrucker Anzeiger",108,"frak",INK,"m")+krone(600,174,.7)+strich(46,194,566,194,2)+strich(634,194,1154,194,2)+strich(46,204,1154,204,5)
+    o+=tx(600,268,"Rammböcke versuchen Pass",82,"frak",INK,"m")+tx(600,300,"Drei Verteidiger müssen sich setzen · Feldprüfer messen nach · Werk stand elf Sekunden still",21,"zeitk",INK,"m")+strich(46,314,1154,314)
+    halle=ohne(stadien.giesshalle()).replace("url(#sgb)","url(#t2)")
+    o+=f'<svg x="330" y="330" width="824" height="452" viewBox="22 44 856 466" preserveAspectRatio="xMidYMid slice"><rect width="900" height="540" fill="#fff"/>{halle}</svg><rect x="330" y="330" width="824" height="452" fill="none" stroke="{INK}" stroke-width="4"/>'+tx(742,803,"Die Alte Gießhalle vor dem ersten Pass seit Jahren. Stich: Anzeiger",15.5,"zeitk",INK,"m")
+    o+=fluss(46,330,808,264,[("kopf",["Sport"],37),("text","Die Rammböcke liefen gestern ein|und|vierzig Mal durch die Mitte. Beim zwei|und|vierzig|sten Mal warfen sie. Der Ball wurde nicht gefan|gen, aber drei Ver|tei|diger mussten sich setzen."),("text","Quarter|back Zimmer|mann erklärte, er habe den Ball los|wer|den wollen und wie üblich laut ge|warnt. Das Pub|li|kum legte die Löffel nieder, um besser sehen zu können. Die Feld|prüfer maßen die Flug|bahn nach. Sie war in Ord|nung."),("linie",),("kopf",["Trainerin gelassen"],28),("text","Mutter Grobe sprach nach der Partie von einem Ver|sehen. „Seite eins“, sagte sie, „und beim nächs|ten Mal wieder Seite eins.“ Eine Wieder|holung des Passes sei nicht ge|plant. Den Ball hat das Werks|museum ange|for|dert.")])
+    o+=strich(320,330,320,808)+strich(46,820,1154,820,4)
+    X4=[(46,262),(332,260),(616,260),(900,254)];o+=''.join(strich(x,832,x,1352) for x in(320,604,888))
+    sonne=f'<g transform="translate(131,48)">'+C(0,0,21,"#fff",1).replace('stroke-width="7"','stroke-width="3.5"')+''.join(L(f'M{28*math.cos(a):.0f},{28*math.sin(a):.0f} L{(46 if i%2 else 37)*math.cos(a):.0f},{(46 if i%2 else 37)*math.sin(a):.0f}',3) for i,a in enumerate(j*math.pi/8 for j in range(16)))+L('M-6,-4 v4 M6,-4 v4 M-8,7 q8,7 16,0',2.5)+'</g>'+tx(131,112,"So sah sie ungefähr aus.",14.5,"zeitk",INK,"m")
+    o+=fluss(46,836,1352,262,[("kopf",["Sonne gesichtet"],33),("unter","Lokales"),("text","Gestern um 12:07 war im Hohen|anker vier Minu|ten lang die Sonne zu sehen. Sieb|zehn Per|so|nen melde|ten sie als Brand."),("bild",116,sonne),("text","Die Feuer|wehr rückte aus, traf jedoch zu spät ein. An|woh|ner berich|ten von Wärme im Ge|sicht. Der Vor|fall sei bedauer|lich, teilt das zu|stän|dige Amt mit, und werde sich nicht wieder|holen. Wer eben|falls betrof|fen ist, melde sich an Schal|ter 313 und bringe einen Zeugen mit. Rück|wir|kende Freude kann nicht aner|kannt werden."),("text","Ein Kind fragte, ob man das öfter machen könne. Der An|trag läuft und liegt dem König vor.")])
+    kasten=f'<rect x="2" y="2" width="256" height="134" fill="none" stroke="{INK}" stroke-width="3.5"/>'+tx(130,31,"Der Fluss heute",28,"frak",INK,"m")+''.join(tx(18,57+i*22,p,15.6,"zeit")+tx(242,57+i*22,q,15.6,"zeitf",an="r") for i,(p,q) in enumerate((("Morgens","braun"),("Mittags","violett"),("Abends","offen"),("Blau","entfällt"))))
+    o+=fluss(332,836,1352,260,[("kopf",["Berichtigung"],33),("text","In unserer gest|rigen Aus|gabe schrie|ben wir, der König sei wohl|auf. Richtig muss es heißen: Es liegen keine gegen|tei|ligen Unter|lagen vor."),("linie",),("kopf",["Hofbericht"],28),("text","Der König hat auch gestern gespeist. Der Teller kam unbe|rührt zurück. Die Küche ver|sucht es heute mit Suppe."),("bild",138,kasten),("kopf",["Aus dem Werk"],28),("text","Tage seit dem letzten Unfall: null. In der Vor|woche: null. Die Werks|leitung spricht von Bestän|dig|keit.")])
+    szene=R(0,0,600,800,"#8d2f18",0)+strahlen("#ffffff")+skyline("rammer","#1b1512")+trainer.grobe(S.TEAM["rammer"])[0]
+    bild=f'<svg x="8" y="4" width="244" height="208" viewBox="44 150 512 436" preserveAspectRatio="xMidYMid slice">{ohne(szene)}</svg><rect x="8" y="4" width="244" height="208" fill="none" stroke="{INK}" stroke-width="3.5"/>'+tx(130,230,"Mutter Grobe (Seite eins)",14.5,"zeitk",INK,"m")
+    o+=fluss(616,836,1352,260,[("kopf",["Wetter"],33),("text","Heute Asche, später nach|las|sende Asche. Am Nach|mit|tag aus Süden gelber Nebel, bitte nicht ein|at|men oder nur auf eigene Rech|nung. Wind aus Westen, mit Teilen von Hammer|feld."),("bild",236,bild),("text","Die frühere Vor|schmie|din führt die Ramm|böcke mit einem Spiel|buch von vier Seiten. Drei davon zeigen den|sel|ben Lauf. Auf der vier|ten steht seit gestern: „Lieber nicht.“ Nach dem Spiel gab sie jedem der drei Ver|tei|diger einen Eintopf aus.")])
+    o+=fluss(900,836,1352,254,[("kopf",["Am Samstag"],33),("unter","Vorschau"),("text","Die Mauer empfängt die Sturm|vögel. Die Seite mit der Uhr ist aus|ver|kauft. Gäste werden beim Ein|lass und beim Aus|lass gezählt."),("linie",),("kopf",["Neues vom Amt"],28),("text","Schalter 313 bleibt auch in dieser Woche zu|ständig. War|tende werden gebe|ten, das Warten im Sitzen den Älte|ren zu über|lassen."),("linie",),("kopf",["Aus den Provinzen"],28),("text","Der Land|sturm ist abge|reist und wird in drei Tagen zu Hause erwar|tet. Die Fahrt|kosten wurden nicht erstat|tet. Man komme nächs|tes Jahr wieder."),("linie",),("text","Im Kohlen|grund ist erneut ein Dorf ge|sun|ken. Die Grund|steuer wurde ange|passt.")])
+    o+=strich(46,1362,1154,1362,5)+tx(600,1389,"Kleinanzeigen",32,"frak",INK,"m")+strich(46,1398,1154,1398)
+    ka=[[("Gesucht","Suche Sessel, dunkel|grün, linke Lehne mit Brand|fleck, Initia|len A. K. einge|ritzt. Zahle jeden Preis. R. Kummer, Pfand|winkel"),("Tausche","Klavier gegen Brenn|holz. Oder umge|kehrt, je nach Winter.")],
+        [("Stelle frei","Ventil|wärter gesucht. Ruhige Hand, dickes Fell. Eigene Unglücks|liste von Vorteil."),("Gefunden","Stadt|plan. Kann abge|holt werden. Ich weiß nur nicht, wo ich bin.")],
+        [("Verloren","Ein Wald, etwa vierzig Morgen, viel Silber|linde. Hin|weise bitte montags in der Regis|tratur. I. S."),("Stühle gesucht","Zustand gleich, Holz bevor|zugt. Waisen|haus Hammer|feld."),("Dank","Der unbe|kann|ten Leserin meiner Briefe, für die Kommas.")]]
+    for (x,b),k in zip(X4,ka):
+        t=[]
+        for i,(p,q) in enumerate(k):t+=([("linie",)] if i and len(k)<3 else [])+[("kopf",[p],23),("text",q,14.6)]
+        o+=fluss(x,1406,1594,b,t,14.6)
+    o+=''.join(strich(x,1404,x,1596) for x in(320,604,888))
+    o+=f'<rect x="900" y="1406" width="254" height="188" fill="{INK}"/><rect x="907" y="1413" width="240" height="174" fill="none" stroke="#e6d6ad" stroke-width="2"/>'+tx(1027,1455,"Quills",50,"frak","#e6d6ad","m")+tx(1027,1483,"Hustenpastillen",30,"frak","#e6d6ad","m")+tx(1027,1508,"Jetzt mit Geschmack",16,"zeitk","#e6d6ad","m")+tx(1027,1532,"In jeder Dose",15,"zeit","#e6d6ad","m")+tx(1027,1553,"ein Kurierbild!",20,"zeitf","#e6d6ad","m")+tx(1027,1577,"Bei Husten nicht anwenden",13,"zeitk","#e6d6ad","m")
+    o+=strich(46,1604,1154,1604,2)+tx(600,1622,"Der Anzeiger erscheint täglich, außer es ist etwas geschehen.",14,"zeitk",INK,"m")
+    # Weiss im Stich ist in Wahrheit Papier
+    o=o.replace('fill="#fff"','fill="#e9d9b0"').replace('stroke="#fff"','stroke="#e9d9b0"').replace('fill="#ffffff"','fill="#e9d9b0"')
+    r=random.Random(12);rueck=''
+    for sx in range(4):
+        for i in range(74):rueck+=f'<rect x="{50+sx*284}" y="{330+i*17}" width="{r.uniform(120,256) if i%9==0 else 254}" height="7" rx="3"/>'
+    rueck=f'<g fill="#4a3a20" opacity=".06" filter="url(#durch)">{rueck}<rect x="180" y="90" width="840" height="70"/></g>'
+    alt='<g fill="none" stroke="#7a5526"><path d="M860,-30 Q1010,120 1230,170" stroke-width="7" opacity=".30" filter="url(#nass)"/><path d="M-20,1290 Q150,1330 210,1480 T330,1680" stroke-width="8" opacity=".28" filter="url(#nass)"/></g><path d="M860,-30 Q1010,120 1230,170 V-40Z M-20,1290 Q150,1330 210,1480 T330,1680 H-20Z" fill="#8a6230" opacity=".17" filter="url(#nass)"/>'
+    kn=''.join(f'<path d="{d}" stroke="#fff4d6" stroke-width="3" fill="none" opacity=".5"/><path d="{d}" stroke="#4a3214" stroke-width="2" fill="none" opacity=".34" transform="translate({a},{b})"/>' for d,a,b in(('M0,822 Q400,818 760,823 T1200,820',0,3),('M600,0 Q604,500 598,900 T601,1640',3,0),('M0,410 Q500,413 1200,408',0,2),('M0,1232 Q600,1229 1200,1234',0,2)))
+    wisch=''.join(F(f'M{x},{y} q{l*.5:.0f},{a} {l},{b} q-{l*.5:.0f},{c_} -{l},{-b+7}Z',INK,.10) for x,y,l,a,b,c_ in((420,250,190,-10,6,16),(640,1120,150,-6,9,14),(90,560,120,6,-4,12)))
+    fing='<g transform="translate(1098,1300) rotate(24)" fill="none" stroke="#2b2118" opacity=".20" stroke-width="2.4">'+''.join(f'<ellipse rx="{6+i*5}" ry="{8+i*7}" stroke-dasharray="{14+i*4} {2+i%3}"/>' for i in range(6))+'</g>'
+    dreck=''.join(C(r.uniform(10,1190),r.uniform(10,1630),r.uniform(.6,2.3),"#3a2917").replace("/>",f' opacity="{r.uniform(.2,.5):.2f}"/>') for _ in range(170))
+    bg=f'<g clip-path="url(#pp{_p[0]})">'
+    seite=blatt+bg+rueck+f'<g filter="url(#presse)">{o}</g>'+wisch+alt+kn+fing+dreck+'</g>'
+    ris=lambda pts:f'<path d="{pts}" fill="#fbf0d2" stroke="#7a5a2c" stroke-width="1.5"/>'
+    seite+=ris('M1200,812 l-34,6 l-12,-3 l-20,8 l22,3 l16,-2 l28,6Z')+ris('M596,0 l3,12 l-2,6 l4,9 l3,-10 l-1,-6 l4,-11Z')
+    return 1260,1710,'<defs>'+PRESSE+stadtplan.MUSTER.replace("<defs>","").replace("</defs>","").replace('fill="#fff"','fill="#e9d9b0"')+'</defs>'+lege(seite,28,28,-.5)
 def liste():
     o=X('0,0 1080,0 1080,700 0,700',"#3f2a18",r=14)+X('20,16 1060,16 1060,684 20,684',"#5a3c22",r=8,w=3)
     l=papier(510,650,"#eee0bd",61,.8);r=papier(510,650,"#e2cfa0",62,.8)
