@@ -2,9 +2,9 @@
 
 ![Dienstbuch eines Kuriers](bilder/dienstbuch.svg)
 
-Jeder Spieler hat ein **Dienstbuch**. Darin steht, was er kann, was ihm wehtut und wie lange er schon dabei ist. Das Kapitel gibt den geplanten Systemen im Spiel einen Platz in der Welt: Erfahrung, Verletzungen, Alter und Aufstieg.
+Jeder Spieler hat ein **Dienstbuch**. Darin steht, was er kann, was ihm wehtut und wie lange er schon dabei ist. Das Kapitel gibt den geplanten Systemen im Spiel einen Platz in der Welt: Erfahrung, Verletzungen und Alter, dazu eigene Teams und Ligen.
 
-> **Stand:** Erfahrung und Aufstieg kommen sicher, Verletzungen ebenfalls, Alter vielleicht. Alle Regeln und Zahlen hier sind Vorschläge. Sie müssen im Spiel ausprobiert und gemessen werden.
+> **Stand:** Erfahrung und Verletzungen kommen sicher, Alter vielleicht. Auf- und Abstieg in eigenen Ligen soll technisch möglich sein, entschieden ist er nicht. Alle Regeln und Zahlen hier sind Vorschläge. Sie müssen im Spiel ausprobiert und gemessen werden.
 
 ## Erfahrung: Vermerke
 
@@ -85,26 +85,19 @@ So bleibt von jedem etwas im Team. Und irgendwann hat ein Anwärter einen Vermer
 
 **Sonderfall Die Mauer:** Jeder Sieg bringt einen Tag weniger. Wer oft gewinnt, verliert seine besten Leute, weil sie nach Hause dürfen. Eisenwall ist das einzige Team, das sich darüber freut. Der Platz am Tor ist dann voll mit Taschentüchern.
 
-## Aufstieg: Vom Amateur zum Ligateam
+## Eigene Teams und eigene Ligen
 
 > **Achtung, Spoiler:** Dieser Teil spielt nach dem [Neuanfang](neuanfang.md).
 
-Der rote Stempel [„Amateur, bis auf Weiteres“](neuanfang.md#amateurstatus) ist ernst gemeint, auch der zweite Teil. Ein selbst gegründetes Team kann es bis in die Kurierliga schaffen, aber nicht in einer Saison.
+Der rote Stempel lautet [„Amateur, bis auf Weiteres“](neuanfang.md#amateurstatus), und der zweite Teil ist ernst gemeint. Ein neues Team wird durch Dienststunden besser, Spieler für Spieler. Geschenkt bekommt es nichts.
 
-| Stufe | Wie man hinkommt | Stärke, ungefähr |
-|---|---|---|
-| **Amateur** | Antrag stellen | drei Punkte unter der Liga |
-| **Geprüfter Amateur** | die eigene Liga gewinnen | zwei Punkte darunter, durch Erfahrung |
-| **Anwärter** | ein Spiel gegen ein Ligateam gewinnen, egal welches | einen Punkt darunter |
-| **Ligateam** | die Rückstellung gewinnen | gleichauf |
+Gespielt wird in **Ligen, die der Spieler selbst gründet**. Welche Regeln dort gelten, entscheidet, wer den Antrag ausfüllt. Das Amt für neue Mannschaften fragt nur nach und stempelt.
 
-Die Spieler werden dabei nicht von selbst besser. Der Abstand schmilzt nur durch Dienststunden, die sie sich verdient haben.
+**Auf- und Abstieg** ist dabei eine mögliche Einstellung und keine Vorgabe der Welt. Technisch sollte es gehen, zum Beispiel zwischen zwei selbst gegründeten Ligen. Ob und wie, ist noch nicht entschieden. Auf dem Antrag wäre es ein weiteres Kästchen:
 
-**Die Rückstellung bekommt einen neuen Sinn.** Seit der Arzt für alle Bezirke gleich schnell kommt, muss im Dezember niemand mehr um ihn spielen. Jetzt trifft der Achte der Kurierliga auf den besten Anwärter der Welt. Gewinnt der Anwärter, tauschen beide für ein Jahr die Plätze. Der Verlierer geht auf **Bildungsreise in die Gegenrichtung** und spielt bei Ebbe, am Hang und um einen Halm herum. Bisher kam noch jeder braungebrannt zurück.
+> ☐ Der Letzte steigt ab  ☐ Der Letzte bleibt und schämt sich  ☐ Der Letzte bringt nächstes Mal den Kuchen mit
 
-Dieses Spiel hat immer noch mehr Zuschauer als das Finale. Es weint nur keiner mehr.
-
-Am Tag des Aufstiegs wird der rote Stempel nicht entfernt, denn dafür gibt es kein Verfahren. Man drückt einen dritten darüber: **„Weiteres eingetreten“.**
+Die Kurierliga mit ihren acht Mannschaften bleibt davon unberührt.
 
 ## Offen
 

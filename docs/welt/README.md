@@ -8,7 +8,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [hauptstadt.md](hauptstadt.md) | Königsdruck: acht Bezirke, Alltag, Treffpunkte und Stadien |
 | [rohrpost.md](rohrpost.md) | Briefe, Würste und in Notfällen Zwerge |
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
-| [laufbahn.md](laufbahn.md) | Dienstbuch: Erfahrung, Verletzungen, Alter und Aufstieg in der Welt |
+| [laufbahn.md](laufbahn.md) | Dienstbuch: Erfahrung, Verletzungen und Alter in der Welt, eigene Teams und Ligen |
 | [spielplan.md](spielplan.md) | Saison 119: alle 28 Spiele mit Terminen, dazu Zustellung und Rückstellung |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
@@ -55,5 +55,5 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 8. **Jeder Kader hat 43 Spieler.** Die Aufteilung auf die Positionen ist je Team verschieden.
 9. **Das kanonische Ende:** Unentschieden, der letzte Befehl wird ausgeführt, die Kessel gehen vorübergehend aus. Danach ein neuer König, echter Friede mit Varn, und das Kurierspiel wird weltweit bekannt, mit der Kesselmark als Mittelpunkt. Darauf bauen selbstgemachte Teams und Ligen auf.
 10. **Der Thronfolger ist von Dohlen** (Spoiler), Receiver der Garde-Falken. Vor dem Ende der Kampagne deutet nur sein Kadereintrag darauf hin.
-11. **Neu gegründete Teams haben Amateurstatus.** Sie sind schwächer als die acht Ligateams. Sie können aber bis in die Liga aufsteigen.
+11. **Neu gegründete Teams haben Amateurstatus.** Sie sind schwächer als die acht Ligateams. Durch Erfahrung können sie besser werden. Gespielt wird in Ligen, die der Spieler selbst gründet. Auf- und Abstieg soll technisch möglich sein, ist aber offen.
 12. **Erfahrung und Verletzungen kommen ins Spiel,** vielleicht auch Alter. Der Rahmen dafür steht in `laufbahn.md`, die Regeln sind Vorschläge.

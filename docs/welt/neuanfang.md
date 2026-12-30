@@ -126,7 +126,7 @@ Dieses Ende ist die Grundlage für **selbstgemachte Teams und Ligen**. Sie spiel
 | Freundschaftsspiel gegen die acht Teams | „Bildungsreise nach Königsdruck“ |
 | Eigene Teams vor dem Kampagnenende | Man kann sie jederzeit anlegen. Der Antrag trägt dann den Vermerk „vordatiert“ |
 
-**Aufstieg:** Eigene Teams können durch Erfahrung besser werden und es bis in die Kurierliga schaffen. Den Weg beschreibt die [Laufbahn](laufbahn.md#aufstieg-vom-amateur-zum-ligateam).
+**Wie es weitergeht:** Eigene Teams werden durch Erfahrung besser und spielen in Ligen, die der Spieler selbst gründet. Auf- und Abstieg soll dort technisch möglich sein, ist aber noch offen. Mehr dazu in der [Laufbahn](laufbahn.md#eigene-teams-und-eigene-ligen).
 
 **Offen:** Wie viele Punkte man im Editor verteilen darf. Die Werte der drei Beispielteams müssten im Spiel gemessen werden.
 
