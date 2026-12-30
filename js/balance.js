@@ -51,7 +51,7 @@ const B={
  // dazu Sprungkraft, Größe und Techniken (fangen). sichern = Tacklebonus für "Mann sichern"
  ball:{reichweite:1.6,vorteilFaenger:5.5,aufDenBall:2,abstandInt:5,fangInt:11,abprallInt:14,fangIntFehlwurf:15,sichern:2,freiNachFehler:6},
  // Fang: Sprung- und Größenvorteil, Körperkontakt unter "koerper"; Sicher fangen, Diving, Einhand, Knock Loose, Deflection
- fangen:{jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
+ fangen:{schwung:1,diveSchwung:2,jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
   deflWeit:4,deflBreit:.8,deflBasis:.03,deflJeSprung:.006,deflJeCm:.002,deflJeStufe:.02,deflMax:.14,abprallWeit:3,deflInt:.3,cpuTechnik:.4},
  // Ballqualität beim Abwurf: weite = Abzug kurz/mittel/tief; fang = Zu- oder Abschlag beim Fangen;
  // spirale = Chance auf eine enge Spirale ohne Skill, mit Stufe I, II, III
@@ -62,7 +62,8 @@ const B={
   // Laufblock je Stufe: mehr Schub, Bonus nach dem Pull, Chance zum Linebacker (und wie weit), Pancake schon früher
   drive:.4,driveSchub:.02,pull:1.5,second:.25,secondWeite:4.5,secondHalt:22,flach:1},
  // Diving Tackle: Reichweite (je Stufe mehr) und Abzug gegenüber einem normalen Tackle
- dive:{weite:1.4,jeStufe:.2,malus:4},
+ // weiteSchwung und schwung: was ein Sprint zum Hechtsprung beiträgt (Reichweite und Wurf)
+ dive:{weite:1.1,weiteSchwung:.35,jeStufe:.2,malus:6,schwung:2.5},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,

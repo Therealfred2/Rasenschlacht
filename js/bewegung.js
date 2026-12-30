@@ -128,6 +128,8 @@ function drive(o){
  if(dist(o,d)>R.abgehaengtAb){release(o,d);d.beat=o;o.stun=5;d.cool=G.t+6;d.turned=true;fx(d,"shed");say(`${d.label} ist außen herum!`)}}
 // Wucht: Gewicht mal aktuelles Tempo
 const wucht=p=>p.gewicht*(p.v||0);
+// Schwung: wie schnell er gerade ist, gemessen an seinem Höchsttempo (0 = steht, 1 = Sprint). Zählt für jeden Sprung
+const schwung=p=>clamp((p.v||0)/p.sp,0,1);
 // gedämpfter Spielerwert für Laufblock und Tackle
 const damped=(v,weight)=>B.werte.mitte+(v-B.werte.mitte)*weight;
 const blockValue=v=>damped(v,B.werte.laufblock),tackleValue=v=>damped(v,B.werte.tackle);
@@ -318,7 +320,7 @@ function tackleAttempts(c,holder){
 function kannHechten(d,c){
  if(d.gehechtet||c==G.pl[0]&&c.y>=G.los&&!stMode())return false;
  const l=dist(d,c);
- return l<=B.dive.weite+skillStufe(d,"hecht")*B.dive.jeStufe&&l>Math.hypot(c.px-d.px,c.py-d.py)+.05}
+ return l<=B.dive.weite+schwung(d)*B.dive.weiteSchwung+skillStufe(d,"hecht")*B.dive.jeStufe&&l>Math.hypot(c.px-d.px,c.py-d.py)+.05}
 // true, wenn eine Frage offen ist oder der Spielzug vorbei ist
 function hechten(d,c){
  const los=()=>{d.gehechtet=true;return tackle(d,c,null,null,true)};
@@ -330,7 +332,7 @@ function entwischt(qb,d){
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style,hecht){
  anstrengen(d,hecht?B.muede.einsatz:B.muede.tackle);if(hecht)fx(d,"hecht");if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
- const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves++*B.tackle.jeWeitererMove:0);c.frisch=0;
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")+schwung(d)*B.dive.schwung-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves++*B.tackle.jeWeitererMove:0);c.frisch=0;
  if(move=="juke"||move=="wirbel"){c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){

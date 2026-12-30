@@ -6,7 +6,7 @@ const luftVorteil=(p,d)=>{const F=B.fangen;return clamp((p.a.spr-d.a.spr)*F.jeSp
 // Zu- oder Abschlag für den Receiver: mit Körperkontakt zählt Catch in Traffic, sonst High Point
 // Ein hoher Ball lässt Größe, Sprungkraft und High Point doppelt zählen
 const fangDuell=(p,d,q)=>{const k=dist(p,d)<B.fangen.koerper?"traffic":"highpoint",hoch=q=="hoch";
- return luftVorteil(p,d)*(hoch?2:1)+aktionsBonus(p,k)+(hoch&&k=="highpoint"?Math.max(0,aktionsBonus(p,k)):0)};
+ return luftVorteil(p,d)*(hoch?2:1)+(schwung(p)-schwung(d))*B.fangen.schwung+aktionsBonus(p,k)+(hoch&&k=="highpoint"?Math.max(0,aktionsBonus(p,k)):0)};
 
 // ---------- Deine Entscheidungen und die des Computers ----------
 const BALL_TEXT={hoch:"Hoher Ball",niedrig:"Niedriger Ball",schlecht:"Schlechter Wurf"};
@@ -58,7 +58,7 @@ function arrive(){
    d.stun=W.freiNachFehler}
   return gefangen(p,decker,einhand?`${p.label} fängt mit einer Hand!`:`${p.label} fängt (${x}, nötig ${k}+).`,sicher?`${p.label} sichert den Ball (${x}, nötig ${k}+).`:tief&&`${p.label} holt den Ball knapp über dem Rasen (${x}, nötig ${k}+).`)}
  // knapp daneben: wer hechten kann, holt ihn noch, liegt dann aber
- if(k-x<=F.diveKnapp&&kannAktion(p,"diving")&&d10()+p.a.cat+aktionsBonus(p,"diving")>=F.diveAb){fx(p,"diving");anstrengen(p,B.muede.einsatz);return gefangen(p,decker,"",`Diving Catch von ${p.label}!`)}
+ if(k-x<=F.diveKnapp&&kannAktion(p,"diving")&&d10()+p.a.cat+aktionsBonus(p,"diving")+(schwung(p)-.5)*F.diveSchwung>=F.diveAb){fx(p,"diving");anstrengen(p,B.muede.einsatz);return gefangen(p,decker,"",`Diving Catch von ${p.label}!`)}
  G.thrower=null;
  if(playBall&&!tief&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
  if(near&&!tief&&dist(d,p)<P.interceptAbstand&&x-(A.fang[q]||0)<=(q=="schlecht"?2:1)&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");

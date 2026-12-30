@@ -176,3 +176,11 @@ Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung
 Technik: jeder, ohne Skill mit Abzug (`B.skills.ohne`). Möglich, wenn der Ballträger knapp außer Reichweite ist und davonzieht,
 einmal je Verteidiger und Spielzug. Gelingt er, liegt der Läufer; sonst liegt der Verteidiger. In der Defense entscheidest du,
 der Computer hechtet mit Skill oder als letzter Mann. Zahlen: `B.dive`.
+
+## Schwung beim Springen
+`schwung` = aktuelles Tempo im Verhältnis zum Höchsttempo (0 = steht, 1 = Sprint).
+- Diving Tackle: aus dem Sprint größere Reichweite (`B.dive.weiteSchwung`) und bessere Chance (`B.dive.schwung`).
+- Sprung zum Ball: wer mehr Schwung hat als sein Gegenspieler, ist im Vorteil (`B.fangen.schwung`).
+- Diving Catch: aus dem Lauf leichter, aus dem Stand schwerer (`B.fangen.diveSchwung`).
+
+Deflections an der Line bleiben davon unberührt.
