@@ -55,6 +55,7 @@ Er will das Amt nicht. In seiner Beurteilung steht als einzige Schwäche der Eif
 
 - Er stanzt die Karte, die seinem Onkel gefehlt hat: die **Übergabe an den Nachfolger**. Danach noch eine zweite, für Urlaub.
 - Er liest die Eingänge der letzten zwanzig Jahre, jeden Abend ein paar, und beantwortet sie von Hand. Der erste ist der Antrag des Armenhospitals.
+- Er streicht die Dringlichkeitsstufen. Der Arzt kommt jetzt zu allen gleich schnell, also mittelschnell.
 - Er isst seinen Teller leer. Pankraz steht noch eine Weile in der Küche und sagt nichts.
 - Sonntags spielt er weiter, wenn man ihn aufstellt. Brandt behandelt ihn wie jeden Receiver, der seine Route zu kurz läuft.
 
@@ -125,7 +126,9 @@ Dieses Ende ist die Grundlage für **selbstgemachte Teams und Ligen**. Sie spiel
 | Freundschaftsspiel gegen die acht Teams | „Bildungsreise nach Königsdruck“ |
 | Eigene Teams vor dem Kampagnenende | Man kann sie jederzeit anlegen. Der Antrag trägt dann den Vermerk „vordatiert“ |
 
-**Offen:** Ob ein eigenes Team aufsteigen kann und wie viele Punkte man im Editor verteilen darf. Die Werte der drei Beispielteams müssten im Spiel gemessen werden.
+**Aufstieg:** Eigene Teams können durch Erfahrung besser werden und es bis in die Kurierliga schaffen. Den Weg beschreibt die [Laufbahn](laufbahn.md#aufstieg-vom-amateur-zum-ligateam).
+
+**Offen:** Wie viele Punkte man im Editor verteilen darf. Die Werte der drei Beispielteams müssten im Spiel gemessen werden.
 
 **Für die Stimmung:** Nach diesem Ende darf die Kesselmark anders aussehen. Sonntags ist der Himmel blau, die Helle klar, und an den Rändern der Stadien wachsen junge Linden. Die Verwaltung bleibt trotzdem die Verwaltung. Sie ist nur zum ersten Mal für etwas zuständig, das jemand haben will.
 
