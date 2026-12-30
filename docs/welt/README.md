@@ -11,6 +11,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
 | [teams/](teams/README.md) | Kader aller acht Teams: 208 Spieler, Offense, Defense, Köpfe |
 | [stars.md](stars.md) | Sechzehn Starspieler, zwei je Team |
+| [stadtplan.md](stadtplan.md) | Amtlicher Stadtplan, genehmigt unter Vorbehalt |
 | [stadien.md](stadien.md) | Die acht Stadien als Ansichtskarten |
 | [figuren.md](figuren.md) | Trainer, Bewohner, Sprecher, Schiedsrichter |
 | [geschichte.md](geschichte.md) | Zeittafel, Siebenwinterkrieg, Kuriere |

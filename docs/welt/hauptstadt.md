@@ -1,5 +1,7 @@
 # Königsdruck, die Hauptstadt
 
+Dazu gibt es einen [amtlichen Stadtplan](stadtplan.md).
+
 ## Lage
 
 Die **Helle** fließt von Westen nach Osten durch die Stadt. Der Wind weht meistens in dieselbe Richtung, und so kommt alles, was oben losgelassen wird, unten an.
