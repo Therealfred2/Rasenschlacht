@@ -70,10 +70,20 @@ Das weiß am Anfang nur, wer zugehört hat. Wer spielt wie immer, kann einfach g
 | Moment | Was geschieht |
 |---|---|
 | **Einlauf** | Der Posten **Jaromir Zwischentag** sieht den Grenzprüfer **Severin Halm** und ruft: „Der Lange!“ Halm steht vor der Grenzlinie. Er hat noch nie eine übertreten. |
-| **Zweites Viertel** | **Hedda Klamm** hört am Boden, dass sich im eigenen Graben etwas bewegt. Der Angriffsbefehl ist unterwegs, per Rohrpost. Sie weiß, welches Rohr. |
+| **Zweites Viertel** | **Hedda Klamm** hört am Boden, dass der Angriffsbefehl unterwegs ist, per [Rohrpost](rohrpost.md). In Königsdruck erfährt man es auch. Siehe unten. |
 | **Halbzeit** | Kuchen für beide Seiten. **Ottfried Frostfest** stellt seinen Stuhl in die Mitte. Wer sich als Erster daraufsetzt, hängt davon ab, wen man aufgestellt hat. |
 | **Drittes Viertel** | Vierter Versuch, es geht um Fingerbreit. Stich holt die Kette. |
 | **Letzter Spielzug** | Die Uhr läuft ab, eine Seite hat noch nicht zugestellt. Man hat den Ball, oder man hat ihn nicht. |
+
+### Vierzigtausend Würste
+
+Der Befehl zum Angriff kommt wie jeder Bescheid: durch das Rohr, und ablehnen kann man ihn nicht. Aufhalten lässt er sich nur auf eine Weise, und die kennt in der Kesselmark jeder Haushalt.
+
+Konstantin Blech, der das Spiel ansagt, macht eine Pause. Dann sagt er: „Es wäre jetzt Zeit für das Mittagessen.“ In allen acht Bezirken gehen die Leute an die Klappe und bestellen. Die dicken. Vierzigtausend Würste treten gleichzeitig ihren Weg an, und im Siegelgrund legen die Prüfer zum ersten Mal die Messer hin und lassen alles ungeprüft durch.
+
+Eine einzige Kapsel ist schneller gewesen. Hedda Klamm weiß, welches Rohr. Sie meldet sich beim Feldprüfer ab, bindet den Schnurrbart hoch und steigt ein, obwohl das Netz für sie gesperrt ist. Für einen Drive muss die Mannschaft ohne sie auskommen. Dann bebt der Boden einmal kurz.
+
+Der Lauf durch die Mitte wurde gestoppt. Es ist ihr bester Tackle, und er steht in keiner Statistik.
 
 ### Die Kette
 

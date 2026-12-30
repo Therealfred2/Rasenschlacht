@@ -48,6 +48,10 @@ Kurze Texte aus der Kesselmark, für Ladebildschirme, Spielpausen oder die Zeit 
 **10. Schlossküche an Einkauf, am Tag darauf**
 > Kirschen nicht mehr nötig. Es war die Katze.
 
+![Beförderungsordnung der Rohrpost](bilder/papiere/ordnung.svg)
+
+**Aushang an jeder Klappe.** Was hinein darf und warum die Enten draußen bleiben, steht in [rohrpost.md](rohrpost.md).
+
 ## Aus dem „Königsdrucker Anzeiger“
 
 ![Titelseite des Königsdrucker Anzeigers](bilder/papiere/anzeiger.svg)

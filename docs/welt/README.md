@@ -6,6 +6,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 |---|---|
 | [welt.md](welt.md) | Land, Hauptstadt, Verwaltung, König, Völker und warum Football gespielt wird |
 | [hauptstadt.md](hauptstadt.md) | Königsdruck: acht Bezirke, Alltag, Treffpunkte und Stadien |
+| [rohrpost.md](rohrpost.md) | Briefe, Würste und in Notfällen Zwerge |
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
@@ -18,7 +19,8 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [geschichte.md](geschichte.md) | Zeittafel, Siebenwinterkrieg, Kuriere |
 | [landkarte.md](landkarte.md) | Amtliche Karte der Kesselmark, nach Bedeutung gezeichnet |
 | [provinzen.md](provinzen.md) | Fünf Landstriche und der Landsturm mit Uniform und Köpfen |
-| [varn.md](varn.md) | Die Republik der Fürstentümer: Feste, Boteln, Bunte Boten |
+| [varn.md](varn.md) | Die Republik der Fürstentümer: Feste, Boteln, der Dienst |
+| [teams/varn.md](teams/varn.md) | Kader der Bunten Boten, 43 Spieler |
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 | [endspiel.md](endspiel.md) | **Spoiler:** das Grenzspiel gegen Varn, letzter Abschnitt der Kampagne |

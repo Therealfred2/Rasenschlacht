@@ -28,6 +28,7 @@ Das Trinkwasser wird in Eisenwall entnommen, also hinter allen anderen. Als das 
 - **16:00** Der Schirm wird aufgespannt. Nicht wegen des Regens, wegen der Asche.
 - **20:00** Die Laternen gehen an, zuerst dort, wo der Bezirk gut gespielt hat.
 - **Nachts** schlägt die Rohrpost. Beim ersten Schlag wacht das ganze Haus auf. Dann liegt jeder still und wartet, ob es die eigene Klappe war.
+- **Mittags** schlägt sie wieder, aber dumpfer. Dann ist es die [Wurst](rohrpost.md), und das ganze Haus rennt.
 
 An Spieltagen ist alles anders. Um drei stehen die Hämmer still, die Straßen sind leer, und wer das Ohr an ein Rohr hält, hört die Menge.
 
@@ -72,7 +73,7 @@ Jeden Montag um acht kommt die Elfe **Ilvane Silberlind** mit ihrem Antrag auf E
 ## Siegelgrund
 **Man sieht:** auf der Karte einen weißen Fleck. **Man riecht:** Siegellack und feuchtes Papier.
 
-Unter der Mitte laufen alle Rohrpostleitungen zusammen. Dort liegt ein ganzer Bezirk mit Straßen, Laternen und Schule, den es offiziell nicht gibt. Seine Bewohner sagen, sie arbeiten „bei der Post“. Hier wird jeder Brief der Stadt geöffnet, gelesen und wieder verschlossen. Rechtschreibfehler werden dabei verbessert, das ist das einzige Anzeichen.
+Unter der Mitte laufen alle Rohrpostleitungen zusammen. Dort liegt ein ganzer Bezirk mit Straßen, Laternen und Schule, den es offiziell nicht gibt. Seine Bewohner sagen, sie arbeiten „bei der Post“. Hier wird jeder Brief der Stadt geöffnet, gelesen und wieder verschlossen. Rechtschreibfehler werden dabei verbessert, das ist das einzige Anzeichen. Bei Würsten fehlt ein Zipfel.
 
 **Treffpunkt:** Es gibt einen. Der Wirt weiß, was man bestellt, bevor man es tut.
 **Stadion:** Jeder Gast wird mit verbundenen Augen hingebracht. Der Rasen soll der schönste der Stadt sein.

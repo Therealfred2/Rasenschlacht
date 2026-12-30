@@ -13,6 +13,8 @@ Acht Teams mit je **43 Spielern**: eine erste Elf für Offense und Defense, dazu
 | [Goldmacher](gold.md) | Alles oder nichts | Ballgier | Zunder, Petit, Jansen | Salpeter, Roth, Elster |
 | [Amtsschimmel](amt.md) | Vier Yards pro Versuch | Genehmigungspflicht | Hollerbach, Berger, Kraus | Frey, Dreyer, Anbei |
 
+Dazu kommt ein neuntes Team, das nicht in der Liga spielt: die [Bunten Boten](varn.md) aus Varn, der Gegner im Endspiel. Auch sie haben 43 Spieler.
+
 ## So sind die Kader verteilt
 
 Die 43 gilt für alle, die Aufteilung nicht. Sie folgt der Spielweise. Kicker und Punter hat jedes Team je einen.

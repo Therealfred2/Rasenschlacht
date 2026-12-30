@@ -100,7 +100,7 @@ Die Völker sind Neigungen, keine Regeln. Die Stärken eines Teams kommen aus de
 
 ## Alltag und Technik
 
-- **Rohrpost** erreicht jede Wohnung. Bescheide kommen nachts, mit einem Schlag gegen die Klappe. Ablehnen kann man die Annahme nicht.
+- **Rohrpost** erreicht jede Wohnung und befördert [Briefe, Würste und in Notfällen Zwerge](rohrpost.md). Bescheide kommen nachts, mit einem Schlag gegen die Klappe. Ablehnen kann man die Annahme nicht. Würste kommen mittags. Auf die wartet man.
 - **Luftschiffe** fahren über dem Qualm. Nur dort sieht man noch blauen Himmel, und eine Fahrkarte kostet einen Monatslohn.
 - **Automaten** stempeln, rechnen, sortieren und öffnen Türen. Sie machen keine Fehler. Wer trotzdem einen findet, muss nachweisen, dass er ihn nicht selbst verursacht hat.
 - **Atemtücher** trägt jeder. An der Farbe des Rußes erkennt man, aus welchem Bezirk jemand kommt.

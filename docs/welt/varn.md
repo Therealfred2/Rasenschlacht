@@ -90,6 +90,8 @@ Bunt ist nur die **Schärpe**: Jeder trägt die Farbe seines Fürstentums, und w
 
 **Defense, „die Tafelrunde“:** Sie weicht zurück, bittet herein und schließt dann hinter dem Gast die Tür. Kurze Läufe lässt sie großzügig zu. Vor der eigenen Endzone hört die Höflichkeit auf. Dort steht Ottfried Frostfest.
 
+Der ganze Kader mit 43 Leuten steht in [teams/varn.md](teams/varn.md).
+
 ## Neun Köpfe
 
 ![Varnische Festbilder](bilder/varn/tafel.svg)
