@@ -9,13 +9,16 @@ def ueber(x,y,w,t):return tx(x,y,t,25,"frak",INK)+L(f'M{x},{y+9} H{x+w}',2.4)
 def rund(x,y,t,f,an_=1,d=-8):
     if not an_:return f'<circle cx="{x}" cy="{y}" r="21" fill="none" stroke="{TI}" stroke-width="1.6" stroke-dasharray="4 5" opacity=".6"/>'
     return f'<g transform="translate({x},{y}) rotate({d})" filter="url(#stf)"><circle r="21" fill="none" stroke="{f}" stroke-width="4"/><circle r="15.5" fill="none" stroke="{f}" stroke-width="1.4"/>'+tx(0,6.5,t,18,"titel",f,"m")+'</g>'
+def schule():
+    """Stempel der Schule"""
+    return f'<g transform="rotate(-4)" filter="url(#stf)"><rect x="-134" y="-29" width="268" height="58" rx="7" fill="none" stroke="{BL}" stroke-width="4"/><rect x="-128" y="-23" width="256" height="46" rx="4" fill="none" stroke="{BL}" stroke-width="1.5"/>'+tx(0,0,"KGL. KURIERSCHULE NR. 4",16.5,"typf",BL,"m")+tx(0,16,"KÖNIGSDRUCK · JAHR 113",12,"typf",BL,"m")+'</g>'
 def buch():
     B,H=720,1010;o=""
     # linke Seite
     x=54;o+=D.krone(B/2,50,.95)+tx(B/2,104,"DIENSTBUCH",34,"titel",INK,"m",sp_=5)+tx(B/2,130,"der Fortgesetzten Kurierübung · nicht übertragbar, nicht knicken",15,"buchk",TI,"m")+L(f'M{x},146 H{B-50}',3)+L(f'M{x},152 H{B-50}',1)
     hg,fig=PO.szene("okafor",S.TEAM["rammer"])
     foto=f'<svg x="14" y="14" width="232" height="290" viewBox="40 60 520 650" preserveAspectRatio="xMidYMid slice"><g filter="url(#dbs)">{R(0,0,600,900,"#b9b0a0",0)}<g opacity=".35">{hg}</g>{fig}</g></svg>'
-    li=o+zeile(x+282,176,330,"Name","Okafor",32)+zeile(x+282,234,330,"Bezirk und Mannschaft","Hammerfeld, Rammböcke")+zeile(x+282,292,156,"Volk","Mensch")+zeile(x+456,292,156,"geboren","Jahr 93")+zeile(x+282,350,156,"Dienst","Running Back",22)+zeile(x+456,350,156,"Nummer","22")+zeile(x+282,408,330,"Dienstgrad","Hauptkurier",27)
+    li=o+zeile(x+282,176,330,"Name","Okafor",32)+zeile(x+282,234,330,"Bezirk und Mannschaft","Hammerfeld, Rammböcke")+zeile(x+282,292,156,"Volk","Mensch")+zeile(x+456,292,156,"geboren","14. März 93",21)+zeile(x+282,350,156,"Dienst","Running Back",22)+zeile(x+456,350,156,"Rückennummer","22")+zeile(x+282,408,156,"Dienstgrad","Hauptkurier")+zeile(x+456,408,156,"Dienstnummer","EO 1403",25)
     y=510;li+=ueber(x,y,612,"Beurteilung")
     for i,(n,w,b) in enumerate((("Schnelligkeit",13,"kommt früher an als der Bescheid"),("Agilität",11,"weicht aus, auch Fragen"),("Übersicht im Lauf",11,"findet die Lücke, bevor sie da ist"))):
         yy=y+40+i*50;li+=tx(x,yy,n,18,"buchf")+tx(x+612,yy,b,15,"buchk",TI,"r")+''.join(f'<rect x="{x+j*41}" y="{yy+10}" width="35" height="13" fill="{"#8f3a22" if j<w else "none"}" stroke="{INK}" stroke-width="1.8"/>' for j in range(15))
@@ -30,7 +33,7 @@ def buch():
     y=398;re_+=ueber(x,y,620,"Abwesenheiten")
     for i,(j_,t,w,f) in enumerate((("114","Angestoßen","saß einen Drive lang",TI),("116","Vorübergehend unpässlich","ein Spiel, Arzt kam nach vieren",TI),("118","Abwesend mit Nachweis","drei Spiele. Narbe an der Schulter",ROT))):
         yy=y+42+i*36;re_+=tx(x,yy,"Jahr "+j_,17,"typf")+tx(x+104,yy,t,18,"buchf",f if f==ROT else INK)+tx(x+620,yy,w,20,"hand",BL,"r",zit=.01,seed=i)
-    re_+=tx(x,y+154,"Dringlichkeitsstufe des Bezirks: Regulär. Der Arzt ist unterwegs.",15,"buchk",TI)
+    re_+=tx(x,y+154,"Zu 118: Der Arzt kam sofort, allerdings zu einem anderen EO 1403.",15,"buchk",TI)
     y=596;re_+=ueber(x,y,620,"Dienstjahre")
     # Alterskurve: 18 bis 40, Mensch
     X_=lambda a:x+20+(a-18)*580/22
@@ -47,7 +50,7 @@ def buch():
     gr='<defs>'+SEP+''.join(f'<linearGradient id="falz{q}" x1="{0 if q else 1}" y1="0" x2="{1 if q else 0}" y2="0"><stop offset="0" stop-color="#2a180a" stop-opacity=".55"/><stop offset=".35" stop-color="#2a180a" stop-opacity=".16"/><stop offset="1" stop-color="#2a180a" stop-opacity="0"/></linearGradient>' for q in(0,1))+'</defs>'
     deck=X(f'0,0 {2*B+56},0 {2*B+56},{H+56} 0,{H+56}',"#5a2f1c",[(f'{B+28},0 {2*B+60},0 {2*B+60},{H+60} {B+28},{H+60}',"#4a2515")],16,w=6)+''.join(X(p,BR,r=8,w=5) for p in(f'-6,-6 54,-6 -6,54',f'{2*B+62},-6 {2*B+2},-6 {2*B+62},54',f'-6,{H+62} 54,{H+62} -6,{H+2}',f'{2*B+62},{H+62} {2*B+2},{H+62} {2*B+62},{H+2}'))
     seiten=''.join(f'<rect x="{28-k*3}" y="{28+k*2}" width="{2*B+k*6}" height="{H}" fill="#d9c79a" stroke="#8a6532" stroke-width="1"/>' for k in(3,2,1))
-    ph=D.lege(X('0,0 260,0 260,318 0,318',"#f3ead2",r=3,w=2)+foto+f'<rect x="14" y="14" width="232" height="290" fill="none" stroke="#3a2410" stroke-width="2.5"/>',28+50,28+162,-2,.96)+f'<g transform="translate({28+424},{28+476})">'+D.stempel(0,0,"KURIERSCHULE","JAHR 113",BL,-5,18)+'</g>'
+    ph=D.lege(X('0,0 260,0 260,318 0,318',"#f3ead2",r=3,w=2)+foto+f'<rect x="14" y="14" width="232" height="290" fill="none" stroke="#3a2410" stroke-width="2.5"/>',28+50,28+162,-2,.96)+f'<g transform="translate({28+466},{28+480})">'+schule()+'</g>'
     kl=f'<g transform="translate({28+192},{28+150}) rotate(3)">'+L('M0,58 V8 q0,-14 11,-14 t11,14 V66 q0,9 -7,9 t-7,-9 V20',6,"#5d6163")+L('M0,58 V8 q0,-14 11,-14 t11,14 V66 q0,9 -7,9 t-7,-9 V20',2.6,"#cfd4d6")+'</g>'
     band=Y(f'M{B+20},{H+20} V{H+92} L{B+32},{H+78} L{B+44},{H+92} V{H+20}Z',ROT,w=4)
     o=gr+f'<g filter="url(#wurf)">{deck}</g>'+band+seiten+f'<g transform="translate(28,28)">{L_}<g transform="translate({B-60},0)">{f_(0)}</g></g><g transform="translate({28+B},28)">{R_}{f_(1)}</g>'+ph+kl

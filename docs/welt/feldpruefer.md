@@ -1,6 +1,6 @@
 # Die Feldprüfer
 
-Amtlich: „Kurierschule, Abteilung Entfernungen“. Sie leiten jedes Spiel der [Kurierliga](liga.md), sechs Leute und eine Kette.
+Amtlich: „[Kurierschule Nr. 4](laufbahn.md#die-kurierschule-nr-4), Abteilung Entfernungen“. Sie leiten jedes Spiel der [Kurierliga](liga.md), sechs Leute und eine Kette.
 
 ![Sechs Feldprüfer, Reihe D](bilder/feldpruefer/tafel.svg)
 

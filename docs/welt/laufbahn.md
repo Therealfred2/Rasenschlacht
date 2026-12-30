@@ -6,6 +6,27 @@ Jeder Spieler hat ein **Dienstbuch**. Darin steht, was er kann, was ihm wehtut u
 
 > **Stand:** Erfahrung und Verletzungen kommen sicher, Alter vielleicht. Auf- und Abstieg in eigenen Ligen soll technisch möglich sein, entschieden ist er nicht. Alle Regeln und Zahlen hier sind Vorschläge. Sie müssen im Spiel ausprobiert und gemessen werden.
 
+## Die Kurierschule Nr. 4
+
+Ausgestellt wird das Dienstbuch von der **Königlichen Kurierschule Nr. 4 zu Königsdruck**. Es ist die einzige. Nr. 1 wurde beantragt, Nr. 2 genehmigt, aber nicht gebaut, und Nr. 3 ist der Fahrradschuppen, der bei der Zählung versehentlich mitgezählt wurde.
+
+Früher lernte man hier, eine Depesche durch den Qualm zu tragen. Heute lernt man dasselbe mit Gegnern. Über dem Tor steht der Leitspruch: *Ankommen genügt.*
+
+## Die Dienstnummer
+
+Jeder Kurier hat eine Dienstnummer aus seinen **Initialen und seinem Geburtstag**. E. Okafor, geboren am 14. März, ist **EO 1403**. Das Geburtsjahr steht nicht dabei. Man wollte ein Feld sparen. Wer seinen Geburtstag nicht kennt, bekommt den 1. Januar.
+
+Verwechslungen sind damit ausgeschlossen, denn sie sind in der Vorschrift nicht vorgesehen. Haben zwei Leute dieselbe Nummer, so handelt es sich amtlich um eine Person, die viel unterwegs ist.
+
+| Nummer | Wer | Was daraus wurde |
+|---|---|---|
+| **EO 1403** | Okafor, Running Back, und Emil Ohnesorg, Rentner in Hohenanker | Als Okafor sich im Jahr 118 die Schulter brach, kam der Arzt sofort. Er verband Herrn Ohnesorg. Der trägt den Arm bis heute in der Schlinge, weil ihn niemand gesundgeschrieben hat |
+| **OT 0208** | [Ole Tiden und Oma Trudel](teams/landsturm.md), Landsturm | Das Amt führt „Oma“ als Vornamen. Sie bekommt seinen Angelschein, er ihre Rente. Beide sind zufrieden und haben nie etwas gesagt |
+| **BK 1911** | [Berta Krume und Burkhard Kaltblut](teams/landsturm.md), Landsturm | Er wurde zweimal für ihre Pässe befördert. Seitdem übt er heimlich das Werfen |
+| **WS 0105** | [Walburga Stich](feldpruefer.md), Oberfeldprüferin, und Wenzel Senk, Center des Landsturms | Einmal im Jahr bekommt Senk eine neue Pfeife zugeschickt. Er schickt sie zurück und legt Kartoffeln dazu |
+
+**Idee fürs Spiel:** Ganz selten kommt zwischen zwei Spieltagen Post für den Falschen. Ein Spieler erhält dann einen fremden Vermerk, eine fremde Beurlaubung oder eine fremde Torte. Man kann es melden oder behalten.
+
 ## Erfahrung: Der Besoldungsgrad
 
 Wie erfahren ein Spieler ist, steht in seinem **Besoldungsgrad**, von K 1 bis K 10. Das K steht für Kurier. Zu jedem Grad gehört ein **Dienstgrad**, also der Titel, mit dem man angeredet werden möchte.
