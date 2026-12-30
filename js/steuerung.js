@@ -10,10 +10,12 @@ const HUMAN_OFF={
   ask(why,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
  move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k)]))},
+ catchWahl:()=>askCatch(),
  beforeSnap(){}};
 const CPU_OFF={
  pass(list,why){cpuPass(list.filter(x=>!x.p.down),G.t>=G.playdef.first+B.pass.letzteFrage,why.startsWith("Druck"))},
  move(d,c,then){then(besterMove(c))},
+ catchWahl:()=>cpuCatch(),
  beforeSnap(){cpuAudible()}};
 const HUMAN_DEF={
  handOff:()=>askGap(),
@@ -21,7 +23,7 @@ const HUMAN_DEF={
  // then(style) führt den Tackle aus
  style(d,c,then){ask(`#${d.nr} ${d.name} stellt ${c.label}!`,[["Sicher umklammern",()=>then("wrap")],["Hart treffen: Fumble möglich, leichter zu verfehlen",()=>then("hit")]])},
  asksFirst:true};
-const CPU_DEF={handOff:()=>false,throwInAir:()=>false,style(d,c,then){then()},asksFirst:false};
+const CPU_DEF={handOff:()=>false,throwInAir:()=>cpuBall(),style(d,c,then){then()},asksFirst:false};
 const offCtl=()=>defMode()?CPU_OFF:HUMAN_OFF,defCtl=()=>defMode()?HUMAN_DEF:CPU_DEF;
 // Ein Verteidiger stellt den Ballträger: beide Seiten wählen, dann wird gewürfelt
 function duel(d,c){

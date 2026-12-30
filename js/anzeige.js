@@ -217,7 +217,7 @@ function helmet(g,p,x,y){
  g.fillStyle=schrift;if(!p.down)g.fillText(p.nr,-dir*r*.12,-r*.22);
  g.restore()}
 // Symbole: kurz nach einer Aktion, bei Rushern solange sie ihren Move ausführen
-const SYM={speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",rip:"↑",swim:"≈",club:"✚",spin:"⟳",anchor:"⚓",punch:"●",mirror:"⇆",cut:"✂",juke:"↯",truck:"▲",stiff:"✋",wirbel:"↻",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
+const SYM={traffic:"⁂",highpoint:"⤒",diving:"⤓",onehand:"☝\uFE0E",swat:"✖",loose:"✴\uFE0E",deflect:"Ψ",ballhawk:"◎",lockdown:"▣",speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",rip:"↑",swim:"≈",club:"✚",spin:"⟳",anchor:"⚓",punch:"●",mirror:"⇆",cut:"✂",juke:"↯",truck:"▲",stiff:"✋",wirbel:"↻",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
 const fx=(p,k)=>p.fx={k,until:(G.t||0)+9};
 function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p.fx.k];if(p.down)return;
  if(p.pull)return SYM.pull;if(p.side&&G.pass&&p.move&&!G.air&&!G.carrier)return SYM[p.move]}

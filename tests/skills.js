@@ -5,7 +5,7 @@ const r=await p.evaluate(()=>{still();startwert(12);const fehler=[],soll=(ok,was
  const ohne={skills:{}},mit=s=>({skills:{swim:s,spin:s}});
  soll(!kannAktion(ohne,"spin")&&kannAktion(mit(1),"spin")&&kannAktion(ohne,"swim"),"Gruppen");
  soll(aktionsBonus(ohne,"swim")==-S.ohne&&aktionsBonus(mit(1),"swim")==0&&aktionsBonus(mit(3),"swim")==2*S.jeStufe&&aktionsBonus(ohne,"rip")==0,"Stufen");
- Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move});
+ Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move,catchWahl:CPU_OFF.catchWahl});
  const z={};let letzte;const duell=window.passContest;window.passContest=o=>{const d=o.eng;duell(o);if(d.beat==o&&!o.eng)z[letzte]=(z[letzte]||0)+1};
  const wahl={},w=window.waehleAktion;window.waehleAktion=(d,o)=>{const k=w(d,o);letzte=AKTIONEN[k].name;soll(kannAktion(d,k),"unerlaubte Aktion");wahl[AKTIONEN[k].name]=(wahl[AKTIONEN[k].name]||0)+1;return k};
  for(let i=0;i<20;i++)for(const pl of PLAYS.filter(q=>q.type=="pass")){newGame();setup();choose(pl.id);lineUp();snap();ablaufen()}

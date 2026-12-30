@@ -247,11 +247,11 @@ function playZone(d){
 // ---------- Takt ----------
 function tick(){
  G.t++;const qb=G.pl[0];
- if(G.wind&&--G.wind.left<=0)launch();
+ if(G.wind&&--G.wind.left<=0&&launch())return;
  if(G.playdef.screen&&G.t==9)for(const o of team(0))if(o.pos=="OL"&&o.eng){o.eng.cool=0;release(o,o.eng)}
  if((!G.pass||G.playdef.draw&&!G.carrier)&&handOff())return;
  if(G.reverser&&reverseHandOff())return;
- if(G.askBall){G.askBall=false;if(defCtl().throwInAir())return}
+ if(G.askBall){G.askBall=false;const o=offCtl().catchWahl(),d=defCtl().throwInAir();if(o||d)return}
  for(const p of G.pl){p.px=p.x;p.py=p.y}
  for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+3}
   if(p.stun>0){p.stun--;continue}if(!p.down)(p.side?defense:offense)(p)}

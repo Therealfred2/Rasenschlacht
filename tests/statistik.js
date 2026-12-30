@@ -2,7 +2,7 @@
 const {seite}=require('./helfer');
 (async()=>{const{b,p,err}=await seite();
 const r=await p.evaluate(()=>{still();startwert(21);const fehler=[],soll=(ok,was)=>{if(!ok)fehler.push(was)};
- Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move});
+ Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move,catchWahl:CPU_OFF.catchWahl});
  soll(STATS.map(c=>c[0]).join()=="Passing,Rushing,Receiving,Blocking,Defense,Kickoffs,Kicking,Punting,Kickoff Returns,Punt Returns","Reihenfolge");
  const z={ziele:0,fang:0,drops:0,targets:0,zugelassen:0,yards:0,yac:0};
  for(let i=0;i<12;i++)for(const pl of PLAYS.filter(q=>q.type=="pass")){newGame();setup();choose(pl.id);lineUp();snap();ablaufen();

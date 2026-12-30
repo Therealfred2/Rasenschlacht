@@ -20,7 +20,20 @@ const LAUFMOVES={
  truck:{name:"Truck",gruppe:"grund",wert:c=>c.a.str,info:"bei Misserfolg noch ein halber Yard"},
  stiff:{name:"Stiff Arm",gruppe:"technik",wert:c=>c.a.str+1,info:"Kraft, Ball nur in einem Arm"},
  wirbel:{name:"Spin Move",gruppe:"spezial",wert:c=>c.a.agi+2,info:"am schwersten zu fassen, sonst Raumverlust"}};
-const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES};
+// Fang-Techniken der Receiver, sie greifen von selbst
+const FANG={
+ traffic:{name:"Catch in Traffic",gruppe:"technik"},
+ highpoint:{name:"High Point",gruppe:"technik"},
+ diving:{name:"Diving Catch",gruppe:"spezial"},
+ onehand:{name:"Einhand-Fang",gruppe:"spezial"}};
+// Passverteidigung: swat und loose sind Entscheidungen, der Rest greift von selbst
+const PASSD={
+ swat:{name:"Swat",gruppe:"technik"},
+ loose:{name:"Knock Loose",gruppe:"technik"},
+ deflect:{name:"Deflection",gruppe:"technik"},
+ ballhawk:{name:"Ballhawk",gruppe:"spezial"},
+ lockdown:{name:"Lockdown",gruppe:"spezial"}};
+const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...FANG,...PASSD};
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 const kannAktion=(p,k)=>SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0;
 // Zu- oder Abschlag aufs Duell: ohne Skill kostet eine Technik, Stufe 1 hebt das auf, darüber gibt es Boni

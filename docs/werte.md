@@ -120,3 +120,23 @@ Spieler mit Skills tragen vor dem Snap kleine Abzeichen über dem Helm: weiß f�
 ## Druck auf den QB (Anzeige)
 
 Beim Passspielzug, solange der QB den Ball hat: rotes **!** (nötiger Wurf +1) oder **!!** (+2 oder mehr) beim QB, rote Pfeile bei den Verursachern (freier Verteidiger näher als 3 Kästchen, oder geblockter Rusher näher als 2, der die Tasche eindrückt). Die Anzeige nutzt dieselbe Rechnung wie der Wurf (`druckAuf` in `pass.js`).
+
+## Fangen und Passverteidigung
+
+**Sprungkraft** (1–15) entscheidet zusammen mit der Körpergröße, wer im Duell höher an den Ball kommt (höchstens ±1,5 auf den Wurf).
+
+**Beim Pass**, wenn ein Verteidiger dran ist, wählt die Offense *Normal* oder *Sicher fangen* (+1, keine Drops, geht sofort zu Boden) und die Defense *Auf den Ball*, *Swat*, *Knock Loose* oder *Mann sichern*.
+
+| Skill | Gruppe | Wirkung |
+|---|---|---|
+| Catch in Traffic | Technik | im Fangduell, wenn der Verteidiger ganz nah ist |
+| High Point | Technik | im Fangduell, wenn etwas Abstand ist |
+| Diving Catch | Spezialität | rettet knapp verfehlte Bälle, der Receiver liegt danach |
+| Einhand-Fang | Spezialität | fängt manchmal trotz knapp verlorenem Duell |
+| Swat | Technik | schlägt leichter weg, fängt nie ab |
+| Knock Loose | Technik | schlägt den gefangenen Ball wieder heraus |
+| Deflection | Technik | Rusher in der Wurfbahn fälscht ab, auch geblockt; selten Interception |
+| Ballhawk | Spezialität | höhere Interception-Chance |
+| Lockdown | Spezialität | sein Gegenspieler in Manndeckung ist schwerer anzuspielen |
+
+Ohne gelernte Technik gibt es den üblichen Abzug (`skills.ohne`). Zahlen: `B.fangen` in `js/balance.js`.

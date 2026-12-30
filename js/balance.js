@@ -48,8 +48,11 @@ const B={
  hit:{wrap:2,hit:-1,fumbleAb:12},
  // Juke: so weit (in Kästchen) weicht der Läufer dafür nach hinten aus
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
- // Sprungkraft kommt später auf beide Seiten dazu. sichern = Tacklebonus für "Mann sichern"
- ball:{reichweite:1.6,vorteilFaenger:2,aufDenBall:2,abstandInt:5,fangInt:11,abprallInt:14,fangIntFehlwurf:15,sichern:2,freiNachFehler:6},
+ // dazu Sprungkraft, Größe und Techniken (fangen). sichern = Tacklebonus für "Mann sichern"
+ ball:{reichweite:1.6,vorteilFaenger:5.5,aufDenBall:2,abstandInt:5,fangInt:11,abprallInt:14,fangIntFehlwurf:15,sichern:2,freiNachFehler:6},
+ // Fang: Sprung- und Größenvorteil, Körperkontakt unter "koerper"; Sicher fangen, Diving, Einhand, Knock Loose, Deflection
+ fangen:{jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
+  deflWeit:4,deflBreit:.8,deflBasis:.03,deflJeSprung:.006,deflJeCm:.002,deflJeStufe:.02,deflMax:.14,abprallWeit:3,deflInt:.3,cpuTechnik:.4},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,

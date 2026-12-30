@@ -11,7 +11,7 @@ const N=+(process.argv[2]??1000),SPIELE=+(process.argv[3]??1000),DATEI=process.a
 function block({o,d,art,anzahl,seed}){
  window.setInterval=()=>1;window.clearInterval=()=>{};startwert(seed);
  // Entscheidungen im Spielzug trifft die Computerlogik, nicht der Zufall
- Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move});
+ Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move,catchWahl:CPU_OFF.catchWahl});
  // Oberfläche nur dann aufbauen, wenn ein Knopf gebraucht wird: sie kostet sonst über 90 % der Zeit
  const zeichnen=window.render;window.draw=()=>{};window.render=()=>{};
  const pick=l=>l[rnd()*l.length|0],s={},add=(k,v,w=1)=>{const e=s[k]||(s[k]=[0,0,0,0,0]);e[0]+=v;e[1]+=w;e[2]+=v*v;e[3]+=w*w;e[4]+=v*w};
