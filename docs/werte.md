@@ -161,3 +161,18 @@ Ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.
 | Pocket Presence | Spezialität | 25 % Chance, einmal je Spielzug dem Sack auszuweichen |
 | Shed | Technik | löst sich beim Lauf eher vom Block |
 | Wrap Up | Technik | Bonus beim Tackle |
+
+## Laufblock-Skills
+Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.
+
+| Skill | Gruppe | Wirkung je Stufe |
+|---|---|---|
+| Drive Block | Technik | schiebt beim gewonnenen Laufblock deutlich weiter |
+| Pull Lead | Technik | Bonus im Block, nachdem er gepullt ist |
+| Second Level | Technik | 25 % Chance, den D-Liner stehen zu lassen und einen Linebacker zu nehmen (einmal je Spielzug) |
+| Pancake | Spezialität | der Gegner liegt schon bei knapperem Sieg flach |
+
+## Diving Tackle
+Technik: jeder, ohne Skill mit Abzug (`B.skills.ohne`). Möglich, wenn der Ballträger knapp außer Reichweite ist und davonzieht,
+einmal je Verteidiger und Spielzug. Gelingt er, liegt der Läufer; sonst liegt der Verteidiger. In der Defense entscheidest du,
+der Computer hechtet mit Skill oder als letzter Mann. Zahlen: `B.dive`.

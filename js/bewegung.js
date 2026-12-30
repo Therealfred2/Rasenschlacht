@@ -111,7 +111,7 @@ function drive(o){
  const d=o.eng,qb=G.pl[0],R=B.rush;
  const push=(p,dx,dy)=>{p.x=runX(p.x+dx);p.y=runY(p.y+dy)};
  if(!protecting()){ // Lauf: der Stärkere arbeitet sich langsam durch
-  const L=B.laufblock,v=clamp((o.a.rbk+o.a.str-d.a.rst-d.a.str)*L.schubJePunkt*B.werte.laufblock+(o.gewicht-d.gewicht)*L.schubJeKg,L.maxZurueck,L.maxVor),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
+  const L=B.laufblock,v=clamp((o.a.rbk+o.a.str-d.a.rst-d.a.str)*L.schubJePunkt*B.werte.laufblock+(o.gewicht-d.gewicht)*L.schubJeKg+skillStufe(o,"drive")*B.wirkung.driveSchub,L.maxZurueck,L.maxVor),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
   push(o,dx/l*v,dy/l*v);push(d,dx/l*v,dy/l*v);return}
  d.since++;
  if(d.since==R.insideNach&&d.move=="inside"&&d10()+d.a.pas>d10()+o.a.pas+1){
@@ -145,13 +145,20 @@ function passContest(o){
  else if(m>=P.anker){d.boost=-A.halt;d.y=runY(d.y-.35)}}
 function runContest(o){
  const d=o.eng,L=B.laufblock,help=blockHelp(o,d,1.4,"rbk");
- const x=d10()+blockValue(o.a.rbk)+help,y=d10()+blockValue(d.a.rst)+skillStufe(d,"shed")*B.wirkung.shed,m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
+ const x=d10()+blockValue(o.a.rbk)+help+(o.pulled?skillStufe(o,"pull")*B.wirkung.pull:0),y=d10()+blockValue(d.a.rst)+skillStufe(d,"shed")*B.wirkung.shed,m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
  o.next=G.t+L.abstandWurf;
  if(m<L.patt)return;
- if(m>=L.pancake){release(o,d);umwerfen(lose,"pancake");inc(win,"Pancakes");fx(win,"pancake");say(`Pancake! ${win.label} legt ${lose.label} flach (${roll(x)}:${roll(y)}).`);return}
+ if(m>=L.pancake-(win==o?skillStufe(o,"flach")*B.wirkung.flach:0)){release(o,d);umwerfen(lose,"pancake");inc(win,"Pancakes");fx(win,"pancake");say(`Pancake! ${win.label} legt ${lose.label} flach (${roll(x)}:${roll(y)}).`);return}
  if(win==d){release(o,d);o.stun=L.betaeubtNachNiederlage;d.cool=G.t+L.betaeubtNachNiederlage;return}
- const k=(m<L.grossAb?L.schiebenKlein:L.schiebenGross)*clamp(1+(win.a.str-lose.a.str)*.1*B.werte.laufblock+(win.gewicht-lose.gewicht)*L.kJeKg,.5,1.6),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
+ if(weiterZumLinebacker(o,d))return;
+ const k=(1+(win==o?skillStufe(o,"drive")*B.wirkung.drive:0))*(m<L.grossAb?L.schiebenKlein:L.schiebenGross)*clamp(1+(win.a.str-lose.a.str)*.1*B.werte.laufblock+(win.gewicht-lose.gewicht)*L.kJeKg,.5,1.6),dx=d.x-o.x,dy=d.y-o.y,l=Math.hypot(dx,dy)||1;
  for(const p of[o,d]){p.x=runX(p.x+dx/l*k);p.y=runY(p.y+dy/l*k)}}
+
+// Second Level: der Blocker lässt den gewonnenen Gegner stehen und nimmt sich einen Linebacker vor
+function weiterZumLinebacker(o,d){
+ const s=skillStufe(o,"second");if(!s||o.zweite||d.pos!="DL"||rnd()>=s*B.wirkung.second)return false;
+ const lb=nearest(o,team(1).filter(x=>x.pos=="LB"&&free(x)&&dist(o,x)<B.wirkung.secondWeite));if(!lb)return false;
+ o.zweite=true;release(o,d);d.stun=B.wirkung.secondHalt;d.cool=G.t+B.wirkung.secondHalt+3;o.target=o.keep=lb;fx(o,"second");say(`${o.label} klettert zum Linebacker ${lb.label}.`);return true}
 
 // ---------- Offense ----------
 // beste Laufrichtung: nach vorn, weg von freien Verteidigern
@@ -173,7 +180,7 @@ function offense(p){
   const t=aussen?{x:gx,y:Math.max(G.los+1.5,p.y-1)}:gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,.95+(p.antritt>0&&p.antritt--?B.wirkung.yacTempo:0));
   if(clocked()&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
  if(p.eng)return;
- if(p.pull){moveTo(p,p.pull,p.pos=="OL"?1.8:1.2);if(dist(p,p.pull)<.5)p.pull=null;return}
+ if(p.pull){p.pulled=true;moveTo(p,p.pull,p.pos=="OL"?1.8:1.2);if(dist(p,p.pull)<.5)p.pull=null;return}
  if(G.reverser&&(p==G.reverser||p==G.runner))return moveTo(p,G.treff);
  if(pd.draw&&p==G.runner&&!c)return; // wartet auf den Ball
  if(pd.fake&&p==G.runner&&G.t<10)return moveTo(p,{x:qb.x,y:G.los+1});
@@ -301,29 +308,39 @@ function separate(){
 // true, wenn gerade eine Frage offen ist oder der Spielzug vorbei ist
 function tackleAttempts(c,holder){
  for(const d of team(1)){
-  if(d.down||d.stun||d.eng||d.cool>G.t||dist(d,holder)>B.tackle.reichweite)continue;
+  if(d.down||d.stun||d.eng||d.cool>G.t)continue;
+  if(dist(d,holder)>B.tackle.reichweite){if(c&&kannHechten(d,c)&&hechten(d,c))return true;continue}
   if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode())){duel(d,c);return true}
   if(holder==G.pl[0]&&holder.y>=G.los&&entwischt(holder,d))continue;
   if(tackle(d,holder))return true}
  return false}
+// Diving Tackle: der Läufer ist knapp außer Reichweite und zieht davon. Einmal je Verteidiger und Spielzug
+function kannHechten(d,c){
+ if(d.gehechtet||c==G.pl[0]&&c.y>=G.los&&!stMode())return false;
+ const l=dist(d,c);
+ return l<=B.dive.weite+skillStufe(d,"hecht")*B.dive.jeStufe&&l>Math.hypot(c.px-d.px,c.py-d.py)+.05}
+// true, wenn eine Frage offen ist oder der Spielzug vorbei ist
+function hechten(d,c){
+ const los=()=>{d.gehechtet=true;return tackle(d,c,null,null,true)};
+ return defCtl().dive(d,c,los)}
 // Pocket Presence: der QB spürt den Rusher und weicht einmal je Spielzug aus
 function entwischt(qb,d){
  const s=skillStufe(qb,"pocket");if(!s||!G.pass||qb.entwischt||rnd()>=s*B.wirkung.pocket)return false;
  qb.entwischt=true;anstrengen(qb,B.muede.einsatz);qb.x=setX(qb.x+(qb.x>=d.x?1.3:-1.3));d.cool=G.t+10;fx(qb,"pocket");say(`${qb.label} weicht ${d.label} in der Pocket aus!`);return true}
 // true, wenn der Spielzug vorbei ist
-function tackle(d,c,move,style){
- anstrengen(d,B.muede.tackle);if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
- const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck)+skillStufe(d,"wrap")*B.wirkung.wrap,run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves++*B.tackle.jeWeitererMove:0);c.frisch=0;
+function tackle(d,c,move,style,hecht){
+ anstrengen(d,hecht?B.muede.einsatz:B.muede.tackle);if(hecht)fx(d,"hecht");if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves++*B.tackle.jeWeitererMove:0);c.frisch=0;
  if(move=="juke"||move=="wirbel"){c.x=setX(c.x+(c.x>=d.x?1:-1))}
  const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf){
-  fx(d,"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
+  fx(d,hecht?"hecht":"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
   // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
   if(!qbHinten())c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
   if(c.y<ENDZONE){touchdown();return true}
   if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
   else if(c.y>G.los)inc(d,"TFL");
   if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb){inc(c,"Fumbles");inc(d,"FF");endDrive(`Fumble! ${d.label} schlägt ${c.label} den Ball heraus.`);return true}
-  finish(`${d.label} ${qbHinten()?"sackt":"tackelt"} ${c.label} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
- if(!move)fx(c,"broke");
- umwerfen(d,"tackle");say(`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}
+  finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
+ if(!move&&!hecht)fx(c,"broke");
+ umwerfen(d,"tackle");say(hecht?`${d.label} hechtet ins Leere (${roll(x)}:${roll(y)}).`:`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}

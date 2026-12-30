@@ -58,7 +58,11 @@ const B={
  ballart:{weite:[0,1,4],schlechtBis:7,ungenauBis:10,fang:{niedrig:-1,schlecht:-3},spirale:[.1,.3,.45,.6],spiralTempo:.75,spiralFang:1,cpuBall:.15},
  // YAC: Antritt (Tempo-Plus, Ticks je Stufe) und Bonus gegen den ersten Tackle; pocket: Chance je Stufe, dem Sack zu entwischen;
  // shed: je Stufe im Laufblock; wrap: je Stufe beim Tackle
- wirkung:{yacTempo:.2,yacTicks:6,yacTackle:1,pocket:.25,shed:.5,wrap:.7},
+ wirkung:{yacTempo:.2,yacTicks:6,yacTackle:1,pocket:.25,shed:.5,wrap:.7,
+  // Laufblock je Stufe: mehr Schub, Bonus nach dem Pull, Chance zum Linebacker (und wie weit), Pancake schon früher
+  drive:.4,driveSchub:.02,pull:1.5,second:.25,secondWeite:4.5,secondHalt:22,flach:1},
+ // Diving Tackle: Reichweite (je Stufe mehr) und Abzug gegenüber einem normalen Tackle
+ dive:{weite:1.4,jeStufe:.2,malus:4},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,

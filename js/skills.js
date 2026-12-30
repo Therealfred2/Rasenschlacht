@@ -41,7 +41,15 @@ const POSITION={
  pocket:{sym:"◇",name:"Pocket Presence",gruppe:"spezial"},
  shed:{sym:"⤴\uFE0E",name:"Shed",gruppe:"technik"},
  wrap:{sym:"∩",name:"Wrap Up",gruppe:"technik"}};
-const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION};
+// Laufblock, wirkt wie die Positions-Skills nur mit Stufe (B.wirkung)
+const LAUFBLOCK={
+ drive:{sym:"⇧",name:"Drive Block",gruppe:"technik"},
+ pull:{sym:"➠",name:"Pull Lead",gruppe:"technik"},
+ second:{sym:"⇈",name:"Second Level",gruppe:"technik"},
+ flach:{sym:"▬",name:"Pancake",gruppe:"spezial"}};
+// Hechten nach einem Ballträger, der gerade außer Reichweite vorbeizieht (B.dive)
+const HECHT={hecht:{sym:"⤵\uFE0E",name:"Diving Tackle",gruppe:"technik"}};
+const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 const kannAktion=(p,k)=>SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0;
 // Zu- oder Abschlag aufs Duell: ohne Skill kostet eine Technik, Stufe 1 hebt das auf, darüber gibt es Boni
