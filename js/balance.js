@@ -62,6 +62,9 @@ const B={
   // Laufblock je Stufe: mehr Schub, Bonus nach dem Pull, Chance zum Linebacker (und wie weit), Pancake schon früher
   drive:.4,driveSchub:.02,pull:1.5,second:.25,secondWeite:4.5,secondHalt:22,flach:1},
  // Diving Tackle: Reichweite (je Stufe mehr) und Abzug gegenüber einem normalen Tackle
+ // Fumble-Chance je normalem Tackle (sack und wrap als Faktor), jeKon = Einfluss der Konzentration um den Wert mitte.
+ // snap = Chance auf einen schlechten Snap; Shotgun/Pistol ab so vielen Kästchen Abstand des QB zur Line
+ fumble:{tackle:.012,sack:5,wrap:.5,mitte:6,jeKon:.15,snap:{center:.003,pistol:.009,shotgun:.012},pistolAb:3,shotgunAb:4.5},
  // Freier Ball: sprung = wie weit er springt, rollt = Anteil, der je Tick bleibt; frei = so viele Ticks kann ihn keiner fassen.
  // merken/spaet = wer zu niedrig würfelt, reagiert später; greifen = W10 + Konzentration zum Sichern; platz = so viel Raum braucht es zum Aufheben
  lose:{sprung:.7,rollt:.8,frei:3,reichweite:.9,ende:45,merken:12,spaet:6,verdutzt:10,greifen:11,daneben:6,platz:1.6,tempo:.85},

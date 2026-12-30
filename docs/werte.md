@@ -195,6 +195,7 @@ Deflections an der Line bleiben davon unberührt.
 `js/ball.js`, Zahlen in `B.lose`. Auslöser: hartes Tackle (deine Defense), verwackelter Toss, misslungene Reverse-Übergabe.
 - Der Ball springt und rollt, alle laufen hin; wer das Würfeln mit Run Awareness und Konzentration verliert, reagiert später.
 - Wer am Ball ist: Konzentration + Kraft + W10 entscheidet das Gerangel, dann W10 + Konzentration zum Festhalten.
+- Auslöser außerdem: jedes normale Tackle mit kleiner Chance (`B.fumble`, beim Sack deutlich höher, beim sicheren Umklammern halb) und schlechte Snaps (Shotgun 1,2 %, Pistol 0,9 %, Center 0,3 %).
 - Ohne Gegner in der Nähe (`platz`) wird der Ball aufgehoben und gelaufen, sonst wirft sich der Spieler drauf.
 - Offense sichert: nächster Versuch vom Fundort. Defense sichert oder trägt ihn zurück: Ballbesitz wechselt. Erreicht sie die Goal Line, sind es 6 Punkte.
 - Seitenaus: die Offense behält den Ball. Durch die gegnerische Endzone: Touchback.

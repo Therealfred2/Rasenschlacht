@@ -11,6 +11,14 @@ function fumble(c,text){
  if(!c.down){c.stun=Math.max(c.stun,L.verdutzt)}
  G.carrier=null;G.ball=G.lose;G.run=true;G.pass=false;G.reverser=null;
  say(`${text} Der Ball ist frei!`)}
+// Misslungener Snap: aus Shotgun und Pistol öfter als direkt unter dem Center (B.fumble.snap)
+function badSnap(){
+ const qb=G.pl[0],F=B.fumble,tiefe=qb.y-G.los,art=tiefe>=F.shotgunAb?"shotgun":tiefe>=F.pistolAb?"pistol":"center";
+ const c=team(0).filter(p=>p.pos=="OL").sort((a,b)=>Math.abs(a.x-qb.x)-Math.abs(b.x-qb.x))[0];
+ if(rnd()>=F.snap[art]*Math.max(.3,1+(F.mitte*2-c.a.kon-qb.a.kon)/2*F.jeKon))return;
+ fumble(qb,art=="center"?"Die Ballübergabe vom Center misslingt!":`Schlechter Snap von ${c.label}!`);
+ // der Ball rutscht am QB vorbei nach hinten; er selbst ist gleich wieder dabei
+ const b=G.lose;b.y=b.y0=runY(qb.y+(art=="center"?.3:1));b.vy=Math.abs(b.vy)*(art=="center"?.3:1);qb.stun=art=="center"?1:3}
 // Ball verspringt, weil ihn keiner festhalten konnte
 function abprallen(b){const L=B.lose;b.vx=(rnd()-.5)*L.sprung*2;b.vy=(rnd()-.5)*L.sprung*2}
 function loseTick(){
@@ -34,27 +42,29 @@ function loseTick(){
 function sichern(p,b){
  const eigener=p.side==b.von.side,gegnerNah=G.pl.some(q=>q.side!=p.side&&!q.down&&dist(q,p)<B.lose.platz);
  // aufheben nur mit Platz; in der gegnerischen Endzone oder im Gedränge wirft er sich drauf
- const lauf=!gegnerNah&&!(eigener?false:stMode()||p.y<ENDZONE);
+ const lauf=!gegnerNah&&!stMode()&&(eigener||p.y>=ENDZONE);
  p.x=b.x;p.y=b.y;p.cool=0;G.lose=null;G.ball=p;
  if(!eigener)inc(p,"FR");
  if(eigener){
   G.carrier=p;
   if(lauf){p.antritt=0;G.moves=0;return say(`${p.label} hebt den Ball auf und läuft!`)}
   p.down=true;
+  // beim Return zählt die Strecke weiter für den Returner
+  if(stMode()){b.von.y=p.y;G.carrier=G.ball=b.von}
   if(p.y<ENDZONE)return touchdown();
   return finish(`${p.label} sichert den freien Ball.`,p.y-ENDZONE)}
  if(lauf){G.carrier=p;G.zurueck={von:b.von,start:p.y};return say(`${p.label} hebt den Ball auf und läuft zurück!`)}
- p.down=true;verloren(p,p.y,`Fumble! ${p.label} sichert den Ball.`)}
+ p.down=true;verloren(p,p.y,`Fumble! ${p.label} sichert den Ball.`,b.von)}
 // Ballbesitz wechselt: y = wo der Ball tot ist
-function verloren(p,y,text){
- const von=G.lose?.von||G.zurueck?.von||G.ballVon;G.lose=G.zurueck=null;
+function verloren(p,y,text,von=G.zurueck?.von){
+ G.lose=G.zurueck=null;
  G.turnSpot=y-ENDZONE;
  // bei Returns rechnet die Special-Teams-Auswertung mit dem Ort, an dem der Ballträger steht
  if(stMode()&&von){von.y=y;G.carrier=von}else G.carrier=p;
  return endDrive(text)}
 function loseAus(b){
  const von=b.von;G.lose=null;
- if(b.y<=ENDZONE){G.lose=null;G.ballVon=von;return verloren(von,ENDZONE,"Fumble! Der Ball geht durch die Endzone: Touchback.")}
+ if(b.y<=ENDZONE)return verloren(von,ENDZONE,"Fumble! Der Ball geht durch die Endzone: Touchback.",von)
  // nach vorn ins Aus zählt nur bis zur Stelle des Fumbles
  const y=Math.max(b.y,b.y0);G.carrier=G.ball=von;von.x=b.x;von.y=y;
  return finish("Der freie Ball geht ins Aus.",y-ENDZONE)}

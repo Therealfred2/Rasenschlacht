@@ -24,7 +24,7 @@ function snap(){
  const missed=centerReadsBlitz();
  if(pl.type=="toss")tossBlockers(los);
  const notes=pressCoverage(cover);
- coachZug++;say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");render();go()}
+ coachZug++;say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");badSnap();render();go()}
 // Reverse: zuerst geht alles zur falschen Seite; der Receiver von der Zielseite gegenüber holt den Ball ab
 function startReverse(los){
  const seite=G.gap<10.5?1:-1; // von hier kommt der Receiver
@@ -320,6 +320,7 @@ function separate(){
 // true, wenn gerade eine Frage offen ist oder der Spielzug vorbei ist
 function tackleAttempts(c,holder){
  for(const d of team(1)){
+  if(G.lose)return true;
   if(d.down||d.stun||d.eng||d.cool>G.t)continue;
   if(dist(d,holder)>B.tackle.reichweite){if(c&&kannHechten(d,c)&&hechten(d,c))return true;continue}
   if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode())){duel(d,c);return true}
@@ -339,6 +340,9 @@ function hechten(d,c){
 function entwischt(qb,d){
  const s=skillStufe(qb,"pocket");if(!s||!G.pass||qb.entwischt||rnd()>=s*B.wirkung.pocket)return false;
  qb.entwischt=true;anstrengen(qb,B.muede.einsatz);qb.x=setX(qb.x+(qb.x>=d.x?1.3:-1.3));d.cool=G.t+10;fx(qb,"pocket");say(`${qb.label} weicht ${d.label} in der Pocket aus!`);return true}
+// auch beim normalen Tackle geht selten der Ball verloren: öfter beim Sack und beim Truck, seltener bei sicherem Umklammern
+function fumbleChance(c,style,sack){const F=B.fumble;
+ return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)}
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style,hecht){
  anstrengen(d,hecht?B.muede.einsatz:B.muede.tackle);if(hecht)fx(d,"hecht");if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
@@ -352,7 +356,7 @@ function tackle(d,c,move,style,hecht){
   if(c.y<ENDZONE){touchdown();return true}
   if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
   else if(c.y>G.los)inc(d,"TFL");
-  if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
+  if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
   finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${roll(x)}:${roll(y)}).`,c.y-ENDZONE);return true}
  if(!move&&!hecht)fx(c,"broke");
  umwerfen(d,"tackle");say(hecht?`${d.label} hechtet ins Leere (${roll(x)}:${roll(y)}).`:`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}
