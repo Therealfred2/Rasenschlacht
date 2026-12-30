@@ -28,7 +28,7 @@ Benannt wird man nach dem **Fest, an dem man geboren ist**: Laternentag, Siebent
 
 Jedes Fürstentum hat eigene Feste. Aus Höflichkeit feiern alle die Feste aller anderen mit. So kommen im Jahr **342 Feiertage** zusammen. Übrig bleiben zweiundzwanzig graue Tage und der eine ohne Fürst.
 
-Gearbeitet wird trotzdem. Es heißt nur anders. Das Fest der Arbeit dauert sechs Wochen, und niemand hat es je von der Ernte unterscheiden können. Im Winter wird besonders viel getanzt. Das ist kein Brauch, das ist die Heizung.
+Gearbeitet wird trotzdem. Es heißt nur anders. Das Fest der Arbeit dauert sechs Wochen, und niemand hat es je von der Ernte unterscheiden können.
 
 ## Was die Musik übertönt
 
@@ -44,7 +44,7 @@ Manche tanzen, um zu vergessen. Die meisten tanzen, weil sie es genau wissen.
 
 Die Kohle war bezahlt. Den Vertrag hatten alle zweiundfünfzig Fürsten unterschrieben, was allein vier Monate und elf Bankette gekostet hatte. Die Quittung hängt gerahmt im Festsaal von Reigen. Geliefert wurde bis heute nicht.
 
-In jenem Winter erfroren in Varn Menschen, die nicht mehr tanzen konnten: Alte, Kranke und Kinder. An sie erinnert das **Frostfest**. Jeder Haushalt verheizt ein Möbelstück, und ein Stuhl bleibt am Feuer frei. Es ist das einzige Fest ohne Musik.
+In jenem Winter erfroren in Varn Menschen, zuerst die Alten, die Kranken und die Kinder. An sie erinnert das **Frostfest**. Jeder Haushalt verheizt ein Möbelstück, und ein Stuhl bleibt am Feuer frei. Es ist das einzige Fest ohne Musik.
 
 Im Februar darauf folgt das **Siegesfest**. Varn hat den Krieg nämlich gewonnen. Verkündet hat das der Wochenfürst, in dessen Woche plötzlich niemand mehr schoss. Der Gegner wird jedes Jahr eingeladen. Die Einladungen liegen in Königsdruck, auf dem Stapel mit den Kohleanfragen.
 
@@ -70,7 +70,9 @@ Weil niemand an einem Feiertag von einer Niederlage erfährt, halten sich in Var
 
 Die Auswahl Varns. Jedes Fürstentum stellt einen Spieler, das ergibt zweiundfünfzig, und jeder besteht darauf, Kapitän zu sein. Es wechselt wöchentlich.
 
-**Uniform:** Die Trikots sind zweifarbig, damit sich niemand auf eine Farbe einigen musste. Um den Lederhelm liegen Bänder und Federn, die Schulterplatten sind mit Blumen bemalt. An den Bändern hängen Schellen. Der Gegner hört also immer, woher die Boten kommen. Vor Täuschungen stopfen sie die Schellen mit Watte aus. Wird es auf dem Feld plötzlich still, ist es meistens schon zu spät.
+**Uniform:** Rock in **Petrol** `#1d5f66` mit goldenen Schnüren, weiße Hosen, versilberte Schulterplatten, auf dem Helm eine weiße Feder. Der Schnitt ist älter als die Republik und erinnert an die [Garde-Falken](uniformen.md). In der Kesselmark hört man das ungern, denn beide Länder hatten einmal denselben Schneider.
+
+Bunt ist nur die **Schärpe**: Jeder trägt die Farbe seines Fürstentums, und wer sie schmutzig macht, schreibt danach einen Brief nach Hause. Vor Täuschungen tauschen die Boten ihre Schärpen untereinander. Bis der Gegner gemerkt hat, wer jetzt wer ist, steht meistens schon jemand in der Endzone.
 
 **Offense, „der große Maskenlauf“:** Jeder Spielzug ist ein einstudierter Tanz mit elf Rollen, und bei jedem sieht es aus, als hätte ein anderer den Ball. Viele Täuschungen, Rückgaben und Würfe von Leuten, die gar nicht werfen dürften. Klappt es, ist es das Schönste, was man auf Rasen sehen kann. Klappt es nicht, liegen elf Boten übereinander und applaudieren.
 
