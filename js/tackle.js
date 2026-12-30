@@ -1,0 +1,60 @@
+// TACKLE: zu Boden bringen, hechten, Ball verlieren.
+
+// gedämpfter Spielerwert für Laufblock und Tackle
+const damped=(v,weight)=>B.werte.mitte+(v-B.werte.mitte)*weight;
+const blockValue=v=>damped(v,B.werte.laufblock),tackleValue=v=>damped(v,B.werte.tackle);
+const roll=v=>v.toLocaleString("de-DE",{maximumFractionDigits:1});
+// ---------- Wucht und Schwung ----------
+// Wucht: Gewicht mal aktuelles Tempo
+const wucht=p=>p.gewicht*(p.v||0);
+// Schwung: wie schnell er gerade ist, gemessen an seinem Höchsttempo (0 = steht, 1 = Sprint). Zählt für jeden Sprung
+const schwung=p=>clamp((p.v||0)/p.sp,0,1);
+// zu Boden gehen; wer beweglich ist, steht schneller wieder auf (Ballträger und QB bleiben liegen)
+function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round(B.liegen[art]-p.a.agi*B.liegen.jeAgi+(p.gewicht-B.liegen.normalKg)*B.liegen.jeKg))}
+// ---------- Tackle ----------
+// true, wenn gerade eine Frage offen ist oder der Spielzug vorbei ist
+function tackleAttempts(c,holder){
+ for(const d of team(1)){
+  if(G.lose)return true;
+  if(d.down||d.stun||d.eng||d.cool>G.t)continue;
+  if(dist(d,holder)>B.tackle.reichweite){if(c&&kannHechten(d,c)&&hechten(d,c))return true;continue}
+  if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode())){duel(d,c);return true}
+  if(holder==G.pl[0]&&holder.y>=G.los&&entwischt(holder,d))continue;
+  if(tackle(d,holder)||G.lose)return true}
+ return false}
+// Diving Tackle: der Läufer ist knapp außer Reichweite und zieht davon. Einmal je Verteidiger und Spielzug
+function kannHechten(d,c){
+ if(d.gehechtet||c==G.pl[0]&&c.y>=G.los&&!stMode())return false;
+ const l=dist(d,c);
+ return l<=B.dive.weite+schwung(d)*B.dive.weiteSchwung+skillStufe(d,"hecht")*B.dive.jeStufe&&l>Math.hypot(c.px-d.px,c.py-d.py)+.05}
+// true, wenn eine Frage offen ist oder der Spielzug vorbei ist
+function hechten(d,c){
+ const los=()=>{d.gehechtet=true;return tackle(d,c,null,null,true)};
+ return defCtl().dive(d,c,los)}
+// Pocket Presence: der QB spürt den Rusher und weicht einmal je Spielzug aus
+function entwischt(qb,d){
+ const s=skillStufe(qb,"pocket");if(!s||!G.pass||qb.entwischt||rnd()>=s*B.wirkung.pocket)return false;
+ qb.entwischt=true;anstrengen(qb,B.muede.einsatz);qb.x=setX(qb.x+(qb.x>=d.x?1.3:-1.3));d.cool=G.t+10;fx(qb,"pocket");say(`${qb.label} weicht ${d.label} in der Pocket aus!`);return true}
+// auch beim normalen Tackle geht selten der Ball verloren: öfter beim Sack und beim Truck, seltener bei sicherem Umklammern
+function fumbleChance(c,style,sack){const F=B.fumble;
+ return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)}
+// true, wenn der Spielzug vorbei ist
+function tackle(d,c,move,style,hecht){
+ anstrengen(d,hecht?B.muede.einsatz:B.muede.tackle);if(hecht)fx(d,"hecht");if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")+schwung(d)*B.dive.schwung-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves++*B.tackle.jeWeitererMove:0);c.frisch=0;
+ if(move=="juke"||move=="wirbel"){c.x=setX(c.x+(c.x>=d.x?1:-1))}
+ const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
+ if(x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf)return zuBoden(d,c,{move,style,hecht,mehr,wurf:`${roll(x)}:${roll(y)}`});
+ if(!move&&!hecht)fx(c,"broke");
+ umwerfen(d,"tackle");say(hecht?`${d.label} hechtet ins Leere (${roll(x)}:${roll(y)}).`:`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}
+// der Ballträger geht zu Boden: Touchdown, Sack, Fumble oder einfach das Ende des Spielzugs
+function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),T=B.tackle;
+ fx(d,hecht?"hecht":"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
+ // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
+ if(!qbHinten())c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
+ if(c.y<ENDZONE){touchdown();return true}
+ if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
+ else if(c.y>G.los)inc(d,"TFL");
+ if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
+ finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}

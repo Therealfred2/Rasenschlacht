@@ -23,13 +23,11 @@ function badSnap(){
 function abprallen(b){const L=B.lose;b.vx=(rnd()-.5)*L.sprung*2;b.vy=(rnd()-.5)*L.sprung*2}
 function loseTick(){
  const b=G.lose,L=B.lose;b.t++;
- for(const p of G.pl){p.px=p.x;p.py=p.y}
- for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+2}
-  if(p.stun>0){p.stun--;continue}if(!p.down)moveTo(p,b)}
+ jederZug(p=>moveTo(p,b),2);
  b.x+=b.vx;b.y+=b.vy;b.vx*=L.rollt;b.vy*=L.rollt;
  for(const p of G.pl)rutschen(p);
  separate();
- for(const p of G.pl){p.v=Math.hypot(p.x-p.px,p.y-p.py);p.arbeit+=p.v*B.muede.jeWeg}
+ messeTempo();
  if(!inBounds(b.x)||b.y<.4||b.y>47.6)return loseAus(b);
  if(b.t<L.frei)return;
  let dran=G.pl.filter(p=>!p.down&&!p.stun&&p.cool<=G.t&&dist(p,b)<=L.reichweite);
@@ -71,19 +69,18 @@ function loseAus(b){
 // ---------- Rücklauf der Defense ----------
 function zurueckTick(){
  const c=G.carrier,L=B.lose,ziel=eigeneLinie();
- for(const p of G.pl){p.px=p.x;p.py=p.y}
- for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+2}
-  if(p.stun>0){p.stun--;continue}if(p.down||p==c)continue;
+ jederZug(p=>{
+  if(p==c)return;
   // Mitspieler stellen sich dem nächsten Verfolger in den Weg, alle anderen jagen
   if(p.side==c.side){const g=nearest(c,G.pl.filter(q=>q.side!=p.side&&!q.down));moveTo(p,g?{x:(g.x+c.x)/2,y:(g.y+c.y)/2}:c)}
-  else{const k=dist(p,c)<2?0:Math.min(dist(p,c)/p.sp,8)*.5;moveTo(p,{x:c.x+(c.x-c.px)*k,y:c.y+(c.y-c.py)*k})}}
+  else{const k=dist(p,c)<2?0:Math.min(dist(p,c)/p.sp,8)*.5;moveTo(p,{x:c.x+(c.x-c.px)*k,y:c.y+(c.y-c.py)*k})}},2);
  // der Returner nimmt die Richtung mit dem meisten Platz
  const jaeger=G.pl.filter(q=>q.side!=c.side&&!q.down);
  const wert=g=>{const t={x:c.x+Math.sin(g)*2,y:c.y+Math.cos(g)*2};return t.y-c.y+Math.min(...jaeger.map(q=>dist(q,t)),4)*.8-(inBounds(t.x)?0:5)};
  const g=[-1.3,-.9,-.45,0,.45,.9,1.3].sort((a,z)=>wert(z)-wert(a))[0];
  moveTo(c,{x:c.x+Math.sin(g)*2,y:c.y+Math.cos(g)*2},L.tempo);
  separate();
- for(const p of G.pl){p.v=Math.hypot(p.x-p.px,p.y-p.py);p.arbeit+=p.v*B.muede.jeWeg}
+ messeTempo();
  const yards=()=>fmt(Math.max(0,yd(c.y-G.zurueck.start)));
  if(c.y>=ziel){const t=`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück: Touchdown für die Defense!`;inc(c,"Def TD");return verloren(c,ziel,t)}
  if(!inBounds(c.x))return verloren(c,c.y,`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück und geht ins Aus.`);

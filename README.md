@@ -10,7 +10,11 @@
 | js/regeln.js | Spielstand, Aufstellung, Downs, Punkte |
 | js/deckung.js | Aufgaben der Defense: Deckungen und Druck |
 | js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
-| js/bewegung.js | alles nach dem Snap: Laufen, Blocken, Tackeln |
+| js/bewegung.js | wohin jeder läuft, Takt des Spielzugs |
+| js/snap.js | Snap, Hand Off, Reverse |
+| js/block.js | Pass Rush und Blockduelle |
+| js/tackle.js | Tackle, Diving Tackle, Umwerfen |
+| js/ball.js | freier Ball und Rücklauf |
 | js/skills.js | Alle Skills mit Gruppen, Stufen und Zeichen |
 | js/pass.js | Der Wurf: Weite, Druck, Ballqualität, Deflection, Computer-QB |
 | js/fangen.js | Die Ankunft: Wahl beider Seiten, Duell, Fang, Interception |
