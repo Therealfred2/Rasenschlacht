@@ -92,3 +92,5 @@ Der Spieler entscheidet im Arbeitszimmer selbst:
 1. **Einwerfen.** Die Kessel gehen aus. Der Himmel wird langsam klar, aber Wärme, Wasser und Arbeit fallen weg, und die Liga ist Geschichte.
 2. **Liegen lassen.** Alles bleibt, wie es ist. Man weiß jetzt nur, warum.
 3. **Die fehlende Karte stanzen.** Im Zimmer liegt das Siegel. Wer die Karte schreibt, bestimmt, wem die Automaten künftig gehorchen. Zum Beispiel sich selbst.
+
+Wie es danach weitergeht, wenn an der Grenze zu Varn wieder Truppen stehen, erzählt [endspiel.md](endspiel.md).

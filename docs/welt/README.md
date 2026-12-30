@@ -21,6 +21,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [varn.md](varn.md) | Die Republik der Fürstentümer: Feste, Boteln, Bunte Boten |
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
+| [endspiel.md](endspiel.md) | **Spoiler:** das Grenzspiel gegen Varn, letzter Abschnitt der Kampagne |
 
 ## Leitlinien
 
