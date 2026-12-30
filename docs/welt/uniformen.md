@@ -86,4 +86,9 @@ Zu Hause wird die Hauptfarbe getragen, auswärts bei ähnlichen Farben die Zweit
 
 ---
 
+## Zwei Bildstile
+
+- **Farbige Porträts** für Spieler und Sammelbilder: große, abgerundete Formen, übertriebene Merkmale und ausdrucksvolle Augen (`bilder/portraet.py`).
+- **Alte Fotografien** für andere Zwecke, etwa Akten, Zeitungen und Fundstücke. Es gibt sie auf [Fotokarton](bilder/fotos/brandt_karton.svg) und mit [Büttenrand](bilder/fotos/brandt_buettenrand.svg). `bilder/foto.py` macht aus jedem Porträt eine solche Aufnahme.
+
 Die Teamkarten erzeugt `bilder/karten.py`, die Starkarten `bilder/stars.py` (jeweils `python3 datei.py zielordner`). Farben, Körperbau und Zubehör stehen dort je Team an einer Stelle.

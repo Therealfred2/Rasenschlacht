@@ -6,7 +6,7 @@ Im Spiel teilen sich bisher alle Teams denselben Kader. Die Zuordnung hier gilt 
 
 ![Alle Starkarten](bilder/stars/tafel.svg)
 
-Die Vorderseiten zeigen die Stars im Profil, jeweils mit einem Detail aus ihrer Geschichte. Jede Karte hat eine [Rückseite](bilder/stars/tafel_hinten.svg) mit vier Werten als Druckanzeigen. Von allen gibt es außerdem [Aktionsbilder](bilder/stars/aktion/tafel.svg) in ganzer Figur. In der Kesselmark liegen die Bilder Quills Hustenpastillen bei.
+Die Vorderseiten zeigen die Stars als farbige Porträts, jeweils mit einem Detail aus ihrer Geschichte. Jede Karte hat eine [Rückseite](bilder/stars/tafel_hinten.svg) mit vier Werten als Druckanzeigen. Von allen gibt es außerdem [Aktionsbilder](bilder/stars/aktion/tafel.svg) in ganzer Figur. In der Kesselmark liegen die Bilder Quills Hustenpastillen bei.
 
 ## Hauptmann Brandt, QB, Nr. 12
 <img src="bilder/stars/brandt.svg" width="240" alt="Hauptmann Brandt"> <img src="bilder/stars/brandt_hinten.svg" width="240" alt="Rückseite">
@@ -30,7 +30,7 @@ Im Krieg blieb seine Mutter mit einer Depesche im Qualm. Der Bescheid führt sie
 <img src="bilder/stars/rossi.svg" width="240" alt="Rossi"> <img src="bilder/stars/rossi_hinten.svg" width="240" alt="Rückseite">
 
 **Rammböcke, Ork** · Kraft 15, Run Blocking 13, Agilität 1
-Stärker ist niemand in der Liga. Einmal gab er sein Wort, sich nicht vom Fleck zu rühren. Es dauerte zwei Tage, bis jemand merkte, dass man ihn davon entbinden musste.
+Stärker ist niemand in der Liga. Einmal gab er sein Wort, sich nicht vom Fleck zu rühren. Es dauerte zwei Tage, bis jemand merkte, dass man ihn davon entbinden musste. Seitdem nistet ein Vogel auf seinem Helmhorn, und Rossi bewegt den Kopf sehr vorsichtig.
 
 ## Sommer, WR, Nr. 11
 <img src="bilder/stars/sommer.svg" width="240" alt="Sommer"> <img src="bilder/stars/sommer_hinten.svg" width="240" alt="Rückseite">

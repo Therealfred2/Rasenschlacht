@@ -1,7 +1,7 @@
 """Zeichnet die 16 Starkarten: Profilportraet, Rueckseite und Aktionsbild (Unterordner aktion). Aufruf: python3 stars.py zielordner"""
 import sys,os,math,copy
 import karten as K
-import profil
+import portraet
 from karten import P,L,C,R,T,INK,BR,LE,LED,W,H,svg
 OUT=sys.argv[1] if len(sys.argv)>1 else "aus"
 TEAM={t["id"]:t for t in K.teams}
@@ -117,8 +117,12 @@ def spieler(s):
     if s.get("breit"):t["bau"]="mensch_breit"
     return t
 def vorne(s,n):
-    """Profilportraet"""
-    fig,hg=profil.bueste(s,spieler(s));return karte(s,n,hg+fig,.42,0)
+    """Portraet"""
+    t=TEAM[s["t"]];hg,fig=portraet.szene(s["id"],t);i=s["id"];rf=t["zweit"] if s["t"]=="amt" else t["haupt"]
+    o=f'<defs><clipPath id="p{i}"><rect x="30" y="30" width="540" height="740" rx="10"/></clipPath></defs>'+R(0,0,W,H,"#ecdfbf",0,18)+f'<g clip-path="url(#p{i})">{hg}{fig}</g>'
+    o+=f'<rect x="30" y="30" width="540" height="740" rx="10" fill="none" stroke="{INK}" stroke-width="5"/><rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{rf}" stroke-width="6"/>'
+    o+=wappen(s["t"],68,824,.56)+T(536,836,t["nr"] and str(s["nr"]) or "– –",30,INK)
+    return o+T(302,824,s["n"].upper(),44 if len(s["n"])<9 else 36 if len(s["n"])<12 else 30,INK)+T(302,860,f'{s["pos"]} · {t["name"].title() if s["t"]!="schatten" else "– –"}',20,"#6b4a2a",x2='font-style="italic"')
 def aktion(s,n):
     """Ganzkoerper in Pose"""
     t=spieler(s);f=K.figur
