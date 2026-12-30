@@ -5,6 +5,9 @@ const r=await p.evaluate(()=>{still();startwert(8);const fehler=[],soll=(ok,was)
  const mk=(spr,groesse,skills={})=>({a:{spr},groesse,skills});
  soll(luftVorteil(mk(12,196),mk(6,180))==B.fangen.luftMax&&luftVorteil(mk(6,188),mk(6,188))==0,"Luftvorteil");
  soll(["traffic","highpoint","diving","onehand","swat","loose","deflect","ballhawk","lockdown"].every(k=>SKILL[k]&&SYM[k]),"Skills und Zeichen");
+ // Ballqualität: kurz ohne Druck nie schlecht, Spirale nie bei schlechtem Wurf
+ soll(BALL_TEXT.hoch&&SYM.spiral&&SYM.schlecht&&!spirale("schlecht"),"Ball-Zeichen");
+ const zq={},bq=window.ballQualitaet;window.ballQualitaet=p=>{const q=bq(p);zq[q||"gut"]=(zq[q||"gut"]||0)+1;return q};
  // beide Seiten: du wählst, wenn ein Verteidiger dran ist
  const z={fang:0,ball:0,texte:{}};
  const waehle=l=>{const t=l.map(o=>o[0]).join("|");if(/Sicher fangen/.test(t))z.fang++;if(/Knock Loose/.test(t))z.ball++;return l[rnd()*l.length|0]};
@@ -16,5 +19,6 @@ const r=await p.evaluate(()=>{still();startwert(8);const fehler=[],soll=(ok,was)
  setMode("def");for(let i=0;i<300;i++){G.n=30;G.fd=26;G.dn=1;setupDefense();snap();soll(ablaufen(waehle),"hängt (Defense)");merke()}
  soll(z.fang>0&&z.ball>0,"Wahl beim Pass");
  for(const k of["ab","dive","hand","loose","sichert"])soll(z.texte[k],"kommt nie vor: "+k);
- return{fehler:[...new Set(fehler)],...z}});
+ for(const k of["gut","hoch","niedrig","schlecht"])soll(zq[k],"Ball nie "+k);
+ return{fehler:[...new Set(fehler)],...z,baelle:zq}});
 console.log(JSON.stringify(r),JSON.stringify(err.slice(0,3)));await b.close();process.exit(r.fehler.length||err.length?1:0)})();

@@ -140,3 +140,7 @@ Beim Passspielzug, solange der QB den Ball hat: rotes **!** (nötiger Wurf +1) o
 | Lockdown | Spezialität | sein Gegenspieler in Manndeckung ist schwerer anzuspielen |
 
 Ohne gelernte Technik gibt es den üblichen Abzug (`skills.ohne`). Zahlen: `B.fangen` in `js/balance.js`.
+
+### Ballqualität und Tight Spiral
+
+Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4), Druck und Werfen im Laufen. Bis 7 schlecht (−3 aufs Fangen), bis 10 ungenau (je zur Hälfte hoch oder niedrig), sonst gut. Hoch: Größe, Sprungkraft, High Point zählen doppelt, leichter abzufangen. Niedrig: −1, nicht abzufangen, keine Yards nach dem Fang. **Tight Spiral** (Technik, QB): schneller, +1 aufs Fangen, halb so oft abgefälscht, schwerer abzufangen. Zahlen: `B.ballart`.

@@ -20,6 +20,8 @@ const LAUFMOVES={
  truck:{name:"Truck",gruppe:"grund",wert:c=>c.a.str,info:"bei Misserfolg noch ein halber Yard"},
  stiff:{name:"Stiff Arm",gruppe:"technik",wert:c=>c.a.str+1,info:"Kraft, Ball nur in einem Arm"},
  wirbel:{name:"Spin Move",gruppe:"spezial",wert:c=>c.a.agi+2,info:"am schwersten zu fassen, sonst Raumverlust"}};
+// Wurftechnik des QB: wie oft der Ball als enge Spirale fliegt
+const WURF={spiral:{name:"Tight Spiral",gruppe:"technik"}};
 // Fang-Techniken der Receiver, sie greifen von selbst
 const FANG={
  traffic:{name:"Catch in Traffic",gruppe:"technik"},
@@ -33,7 +35,7 @@ const PASSD={
  deflect:{name:"Deflection",gruppe:"technik"},
  ballhawk:{name:"Ballhawk",gruppe:"spezial"},
  lockdown:{name:"Lockdown",gruppe:"spezial"}};
-const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...FANG,...PASSD};
+const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD};
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 const kannAktion=(p,k)=>SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0;
 // Zu- oder Abschlag aufs Duell: ohne Skill kostet eine Technik, Stufe 1 hebt das auf, darüber gibt es Boni

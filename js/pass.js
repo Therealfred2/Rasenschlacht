@@ -27,10 +27,12 @@ function launch(){
  const{p,k}=G.wind,qb=G.pl[0];G.wind=null;fx(qb,"throw");
  if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;
  G.thrower=qb;inc(qb,"Passversuche");inc(p,"Ziele");
- const d=deflection(p);if(d){abgefaelscht(d);return true}
- G.air={p,k,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)))};G.askBall=true}
+ const q=ballQualitaet(p),spiral=spirale(q),d=deflection(p,spiral);if(d){abgefaelscht(d);return true}
+ G.air={p,k,q,spiral,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)*(spiral?B.ballart.spiralTempo:1)))};G.askBall=true}
 function arrive(){
- const{p,k}=G.air,P=B.pass,W=B.ball,F=B.fangen,sicher=p.sicher,x=d10()+(sicher?F.sicherBonus:0);G.air=null;
+ const{p,k,q,spiral}=G.air,P=B.pass,W=B.ball,F=B.fangen,A=B.ballart,sicher=p.sicher,x=d10()+(sicher?F.sicherBonus:0)+(A.fang[q]||0)+(spiral?A.spiralFang:0);G.air=null;
+ // niedrige Bälle sind kaum abzufangen, hohe und schlechte leichter, enge Spiralen schwerer
+ const tief=q=="niedrig",intLeichter=(q=="hoch"||q=="schlecht"?1:0)-(spiral?1:0);
  const d=nearest(p,team(1).filter(free)),near=d&&dist(d,p)<W.reichweite,swat=near&&d.swat,loose=near&&d.loose;
  // ohne deine Wahl geht nur ein aufmerksamer Verteidiger auf den Ball
  const playBall=near&&!swat&&!loose&&(d.playBall||!d.secure&&!defMode()&&d.a.pas>=8);
@@ -39,10 +41,10 @@ function arrive(){
  if(decker)inc(decker,"Targets");
  let einhand=false;
  if(x>=k&&near){
-  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0)+(swat?W.aufDenBall+aktionsBonus(d,"swat"):0),off=d10()+((p.a.cat+p.a.kon)/2)+W.vorteilFaenger+fangDuell(p,d);
+  const def=d10()+d.a.cov+(playBall?W.aufDenBall:0)+(swat?W.aufDenBall+aktionsBonus(d,"swat"):0)+(q=="schlecht"?1:0),off=d10()+((p.a.cat+p.a.kon)/2)+W.vorteilFaenger+fangDuell(p,d,q);
   if(def>off){
    const hawk=skillStufe(d,"ballhawk");
-   if(playBall&&def-off>=W.abstandInt-hawk&&d10()+d.a.cat>=W.fangInt-2*hawk)return interception(d,`${d.label} fängt den Ball ab!`);
+   if(playBall&&!tief&&def-off>=W.abstandInt-hawk-intLeichter&&d10()+d.a.cat>=W.fangInt-2*hawk-intLeichter)return interception(d,`${d.label} fängt den Ball ab!`);
    einhand=kannAktion(p,"onehand")&&def-off<=F.einhandKnapp&&d10()+p.a.cat+aktionsBonus(p,"onehand")>=F.einhandAb;
    if(!einhand){G.thrower=null;inc(d,"Abgewehrt");fx(d,swat?"swat":"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
    fx(p,"onehand")}
@@ -51,12 +53,12 @@ function arrive(){
   if(loose){
    if(d10()+d.a.str+aktionsBonus(d,"loose")>=F.looseAb+(sicher?F.looseSicher:0)){G.thrower=null;inc(d,"Abgewehrt");fx(d,"loose");return finish(`${d.label} schlägt ${p.label} den Ball beim Fang heraus.`,G.n)}
    d.stun=W.freiNachFehler}
-  return gefangen(p,decker,einhand?`${p.label} fängt mit einer Hand!`:`${p.label} fängt (${x}, nötig ${k}+).`,sicher&&`${p.label} sichert den Ball (${x}, nötig ${k}+).`)}
+  return gefangen(p,decker,einhand?`${p.label} fängt mit einer Hand!`:`${p.label} fängt (${x}, nötig ${k}+).`,sicher?`${p.label} sichert den Ball (${x}, nötig ${k}+).`:tief&&`${p.label} holt den Ball knapp über dem Rasen (${x}, nötig ${k}+).`)}
  // knapp daneben: wer hechten kann, holt ihn noch, liegt dann aber
  if(k-x<=F.diveKnapp&&kannAktion(p,"diving")&&d10()+p.a.cat+aktionsBonus(p,"diving")>=F.diveAb){fx(p,"diving");return gefangen(p,decker,"",`Diving Catch von ${p.label}!`)}
  G.thrower=null;
- if(playBall&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
- if(near&&dist(d,p)<P.interceptAbstand&&x<=1&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
+ if(playBall&&!tief&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
+ if(near&&!tief&&dist(d,p)<P.interceptAbstand&&x-(A.fang[q]||0)<=(q=="schlecht"?2:1)&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
  // knapp verfehlt und niemand dran: oft lag der Ball schon an den Händen
  if(!near&&!sicher&&x>=k-P.dropKnapp&&d10()+p.a.cat<=P.dropBis){inc(p,"Drops");return finish(`${p.label} lässt den Ball fallen (${x}, nötig ${k}+).`,G.n)}
  finish(`Pass unvollständig (${x}, nötig ${k}+).`,G.n)}

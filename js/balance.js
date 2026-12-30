@@ -31,7 +31,7 @@ const B={
  toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass
  pass:{zustaendig:3,dropKnapp:3,dropBis:17,grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
-  frei:5,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
+  frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
@@ -53,6 +53,9 @@ const B={
  // Fang: Sprung- und Größenvorteil, Körperkontakt unter "koerper"; Sicher fangen, Diving, Einhand, Knock Loose, Deflection
  fangen:{jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
   deflWeit:4,deflBreit:.8,deflBasis:.03,deflJeSprung:.006,deflJeCm:.002,deflJeStufe:.02,deflMax:.14,abprallWeit:3,deflInt:.3,cpuTechnik:.4},
+ // Ballqualität beim Abwurf: weite = Abzug kurz/mittel/tief; fang = Zu- oder Abschlag beim Fangen;
+ // spirale = Chance auf eine enge Spirale ohne Skill, mit Stufe I, II, III
+ ballart:{weite:[0,1,4],schlechtBis:7,ungenauBis:10,fang:{niedrig:-1,schlecht:-3},spirale:[.1,.3,.45,.6],spiralTempo:.75,spiralFang:1,cpuBall:.15},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
  playAction:{tickBiss:12,bonusNachLaeufen:3},
  maxTicks:110,

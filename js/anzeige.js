@@ -198,7 +198,13 @@ function drawSymbols(g){
   g.fillStyle=COLOR.ink;g.font=`bold ${cell*.55}px system-ui`;g.fillText(f,x,y+.5);g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
  drawDruck(g,druck)}
 function drawBall(g){
- g.beginPath();g.ellipse(X(G.air.x),Y(G.air.y),cell*.35,cell*.22,-.7,0,7);g.fillStyle="#7a3f17";g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke()}
+ g.beginPath();g.ellipse(X(G.air.x),Y(G.air.y),cell*.35,cell*.22,-.7,0,7);g.fillStyle="#7a3f17";g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke();
+ // Zeichen am Ball: wie er kommt, und ob er als enge Spirale fliegt
+ const l=[G.air.q&&[G.air.q,G.air.q=="schlecht"?"#d81e2c":"#fff"],G.air.spiral&&["spiral","#ffd23f"]].filter(Boolean),r=cell*.34;
+ l.forEach(([k,farbe],i)=>{const x=X(G.air.x)+cell*.6+i*r*2.1,y=Y(G.air.y)-cell*.4;
+  g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=farbe;g.fill();g.strokeStyle=COLOR.ink;g.lineWidth=1;g.stroke();
+  g.fillStyle=k=="schlecht"?"#fff":COLOR.ink;g.font=`bold ${Math.round(r*1.6)}px system-ui`;g.fillText(SYM[k],x,y+.5)});
+ g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
 // Seitenansicht: Offense blickt nach rechts, Defense nach links
 function helmet(g,p,x,y){
  const r=cell*.56,dir=(p.side?-1:1)*(G.flipped?-1:1),ring=p==G.sel?"#fff":p==G.carrier||p==G.ball&&!G.air&&!G.carrier?COLOR.qb:null;
@@ -217,7 +223,7 @@ function helmet(g,p,x,y){
  g.fillStyle=schrift;if(!p.down)g.fillText(p.nr,-dir*r*.12,-r*.22);
  g.restore()}
 // Symbole: kurz nach einer Aktion, bei Rushern solange sie ihren Move ausführen
-const SYM={traffic:"⁂",highpoint:"⤒",diving:"⤓",onehand:"☝\uFE0E",swat:"✖",loose:"✴\uFE0E",deflect:"Ψ",ballhawk:"◎",lockdown:"▣",speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",rip:"↑",swim:"≈",club:"✚",spin:"⟳",anchor:"⚓",punch:"●",mirror:"⇆",cut:"✂",juke:"↯",truck:"▲",stiff:"✋",wirbel:"↻",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
+const SYM={spiral:"✦",hoch:"▲",niedrig:"▼",schlecht:"✕",traffic:"⁂",highpoint:"⤒",diving:"⤓",onehand:"☝\uFE0E",swat:"✖",loose:"✴\uFE0E",deflect:"Ψ",ballhawk:"◎",lockdown:"▣",speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",rip:"↑",swim:"≈",club:"✚",spin:"⟳",anchor:"⚓",punch:"●",mirror:"⇆",cut:"✂",juke:"↯",truck:"▲",stiff:"✋",wirbel:"↻",juke:"↝",truck:"▲",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢"};
 const fx=(p,k)=>p.fx={k,until:(G.t||0)+9};
 function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p.fx.k];if(p.down)return;
  if(p.pull)return SYM.pull;if(p.side&&G.pass&&p.move&&!G.air&&!G.carrier)return SYM[p.move]}

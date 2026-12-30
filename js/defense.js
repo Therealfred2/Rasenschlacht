@@ -85,18 +85,18 @@ const uebung=(p,k)=>skillStufe(p,k)?" "+"I".repeat(skillStufe(p,k)):" (ungeübt)
 function askBall(){
  const d=amBall();if(!d)return false;
  const wahl=(text,feld)=>[text,()=>{d[feld]=true;go()}];
- ask(`Pass auf ${G.air.to.label}! Was macht #${d.nr} ${d.name}?`,[wahl("Auf den Ball: Interception möglich, Fänger sonst frei","playBall"),wahl(`Swat${uebung(d,"swat")}: leichter wegschlagen, kein Abfangen`,"swat"),
+ ask(`Pass auf ${G.air.to.label}!${ballText()?" "+ballText()+".":""} Was macht #${d.nr} ${d.name}?`,[wahl("Auf den Ball: Interception möglich, Fänger sonst frei","playBall"),wahl(`Swat${uebung(d,"swat")}: leichter wegschlagen, kein Abfangen`,"swat"),
   wahl(`Knock Loose${uebung(d,"loose")}: beim Fang den Ball herausschlagen`,"loose"),wahl("Mann sichern: sicherer Tackle nach dem Fang","secure")]);return true}
 // der Computer nutzt Swat oder Knock Loose, wenn sein Spieler es gelernt hat
 function cpuBall(){
- const d=amBall();if(d&&rnd()<B.fangen.cpuTechnik){if(skillStufe(d,"swat"))d.swat=true;else if(skillStufe(d,"loose"))d.loose=true}return false}
+ const d=amBall();if(d&&(G.air.q=="hoch"||G.air.q=="schlecht")&&rnd()<B.ballart.cpuBall)d.playBall=true;else if(d&&rnd()<B.fangen.cpuTechnik){if(skillStufe(d,"swat"))d.swat=true;else if(skillStufe(d,"loose"))d.loose=true}return false}
 // Fangen oder sichern: gefragt wird nur, wenn ein Verteidiger dran ist
 function askCatch(){
  if(!amBall())return false;const p=G.air.to;
- ask(`Der Ball kommt zu ${p.label}. Wie fangen?`,[["Normal: mit Yards nach dem Fang",()=>go()],["Sicher fangen: fängt leichter, geht aber sofort zu Boden",()=>{p.sicher=true;go()}]]);return true}
+ ask(`Der Ball kommt zu ${p.label}.${ballText()?" "+ballText()+".":""} Wie fangen?`,[[G.air.q=="niedrig"?"Normal":"Normal: mit Yards nach dem Fang",()=>go()],["Sicher fangen: fängt leichter, geht aber sofort zu Boden",()=>{p.sicher=true;go()}]]);return true}
 // der Computer sichert in der Endzone und beim 3. oder 4. Versuch, wenn es für das First Down reicht
 function cpuCatch(){
- const p=G.air.to;if(amBall()&&(p.y<ENDZONE||G.dn>=3&&G.fd&&p.y-ENDZONE<=G.fd))p.sicher=true;return false}
+ const p=G.air.to;if(amBall()&&(G.air.q=="niedrig"||p.y<ENDZONE||G.dn>=3&&G.fd&&p.y-ENDZONE<=G.fd))p.sicher=true;return false}
 function countDefense(text){
  const s=G.dstat;s.plays++;s.yards+=G.gain||0;
  if(/sackt/.test(text))s.sacks++;
