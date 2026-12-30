@@ -28,7 +28,7 @@ const B={
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
  // Pass
- pass:{grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
+ pass:{zustaendig:3,dropKnapp:3,dropBis:17,grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
   frei:5,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},

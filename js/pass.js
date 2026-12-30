@@ -28,16 +28,21 @@ function arrive(){
  const d=nearest(p,team(1).filter(free)),near=d&&dist(d,p)<W.reichweite;
  // ohne deine Wahl geht nur ein aufmerksamer Verteidiger auf den Ball
  const playBall=near&&(d.playBall||!d.secure&&!defMode()&&d.a.pas>=8);
+ // wem das Ziel angekreidet wird: wer am Ball ist, sonst sein Manndecker, sonst der nächste in Reichweite
+ const decker=near?d:team(1).find(o=>o.man==p)||(d&&dist(d,p)<P.zustaendig?d:null);
+ if(decker)inc(decker,"Targets");
  if(x>=k&&near){
   const def=d10()+d.a.cov+(playBall?W.aufDenBall:0),off=d10()+((p.a.cat+p.a.kon)/2)+W.vorteilFaenger;
   if(def>off){
    if(playBall&&def-off>=W.abstandInt&&d10()+d.a.cat>=W.fangInt)return interception(d,`${d.label} fängt den Ball ab!`);
    G.thrower=null;inc(d,"Abgewehrt");fx(d,"broke");return finish(`${d.label} schlägt den Ball weg.`,G.n)}
   if(playBall)d.stun=W.freiNachFehler}
- if(x>=k){fx(p,"catch");inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;G.run=true;G.caught=G.t-10;p.wp=null;say(`${p.label} fängt (${x}, nötig ${k}+).`);return}
+ if(x>=k){fx(p,"catch");inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;p.fang=Math.max(0,p.y-ENDZONE);if(decker)inc(decker,"Catches allowed");G.run=true;G.caught=G.t-10;p.wp=null;say(`${p.label} fängt (${x}, nötig ${k}+).`);return}
  G.thrower=null;
  if(playBall&&d10()+d.a.cat>=W.fangIntFehlwurf)return interception(d,`${d.label} fängt den Fehlwurf ab!`);
  if(near&&dist(d,p)<P.interceptAbstand&&x<=1&&d10()+d.a.cat>=W.abprallInt)return interception(d,"Interception!");
+ // knapp verfehlt und niemand dran: oft lag der Ball schon an den Händen
+ if(!near&&x>=k-P.dropKnapp&&d10()+p.a.cat<=P.dropBis){inc(p,"Drops");return finish(`${p.label} lässt den Ball fallen (${x}, nötig ${k}+).`,G.n)}
  finish(`Pass unvollständig (${x}, nötig ${k}+).`,G.n)}
 function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
 

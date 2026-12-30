@@ -97,3 +97,9 @@ Bei jedem Duell im Passblock wählt der Rusher eine Handtechnik.
 Ohne Skill kostet eine Technik 1,5 Punkte im Duell. Stufe 1 hebt das auf, jede weitere bringt 0,7. Grundaktionen gewinnen 0,7 je Stufe. Vor dem Snap kann man in der Defense je Rusher eine Technik vorgeben.
 
 Spieler mit Skills tragen vor dem Snap kleine Abzeichen über dem Helm: weiß für Techniken, gold für Spezialitäten, grau für Grundaktionen.
+
+## Statistik: Drops, YAC, Targets
+
+- **Drop:** Ein verfehlter Pass zählt als Drop statt Fehlwurf, wenn höchstens 3 Würfelpunkte fehlten, kein Verteidiger in Reichweite war und W10 + Fangwert des Receivers nicht über 17 liegt. Am Ergebnis des Spielzugs ändert das nichts.
+- **YAC:** Yards vom Fangpunkt bis zum Ende des Spielzugs.
+- **Targets und Catches allowed:** gehen an den Verteidiger am Ball, sonst an den Manndecker, sonst an den nächsten innerhalb von 3 Kästchen (7,5 Yards). Ohne jemanden in der Nähe bekommt sie niemand.
