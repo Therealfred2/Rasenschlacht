@@ -176,7 +176,7 @@ function startReturn(){
  const ret=ret1();flipField();
  for(const p of G.pl){p.cool=0;p.next=0;p.stun=Math.min(p.stun,4);p.sp*=p==ret?B.st.returnerTempo:p.side?B.st.deckungTempo:1} // die Uhr des Spielzugs beginnt neu
  G.pl=[ret,...G.pl.filter(p=>p!=ret)];
- Object.assign(G,{carrier:ret,ball:ret,run:true,contact:false,gap:null,pass:false,t:30,caught:0,los:ret.y,n:ret.y-ENDZONE,fd:0,dn:1,n0:null,returnStart:ret.y});
+ Object.assign(G,{carrier:ret,ball:ret,run:true,moves:0,gap:null,pass:false,t:30,caught:0,los:ret.y,n:ret.y-ENDZONE,fd:0,dn:1,n0:null,returnStart:ret.y});
  say(`${ret.label} fängt und läuft los!`);render();go()}
 // Ende eines Returns oder Fakes (ersetzt die normale Down-Auswertung)
 function stOver(text){

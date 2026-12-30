@@ -9,7 +9,7 @@ const HUMAN_OFF={
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(why,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln!`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k)]))},
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln!${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k)]))},
  catchWahl:()=>askCatch(),
  beforeSnap(){}};
 const CPU_OFF={

@@ -145,6 +145,10 @@ Ohne gelernte Technik gibt es den üblichen Abzug (`skills.ohne`). Zahlen: `B.fa
 
 Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4), Druck und Werfen im Laufen. Bis 7 schlecht (−3 aufs Fangen), bis 10 ungenau (je zur Hälfte hoch oder niedrig), sonst gut. Hoch: Größe, Sprungkraft, High Point zählen doppelt, leichter abzufangen. Niedrig: −1, nicht abzufangen, keine Yards nach dem Fang. **Tight Spiral** (Technik, QB): schneller, +1 aufs Fangen, halb so oft abgefälscht, schwerer abzufangen. Zahlen: `B.ballart`.
 
+## Moves
+
+Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug hat 1 Abzug mehr (`B.tackle.jeWeitererMove`).
+
 ## Positions-Skills
 
 Ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.

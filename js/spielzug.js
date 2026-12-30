@@ -4,7 +4,7 @@ const SPIELZUG=()=>({
  // vor dem Snap
  def:null,read:null,bluff:null,
  // während des Spielzugs
- t:0,caught:0,carrier:null,air:null,wind:null,run:false,pass:false,gap:null,contact:false,thrower:null,hurried:false,askBall:false,
+ t:0,caught:0,carrier:null,air:null,wind:null,run:false,pass:false,gap:null,moves:0,thrower:null,hurried:false,askBall:false,
  qbStart:null,playdef:{},runner:null,options:null,
  // Ergebnis, das nach dem Spielzug ausgewertet wird
  gain:0,n0:null,turnSpot:null,kicked:false,
