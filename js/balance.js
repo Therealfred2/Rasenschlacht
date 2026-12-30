@@ -35,7 +35,7 @@ const B={
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
- cpuQb:{abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:5,zuletzt:6,
+ cpuQb:{abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
  // Reaktion der Defense auf Läufe und Fänge
