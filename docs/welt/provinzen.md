@@ -59,6 +59,14 @@ Die Feldprüfer lassen alles zu. In der Vorschrift steht nur, dass ein Helm den 
 
 Dreiundvierzig Leute und ein Schaf ohne Fahrkarte. Der ganze Kader steht in [teams/landsturm.md](teams/landsturm.md). Verwackelt ist Jörg Heimweh. Er hatte den Zug gehört.
 
+#### Die Königlich Kesselmärkische Staatsbahn
+
+![Schild am Wagen vierter Klasse](bilder/landsturm/bahnschild.svg)
+
+Die Provinzen fahren vierter Klasse. Der Wagen ist geflickt, eine Latte fehlt, und ein Fenster ist vernagelt. Das Schild ist aus Emaille und Messing und wird täglich poliert. Für den Wagen ist die Provinz zuständig, für das Schild die Hauptstadt. Drei Fenster mussten ihm weichen. Es wiegt so viel wie vier Fahrgäste, deshalb fahren vier weniger mit.
+
+Als im Jahr 114 ein Wagen unterwegs auseinanderfiel, wurde das Schild geborgen und am nächsten Morgen an den nächsten geschraubt. Die Fahrgäste kamen zwei Tage später zu Fuß. In der Statistik gilt die Fahrt als pünktlich.
+
 ### Fünf Köpfe
 
 ![Reihe E: Der Landsturm](bilder/landsturm/tafel.svg)

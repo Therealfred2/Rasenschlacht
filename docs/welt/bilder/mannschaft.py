@@ -1,6 +1,6 @@
 """Mannschaftsfoto des Landsturms: 43 Leute, ein Schaf, eine Fotografie. Aufruf: python3 mannschaft.py ziel.svg"""
 import sys,math,random
-import papiere as D, karten as K, landkarte as LK
+import papiere as D, karten as K, landkarte as LK, bahnschild as BS
 from portraet import *
 from bewohner import an
 tx=D.tx
@@ -43,9 +43,12 @@ def bild():
     o=R(0,0,W,H,"#cfc8b2",0)+F('M0,120 Q400,60 800,110 T1500,90 V400 H0Z',"#b5ad92")
     # Wagen vierter Klasse
     o+=X('60,120 1440,120 1440,470 60,470',"#6b5a42",[('1000,100 1460,100 1460,480 1040,480',"#55472f")],6)+X('30,84 1470,84 1440,124 60,124',"#3f3a34",r=6)+''.join(L(f'M{x},130 V466',2.6,INK,.4) for x in range(84,1430,24))
-    for i in range(7):
-        x=130+i*190;o+=X(f'{x},176 {x+112},176 {x+112},280 {x},280',"#2b2a28",r=5,w=6)+F(f'M{x+10},186 L{x+50},186 L{x+20},270 H{x+10}Z',"#fff",.16)+L(f'M{x+56},176 V280',5,"#8a7a5c")
-    o+=X('530,318 970,318 970,380 530,380',"#efe6cc",r=4,w=6)+tx(750,360,"4. KLASSE · 43 PLÄTZE",30,"typf",INK,"m")
+    for i in(0,1,5,6):   # drei Fenster weichen dem Schild
+        x=(130+i*190)+(-18 if i<2 else 18);o+=X(f'{x},176 {x+112},176 {x+112},280 {x},280',"#2b2a28",r=5,w=6)+F(f'M{x+10},186 L{x+50},186 L{x+20},270 H{x+10}Z',"#fff",.16)+L(f'M{x+56},176 V280',5,"#8a7a5c")
+    # der Wagen selbst: Flicken, vernageltes Fenster, fehlende Latte
+    o+=F('M1405,132 h22 v190 l-7,-8 l-6,12 l-9,-6Z',"#2b2a28")+an(X('-70,-13 70,-13 70,13 -70,13',"#8f7a58",r=2,w=5)+C(-58,0,3,INK)+C(58,0,3,INK),1154,206,14)+an(X('-70,-13 70,-13 70,13 -70,13',"#a08a64",r=2,w=5)+C(-58,0,3,INK)+C(58,0,3,INK),1154,250,-9)
+    o+=an(X('-34,-26 34,-26 34,26 -34,26',"#9a865f",r=2,w=5)+''.join(C(a,b,3,INK) for a in(-26,26) for b in(-18,18)),356,338,-6)
+    o+=BS.schild(750,282,.98)
     o+=F('M0,600 H1500 V960 H0Z',"#a39a7c")+X('90,470 1410,470 1410,540 90,540',"#33302b",r=3,w=5)+''.join(C(x,570,38,"#4a463e",1)+C(x,570,9,INK) for x in(200,300,1200,1300))+L('M0,612 H1500',9,"#4a463e")
     # drei Reihen: 14 hinten auf dem Trittbrett, 14 in der Mitte, 15 vorn sitzend
     hu=["topf","eimer","sieb","kanne","topf","form","stahl","eimer","topf","kanne","sieb"];n_=[0,0]
