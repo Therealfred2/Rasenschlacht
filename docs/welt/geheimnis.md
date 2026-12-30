@@ -94,3 +94,5 @@ Der Spieler entscheidet im Arbeitszimmer selbst:
 3. **Die fehlende Karte stanzen.** Im Zimmer liegt das Siegel. Wer die Karte schreibt, bestimmt, wem die Automaten künftig gehorchen. Zum Beispiel sich selbst.
 
 Wie es danach weitergeht, wenn an der Grenze zu Varn wieder Truppen stehen, erzählt [endspiel.md](endspiel.md).
+
+**Kanonisch** bleibt der Befehl zuerst liegen und wird nach dem unentschiedenen Grenzspiel doch noch eingeworfen. Die Kessel gehen aus, aber nicht für immer: [neuanfang.md](neuanfang.md).

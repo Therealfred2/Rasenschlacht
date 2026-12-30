@@ -27,7 +27,7 @@ Was der Spieler im Arbeitszimmer entschieden hat, ändert den Auslöser. Das Zie
 | Ende | So beginnt es |
 |---|---|
 | **Einwerfen** | Die Kessel sind aus, die Kesselmark friert. Diesmal schreibt sie nach Varn und bittet um Holz. Der Brief gilt dort als schlechte Nachricht und bleibt liegen. Nach fünf Briefen gehen die Ersten über die Grenze. |
-| **Liegen lassen** | Die Kohlezüge, wie oben. |
+| **Liegen lassen** (kanonisch) | Die Kohlezüge, wie oben. |
 | **Karte stanzen** | Die Automaten gehorchen dem Spieler und legen ihm als Erstes die älteste offene Frage vor: „Krieg fortsetzen? Für Nein ist die Unterschrift des Gegners beizufügen. Frist: vierzehn Tage.“ |
 
 ## Die Lücke in den Vorschriften
@@ -102,6 +102,8 @@ Hängt man die Ketten aneinander, messen sie genau zwanzig Schritt. Damit wird i
 Dann greift Walburga Stich zur Pfeife. Halt und Weiter kennt jeder. Den dritten Ton hat seit dem Krieg niemand gehört. Es ist **Heimholen**. Die Alten in beiden Gräben stehen auf. In der Registratur springt bei 57.318 Namen der Vermerk um. Dort stand „Zustellung verspätet“. Jetzt steht da: „Angekommen“.
 
 Halm macht einen Schritt über die Linie.
+
+Das ist das **kanonische Ende**. Wie danach der letzte Befehl ausgeführt wird, die Kessel ausgehen und der Sport um die Welt geht, erzählt [neuanfang.md](neuanfang.md).
 
 **2. Gewonnen.** Nur eine Seite hat zugestellt. Es fällt kein Schuss, denn die Zustellung gilt als „teilweise erfolgt, Fortsetzung im nächsten Jahr“. Damit entsteht das jährliche Grenzspiel. Der Krieg ist nicht vorbei, er wird nur jedes Mal um ein Jahr verschoben, von elf Leuten auf jeder Seite. Ein gutes Ende für alle, die weiterspielen wollen.
 

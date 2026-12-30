@@ -25,6 +25,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [fundstuecke.md](fundstuecke.md) | Bescheide, Rohrpost, Zeitung, Gesänge |
 | [geheimnis.md](geheimnis.md) | **Spoiler:** was mit dem König geschah, Weg und Enden der Kampagne |
 | [endspiel.md](endspiel.md) | **Spoiler:** das Grenzspiel gegen Varn, letzter Abschnitt der Kampagne |
+| [neuanfang.md](neuanfang.md) | **Spoiler:** das kanonische Ende, der neue König und die Grundlage für eigene Teams und Ligen |
 
 ## Leitlinien
 
@@ -49,3 +50,4 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 6. **Der Hinweisplan** für die Saison in `geheimnis.md`.
 7. **Das beste Ende des Endspiels ist ein Unentschieden.** Beide Seiten müssen zustellen, der Sport stiftet Frieden.
 8. **Jeder Kader hat 43 Spieler.** Die Aufteilung auf die Positionen ist je Team verschieden.
+9. **Das kanonische Ende:** Unentschieden, der letzte Befehl wird ausgeführt, die Kessel gehen vorübergehend aus. Danach ein neuer König, echter Friede mit Varn, und das Kurierspiel wird weltweit bekannt, mit der Kesselmark als Mittelpunkt. Darauf bauen selbstgemachte Teams und Ligen auf.
