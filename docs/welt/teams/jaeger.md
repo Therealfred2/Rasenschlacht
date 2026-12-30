@@ -4,6 +4,8 @@
 
 ![Uniform](../bilder/jaeger.svg)
 
+**Trainer:** [Balduin Zink](../figuren.md) · **Stadion:** [Hof der Pfandkammer](../stadien.md)
+
 **Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
 
 ## Offense: Überfall

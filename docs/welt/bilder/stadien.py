@@ -147,7 +147,8 @@ def innenhof():
         return ""
     o+=leute((20,6),seite(-1),["#efe4c6","#22406b","#5c5262"],4,15,10,sc)+leute((20,6),seite(1),["#efe4c6","#22406b","#5c5262"],4,15,11,sc)+feld("#6c9a55","#7aa862")
     r=random.Random(4)
-    for _ in range(26):x,y,s=r.uniform(40,860),r.uniform(20,480),r.uniform(.5,1.2)
+    for _ in range(26):
+        x,y,s=r.uniform(40,860),r.uniform(20,480),r.uniform(.5,1.2)
         if 330<x<570 and 80<y<215:continue
         o+=f'<g transform="translate({x:.0f},{y:.0f}) rotate({r.uniform(-60,60):.0f}) scale({s:.2f})"><rect x="-11" y="-15" width="22" height="30" fill="#fbf5e2" stroke="{INK}" stroke-width="2.5"/><path d="M-6,-7 h12 M-6,-1 h12 M-6,5 h7" stroke="#7d97b8" stroke-width="2"/></g>'
     return o

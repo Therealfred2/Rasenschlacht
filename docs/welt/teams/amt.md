@@ -4,6 +4,8 @@
 
 ![Uniform](../bilder/amt.svg)
 
+**Trainer:** [Amtsrat Theophil Zapf](../figuren.md) · **Stadion:** [Innenhof des Zentralarchivs](../stadien.md)
+
 **Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
 
 ## Offense: Vier Yards pro Versuch

@@ -4,6 +4,8 @@
 
 ![Uniform](../bilder/gold.svg)
 
+**Trainer:** [Prof. Emerentia Quill](../figuren.md) · **Stadion:** [Der Krater](../stadien.md)
+
 **Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
 
 ## Offense: Alles oder nichts

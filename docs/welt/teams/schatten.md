@@ -4,6 +4,8 @@
 
 ![Uniform](../bilder/schatten.svg)
 
+**Trainer:** [Der Trainer](../figuren.md) · **Stadion:** [nicht verzeichnet](../stadien.md)
+
 **Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
 
 ## Offense: Täuschung

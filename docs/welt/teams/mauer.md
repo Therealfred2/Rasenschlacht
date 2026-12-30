@@ -4,6 +4,8 @@
 
 ![Uniform](../bilder/mauer.svg)
 
+**Trainer:** [Direktor Quirin Lauterbach](../figuren.md) · **Stadion:** [Gefängnishof](../stadien.md)
+
 **Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
 
 ## Offense: Zeit absitzen

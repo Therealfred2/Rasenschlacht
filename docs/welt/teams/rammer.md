@@ -4,6 +4,8 @@
 
 ![Uniform](../bilder/rammer.svg)
 
+**Trainer:** [Mutter Grobe](../figuren.md) · **Stadion:** [Alte Gießhalle](../stadien.md)
+
 **Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
 
 ## Offense: Power Run
