@@ -59,6 +59,8 @@ Er will das Amt nicht. In seiner Beurteilung steht als einzige Schwäche der Eif
 - Er isst seinen Teller leer. Pankraz steht noch eine Weile in der Küche und sagt nichts.
 - Sonntags spielt er weiter, wenn man ihn aufstellt. Brandt behandelt ihn wie jeden Receiver, der seine Route zu kurz läuft.
 
+> **Im Hinterkopf, nicht festgelegt:** Von Dohlen könnte dieselbe [Dienstnummer](laufbahn.md#die-dienstnummer) haben wie sein Onkel. Die Automaten hielten ihn dann einfach für Ottomar, und ein Verwaltungsfehler brächte das Land wieder in Gang.
+
 ## Ein echter Friede
 
 Das Grenzspiel hat den Krieg beendet. Für einen Frieden reicht das noch nicht, denn auf der einen Seite stand die Unterschrift eines Toten. Im Herbst unterschreiben zwei Lebende, mitten im Grenzstreifen, auf dem Rücken desselben Linebackers. Der Wochenfürst hat ausnahmsweise nicht auf seinen Nachfolger verwiesen.
