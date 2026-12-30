@@ -48,6 +48,7 @@ Darum lässt sich in der Kesselmark nichts ändern. Jede Verbesserung, jede Gnad
 ## Wer was ahnt
 
 - **Brandt** ist sicher, dass der König tot ist. Er schweigt, weil es keine Vorschrift gibt, was danach kommt.
+- **Arslan** glaubt fest, dass er lebt und nachdenkt. Sie weiß, dass Brandt es anders sieht, und spricht vor der Mannschaft nie darüber.
 - **Kraus** hält den Befehl für nie ausgefertigt. Fragt ihn jemand offiziell, sagt er ihn auf.
 - **Lang** hat die Tür jahrelang beobachten lassen. Im Bericht steht: „Keine Veränderung.“
 - **Hedda Klamm** könnte die Tür vermutlich öffnen. Es hat sie nur noch niemand dorthin gebracht.

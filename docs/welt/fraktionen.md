@@ -4,20 +4,22 @@ Falken, Rammböcke, Sturmvögel, Mauer, Jäger und Schatten gibt es schon im Spi
 
 | Team | Kessel | Fraktion | Stil | Im Spiel |
 |---|---|---|---|---|
-| Garde-Falken | Schlosskessel | Königliche Garde | ausgeglichen | Offense „Falken“, Defense „Ausgeglichen“ |
-| Rammböcke | Hammerkessel | Hüttenwerker | Lauf, Kraft | Offense |
-| Sturmvögel | Hebekessel | Luftschiffer | Pass, Tempo | Offense |
-| Die Mauer | Pumpkessel | Zuchthaus Eisenwall | gegen den Lauf | Defense |
-| Die Jäger | Münzkessel | Steuerfahndung | Pass Rush | Defense |
-| Die Schatten | Postkessel | Geheimpolizei | Coverage | Defense |
-| Goldmacher | Retortenkessel | Alchemistenclan | Risiko, große Spielzüge | neu |
-| Amtsschimmel | Aktenkessel | Beamtenschaft | Übersicht, wenig Fehler | neu |
+| Garde-Falken | Schlosskessel | Königliche Garde | Off: Air Attack mit Timing, Def: ausgeglichen | Offense „Falken“, Defense „Ausgeglichen“ |
+| Rammböcke | Hammerkessel | Hüttenwerker | Off: Power Run, Def: harte Treffer | Offense |
+| Sturmvögel | Hebekessel | Luftschiffer | Off: tiefer Pass, Def: schnelle Jagd | Offense |
+| Die Mauer | Pumpkessel | Zuchthaus Eisenwall | Off: Zeit absitzen, Def: Run-Stopper | Defense |
+| Die Jäger | Münzkessel | Steuerfahndung | Off: Überfall, Def: Pass Rush | Defense |
+| Die Schatten | Postkessel | Geheimpolizei | Off: Täuschung, Def: getarnte Coverage | Defense |
+| Goldmacher | Retortenkessel | Alchemistenclan | Off: alles oder nichts, Def: Ballgier | neu |
+| Amtsschimmel | Aktenkessel | Beamtenschaft | Off: vier Yards pro Versuch, Def: Zone | neu |
+
+Alle Kader mit 26 Spielern je Team stehen unter [teams/](teams/README.md).
 
 ## Garde-Falken
 **Kessel:** Der **Schlosskessel** heizt vierhundert leere Zimmer. Einen Winter lang schlug jemand vor, die Wärme an das Armenhospital nebenan abzugeben. Der Vorschlag liegt dem König zur Unterschrift vor.
 **Fraktion:** Die Königliche Garde bewacht ein Schloss, dessen Bewohner niemand mehr sieht. Sie marschiert trotzdem täglich auf.
 **Heimspiel:** der Exerzierplatz. Der Rasen wird mit dem Lineal geschnitten.
-**Stärke:** keine Schwäche. **Schwäche:** keine Stärke, die ein Spiel allein entscheidet.
+**Stärke:** Timing, kurze Pässe auf die Backs, eine Defense ohne Lücke. **Schwäche:** Alles hängt an Brandt und Arslan. Gerät einer aus dem Takt, wartet die Mannschaft auf Befehle.
 **Spruch:** „Befehl ist Befehl. Auch der letzte.“
 
 ## Rammböcke
@@ -90,4 +92,4 @@ gold:     {DL:{agi:2,dis:-2},LB:{spd:2,dis:-1,tck:-1},DB:{cat:2,cov:-2}}
 amt:      {DL:{run:2,str:-2},LB:{dis:2,spd:-2},DB:{pas:2,spd:-2}}
 ```
 
-Kicker, Punter und Gewichte sind noch offen. Auf `main` ist die Genauigkeit inzwischen in kurz, mittel und tief geteilt und Ausdauer dazugekommen. `acc` oben meint noch die alte, ungeteilte Genauigkeit.
+Gewichte sind noch offen. Diese Vorschläge sind älter als die [Kader](teams/README.md): Die Garde spielt dort offensiv einen Air Attack und ist nicht mehr neutral, das ist hier noch nicht eingerechnet. Auf `main` ist die Genauigkeit inzwischen in kurz, mittel und tief geteilt und Ausdauer dazugekommen. `acc` oben meint noch die alte, ungeteilte Genauigkeit.

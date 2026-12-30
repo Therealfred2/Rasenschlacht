@@ -9,6 +9,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
+| [teams/](teams/README.md) | Kader aller acht Teams: 208 Spieler, Offense, Defense, Köpfe |
 | [stars.md](stars.md) | Sechzehn Starspieler, zwei je Team |
 | [figuren.md](figuren.md) | Trainer, Bewohner, Sprecher, Schiedsrichter |
 | [geschichte.md](geschichte.md) | Zeittafel, Siebenwinterkrieg, Kuriere |

@@ -1,0 +1,68 @@
+# Goldmacher
+
+*„Beim nächsten Versuch klappt es“*
+
+![Uniform](../bilder/gold.svg)
+
+**Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
+
+## Offense: Alles oder nichts
+
+Tiefe Schüsse, Doppelbewegungen und Einfälle, die niemand geprüft hat. Die Goldmacher haben die meisten Touchdowns und die meisten Ballverluste.
+
+- **Formationen:** Empty, Spread, Bunch
+- **Typisch:** Slant-and-Go, Stop-and-Go, Four Verticals
+- **Schwachstelle:** Drei misslungene Versuche nacheinander sind keine Seltenheit.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 2 | QB | **Zunder** | Mensch | Siehe unten. | Wurfkraft, Mut | Genauigkeit |
+| 20 | RB | Quecksilber | Elf | Ist nicht zu fassen. Wörtlich, seit einem Unfall im Februar. | Agilität | Ballsicherheit |
+| 32 | RB | Kolben | Zwerg | Klein, rund und unter Druck gefährlich. | Explosivität | Ausdauer |
+| 85 | TE | Lakmus | Mensch | Wird rot, wenn er freisteht. Die Verteidiger wissen das inzwischen. | Fangen | Tarnung |
+| 14 | WR | **Petit ●** | Mensch | Bremst ohne Bremsweg. [Starspieler](../stars.md) | Agilität, Routen | Kraft |
+| 83 | WR | **Jansen ●** | Ork | Behält nur das Gute. [Starspieler](../stars.md) | Tempo | Konzentration |
+| 10 | WR | Phosphor | Elf | Leuchtet bei Abendspielen. Sehr praktisch, für beide Seiten. | Tempo | Verstecken |
+| 70 | LT | Bleiweiß | Ork | Trinkt alles in einem Zug und fragt hinterher, was es war. | Kraft | Disziplin |
+| 61 | LG | Schwefel | Mensch | Wird selten von nahem geblockt. | Abstand | Kabine |
+| 55 | C | Tiegel | Zwerg | Der Einzige mit einer Ausbildung in Arbeitssicherheit. Er schläft wenig. | Übersicht | Nerven |
+| 66 | RG | Alaun | Orkfrau | Wechselt je nach Mittel die Haarfarbe. An ihr erkennt man den Spielzug. | Kraft | Tarnung |
+| 79 | RT | Rückstand | Mensch | Was vom Versuch sechs übrig war. Es geht ihm gut. | zäh | Tempo |
+
+**Zunder, QB.** Sie ist die Jüngste der sieben Familien und die Einzige, mit der alle sieben noch reden. Sie wirft in dreifache Deckung, wenn das Ergebnis interessant werden könnte. Nach einer Interception macht sie sich Notizen. Ihr Heft trägt den Titel „Was nicht geht“, inzwischen Band vier.
+
+## Defense: Ballgier
+
+Alle wollen den Ball und niemand den Gegner. Entweder gibt es einen Turnover oder einen Touchdown.
+
+- **Formationen:** Nickel 4-2, Aggressiv 4-3
+- **Typisch:** Cover 0, Corner Blitz, Safety Blitz
+- **Schwachstelle:** Ein kühler Quarterback findet immer jemanden frei.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 97 | DE | Zisch | Mensch | Startet mit einem Geräusch. Niemand weiß, woher es kommt. | Explosivität | Offside |
+| 95 | DT | Voigt ● | Mensch | Wurde zum Probieren eingestellt und blieb zum Spielen. | Masse | Reaktion |
+| 93 | DT | Bodensatz | Zwerg | Sinkt nach unten und bleibt dort. | standfest | alles andere |
+| 98 | DE | Reagenz | Ork | Reagiert auf jeden Gegner anders. Auf Tackles aus Hammerfeld mit Ausschlag. | Tempo | Beständigkeit |
+| 51 | WILL | **Salpeter** | Mensch | Siehe unten. | Blitz, Fumbles lösen | Disziplin |
+| 56 | MIKE | Pipette | Mensch | Dosiert seine Tackles genau. Leider meist zu niedrig. | Technik | Kraft |
+| 58 | SAM | Knall | Ork | Heißt so, weil es kurz und laut war. Die Augenbrauen kommen wieder. | Härte | Konzentration |
+| 29 | CB | **Roth ●** | Mensch | Siehe unten. | Antritt, Hände | Coverage |
+| 21 | CB | **Elster** | Elfe | Siehe unten. | Interceptions | Tackling |
+| 37 | SS | Gärtner | Mensch | Zieht auf dem Dach leuchtende Tomaten. Man isst sie nur einmal. | Einsatz | Stellungsspiel |
+| 42 | FS | Dunst | Elf | War eben noch da. | Tempo | Zuverlässigkeit |
+| 25 | Nickel | Prise | Zwerg | In kleinen Mengen nützlich. | Überraschung | Ausdauer |
+
+**Salpeter, WILL.** Sie stürmt bei jedem zweiten Spielzug los, auch wenn ein anderer angesagt war. In der Hälfte der Fälle verliert der Gegner den Ball, in der anderen verliert die Defense sie. Ihr Labor liegt am Rand des Kraters. Vorher lag es in der Mitte.
+
+**Roth, CB.** Er springt in jeden Pass, auch in die angetäuschten. Beruflich fängt er Kolben auf, die vom Tisch rollen, und dabei hat er keine Zeit zu überlegen. Er hat noch keinen fallen gelassen. Von den Receivern, die er dabei vergaß, spricht er ungern.
+
+**Elster, CB.** Sie nimmt mit, was glänzt, und ein Football im Flutlicht glänzt. Sie führt die Liga bei Interceptions an und bei Tackles steht sie ganz hinten. Nach dem Spiel fehlen dem Gegner regelmäßig Knöpfe.
+
+## Special Teams
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 4 | K | Zündschnur | Zwerg | Braucht genau vier Sekunden. Nicht drei, nicht fünf. | Weite | Hektik |
+| 13 | P | Helium | Elf | Seine Punts kommen später herunter als er selbst. | Hangtime | Weite |

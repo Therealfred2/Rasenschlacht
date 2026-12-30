@@ -1,0 +1,68 @@
+# Die Jäger
+
+*„Sie haben da noch etwas offen“*
+
+![Uniform](../bilder/jaeger.svg)
+
+**Fett** sind die Köpfe des Teams, drei in jeder Mannschaftshälfte. ● gibt es schon im Spiel.
+
+## Offense: Überfall
+
+Antäuschen, zuschlagen, weg sein. Counter, Toss und Screens holen aus einem kleinen Raum große Gewinne, meistens dort, wo gerade keiner hinsieht.
+
+- **Formationen:** Pistol, Twins, Shotgun Doubles
+- **Typisch:** Counter, Toss Sweep, Screen
+- **Schwachstelle:** Gegen geduldige Gegner, die auf nichts hereinfallen, bleibt wenig übrig.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 6 | QB | **Pfennig** | Zwerg | Siehe unten. | Täuschung, Laufen | tiefe Pässe |
+| 28 | RB | **Diaz ●** | Mensch | Siehe unten. | Tempo, Ausdauer | Blocken |
+| 24 | RB | Kuckuck | Elfe | Klebt seit Jahren Pfandsiegel und jedem Verteidiger eines auf den Rücken. | Ausweichen | Kraft |
+| 82 | TE | Zoller | Ork | Weiß noch jede Hausnummer. Auch die, die es nicht mehr gibt. | Fangen | Tempo |
+| 17 | WR | **Lorenz ●** | Mensch | Siehe unten. | Agilität, Routen | Kraft |
+| 19 | WR | Marder | Mensch | Kommt überall hinein. Hinaus ging es bisher auch immer. | Antritt | Fangen |
+| 81 | WR | Schilling | Mensch | Zählt beim Laufen mit. Zahlt jeden Drop aus eigener Tasche. | Konzentration | Tempo |
+| 76 | LT | Möbius | Ork | Trägt Schränke allein aus dem vierten Stock. Hinunter zumindest. | Kraft | Pass Blocking |
+| 64 | LG | Truhe | Zwerg | Setzt sich auf alles, was gepfändet werden soll, damit es keiner wegträgt. | standfest | Tempo |
+| 53 | C | Aktenberg | Mensch | Liest dem Gegner vor dem Snap die Rechtsmittelbelehrung vor. | Stimme | Kraft |
+| 69 | RG | Pieper | Mensch | Klopft an, bevor er blockt. Reine Gewohnheit. | Pulls | Überraschung |
+| 78 | RT | Sackmann | Orkfrau | Schleppt Kohlensäcke zum Münzkessel und verwechselt sie selten mit Gegnern. | Run Blocking | Agilität |
+
+**Pfennig, QB.** Er ist der kleinste Quarterback der Liga und hat vor seiner Zeit bei der Fahndung auf Jahrmärkten Hütchen verschoben. Wo der Ball ist, weiß nach dem Snap nur er. Über die Line sieht er nicht hinweg, deshalb läuft er außen herum und schaut dort nach.
+
+**Diaz, RB.** Er stellt eilige Bescheide zu, und zwar zu Fuß. Hunde haben ihn schnell gemacht und Treppenhäuser wendig. Er kann mitten im Lauf die Richtung wechseln, ohne dass ihm die Mütze verrutscht. Blocken lehnt er ab, das sei Sache des Innendienstes.
+
+**Lorenz, WR.** Er war Auktionator und redet auch auf dem Feld in Geboten. „Zum Ersten“ am Verteidiger vorbei, „zum Zweiten“ am nächsten, und beim Touchdown fällt der Hammer. Seine Haken sind so kurz, dass Gegner manchmal versehentlich mitbieten.
+
+## Defense: Vollstreckung
+
+Pass Rush von außen, sofort und mit allem. Bezahlt wird pro Quarterback.
+
+- **Formationen:** Aggressiv 4-3, Nickel 4-2
+- **Typisch:** Edge Blitz, LB Blitz, Cover 1
+- **Schwachstelle:** Zu früh losgelaufen, zu weit gelaufen, vorbeigelaufen. Draws und Screens tun weh.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 99 | DE | **Diallo ●** | Ork | Kennt jeden offenen Betrag. [Starspieler](../stars.md) | Pass Rush | Disziplin |
+| 97 | DT | **Stein ●** | Mensch | Siehe unten. | Pass Rush von innen | Lauf |
+| 91 | DT | Krall | Ork | Gibt nichts wieder her. Der Ball vom Spiel im Jahr 114 ist noch bei ihm. | Griff | Disziplin |
+| 93 | DE | Wiesel | Elf | Schlüpft durch Lücken, die sein Trainer erst später sieht. | Tempo | Kraft |
+| 52 | WILL | Mahn | Mensch | Kommt dreimal. Beim dritten Mal wird es teuer. | Ausdauer | Coverage |
+| 57 | MIKE | Siegel | Zwerg | Drückt jeden Tackle fest an, damit er hält. | Tackling | Tempo |
+| 56 | OLB | **Yilmaz ●** | Mensch | Elf Schlüssel im Spind. [Starspieler](../stars.md) | Pass Rush | Coverage |
+| 26 | CB | Ivanov ● | Mensch | Wartet lieber vor der Tür. Die Receiver sind da längst durchs Fenster. | Größe | Coverage |
+| 23 | CB | Spitz | Elf | Hat den Mantel voller Bleistifte und noch nie einen gebraucht. | Agilität | Tackling |
+| 30 | SS | Greif | Mensch | Stürmt bei jedem Spielzug vor. Bei Pässen fällt ihm das hinterher auf. | Blitz | Coverage |
+| 40 | FS | Nachtigall | Elfe | Die Einzige im Team, die hinten bleibt. Dafür bekommt sie Zulage. | Übersicht | Tackling |
+| 34 | Nickel | Heller | Zwerg | Dreht jede Münze um, auch die beim Münzwurf. | wachsam | Größe |
+
+**Stein, DT.** Er pfändet Klaviere. Deshalb kann er Dinge anheben, die andere für festgeschraubt halten, zum Beispiel Guards. Er summt dabei immer dieselbe Melodie. Spielen hat er nie gelernt, aber er weiß bei jedem Instrument, wo es klemmt.
+
+## Special Teams
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 3 | K | Gulden | Mensch | Schießt nur gegen Vorkasse gut. | Weite | Nerven |
+| 12 | P | Wechsler | Ork | Tauscht vor jedem Punt den Ball gegen einen besseren. | Platzierung | Tempo |
