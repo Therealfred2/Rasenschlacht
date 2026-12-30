@@ -62,6 +62,32 @@ Alle wollen den Ball und niemand den Gegner. Entweder gibt es einen Turnover ode
 
 **Elster, CB.** Sie nimmt mit, was glänzt, und ein Football im Flutlicht glänzt. Sie führt die Liga bei Interceptions an und bei Tackles steht sie ganz hinten. Nach dem Spiel fehlen dem Gegner regelmäßig Knöpfe.
 
+## Die Bank
+
+**Kader:** 43 · 3 QB · 3 RB/FB · 2 TE · 7 WR · 7 OL · 6 DL · 5 LB · 8 DB · K · P
+
+Drei Quarterbacks, weil einer meistens gelüftet werden muss. Insgesamt eher Vorrat als Kader. **Returns** übernimmt Funkenflug.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 5 | QB | Stichflamme | Mensch | Wirft einmal im Spiel. Danach weiß es das ganze Südufer. | Wurfkraft | Wiederholbarkeit |
+| 8 | QB | Löschsand | Ork | Kommt, wenn die beiden anderen qualmen. | Ruhe | Wurfkraft |
+| 40 | FB | Mörser | Ork | Zerkleinert, was im Weg liegt. Auf Wunsch auch fein. | Blocken | Tempo |
+| 88 | TE | Filter | Zwerg | Lässt nur durch, was klein genug ist. | Blocken | Fangen |
+| 11 | WR | Funkenflug | Elfe | Landet immer woanders als berechnet, aber selten ungünstig. | Agilität | Route Running |
+| 16 | WR | Magnesia | Mensch | Reibt sich die Hände mit etwas ein. Womit, prüft die Liga noch. | fangsicher | Dopingprobe |
+| 81 | WR | Schaum | Elf | Steigt schnell auf und fällt dann in sich zusammen. | Sprungkraft | Ausdauer |
+| 87 | WR | Probandt | Mensch | Nahm an vierzehn Versuchen teil und hat jetzt elf Finger. Fürs Fangen ein Vorteil. | Fangen | Handschuhe |
+| 64 | C | Rührwerk | Ork | Dreht sich beim Blocken langsam im Uhrzeigersinn. Andersherum wäre es gefährlich. | Kraft | Geradeaus |
+| 74 | OT | Bottich | Zwerg | Fasst zweihundert Liter, sagt er. Nachgemessen hat man es einmal. | Masse | Reichweite |
+| 91 | DE | Beize | Mensch | Geht unter jeden Block und löst ihn von hinten. | Pass Rush | Kraft |
+| 96 | DT | Klumpert | Ork | Ist misslungen. Alle mögen ihn. | Kraft | Agilität |
+| 52 | LB | Überdruck | Zwerg | Zischt vorher. Wer ihn kennt, tritt einen Schritt zur Seite. | Härte | Geduld |
+| 57 | LB | Etikett | Mensch | Auf ihm steht etwas anderes, als drin ist. | Täuschung | Verlässlichkeit |
+| 23 | CB | Magnet | Mensch | Zieht Bälle an. Und Besteck. | Interceptions | Helme |
+| 31 | CB | Flüchtig | Elf | Ist kühl und dunkel aufzubewahren. | Tempo | Hitze |
+| 34 | S | Trichter | Orkfrau | Am Ende landet alles bei ihr. | Stellungsspiel | Tempo |
+
 ## Special Teams
 
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |

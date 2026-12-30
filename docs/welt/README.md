@@ -9,7 +9,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
 | [uniformen.md](uniformen.md) | Concept Art: Uniformen, Farben und Wappen |
-| [teams/](teams/README.md) | Kader aller acht Teams: 208 Spieler, Offense, Defense, Köpfe |
+| [teams/](teams/README.md) | Kader aller acht Teams: 344 Spieler, je 43, nach Spielweise verteilt |
 | [stars.md](stars.md) | Sechzehn Starspieler, zwei je Team |
 | [stadtplan.md](stadtplan.md) | Amtlicher Stadtplan, genehmigt unter Vorbehalt |
 | [stadien.md](stadien.md) | Die acht Stadien als Ansichtskarten |
@@ -44,3 +44,5 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 4. **Frauen und Männer spielen gemeinsam.** Einige vorhandene Spieler sind hier Frauen (Lindner, Yilmaz, Arslan).
 5. **Orks sind steingrau**, nicht grün.
 6. **Der Hinweisplan** für die Saison in `geheimnis.md`.
+7. **Das beste Ende des Endspiels ist ein Unentschieden.** Beide Seiten müssen zustellen, der Sport stiftet Frieden.
+8. **Jeder Kader hat 43 Spieler.** Die Aufteilung auf die Positionen ist je Team verschieden.

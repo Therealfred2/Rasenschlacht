@@ -62,6 +62,32 @@ Getarnte Deckung, jeder Receiver hat einen Begleiter. Der Quarterback sieht eine
 
 **Koch, MIKE.** Er arbeitet verdeckt in einer Kantine und ist dort inzwischen Küchenchef. Er kann alles ein bisschen und nichts so gut, dass es auffällt. Für eine Defense voller Spezialisten ist er damit der wichtigste Mann. Sein Gulasch hat drei Geständnisse erbracht.
 
+## Die Bank
+
+**Kader:** 43 · 2 QB · 3 RB/FB · 3 TE · 6 WR · 7 OL · 6 DL · 4 LB · 10 DB · K · P
+
+Zehn Leute zum Beschatten. Die Liste nennt zweiundvierzig Spieler, gezählt werden dreiundvierzig. **Returns** übernimmt Brieftaube.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 2 | QB | N. N., ein anderer | unbekannt | Nicht derselbe wie der andere. Oder doch. | Täuschung | Akteneinsicht |
+| 32 | RB | Alias | Mensch | Heißt jede Woche anders und wird trotzdem pünktlich bezahlt. | Täuschung | Autogramme |
+| 84 | TE | Hutmacher | Zwerg | Fertigt die Hüte. In jedem ist hinten ein Loch, durch das man sehen kann. | Übersicht | Tempo |
+| 87 | TE | Vorwand | Ork | Steht jedes Mal aus einem anderen Grund da. | Blocken | Fangen |
+| 11 | WR | Kulisse | Elfe | Läuft Routen, die nur dazu da sind, dass niemand die anderen sieht. | Ablenkung | Fangen |
+| 83 | WR | Flunker | Mensch | Täuscht jeden Fang an. Auch die echten. | Täuschung | fangsicher |
+| 88 | WR | Halbschatten | Elf | Ist immer zur Hälfte gedeckt und fühlt sich so am wohlsten. | Fangen im Verkehr | Tempo |
+| 62 | OG | Stillhalter | Ork | Bekam einen Orden für Nichtstun an der richtigen Stelle. | Disziplin | Agilität |
+| 78 | OT | Kellermann | Mensch | Arbeitet unten und weiß nicht, was oben ist. Man hat ihn gebeten, es dabei zu belassen. | Pass Blocking | Überblick |
+| 90 | DE | Abdruck | Mensch | Hinterlässt keinen. Außer auf Quarterbacks. | Pass Rush | Run Stuffing |
+| 97 | DT | Koffer | Ork | Darf nie unbeaufsichtigt stehen gelassen werden. | Kraft | Tempo |
+| 55 | LB | Kreide | Mensch | Zeichnet den Umriss, bevor jemand liegt. | Lesen des Spielzugs | Kraft |
+| 20 | CB | Nachbild | Elf | Man sieht ihn noch, wenn er längst woanders ist. | Tempo | Tackling |
+| 26 | CB | Klette | Zwerg | Wurde einmal von einem Receiver drei Straßen weit mitgetragen. Der Pass kam nicht an. | enge Deckung | Tempo |
+| 28 | CB | Brieftaube | Elfe | Findet immer zurück. Im Stillen Amt ist das nicht selbstverständlich. | Tempo | Kraft |
+| 31 | S | Dämmer | Mensch | Teilt sich die Schicht mit Zwielicht. Begegnet sind sie sich nie. | Coverage | Tackling |
+| 37 | S | (geschwärzt) | unbekannt | Steht nicht auf der Liste. Diese Zeile auch nicht. | (geschwärzt) | (geschwärzt) |
+
 ## Special Teams
 
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |

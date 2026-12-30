@@ -13,7 +13,7 @@ Falken, Rammböcke, Sturmvögel, Mauer, Jäger und Schatten gibt es schon im Spi
 | Goldmacher | Retortenkessel | Alchemistenclan | Off: alles oder nichts, Def: Ballgier | neu |
 | Amtsschimmel | Aktenkessel | Beamtenschaft | Off: vier Yards pro Versuch, Def: Zone | neu |
 
-Alle Kader mit 26 Spielern je Team stehen unter [teams/](teams/README.md).
+Alle Kader mit 43 Spielern je Team stehen unter [teams/](teams/README.md).
 
 ## Garde-Falken
 **Kessel:** Der **Schlosskessel** heizt vierhundert leere Zimmer. Einen Winter lang schlug jemand vor, die Wärme an das Armenhospital nebenan abzugeben. Der Vorschlag liegt dem König zur Unterschrift vor.

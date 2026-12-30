@@ -81,7 +81,7 @@ Mensch. Sie trägt vier Uhren und rechnet im Kopf. Eine fünfte steckt innen im 
 
 *„Bitte langsamer foulen.“*
 
-Ork. Er tippt jeden Spielzug vierfach mit, auf einer Schreibmaschine, die ihm am Hals hängt. Ein Blatt geht an die Liga, eins an die Bezirke, eins ins Archiv und das vierte an den König. Das vierte tippt er am sorgfältigsten. Manchmal legt er einen Gruß bei. Er rechnet nicht mit einer Antwort, er möchte nur nicht unhöflich sein.
+Ork. Er tippt jeden Spielzug vierfach mit, auf einer Schreibmaschine, die ihm am Hals hängt. Ein Blatt geht an die Liga, eins an die Bezirke, eins ins Archiv und das vierte an den König. Das vierte tippt er am sorgfältigsten. Manchmal legt er einen Gruß bei. Er rechnet nicht mit einer Antwort, er möchte nur nicht unhöflich sein. Sein Bruder läuft für den [Amtsschimmel](teams/amt.md). Bei dessen Spielen tippt Cornelius besonders langsam, damit ihm niemand etwas nachsagen kann.
 
 ## Das helle Glied
 

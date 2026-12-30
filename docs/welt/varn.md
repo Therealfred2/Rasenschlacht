@@ -80,7 +80,7 @@ Weil niemand an einem Feiertag von einer Niederlage erfährt, halten sich in Var
 
 <img src="bilder/varn/uniform.svg" width="300" alt="Uniform der Bunten Boten">
 
-Die Auswahl Varns. Jedes Fürstentum stellt einen Spieler, das ergibt zweiundfünfzig. Fast alle kommen aus dem Dienst, denn beim ersten Training um sechs Uhr früh war sonst niemand da. Kapitän ist offiziell jede Woche ein anderer. Auf dem Feld hört man auf den Center.
+Die Auswahl Varns. Im Kader ist Platz für dreiundvierzig, Fürstentümer gibt es zweiundfünfzig. Neun gehen also jedes Mal leer aus und stellen dafür den Kuchen, was als die größere Ehre gilt. Fast alle Spieler kommen aus dem Dienst, denn beim ersten Training um sechs Uhr früh war sonst niemand da. Kapitän ist offiziell jede Woche ein anderer. Auf dem Feld hört man auf den Center.
 
 **Uniform:** Der Rock ist der des Dienstes, **Petrol** `#1d5f66`, für den Rasen mit goldenen Schnüren versehen. Dazu kommen weiße Hosen, versilberte Schulterplatten und auf dem Helm eine weiße Feder. Der Schnitt ist älter als die Republik und erinnert an die [Garde-Falken](uniformen.md). In der Kesselmark hört man das ungern, denn beide Länder hatten einmal denselben Schneider.
 

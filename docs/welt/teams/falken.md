@@ -62,6 +62,32 @@ Keine große Stärke und keine Lücke. Arslan stellt alle auf, liest den Spielzu
 
 **Weiss, FS.** Er hat das Wachbuch der Garde geführt und kann Seite um Seite voller „Keine Vorkommnisse“ vorweisen. Genau so spielt er: Hinter ihm geschieht nichts. Interceptions macht er selten, weil dort, wo er steht, gar nicht erst geworfen wird.
 
+## Die Bank
+
+**Kader:** 43 · 2 QB · 4 RB/FB · 3 TE · 7 WR · 7 OL · 6 DL · 5 LB · 7 DB · K · P
+
+Viele Receiver und vier Leute im Rückfeld, damit Brandt immer jemanden findet. In der Defense von allem genau genug. **Returns** übernimmt Costa.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 8 | QB | Leutnant Habermann | Mensch | Hält seit sechs Jahren Brandts Helm und hat ihn noch nie aufgesetzt. Er übt den Blick. | Disziplin | Erfahrung |
+| 26 | RB | Paradeis | Mensch | Fängt alles aus dem Rückfeld, auch den Blumenstrauß, der nicht für ihn war. | Fangen | Kraft |
+| 41 | FB | Schilderhaus | Ork | So breit, dass bei Regen zwei Rekruten hinter ihm Platz finden. | Blocken | Fangen |
+| 84 | TE | Siebenlist | Elf | War Kartenzeichner. Weiß, wo die Lücke sein müsste, und stellt sich dorthin. | Route Running | Blocken |
+| 89 | TE | Marschall | Zwerg | Heißt nur so. Salutiert wird trotzdem, und er hat aufgehört, es zu erklären. | Blocken | Tempo |
+| 11 | WR | Federbusch | Mensch | Trägt als Einziger einen. Man sieht ihn schon, bevor er frei ist. | Tempo | Täuschung |
+| 14 | WR | Sattler | Mensch | Ritt früher Depeschen. Das Pferd fehlt ihm nur auf den ersten zwei Yards. | Höchsttempo | Antritt |
+| 82 | WR | Kammerton | Elfe | Spielt im Musikzug die Flöte und läuft im Takt. Brandt wirft auf die Drei. | Timing | Kraft |
+| 85 | WR | Treppner | Zwerg | Putzt die Schlosstreppe, dreihundertelf Stufen, jeden Morgen zweimal. | Ausdauer | hohe Bälle |
+| 72 | OT | Hofmauer | Ork | Stand beim letzten Festzug im Weg. Der Zug ging außen herum. | Kraft | Agilität |
+| 67 | C | Gurtner | Mensch | Zieht allen die Riemen fest. Wer noch Luft bekommt, war noch nicht dran. | Technik | Kraft |
+| 94 | DE | Reitmeier | Mensch | Übt den Angriff nur bergauf, seit er gelesen hat, bergab sei es zu leicht. | Ausdauer | Technik |
+| 98 | DT | Böller | Ork | Lädt die Salutkanone. Hört schlecht, kommt aber auf den Punkt genau an. | Kraft | Absprachen |
+| 54 | LB | Plessow | Mensch | Arslans Stellvertreter. Widerspricht ihr nie und notiert, wann er es getan hätte. | Übersicht | Härte |
+| 59 | LB | Knopfloch | Zwerg | Näht der Garde die Knöpfe an. Kein Gegner verlässt ihn mit vollständiger Weste. | Tackling | Coverage |
+| 22 | CB | Windspiel | Elf | Geht so leise, dass er sich beim Wachwechsel einmal selbst abgelöst hat. | Coverage | Tackling |
+| 38 | S | Laternser | Mensch | Löscht nach jedem Spieltag im leeren Schloss die Lichter. Eines bleibt immer an. | Stellungsspiel | Tempo |
+
 ## Special Teams
 
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |

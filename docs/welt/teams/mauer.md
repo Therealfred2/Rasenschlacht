@@ -62,6 +62,32 @@ Der Lauf endet hier. Klamm besetzt zwei Lücken, Keller räumt dahinter auf.
 
 **Frank, SS.** Er war Gerichtsvollzieher bei den Jägern, bis er einer Familie das Bett wieder zurückbrachte. Das galt als Diebstahl. Er trifft hart und genau und am liebsten Leute, die er von früher kennt. Mit der Coverage hat er es nicht so. Er sagt, Hinterherlaufen habe er beruflich genug gehabt.
 
+## Die Bank
+
+**Kader:** 43 · 2 QB · 3 RB/FB · 3 TE · 5 WR · 7 OL · 8 DL · 6 LB · 7 DB · K · P
+
+Vierzehn Leute für die ersten vier Meter. Receiver sind schwer zu halten, sie neigen zum Weglaufen. **Returns** übernimmt Kassiber.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 10 | QB | Freigang | Mensch | Heißt seit zwölf Jahren so und hatte noch keinen. | Geduld | Erfahrung |
+| 25 | RB | Kassiber | Elf | Kommt überall durch, klein gefaltet. | Agilität | Kraft |
+| 82 | TE | Gitterle | Zwerg | Blockt in regelmäßigen Abständen. | Blocken | Fangen |
+| 88 | TE | Suppan | Orkfrau | Verteilt das Essen. Wer auf dem Feld nett zu ihr war, bekommt von unten aus dem Topf. | Fangen | Tempo |
+| 12 | WR | Hofgang | Mensch | Läuft ausgezeichnete Routen, solange sie im Kreis führen. | Ausdauer | lange Routen |
+| 81 | WR | Leiterer | Mensch | Verkaufte Leitern. An wen, wollte er vor Gericht nicht sagen. | Sprungkraft | Route Running |
+| 64 | OG | Quader | Ork | Wurde beim Bau der Anstalt vergessen und dann einfach mit eingetragen. | standfest | Agilität |
+| 72 | OT | Zement | Mensch | Braucht eine Stunde, dann bewegt ihn nichts mehr. Er steht deshalb früh auf. | Kraft | Antritt |
+| 93 | DT | Wackerstein | Ork | Verschluckte bei der Verhaftung das Beweisstück. Es war ein Türschloss. | Run Stuffing | Agilität |
+| 97 | DE | Fessel | Mensch | Hat eine verloren und trägt die andere als Glücksbringer. | Kraft | Tempo |
+| 98 | DT | Granitz | Zwerg | Lernt bei Klamm, mit den Füßen zu hören. Bisher hört er seine Schuhe. | Run Stuffing | Pass Rush |
+| 94 | DE | Rüttler | Mensch | Prüft jeden Morgen, ob die Gitter noch halten. Aus Interesse. | Hartnäckigkeit | Technik |
+| 52 | LB | Wachsam | Mensch | Früher Wärter. Der Wechsel der Seite war ein Schreibfehler, den niemand berichtigt. | Übersicht | Vertrauen |
+| 57 | LB | Buße | Orkfrau | Entschuldigt sich nach jedem Tackle. Es sind viele. | Tackling | Coverage |
+| 58 | LB | Pritsche | Zwerg | Hart und schmal. Nach zwei Nächten hat man sich daran gewöhnt. | Härte | Reichweite |
+| 24 | CB | Luke | Elf | Sitzt wegen Fernbleibens von einer Verhandlung, zu der ihn niemand geladen hatte. | Coverage | Pünktlichkeit |
+| 36 | S | Kaltwasser | Ork | Duscht seit elf Jahren so und lässt es den Gegner spüren. | Tackling | Coverage |
+
 ## Special Teams
 
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |

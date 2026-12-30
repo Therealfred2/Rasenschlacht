@@ -62,6 +62,32 @@ Enge Deckung an der Line, viele Spieler vorn und Treffer, die den Ball lösen so
 
 **Schulz, SS.** Vorarbeiter der Nachtschicht. Er weiß immer, wer gerade fehlt und wo gleich etwas umfällt. Tiefe Pässe hält er für unhöflich, und so verteidigt er sie auch.
 
+## Die Bank
+
+**Kader:** 43 · 2 QB · 4 RB/FB · 4 TE · 5 WR · 8 OL · 6 DL · 5 LB · 7 DB · K · P
+
+Vierzehn Leute, um dem Lauf den Weg freizuräumen. Receiver gibt es genau so viele, wie die Liga verlangt. **Returns** übernimmt Schlacke.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 12 | QB | Blasebalg | Zwerg | Hat in zwei Jahren einen einzigen Pass geworfen, im Training, aus Versehen. | Kraft | Werfen |
+| 33 | RB | Walze | Orkfrau | Fährt sonntags die echte. Der Unterschied sei gering, sagt sie. | Kraft | Tempo |
+| 46 | FB | Prellbock | Mensch | Hubers Lehrling. Geht durch jede Tür zuerst, auch durch geschlossene. | Blocken | Übersicht |
+| 88 | TE | Zange | Zwerg | Hält fest. Das ist alles, und es reicht. | Blocken | Route Running |
+| 85 | TE | Eisenbart | Mensch | Der Bart ist aus Stahlwolle. Er sagt, das wachse so. | Blocken | Fangen |
+| 80 | TE | Steiger | Mensch | War Bergmann und duckt sich noch heute unter jedem Pass. | Blocken | hohe Bälle |
+| 13 | WR | Brotmann | Mensch | Bringt der Nachtschicht das Essen. So schnell wie vor hungrigen Schmieden läuft er sonst nirgends. | Tempo | Fangen |
+| 17 | WR | Schlacke | Elf | Rutscht zum Spaß die Halde hinunter und hat daraus eine Route gemacht. | Agilität | Kraft |
+| 70 | OT | Hochofen | Ork | Im Winter lehnt man sich gern an ihn. Er merkt es nicht. | Kraft | Tempo |
+| 76 | OT | Kettenberg | Mensch | Repariert Kräne, ohne sie abzustellen. | Run Blocking | Geduld |
+| 61 | C | Nietnagel | Zwerg | Sitzt. | standfest | Reichweite |
+| 90 | DE | Feuerstein | Mensch | Braucht einen Schlag, um anzuspringen. Den bekommt er meistens beim ersten Snap. | Pass Rush | Antritt |
+| 97 | DT | Schamott | Ork | Wird an die heißen Stellen gestellt, seit er laufen kann. | standfest | Agilität |
+| 52 | LB | Leuchtner | Zwerg | Sieht im Rauch besser als bei Licht. An sonnigen Tagen meldet er sich krank, bisher zweimal. | Lesen des Spielzugs | Coverage |
+| 56 | LB | Klempner | Mensch | Biegt in der Pause die Helme gerade, meistens solange sie noch jemand aufhat. | Kraft | Feingefühl |
+| 24 | CB | Feinstaub | Elfe | Ist überall, und man merkt es erst später. | Coverage | Kraft |
+| 41 | S | Rohrmoser | Mensch | Kennt vierzig Arten, auf ein Rohr zu schlagen. Für Tight Ends nimmt er die neunte. | Tackling | Tempo |
+
 ## Special Teams
 
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |

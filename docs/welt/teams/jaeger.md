@@ -62,6 +62,32 @@ Pass Rush von außen, sofort und mit allem. Bezahlt wird pro Quarterback.
 
 **Stein, DT.** Er pfändet Klaviere. Deshalb kann er Dinge anheben, die andere für festgeschraubt halten, zum Beispiel Guards. Er summt dabei immer dieselbe Melodie. Spielen hat er nie gelernt, aber er weiß bei jedem Instrument, wo es klemmt.
 
+## Die Bank
+
+**Kader:** 43 · 2 QB · 4 RB/FB · 2 TE · 5 WR · 7 OL · 7 DL · 7 LB · 7 DB · K · P
+
+Sieben Linebacker, denn irgendjemand muss immer noch vorbeischauen. Wer hinten bleibt, wird schlechter bezahlt. **Returns** übernimmt Hasenfuß.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 8 | QB | Taler | Zwerg | Gehört zu gleichen Teilen vier Gläubigern. Nur einer davon möchte, dass er läuft. | Übersicht | Entscheidungsfreiheit |
+| 32 | RB | Häscher | Ork | Rennt jemandem hinterher, auch wenn er selbst den Ball hat. | Tempo | Übersicht |
+| 45 | FB | Türmer | Mensch | Öffnet Türen. Die Klinke hält er für eine Ausrede. | Blocken | Fangen |
+| 87 | TE | Waage | Elfe | Schätzt jeden Gegner vor dem Block auf zehn Pfennig genau. | Technik | Kraft |
+| 13 | WR | Hasenfuß | Mensch | Läuft jedes Mal um sein Leben. Worum es geht, fragt er nicht. | Tempo | Fangen im Verkehr |
+| 85 | WR | Kredit | Mensch | Bekommt jeden Ball auf Vorschuss. | Ablenkung | fangsicher |
+| 62 | OG | Kommode | Zwerg | Niedrig, breit und im Weg. | standfest | Tempo |
+| 72 | OT | Tragmann | Ork | Hat ein Klavier elf Stockwerke hinaufgetragen. Das Haus hatte neun. | Kraft | Übersicht |
+| 90 | DE | Fährte | Elfe | Riecht Angst, Tinte und Zahlungsrückstände. | Pass Rush | Kraft |
+| 95 | DT | Pfandl | Ork | Sitzt in der Halbzeit auf der Kasse und danach auf dem Center. | Kraft | Ausdauer |
+| 96 | DE | Treiber | Mensch | Macht viel Lärm, damit das Wild zu den anderen läuft. | Druck | Abschluss |
+| 50 | OLB | Eilbrecht | Mensch | Ist beim Quarterback, bevor der Snap kommt. Das kostet fünf Yards und ist es ihm wert. | Tempo | Disziplin |
+| 54 | OLB | Zinser | Zwerg | Wird mit jedem Drive etwas mehr. | Ausdauer | Antritt |
+| 55 | LB | Vollmer | Mensch | Hat eine Vollmacht für alles und zeigt sie nach jedem Foul den Feldprüfern. | Tackling | Disziplin |
+| 58 | OLB | Klingler | Ork | Klingelt einmal. | Kraft | Geduld |
+| 21 | CB | Dukat | Mensch | Blank poliert und schwer zu halten. | Tempo | Tackling |
+| 36 | S | Rücklage | Orkfrau | Hält sich für schlechte Zeiten bereit. Im vierten Viertel sind sie meistens da. | Stellungsspiel | Tempo |
+
 ## Special Teams
 
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |

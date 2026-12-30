@@ -19,7 +19,7 @@ Sicher, geordnet und in kleinen Schritten. Kaum Strafen, kaum Ballverluste und D
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
 |---|---|---|---|---|---|---|
 | 15 | QB | **Hollerbach** | Mensch | Siehe unten. | kurze Genauigkeit, Übersicht | Wurfkraft |
-| 35 | RB | Kladde | Ork | Führt über jeden seiner Läufe Buch. Durchschnitt 4,0, Abweichung 0,1. | verlässlich | Tempo |
+| 35 | RB | Kladde | Ork | Führt über jeden seiner Läufe Buch. Durchschnitt 4,0, Abweichung 0,1. Sein Bruder führt es für die Liga. | verlässlich | Tempo |
 | 43 | FB | Locher | Zwerg | Macht zwei Löcher in jede Defense, immer im gleichen Abstand. | Blocken | Fangen |
 | 88 | TE | Stempelkamp | Orkfrau | Standesbeamtin. Kennt jedes Paar, das sie getraut hat, und fragt mitten im Spiel nach den Kindern. | Fangen, Ablenkung | Agilität |
 | 11 | WR | Umlauf | Mensch | Kommt überall einmal vorbei und lässt sich das bestätigen. | Ausdauer | Tempo |
@@ -61,6 +61,32 @@ Zone, Geduld und richtige Entscheidungen. Jedes Yard wird nach Prüfung genehmig
 **Dreyer, MIKE.** Sie prüft Anträge auf Vollständigkeit und sieht jedem Spielzug an, was fehlt. Meistens sagt sie es dem Gegner sogar, damit er es beim nächsten Mal besser machen kann. Es hilft ihm nie. In ihrer Schublade liegt ein Stapel, den sie eigentlich ablehnen müsste. Er wird nicht kleiner.
 
 **Anbei, FS.** Eine Elfe, die seit achtzig Jahren Anlagen zu Briefen sortiert. Sie steht hinten in der Mitte und ist einfach immer dabei. Lange Pässe erkennt sie am Tonfall des Quarterbacks. Schnell ist sie nicht, aber sie geht rechtzeitig los.
+
+## Die Bank
+
+**Kader:** 43 · 2 QB · 3 RB/FB · 3 TE · 6 WR · 7 OL · 7 DL · 5 LB · 8 DB · K · P
+
+Als einziger Kader genau nach Vorschrift zusammengestellt. Die Vorschrift hat der Amtsschimmel selbst geschrieben. **Returns** übernimmt Randnotiz.
+
+| Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
+|---|---|---|---|---|---|---|
+| 7 | QB | Vertreter | Mensch | Vertritt Hollerbach im Krankheitsfall. Hollerbach war noch nie krank. Er kommt trotzdem jeden Tag. | Bereitschaft | Erfahrung |
+| 22 | RB | Eilsache | Mensch | Liegt seit Montag. | verlässlich | Tempo |
+| 85 | TE | Vordruck | Zwerg | An den dafür vorgesehenen Stellen belastbar. | Blocken | Abweichungen |
+| 89 | TE | Hängemappe | Orkfrau | Hängt an jedem Block, bis jemand sie abnimmt. | Blocken | Tempo |
+| 17 | WR | Bescheid | Mensch | Kommt spät, aber er kommt. | Ausdauer | Tempo |
+| 82 | WR | Randnotiz | Elfe | Läuft immer an der Seitenlinie entlang und sieht dort das Wichtigste. | Route Running | Mitte des Feldes |
+| 87 | WR | Gleitzeit | Mensch | Startet irgendwann zwischen dem ersten und dem dritten Snap. | Unberechenbarkeit | Timing |
+| 64 | C | Aktendeckel | Ork | Vertritt Kraus. Hineinsehen darf er nicht. | standfest | Übersicht |
+| 75 | OT | Sitzfleisch | Zwerg | Stand noch nie als Erster auf. | standfest | Agilität |
+| 92 | DE | Säumnis | Mensch | Wird mit jedem Tag schlimmer. | Ausdauer | Antritt |
+| 95 | DT | Beschwer | Ork | Liegt auf allem, was wegfliegen könnte. | Masse | Tempo |
+| 97 | DE | Zuschlag | Mensch | Kommt immer obendrauf. | Kraft | Technik |
+| 54 | LB | Gegenprobe | Elfe | Prüft jeden Tackle von Dreyer noch einmal nach. Am Gegner. | Disziplin | Tempo |
+| 58 | LB | Radierer | Zwerg | Nimmt kleine Fehler zurück. Für große reicht er nicht. | Tackling | Kraft |
+| 21 | CB | Anstand | Mensch | Stellt sich hinten an und steht am Ende doch vor dem Receiver. | Geduld | Antritt |
+| 26 | CB | Stehpult | Elf | Arbeitet seit hundertzehn Jahren im Stehen und sieht nicht ein, jetzt zu laufen. | Stellungsspiel | Tempo |
+| 37 | S | Schlussstrich | Orkfrau | Zieht ihn. | Tackling | Eile |
 
 ## Special Teams
 

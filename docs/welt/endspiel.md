@@ -1,6 +1,6 @@
 # Das Endspiel
 
-> **Achtung, Spoiler.** Setzt [das Geheimnis des Königs](geheimnis.md) voraus. Vorschlag für den letzten Abschnitt der Kampagne, nach der ersten Saison.
+> **Achtung, Spoiler.** Setzt [das Geheimnis des Königs](geheimnis.md) voraus. Letzter Abschnitt der Kampagne, nach der ersten Saison. Das Unentschieden als bestes Ende ist bestätigt, die Einzelheiten sind Vorschläge.
 
 ![Plakat zum Grenzspiel](bilder/endspiel/plakat.svg)
 
