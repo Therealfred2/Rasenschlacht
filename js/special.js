@@ -46,7 +46,7 @@ function puntDone(){
  if(r.fake){
   if(r.td)return touchdown(o);
   if(r.safety){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
-  else G.plan=r.first?ball(o,G.n,G.nextOff):ball(d,40-G.n)}
+  else G.plan=r.first?ball(o,G.n,G.nextOff):ball(d,40-G.n,G.nextOff?-G.nextOff:0)}
  else{
   if(r.td)return touchdown(d);
   if(r.behalten)G.plan=ball(o,r.n);
