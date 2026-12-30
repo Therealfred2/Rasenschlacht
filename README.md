@@ -11,8 +11,9 @@
 | js/deckung.js | Aufgaben der Defense: Deckungen und Druck |
 | js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
 | js/bewegung.js | alles nach dem Snap: Laufen, Blocken, Tackeln |
-| js/skills.js | Handtechniken im Pass Rush, Gruppen und Stufen |
-| js/pass.js | Wurfweite, nötiger Wurf, Ballflug, Computer-QB |
+| js/skills.js | Alle Skills mit Gruppen, Stufen und Zeichen |
+| js/pass.js | Der Wurf: Weite, Druck, Ballqualität, Deflection, Computer-QB |
+| js/fangen.js | Die Ankunft: Wahl beider Seiten, Duell, Fang, Interception |
 | js/defense.js | Defense-Testmodus und Computer-Offense |
 | js/drill.js | Two-Minute Drill mit Spieluhr |
 | js/spiel.js | Ganzes Spiel: Ballwechsel, Viertel, Uhr |

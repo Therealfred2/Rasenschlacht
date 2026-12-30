@@ -3,7 +3,7 @@
 function messen({N,aenderung={},geduld=false}){
  still();startwert(31);
  const misch=(z,q)=>{for(const k in q)if(typeof q[k]=="object"&&!Array.isArray(q[k]))misch(z[k],q[k]);else z[k]=q[k]};misch(B,aenderung);
- Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move,catchWahl:CPU_OFF.catchWahl});
+ computerSpielt();
  // geduldig: die erste Gelegenheit ohne Druck wird abgewartet
  if(geduld)HUMAN_OFF.pass=(list,why)=>G.t<G.playdef.first+B.pass.frageAlle&&!why.startsWith("Druck")?go():CPU_OFF.pass(list,why);
  // Zonen wie in der NFL nach der Tiefe ab der Line of Scrimmage: kurz unter 10 Yards, mittel unter 20, sonst tief

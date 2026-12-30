@@ -1,40 +1,40 @@
-// SKILLS: Techniken der Pass Rusher, Blocker und Ballträger, in drei Gruppen mit höchstens 3 Stufen.
+// SKILLS: alle Techniken mit Zeichen und Gruppe, höchstens 3 Stufen. Ein neuer Skill braucht nur hier einen Eintrag (und seine Wirkung).
 // grund: kann jeder. technik: jeder, aber ohne Skill mit Abzug. spezial: nur mit Skill.
 const GRUPPEN_NAME={grund:"Grundaktion",technik:"Technik",spezial:"Spezialität"};
 // vorteil: welche Werte sich messen [Rusher, Blocker]; durch/druck: erleichtert Durchbruch oder Druck;
 // preis: was ein klar verlorener Versuch kostet (kipp: Pancake schon früher, halt: so viele Ticks festgehalten)
 const AKTIONEN={
- rip:{name:"Rip",gruppe:"grund",vorteil:["str","str"],durch:0,druck:0,kipp:0,halt:4},
- swim:{name:"Swim",gruppe:"technik",vorteil:["agi","agi"],durch:1,druck:0,kipp:2,halt:4},
- club:{name:"Club",gruppe:"technik",vorteil:["str","pbk"],durch:0,druck:1,kipp:0,halt:9},
- spin:{name:"Spin",gruppe:"spezial",vorteil:["agi","pas"],durch:2,druck:0,kipp:5,halt:7}};
+ rip:{sym:"↑",name:"Rip",gruppe:"grund",vorteil:["str","str"],durch:0,druck:0,kipp:0,halt:4},
+ swim:{sym:"≈",name:"Swim",gruppe:"technik",vorteil:["agi","agi"],durch:1,druck:0,kipp:2,halt:4},
+ club:{sym:"✚",name:"Club",gruppe:"technik",vorteil:["str","pbk"],durch:0,druck:1,kipp:0,halt:9},
+ spin:{sym:"⟳",name:"Spin",gruppe:"spezial",vorteil:["agi","pas"],durch:2,druck:0,kipp:5,halt:7}};
 // Konter der Blocker im Passschutz; gegen: Handtechnik oder Laufweg, gegen den der Konter passt
 const KONTER={
- anchor:{name:"Anchor",gruppe:"grund",gegen:["rip","bull"]},
- punch:{name:"Punch",gruppe:"technik",gegen:["swim","club"]},
- mirror:{name:"Mirror",gruppe:"technik",gegen:["spin","speed","inside"]},
- cut:{name:"Cut Block",gruppe:"spezial",gegen:[]}};
+ anchor:{sym:"⚓",name:"Anchor",gruppe:"grund",gegen:["rip","bull"]},
+ punch:{sym:"●",name:"Punch",gruppe:"technik",gegen:["swim","club"]},
+ mirror:{sym:"⇆",name:"Mirror",gruppe:"technik",gegen:["spin","speed","inside"]},
+ cut:{sym:"✂",name:"Cut Block",gruppe:"spezial",gegen:[]}};
 // Moves der Ballträger; wert: womit gewürfelt wird
 const LAUFMOVES={
- juke:{name:"Juke",gruppe:"grund",wert:c=>c.a.agi+1,info:"leichter"},
- truck:{name:"Truck",gruppe:"grund",wert:c=>c.a.str,info:"bei Misserfolg noch ein halber Yard"},
- stiff:{name:"Stiff Arm",gruppe:"technik",wert:c=>c.a.str+1,info:"Kraft, Ball nur in einem Arm"},
- wirbel:{name:"Spin Move",gruppe:"spezial",wert:c=>c.a.agi+2,info:"am schwersten zu fassen, sonst Raumverlust"}};
+ juke:{sym:"↝",name:"Juke",gruppe:"grund",wert:c=>c.a.agi+1,info:"leichter"},
+ truck:{sym:"▲",name:"Truck",gruppe:"grund",wert:c=>c.a.str,info:"bei Misserfolg noch ein halber Yard"},
+ stiff:{sym:"✋",name:"Stiff Arm",gruppe:"technik",wert:c=>c.a.str+1,info:"Kraft, Ball nur in einem Arm"},
+ wirbel:{sym:"↻",name:"Spin Move",gruppe:"spezial",wert:c=>c.a.agi+2,info:"am schwersten zu fassen, sonst Raumverlust"}};
 // Wurftechnik des QB: wie oft der Ball als enge Spirale fliegt
-const WURF={spiral:{name:"Tight Spiral",gruppe:"technik"}};
+const WURF={spiral:{sym:"✦",name:"Tight Spiral",gruppe:"technik"}};
 // Fang-Techniken der Receiver, sie greifen von selbst
 const FANG={
- traffic:{name:"Catch in Traffic",gruppe:"technik"},
- highpoint:{name:"High Point",gruppe:"technik"},
- diving:{name:"Diving Catch",gruppe:"spezial"},
- onehand:{name:"Einhand-Fang",gruppe:"spezial"}};
+ traffic:{sym:"⁂",name:"Catch in Traffic",gruppe:"technik"},
+ highpoint:{sym:"⤒",name:"High Point",gruppe:"technik"},
+ diving:{sym:"⤓",name:"Diving Catch",gruppe:"spezial"},
+ onehand:{sym:"☝\uFE0E",name:"Einhand-Fang",gruppe:"spezial"}};
 // Passverteidigung: swat und loose sind Entscheidungen, der Rest greift von selbst
 const PASSD={
- swat:{name:"Swat",gruppe:"technik"},
- loose:{name:"Knock Loose",gruppe:"technik"},
- deflect:{name:"Deflection",gruppe:"technik"},
- ballhawk:{name:"Ballhawk",gruppe:"spezial"},
- lockdown:{name:"Lockdown",gruppe:"spezial"}};
+ swat:{sym:"✖",name:"Swat",gruppe:"technik"},
+ loose:{sym:"✴\uFE0E",name:"Knock Loose",gruppe:"technik"},
+ deflect:{sym:"Ψ",name:"Deflection",gruppe:"technik"},
+ ballhawk:{sym:"◎",name:"Ballhawk",gruppe:"spezial"},
+ lockdown:{sym:"▣",name:"Lockdown",gruppe:"spezial"}};
 const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD};
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 const kannAktion=(p,k)=>SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0;
