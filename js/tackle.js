@@ -54,7 +54,7 @@ function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
  // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
  if(!qbHinten())c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
  if(c.y<ENDZONE){touchdown();return true}
- if(qbHinten()){inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
+ if(qbHinten()){G.sack=true;inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
  else if(c.y>G.los)inc(d,"TFL");
  if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
  finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}
