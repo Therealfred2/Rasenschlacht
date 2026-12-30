@@ -51,3 +51,4 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 7. **Das beste Ende des Endspiels ist ein Unentschieden.** Beide Seiten müssen zustellen, der Sport stiftet Frieden.
 8. **Jeder Kader hat 43 Spieler.** Die Aufteilung auf die Positionen ist je Team verschieden.
 9. **Das kanonische Ende:** Unentschieden, der letzte Befehl wird ausgeführt, die Kessel gehen vorübergehend aus. Danach ein neuer König, echter Friede mit Varn, und das Kurierspiel wird weltweit bekannt, mit der Kesselmark als Mittelpunkt. Darauf bauen selbstgemachte Teams und Ligen auf.
+10. **Der Thronfolger ist von Dohlen** (Spoiler), Receiver der Garde-Falken. Vor dem Ende der Kampagne deutet nur sein Kadereintrag darauf hin.

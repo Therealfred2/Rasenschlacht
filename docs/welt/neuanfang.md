@@ -1,6 +1,6 @@
 # Der Neuanfang
 
-> **Achtung, Spoiler.** Das kanonische Ende. Setzt [das Geheimnis des Königs](geheimnis.md) und [das Endspiel](endspiel.md) voraus. Der Verlauf ist festgelegt, die Einzelheiten und der Name des Thronfolgers sind Vorschläge.
+> **Achtung, Spoiler.** Das kanonische Ende. Setzt [das Geheimnis des Königs](geheimnis.md) und [das Endspiel](endspiel.md) voraus. Der Verlauf und der Thronfolger sind festgelegt, die übrigen Einzelheiten sind Vorschläge.
 
 ![Zeitungen aus aller Welt am Morgen danach](bilder/neuanfang/weltpresse.svg)
 
