@@ -1,7 +1,7 @@
 [hidden]{display:none!important}
-:root{--bg:#e8eee4;--ink:#15261b;--nacht:#101a13;--tag:#e6efe3;--feld:#22382a;--gelb:#ffe14d;--du:#f28c28;--er:#b3a9ff;--titel:"Alfa Slab One",Rockwell,Georgia,serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a13;--ink:#e6efe3;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#101a13;--ink:#e6efe3;color-scheme:dark}
+:root{--bg:#e8eee4;--ink:#15261b;--karte:#fff;--rinne:#cfdacb;--nacht:#101a13;--tag:#e6efe3;--feld:#22382a;--gelb:#ffe14d;--du:#f28c28;--er:#b3a9ff;--titel:"Alfa Slab One",Rockwell,Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a13;--ink:#e6efe3;--karte:#22382a;--rinne:#1a2a20;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a13;--ink:#e6efe3;--karte:#22382a;--rinne:#1a2a20;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
 main{max-width:460px;min-height:100vh;min-height:100svh;margin:auto;box-sizing:border-box;display:flex;flex-direction:column}
 canvas{width:100%;display:block;margin:0;touch-action:manipulation}
@@ -36,7 +36,7 @@ canvas{width:100%;display:block;margin:0;touch-action:manipulation}
 #farben{display:grid;grid-template-columns:1fr 1fr;gap:8px}#farben .btn{display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:10px}#farben [aria-pressed=true]{outline:3px solid var(--gelb);outline-offset:-3px}
 .probe{display:flex;gap:3px}.probe i{flex:1;height:18px;border-radius:3px}
 /* Menü: Start und Pause */
-#menue{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--nacht);color:var(--tag);--bg:#101a13;--ink:#e6efe3;color-scheme:dark}
+#menue{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--nacht);color:var(--tag);--bg:#101a13;--ink:#e6efe3;--karte:#22382a;--rinne:#1a2a20;color-scheme:dark}
 #menue>div{max-width:460px;min-height:100%;margin:auto;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
 h1{font:36px/1.05 var(--titel);margin:0 0 8px}
 #mode{display:flex;flex-direction:column;gap:12px}#mode h2{margin:8px 0 -4px;font-size:16px}
@@ -54,25 +54,26 @@ h1{font:36px/1.05 var(--titel);margin:0 0 8px}
 .btn[aria-pressed=true],.btn.go{background:var(--ink);color:var(--bg)}
 .btn:disabled{opacity:.4}
 #msg{font-weight:700;min-height:2.8em;margin:8px 0}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;align-items:center}.chips>span{font-size:12px;font-weight:700;min-width:64px}
-.chip{font:14px system-ui;padding:0 13px;min-height:44px;border:1px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-canvas.preview{border-radius:6px;margin:6px 0 0}.hint{margin:4px 0;font-size:13px}
+canvas.preview{border-radius:6px;margin:6px 0 0}.hint{margin:8px 0;font-size:15px}
+.chips{margin:10px 0}.chips>b,.klappe>b{display:block;margin:0 0 6px;font-size:15px}.chips>div{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 15px/1.25 system-ui;padding:4px 14px;min-height:46px;border:0;border-radius:10px;background:var(--karte);color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips.reihe>div{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.chips.reihe .chip{flex:none;white-space:nowrap}
+.chips.raster>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chips.spalte>div{display:grid}.chips.spalte .chip{text-align:left}
+.chips.arten>div{justify-content:space-between;gap:0}.chips.arten .chip,.chips.arten .chip[aria-pressed=true]{padding:0 8px;border-radius:0;background:none;color:var(--ink);border-bottom:4px solid transparent}.chips.arten .chip[aria-pressed=true]{border-color:var(--ink)}
+.reiter{display:flex;gap:2px;padding:4px;margin:4px 0 10px;border-radius:12px;background:var(--rinne)}.reiter button{flex:1 1 auto;min-height:44px;padding:0 4px;border:0;border-radius:9px;background:none;color:var(--ink);font:700 15px system-ui;cursor:pointer}.reiter button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.klappe{margin:12px 0;border-top:1px solid var(--rinne)}.klappe summary{padding:12px 0;font-weight:700;cursor:pointer}.klappe .btn{min-height:44px}
+.liste{display:grid;gap:8px}.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{display:flex;flex-direction:column;min-width:0;padding:5px 5px 9px;border:3px solid transparent;border-radius:12px;background:var(--karte);color:var(--ink);font:13px/1.35 system-ui,sans-serif;text-align:left;cursor:pointer}.card[aria-pressed=true]{border-color:var(--ink)}
+.card canvas{width:100%;margin:0;border-radius:6px}.card .text{display:flex;flex-direction:column;gap:2px;padding:7px 4px 0}.card b{font-size:16px}.card small{font-size:13px;opacity:.75}
+.card.breit{flex-direction:row;align-items:center;gap:10px;padding:5px}.card.breit canvas{width:87px;flex:none}.card.breit .text{padding:0;min-width:0}
+.teamwahl{display:grid;gap:8px;margin:10px 0}.pick{display:grid;gap:3px;font-weight:700;font-size:14px}.pick select{width:100%;min-height:48px;padding:0 10px;box-sizing:border-box;border:0;border-radius:10px;background:var(--karte);color:var(--ink);font:700 16px system-ui}
+.teamwahl.ich,.teamwahl.er{padding:12px 14px 14px;border-radius:12px;background:#f28c28;color:#1c1003}.teamwahl.ich select{background:#ffd9ae;color:#1c1003;color-scheme:light}.teamwahl.er{background:#4b3fa8;color:#fff}.teamwahl.er select{background:#32297a;color:#fff;color-scheme:dark}
+.aktionen .beste{outline:3px solid #fff;outline-offset:-3px}
 .read{border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
 h2{font-size:14px;margin:10px 0 4px}
 #teams{border:2px solid var(--ink);border-radius:6px;padding:4px 10px 10px;margin:6px 0}
 #teams textarea{width:100%;box-sizing:border-box;margin:4px 0;font:12px ui-monospace,monospace;white-space:pre;tab-size:6;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:6px}
 .eigen{display:flex;gap:4px;align-items:center;margin-top:6px}.eigen span{flex:1;font-weight:700}.eigen .btn{margin:0}
-.pick{display:block;margin:8px 0 0}.pick select{font:16px system-ui;min-height:44px;padding:6px;max-width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:6px}
-.book{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.card{display:flex;flex-direction:column;gap:2px;min-width:0;padding:4px;background:none;color:var(--ink);border:2px solid transparent;border-radius:6px;font:13px/1.25 system-ui,sans-serif;text-align:left;cursor:pointer}
-.card[aria-pressed=true]{border-color:var(--ink)}.card canvas{margin:0;border-radius:3px}.card small{font-size:11px;opacity:.75}
-.card{position:relative}
-.tip{display:none;position:absolute;bottom:calc(100% + 4px);left:0;width:180px;padding:6px 8px;background:var(--ink);color:var(--bg);border-radius:6px;font-size:12px;z-index:5;pointer-events:none}
-.card:nth-child(3n+2) .tip{left:50%;transform:translateX(-50%)}
-.card:nth-child(3n) .tip{left:auto;right:0}
-.card:hover .tip,.card:focus-visible .tip{display:block}
-@media(hover:none){.card[aria-pressed=true] .tip{display:block}}
-.card.closed .tip{display:none}
 .kraft i{display:block;height:5px;margin:2px 0;border:1px solid;border-radius:3px;overflow:hidden}.kraft b{display:block;height:100%;background:#7fd4ff}
 #info h3{font-size:12px;margin:6px 0 0;border-bottom:1px solid;opacity:.8}
 #info dl{display:grid;grid-template-columns:1fr auto 1fr auto;gap:1px 10px;margin:4px 0}#info dd{margin:0;font-weight:700}
@@ -88,3 +89,5 @@ h2{font-size:14px;margin:10px 0 4px}
 #stats th,#stats td{padding:3px 6px;text-align:right;border-bottom:1px solid #8885}
 #stats th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
 #stats h2{margin:14px 0 2px;font-size:15px}
+#spiel.setup #field{display:none}#spiel.pre #msg,#spiel.setup #msg{min-height:0}
+#s .lage{min-width:0}#s .lage>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

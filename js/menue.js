@@ -7,11 +7,13 @@ const schwierigkeit=chance=>STUFE.find(([ab])=>chance>=ab-1e-9)[1];
 // ein Knopf je Möglichkeit: links was passiert, rechts der nötige Wurf und die Stufe
 function entscheidungen(options){
  const mitWurf=options.filter(o=>o[2]?.wurf).length;
- options.forEach(([label,fn,d],i)=>{
+ // bei Läufen und Tackles sind die Chancen klein: Der beste Move wird zusätzlich markiert
+ const moves=options.filter(o=>o[2]&&!o[2].wurf),beste=moves.length>1?moves.reduce((a,o)=>o[2].chance>a[2].chance+1e-9?o:a):null;
+ options.forEach((o,i)=>{const[label,fn,d]=o;
   const[titel,...rest]=label.split(": "),info=d?.info??rest.join(": ");
-  const b=btn("",()=>{fn();if(G.phase=="live")controls()});b.classList.add("wahl");b.setAttribute("aria-label",label+(d?`, ${schwierigkeit(d.chance)}`:""));
+  const b=btn("",()=>{fn();if(G.phase=="live")controls()});b.classList.add("wahl");b.setAttribute("aria-label",label+(d?`, ${schwierigkeit(d.chance)}`:"")+(o==beste?", beste Chance":""));
   const links=el("span",{className:"was"});links.append(el("b",{textContent:d?.titel??titel}));if(info)links.append(el("small",{textContent:info}));b.append(links);
-  if(d){const s=schwierigkeit(d.chance);b.classList.add(s.replace(" ","-"));if(!d.wurf)b.classList.add("prozent");
+  if(d){const s=schwierigkeit(d.chance);b.classList.add(s.replace(" ","-"));if(!d.wurf)b.classList.add("prozent");if(o==beste){b.classList.add("beste");links.querySelector("b").prepend("★ ")}
    const rechts=el("span",{className:"wurf"});rechts.append(el("b",{textContent:d.wurf??`${Math.round(d.chance*100)} %`}));rechts.append(el("small",{textContent:s}));b.append(rechts)}
   // bei ungerader Zahl bekommt der leichteste Pass die ganze Breite
   if(!i&&mitWurf%2)b.classList.add("voll")})}
@@ -35,7 +37,7 @@ function kopfDaten(){
   const mein=G.poss=="h",ort=mein?mark(G.n).replace("gegnerische","gegn."):mark(G.n).replace("eigene","seine").replace("gegnerische","deine");
   const was=G.phase=="setup"?"Neues Spiel":G.phase=="over"?"Spielende":G.kickingOff?"Kickoff":G.punting?"Punt":G.kicking?G.pat?"Extrapunkt":"Field Goal":G.try||G.two?"Zusatzversuch":`${mein?"":"Gegner: "}${downText()}, ${kurz(ort)}`;
   return{stand:[G.pts.h,G.pts.a],oben:was,unten:`${G.quarter}. Viertel, ${clockText(clockNow())}${G.running?" läuft":""}`,timeouts:G.to.h}}
- if(stMode())return{oben:MODI[G.mode][0],unten:kurz(ART[spielart()].status())};
+ if(stMode())return{oben:MODUSTEXT[G.mode][0],unten:kurz(ART[spielart()].status()).replace("Special Teams: ","")};
  const lage=`${downText()}, ${kurz(mark(G.n)).replace("gegnerische","gegn.")}`;
  if(drillMode())return{oben:lage,unten:`${clockText(clockNow())}${G.running?" läuft":""}, Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""}`,timeouts:G.timeouts};
  if(defMode()){const s=G.dstat;return{oben:lage,unten:kurz(`${s.plays} Spielzüge, Ø ${fmt(s.plays?s.yards/s.plays:0)} Yards, ${s.sacks} Sacks`)}}
@@ -79,7 +81,7 @@ function modeSwitch(){
 // ---------- Knöpfe unten sammeln ----------
 // alles, was den Spielzug weiterbringt, liegt in einer Leiste am unteren Rand
 function aktionsleiste(){
- const ctl=$("ctl");ctl.className=G.phase=="ask"?"frage":G.phase=="pre"||G.phase=="setup"?"auswahl":"weiter";
+ const ctl=$("ctl");$("spiel").className=G.phase;ctl.className=G.phase=="ask"?"frage":G.phase=="pre"||G.phase=="setup"?"auswahl":"weiter";
  if(ctl.querySelector(".bar"))return;
  const l=[...ctl.children].filter(x=>x.matches(".btn"));if(!l.length)return;
  const leiste=el("div",{className:"aktionen"});leiste.append(...l);ctl.append(leiste)}
