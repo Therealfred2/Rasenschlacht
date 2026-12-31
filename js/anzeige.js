@@ -1,126 +1,15 @@
-// ANZEIGE: Spielfeld, Buttons, Playbook, Spielerprofil, Eingaben.
+// ANZEIGE: Spielfeld, Buttons, Spielerprofil, Eingaben. Die Auswahl vor dem Snap steht in auswahl.js.
 const $=i=>document.getElementById(i);
 // Farben
 const COLOR={offense:"#f28c28",defense:"#4b3fa8",qb:"#ffe14d",line:"#62b6ff",ink:"#15261b"};
 
-// ---------- Buttons und Playbook ----------
+// ---------- Buttons ----------
 function btn(label,fn,on){const b=document.createElement("button");b.className="btn"+(on=="go"?" go":"");b.textContent=label;
  if(typeof on=="boolean")b.setAttribute("aria-pressed",on);b.onclick=fn;$("ctl").append(b);return b}
 const el=(tag,props)=>Object.assign(document.createElement(tag),props);
-// Skizze eines Spielzugs
-function sketch(pl){
- const c=el("canvas",{width:252,height:168}),g=c.getContext("2d");g.scale(2,2);
- g.fillStyle="#3f7d46";g.fillRect(0,0,126,84);g.fillStyle=COLOR.line;g.fillRect(0,42,126,1.5);
- const X=c=>3+c*6,Y=r=>46+r*5,path=(pts,col)=>{g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));g.stroke()};
- for(const[id,row,col]of FORM[0][pl.form][1]){
-  const pos=id.replace(/\d/,""),x=X(col),y=Y(row);
-  const r=pl.routes?.[id]||pl.routes?.[pos];
-  if(r&&ROUTES[r]){const d=col<10?-1:1;path([[x,y],...ROUTES[r](d).map(([a,b])=>[x+a*6,y+b*2])],"#fff")}
-  const gx=pl.gaps&&pl.gaps[dirOf(pl)][1],pu=gx&&(pulls(pl,gx)[id]??pulls(pl,gx)[pos]);
-  if(pu)path([[x,y],[X(pu),48],[X(pu),36]],COLOR.qb);
-  if(pl.reverse){const s=gx<10.5?1:-1;if(pos=="RB")path([[x,y],[X(10.5+s*3),66],[X(10.5+s*6),56]],"#ddd");if(id==(s>0?"WR2":"WR1"))path([[x,y],[X(10.5+s*3),66],[X(gx),52],[X(gx),24]],COLOR.qb)}
-  else if(gx&&pos=="RB")path([[x,y],[X(gx),48],[X(gx),22]],COLOR.qb);
-  g.beginPath();g.arc(x,y,2.8,0,7);g.fillStyle=pos=="QB"?COLOR.qb:COLOR.offense;g.fill()}
- return c}
-function card(pl){
- const b=el("button",{className:"card"}),s=G.book[pl.id];b.setAttribute("aria-pressed",pl.id==G.pid);
- b.append(sketch(pl),el("b",{textContent:pl.name}),
-  el("small",{textContent:s?`${s.n}× gespielt, Ø ${fmt(s.y/s.n)} Yards`:"noch nicht gespielt"}),
-  el("span",{className:"tip",id:"tip-"+pl.id,role:"tooltip",textContent:pl.tip}));
- b.setAttribute("aria-describedby","tip-"+pl.id);
- if(G.tipOff==pl.id)b.classList.add("closed");
- // zweiter Klick auf die gewählte Karte blendet die Beschreibung aus
- b.onclick=()=>{G.tipOff=pl.id==G.pid&&G.tipOff!=pl.id?pl.id:null;choose(pl.id)};
- b.onpointerleave=e=>{if(e.pointerType=="mouse"&&G.tipOff==pl.id){G.tipOff=null;b.classList.remove("closed")}};
- return b}
-// ---------- Auswahl: Chips, Coach, Favoriten ----------
-const loadFavs=()=>{try{return JSON.parse(localStorage.getItem("rs-fav"))||{off:[],def:[]}}catch{return{off:[],def:[]}}};
-let favs=loadFavs();
-function toggleFav(kind,key){
- const l=favs[kind],i=l.indexOf(key);if(i<0)l.push(key);else l.splice(i,1);
- try{localStorage.setItem("rs-fav",JSON.stringify(favs))}catch{}
- render()}
-function chips(label,items){
- const row=el("div",{className:"chips"});row.append(el("span",{textContent:label}));
- for(const[text,on,fn]of items){const b=el("button",{className:"chip",textContent:text});b.setAttribute("aria-pressed",on);b.onclick=fn;row.append(b)}
- $("ctl").append(row);return row}
-// fester Balken am unteren Rand mit dem gewählten Call
-function snapBar(name,kind,key,buttons){
- const bar=el("div",{className:"bar"});
- for(const[text,fn,go]of buttons){const b=el("button",{className:"btn"+(go?" go":""),textContent:text});b.onclick=fn;bar.append(b)}
- bar.append(el("span",{textContent:name}));
- const star=el("button",{className:"btn",textContent:favs[kind].includes(key)?"★":"☆",title:"Favorit"});
- star.setAttribute("aria-label","Als Favorit merken");star.onclick=()=>toggleFav(kind,key);bar.append(star);
- $("ctl").append(bar)}
-const playName=pl=>`${FORM[0][pl.form][0]}: ${pl.name}`;
-function pickPlay(id){const pl=playById(id);G.oform=pl.form;choose(id)}
-function pickFormation(form){
- G.oform=form;const l=PLAYS.filter(p=>p.form==form);
- choose((l.find(p=>p.cat==G.ofilter)||l[0]).id)}
-function cards(){
- const form=playById(G.pid).form,row=el("div",{className:"book"});
- for(const pl of PLAYS)if(pl.form==form&&(!G.ofilter||pl.cat==G.ofilter))row.append(card(pl));
- $("ctl").append(row)}
-function offenseBook(){
- const current=playById(G.pid),locked=G.set||clocked()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
- const quick=(label,ids)=>{ids=ids.filter(usable);if(ids.length)chips(label,ids.map(id=>[playName(playById(id)),id==G.pid,()=>pickPlay(id)]))};
- quick(`Coach (${lage().text})`,coachOffense(usable));
- quick("★",favs.off);
- if(!locked)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]));
- chips("Art",[[null,"Alle"],...CATS.map(c=>[c,c])].map(([c,text])=>[text,G.ofilter==c,()=>{G.ofilter=c;render()}]));
- cards()}
-function teamPicks(){
- for(const[label,key,list]of[["Dein Team","teamO",TEAMS_O],["Gegner","teamD",TEAMS_D]]){
-  const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
-  for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key]));
-  sel.onchange=()=>{G[key]=sel.value;setup()};l.append(sel);$("ctl").append(l)}}
-function readPanel(){
- const r=G.read,qb=G.pl[0],box=el("div",{className:"read"});
- const line=text=>box.append(el("div",{textContent:text}));
- box.append(el("b",{textContent:`${qb.name} liest (Pass Awareness ${qb.a.pas})`}));
- line(`Box: ${r.left} links, ${r.right} rechts. Tiefe Verteidiger: ${r.deep}.`);
- line(r.blitz.length?`An der Line: ${r.blitz.map(d=>`#${d.nr} ${d.name}`).join(", ")}.`:"Kein Linebacker an der Line.");
- line(`Vermutung: ${CALLS[r.guess]}.`);
- $("ctl").append(box)}
-function preSnapControls(){
- if(G.set)readPanel();
- const pl=playById(G.pid),buttons=[G.set?["Snap!",snap,true]:["Aufstellen",lineUp,true]];
- if(G.dn==4&&!drillMode()&&!G.two)buttons.push(["Punt",()=>{if(gameMode())return startPunt();G.kicked=true;G.t=0;endDrive("Punt.")}]);
- if(gameMode()&&!G.two&&!G.set&&G.quarter%2==0&&lead("h")>0&&G.dn<4)buttons.push(["Abknien",kneel]);
- if(G.n<=18&&!G.two)buttons.push(["Field Goal",()=>gameMode()?startKick():kick()]);
- snapBar(playName(pl),"off",pl.id,buttons);
- if(pl.gaps)chips("Richtung",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
- if(clocked())chips("Wechsel",[["automatisch",autoWechsel,()=>{autoWechsel=true;choose(G.pid)}],["von Hand",!autoWechsel,()=>{autoWechsel=false;choose(G.pid)}]]);
- if(clocked())chips("Läufer",Object.entries(AIMS).map(([k,l])=>[l,G.aim==k,()=>{G.aim=k;render()}]));
- offenseBook();
- if(G.set||gameMode())return;
- if(drillMode()&&G.clock==B.uhr.start)chips("Rückstand",Object.keys(SCENARIOS).map(k=>[k+" Punkte",drillDeficit==k,()=>{drillDeficit=+k;setMode("drill")}]));
- teamPicks();$("ctl").append(el("br",{}),"Defense: ");
- for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
-function modeSwitch(){
- $("mode").innerHTML="";
- for(const[mode,[label]]of Object.entries(MODI)){
-  const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}
- const t=el("button",{className:"btn",textContent:"Teams …"});t.onclick=teamsUmschalten;$("mode").append(t)}
-function defenseControls(){
- const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
- snapBar(defName(s),"def",key,[["Snap!",snap,true]]);
- chips("Bluff",[[null,"keiner"],...Object.entries(BLUFFS)].filter(([k])=>!k||bluffOk(k,s)).map(([k,l])=>[l,G.dbluff==k,()=>pickBluff(k)]));
- const quick=(label,list)=>{if(list.length)chips(label,list.map(v=>[defName(toSel(v)),v.join("|")==key,()=>pickDefense(toSel(v))]))};
- quick(`Coach (${lage().text})`,coachDefense());
- quick("★",favs.def.map(k=>k.split("|")).filter(([f,c,p])=>FRONTS[f]&&COVERS[c]&&PRESSURES[p]));
- $("ctl").append(dsketch(s),el("p",{className:"hint",textContent:COVERS[s.cover][1]}));
- chips("Front",Object.entries(FRONTS).map(([k,v])=>[v.name,s.front==k,()=>pickDefense({front:k})]));
- chips("Deckung",Object.entries(COVERS).map(([k,v])=>[v[0],s.cover==k,()=>pickDefense({cover:k})]));
- chips("Druck",Object.entries(PRESSURES).map(([k,v])=>[v.name,s.pressure==k,()=>pickDefense({pressure:k})]));
- if(gameMode())return;
- for(const[label,key2,list]of[["Deine Defense","teamD",TEAMS_D],["Gegner","teamO",TEAMS_O]]){
-  const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key2});
-  for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key2]));
-  sel.onchange=()=>{G[key2]=sel.value;setupDefense()};l.append(sel);$("ctl").append(l)}}
-function controls(){
- modeSwitch();$("ctl").innerHTML="";
- if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
+function controls(){$("ctl").innerHTML="";knoepfe();aktionsleiste()}
+function knoepfe(){
+ if(G.phase=="ask")entscheidungen(G.options);
  if(gameMode()&&["setup","post","over"].includes(G.phase))return gameControls();
  if(stMode()&&G.phase!="ask")return ART[spielart()].knoepfe();
  if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
@@ -129,18 +18,25 @@ function controls(){
  if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
 
 // ---------- Spielfeld ----------
-const cv=$("cv"),ROWS=28;let cam=0,cell=20;
+const cv=$("cv");let cam=0,cell=20,ROWS=28;
+// so viele Reihen, dass darunter Platz für die Entscheidungen bleibt; während des Spielzugs ändert sich das nicht.
+// Beim Aussuchen des Spielzugs ist das Feld kleiner, damit die Vorschläge zu sehen sind
+// sichtbare Höhe; ohne Doctype (index.html direkt geöffnet) stimmt clientHeight nicht
+const fensterHoehe=()=>document.compatMode=="CSS1Compat"?document.documentElement.clientHeight:innerHeight;
+const PLATZ_UNTEN=330,PLATZ_WAHL=470;
+const sucht=()=>G.phase=="pre"&&!G.set&&!defMode()&&!stMode();
+const reihen=()=>clamp(Math.floor((fensterHoehe()-$("kopf").offsetHeight-(sucht()?PLATZ_WAHL:PLATZ_UNTEN))/cell),sucht()?14:18,28);
 // Beim Punt Return rechnet das Spiel mit gedrehtem Feld; die Ansicht dreht es zurück, damit nichts umspringt
 const vx=x=>G.flipped?21-x:x,vy=y=>G.flipped?48-y:y;
 const X=x=>(vx(x)+G.off)*cell,Y=y=>(vy(y)-cam)*cell;
 const playerFont=()=>`bold ${Math.max(8,cell*.45)}px system-ui`;
 function draw(){
- const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;
- if(cv.width!=Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(cell*ROWS*r);cv.style.height=cell*ROWS+"px"}
+ const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;ROWS=reihen();
+ if(cv.width!=Math.round(w*r)||cv.height!=Math.round(cell*ROWS*r)){cv.width=Math.round(w*r);cv.height=Math.round(cell*ROWS*r);cv.style.height=cell*ROWS+"px"}
  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);
  const focus=G.air||(G.phase=="pre"?{y:G.play=="ko"?losY()-9:losY()}:G.carrier||G.ball);
  // die Kamera fährt während des Spielzugs mit, statt zu springen
- const ziel=clamp(vy(focus.y)-(G.flipped?11:17),0,48-ROWS);
+ const ziel=clamp(vy(focus.y)-(ROWS*(G.flipped?.39:sucht()?.5:.61)),0,48-ROWS);
  cam=stMode()&&G.phase!="pre"?cam+clamp(ziel-cam,-.7,.7):ziel;
  drawField(g,w);
  if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
@@ -253,18 +149,14 @@ function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p
  if(p.pull)return SYM.pull;if(p.side&&G.pass&&p.move&&!G.air&&!G.carrier)return SYM[p.move]}
 
 // ---------- Aktualisieren und Eingaben ----------
-const drillStatus=()=>`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
-const defStatus=()=>{const s=G.dstat;return `Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`};
-const offStatus=()=>{const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;return `${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"")};
 // Schlussphase: rote Spielstandzeile; das Banner zur Warnung bleibt bis zum nächsten Snap oder bis man es antippt
 function schlussAnzeige(){
  const b=$("warnung");if(G.phase=="live")G.warnung=false;
  $("s").classList.toggle("schluss",drillMode()||gameMode()&&G.phase!="over"&&lastTwo());
  b.hidden=!(gameMode()&&G.warnung);
  if(!b.hidden){b.lastElementChild.textContent=`${G.quarter}. Viertel · ${clockText(G.clock)} · Die Uhr steht`;b.onclick=()=>{G.warnung=false;b.hidden=true}}}
-const statusText=()=>gameMode()?gameStatus():stMode()?ART[spielart()].status():drillMode()?drillStatus():defMode()?defStatus():offStatus();
 function render(ticking){
- $("s").textContent=statusText();schlussAnzeige();
+ kopfzeile();schlussAnzeige();nachOben();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
@@ -278,4 +170,5 @@ cv.onpointermove=e=>{if(e.pointerType!="mouse")return;const q=fieldPoint(e),p=ne
  if(k!=G.hover){G.hover=k;profile()}};
 cv.onpointerleave=()=>{G.hover=null;profile()};
 addEventListener("resize",()=>draw());
-newGame();
+farbenSetzen(farbreihe);ansichtSetzen();einstellungen();newGame();
+menueAuf();

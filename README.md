@@ -44,7 +44,9 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/profil.js | Spielerprofil mit Werten, Kraft und Knöpfen |
 | js/teams.js | Eigene Teams: als Tabelle exportieren und laden |
-| js/anzeige.js | Feld, Playbook, Eingaben |
+| js/menue.js | Startmenü und Pause, Kopfzeile, Entscheidungen nach Schwierigkeit, Einstellungen |
+| js/auswahl.js | Playbook, Formation, Defense und Teams vor dem Snap |
+| js/anzeige.js | Feld und Eingaben |
 
     python3 build.py ziel.html        # eine Datei zum Veröffentlichen
     bash tests/alle.sh                # alle schnellen Tests

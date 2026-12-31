@@ -1,15 +1,17 @@
+// kurze Texte für die Knöpfe: Wie schwer der Move ist, zeigt die Chance
+const MOVEINFO={juke:"",truck:"Sonst noch ½ Yard",stiff:"Ball nur in einem Arm",wirbel:"Sonst Raumverlust"};
 // STEUERUNG: wer die Entscheidungen einer Seite trifft, du oder der Computer.
 // Die Spielregeln fragen nur offCtl() und defCtl() und kennen den Modus nicht.
 const defMode=()=>spielart()=="fg"?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
 const HUMAN_OFF={
  pass(list,why){
-  const o=list.map(({p,k})=>[`${p.label} ${p.route}, ${Math.round(wurfweite(p))} Yards: ${k}+${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}${nachHinten(p,G.pl[0].y)?" · Rückpass!":""}`,()=>throwTo(p,k)]);
+  const o=list.map(({p,k})=>[`${p.label} ${p.route}, ${Math.round(wurfweite(p))} Yards: ${k}+${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}${nachHinten(p,G.pl[0].y)?" · Rückpass!":""}`,()=>throwTo(p,k),{chance:(11-k)/10,wurf:k+"+",titel:p.label,info:`${p.route}, ${Math.round(wurfweite(p))} Yards${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?", an der Linie":""}${nachHinten(p,G.pl[0].y)?". Rückpass!":""}`}]);
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(mitZip()?`${why} Der QB steht im Step-up: Der Ball kommt mit mehr Zip.`:why,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k)]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern")]]))},
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k),{chance:1-tackleChance(d,c,k),info:MOVEINFO[k]}]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern"),{chance:1-tackleChance(d,c,null),info:"Kaum Fumble, langsamer"}]]))},
  catchWahl:()=>askCatch(),
  beforeSnap(){}};
 const CPU_OFF={
@@ -24,7 +26,7 @@ const HUMAN_DEF={
  // then(style) führt den Tackle aus
  style(d,c,then){ask(`#${d.nr} ${d.name} stellt ${c.label}!`,[["Sicher umklammern",()=>then("wrap")],["Hart treffen: Fumble möglich, leichter zu verfehlen",()=>then("hit")]])},
  // Diving Tackle; true, wenn das Spiel wartet oder der Spielzug vorbei ist
- dive(d,c,los){d.gehechtet=true;ask(`${c.label} zieht an #${d.nr} ${d.name} vorbei!`,[[`Hechten${skillStufe(d,"hecht")?" "+"I".repeat(skillStufe(d,"hecht")):" (ungeübt)"}: letzte Chance, daneben liegst du`,()=>{if(!los())go()}],["Dranbleiben",()=>go()]]);return true},
+ dive(d,c,los){d.gehechtet=true;ask(`${c.label} zieht an #${d.nr} ${d.name} vorbei!`,[[`Hechten${skillStufe(d,"hecht")?" "+"I".repeat(skillStufe(d,"hecht")):" (ungeübt)"}: letzte Chance, daneben liegst du`,()=>{if(!los())go()},{chance:tackleChance(d,c,null,null,true)}],["Dranbleiben",()=>go()]]);return true},
  asksFirst:true};
 const CPU_DEF={handOff:()=>false,throwInAir:()=>cpuBall(),style(d,c,then){then()},asksFirst:false,
  dive(d,c,los){return(skillStufe(d,"hecht")||!team(1).some(x=>x!=d&&free(x)&&x.y<c.y-1))&&los()}};

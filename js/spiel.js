@@ -129,10 +129,9 @@ function gameSpike(){
 function gameControls(){
  if(G.phase=="setup"){
   chips("Viertel",Object.entries(QUARTERS).map(([k,l])=>[l,spielSetup.qlen==k,()=>{spielSetup.qlen=+k;startGame()}]));
-  for(const[label,key,list]of[["Deine Offense","myO",TEAMS_O],["Deine Defense","myD",TEAMS_D],["Gegner Offense","cpuO",TEAMS_O],["Gegner Defense","cpuD",TEAMS_D]]){
-   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key});
-   for(const k in list)sel.add(new Option(list[k].name,k,false,k==spielSetup[key]));
-   sel.onchange=()=>{spielSetup[key]=sel.value;startGame()};l.append(sel);$("ctl").append(l,el("br",{}))}
+  const waehle=(k,v)=>{spielSetup[k]=v;startGame()};
+  teamwahl([["Deine Offense","myO",TEAMS_O,spielSetup.myO],["Deine Defense","myD",TEAMS_D,spielSetup.myD]],waehle,"ich");
+  teamwahl([["Offense des Gegners","cpuO",TEAMS_O,spielSetup.cpuO],["Defense des Gegners","cpuD",TEAMS_D,spielSetup.cpuD]],waehle,"er");
   return btn("Anstoß",kickoffGame,"go")}
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
  if(G.try=="h"){btn("Extrapunkt",extraPoint,"go");return btn("Two-Point Conversion",goForTwo)}
@@ -144,7 +143,3 @@ function gameControls(){
   if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,gameSpike)}
  else if(G.running){btn("Weiter",()=>gameNext("huddle"),"go");to()}
  else btn("Nächster Spielzug",()=>gameNext("huddle"),"go")}
-function gameStatus(){
- const time=clockText(clockNow()),down=`${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}`,ball=mark(G.n);
- return`Du ${G.pts.h} : ${G.pts.a} Gegner · Q${G.quarter} ${time}${G.running?" läuft":""} · Timeouts ${G.to.h}:${G.to.a}`+
-  (G.phase=="setup"?"":G.kickingOff?" · Kickoff":G.punting?" · Punt":G.kicking?" · Kick":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}
