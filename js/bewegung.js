@@ -41,32 +41,6 @@ function offense(p){
  if(p.chip&&!G.run)return chip(p);
  if(p.wp){if(G.run)return block(p);return runRoute(p)}
  block(p)}
-// QB weicht in der Pocket aus
-function dropBack(p){
- const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));
- // wer rausrollt, läuft erst seinen Weg (gute Füße sind schneller) und weicht danach dort draußen weiter aus
- const roll=p.roll;
- // kommt ihm dort einer entgegen, bricht er ab, statt in ihn hineinzulaufen
- if(roll&&!roll.da){if(r&&(r.x-p.x)*roll.seite>0&&dist(r,p)<B.lauf.abbruch){roll.da=true;roll.x=p.x;roll.y=p.y}
-  else if(dist(p,roll)<.3)roll.da=true;else return moveTo(p,roll,1+(p.a.fus-B.skala.mitteIntern)*B.fuss.pocket)}
- if(!roll)stepUp(p);
- let f=1,t=p.stepUp||(roll?{x:roll.x,y:roll.y}:{x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)});
- if(r&&dist(r,p)<3&&!(p.stepUp&&(r.y>p.y-.3||dist(r,p)>2)))t={x:clamp(p.x+(p.x>=r.x?3:-3),1-G.off,20-G.off),y:p.y};
- // gute Füße bringen den QB schneller aus der Gefahr und nach vorn
- if(r&&dist(r,p)<3||p.stepUp)f=1+(p.a.fus-B.skala.mitteIntern)*B.fuss.pocket;
- moveTo(p,t,f)}
-// Step-up: kommt der Druck von außen und ist die Mitte frei, rückt der QB nach vorn, und die Edge Rusher laufen an ihm vorbei
-function stepUp(qb){
- const S=B.stepUp,edge=team(1).filter(d=>d.rush&&d.edge&&!d.down);
- if(!qb.stepUp){
-  if(G.t<qb.sieht||qb.y-S.weit<G.los+S.minTiefe||!edge.some(d=>Math.abs(d.x-qb.x)>.8&&d.y>qb.y-S.hoehe&&dist(d,qb)<S.nah))return;
-  const ziel={x:qb.x,y:qb.y-S.weit};
-  if(team(1).some(d=>d.rush&&!d.down&&dist(d,ziel)<S.gasse))return;
-  // ob er es merkt, hängt an seiner Pass Awareness; Pocket Presence hilft
-  if(d10()+S.schwelle>qb.a.pas+S.jeStufe*skillStufe(qb,"pocket")){qb.sieht=G.t+S.nochmal;return}
-  qb.stepUp=ziel;qb.tiefe=qb.y;say(`${qb.label} rückt in der Pocket nach vorn.`)}
- for(const d of edge)if(!d.vorbei&&d.y>qb.y+S.vorbei){d.vorbei=true;
-  if(d.eng)d.boost=-S.halt;else d.stun=Math.max(d.stun,S.drehen)}}
 // Chip: erst den Edge Rusher auf der eigenen Seite anstoßen, dann in die Route
 function chip(p){
  const C=B.chip,seite=p.x<10.5?-1:1,d=nearest(p,team(1).filter(d=>d.rush&&d.edge&&!d.down&&(d.x-10.5)*seite>0));

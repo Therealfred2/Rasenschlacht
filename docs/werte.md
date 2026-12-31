@@ -148,13 +148,13 @@ Ohne gelernte Technik gibt es den üblichen Abzug (`skills.ohne`). Zahlen: `B.fa
 
 Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4), Druck und Werfen im Laufen. Bis 7 schlecht (−3 aufs Fangen), bis 10 ungenau (je zur Hälfte hoch oder niedrig), sonst gut. Hoch: Größe, Sprungkraft, High Point zählen doppelt, leichter abzufangen. Niedrig: −1, nicht abzufangen, keine Yards nach dem Fang. **Tight Spiral** (Technik, QB): schneller, +1 aufs Fangen, halb so oft abgefälscht, schwerer abzufangen. Zahlen: `B.ballart`.
 
-**Quick Release** (↯, Technik, QB): holt ab Stufe I einen Tick kürzer aus, ein Punkt Druck verzieht den Ball nicht, und je Stufe merkt der QB den Druck etwas früher. Träger: Brandt I. Am nötigen Wurf ändert der Skill nichts; das war in der Messung viel zu stark (Sacks von 5,3 auf 1 %). Zahlen: `B.wirkung.quick`, gemessen mit `tests/messung_quick.js`.
+**Quick Release** (↯, Technik, QB): holt ab Stufe I einen Tick kürzer aus, ein Punkt Druck verzieht den Ball nicht, und je Stufe merkt der QB den Druck etwas früher. Träger: Brandt I. Am nötigen Wurf ändert der Skill nichts; das war in der Messung viel zu stark (Sacks von 5,3 auf 1 %). Zahlen: `B.wirkung.quick`, gemessen mit `tests/messung/quick.js`.
 
 ### Rausrollen und On the Run
 
 Bei jeder Passfrage kann der QB nach links oder rechts aus der Pocket rollen (einmal je Spielzug, nicht beim Screen). Er läuft `B.lauf.weit` Felder zur Seite, bricht ab, wenn ihm dort ein Rusher auf `abbruch` Felder entgegenkommt, und weicht draußen weiter aus. Nach `frage` Ticks wird neu gefragt.
 
-Würfe aus der Bewegung kosten `abzug` (2) Punkte, gute Fußarbeit nimmt 1 davon. Ein Wurf quer über den Körper (mehr als `quer` Felder gegen die Laufrichtung) kostet `querAbzug` (2) dazu. **On the Run** (⇝, Technik, QB) nimmt je Stufe 1 vom Abzug und ab Stufe II je Stufe 1 vom Querwurf. Träger: Brandt I. Der Computer-QB rollt nur mit dem Skill, und nur unter Druck. Gemessen mit `tests/messung_rausrollen.js`.
+Würfe aus der Bewegung kosten `abzug` (2) Punkte, gute Fußarbeit nimmt 1 davon. Ein Wurf quer über den Körper (mehr als `quer` Felder gegen die Laufrichtung) kostet `querAbzug` (2) dazu. **On the Run** (⇝, Technik, QB) nimmt je Stufe 1 vom Abzug und ab Stufe II je Stufe 1 vom Querwurf. Träger: Brandt I. Der Computer-QB rollt nur mit dem Skill, und nur unter Druck. Gemessen mit `tests/messung/rausrollen.js`.
 
 ## Moves
 
@@ -162,7 +162,7 @@ Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug h
 
 Tackles, Moves und Techniken kosten Ausdauer, Spezialitäten am meisten (`B.muede`).
 
-**Hit Stick** (✺, Technik, Linebacker und Safeties): Hartes Treffen kostet keinen Abzug mehr, je Stufe kommen 1,5 Prozentpunkte Fumble-Chance dazu (mal Ballhaltung, Sichere Hände mindert sie), und der Ballträger fällt nicht mehr nach vorn. Wer ihn hat, trifft auch als Computer und beim Sack hart. Träger: Keller und Schulz I. Zahlen: `B.hitstick`, gemessen mit `tests/messung_hitstick.js`.
+**Hit Stick** (✺, Technik, Linebacker und Safeties): Hartes Treffen kostet keinen Abzug mehr, je Stufe kommen 1,5 Prozentpunkte Fumble-Chance dazu (mal Ballhaltung, Sichere Hände mindert sie), und der Ballträger fällt nicht mehr nach vorn. Wer ihn hat, trifft auch als Computer und beim Sack hart. Träger: Keller und Schulz I. Zahlen: `B.hitstick`, gemessen mit `tests/messung/hitstick.js`.
 
 ## Positions-Skills
 
@@ -293,16 +293,16 @@ Nur mit Skill, Werte in `B.spezial`, Angaben je Stufe. Alle Testteams haben dies
 | Gunner | Sommer (WR1), Moreau (TE2) | in der Deckung 7 % schneller, kommt leichter am Jammer vorbei |
 | Block Artist | Voigt (DL5), Santos (LB3) | kommt öfter ungeblockt durch und reicht weiter an den Kick |
 
-Messskripte: `tests/messung_special.js`, `tests/messung_pass.js`.
+Messskripte: `tests/messung/special.js`, `tests/messung/pass.js`.
 
 ## Fußarbeit
 
-Zahlen in `B.fuss`. Fängt ein Receiver näher als `nah` Felder an der Seitenlinie, würfelt er W10 + Fußarbeit (+`toeTap` je Stufe) gegen `noetig` (direkt auf der Linie `schwerer` mehr); sonst ist der Pass unvollständig. Gemessen mit `tests/messung_seite.js`: rund 9 % der Fänge sind an der Linie, davon misslingt etwa jeder fünfte.
+Zahlen in `B.fuss`. Fängt ein Receiver näher als `nah` Felder an der Seitenlinie, würfelt er W10 + Fußarbeit (+`toeTap` je Stufe) gegen `noetig` (direkt auf der Linie `schwerer` mehr); sonst ist der Pass unvollständig. Gemessen mit `tests/messung/seite.js`: rund 9 % der Fänge sind an der Linie, davon misslingt etwa jeder fünfte.
 
 ## Hebel und Get Low
 
-Im Block (Laufblock, Schieben, Bull Rush) bekommt der Kleinere je cm Unterschied `B.hebel.jeCm` Würfelpunkte, höchstens `hoechst`. **Get Low** (▽, Technik) legt je Stufe `getLow` dazu, und bei Kleineren noch bis `getLowDeckel` mehr. Träger: Kraus (C) und Tanaka (NT). Teams dürfen Spieler ab 120 cm haben. Gemessen mit `tests/messung_hebel.js`.
+Im Block (Laufblock, Schieben, Bull Rush) bekommt der Kleinere je cm Unterschied `B.hebel.jeCm` Würfelpunkte, höchstens `hoechst`. **Get Low** (▽, Technik) legt je Stufe `getLow` dazu, und bei Kleineren noch bis `getLowDeckel` mehr. Träger: Kraus (C) und Tanaka (NT). Teams dürfen Spieler ab 120 cm haben. Gemessen mit `tests/messung/hebel.js`.
 
 ## Masse im Block
 
-Gegenstück zum Hebel: Wiegt jemand mehr als das `B.masse.ab`-fache seines Gegenübers, bekommt er im Blockduell (Laufblock, Bull Rush) `(Gewichtsverhältnis − ab) × faktor` Würfelpunkte, höchstens `hoechst`. Unterhalb der Schwelle (etwa Lineman gegen Linebacker) ändert sich nichts. Leichte Zwerge verlieren dadurch einen großen Teil ihres Hebelvorteils. Gemessen mit `tests/messung_zwerge.js`.
+Gegenstück zum Hebel: Wiegt jemand mehr als das `B.masse.ab`-fache seines Gegenübers, bekommt er im Blockduell (Laufblock, Bull Rush) `(Gewichtsverhältnis − ab) × faktor` Würfelpunkte, höchstens `hoechst`. Unterhalb der Schwelle (etwa Lineman gegen Linebacker) ändert sich nichts. Leichte Zwerge verlieren dadurch einen großen Teil ihres Hebelvorteils. Gemessen mit `tests/messung/zwerge.js`.

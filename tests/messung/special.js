@@ -1,5 +1,5 @@
-// Messung: Wirkung der Special-Teams-Skills. Aufruf: node tests/messung_special.js [. [Versuche]]
-const {seite}=require('./helfer');
+// Messung: Wirkung der Special-Teams-Skills. Aufruf: node tests/messung/special.js [. [Versuche]]
+const {seite}=require('../helfer');
 (async()=>{const{b,p,err}=await seite();
 console.log(await p.evaluate(N=>{still();computerSpielt();const out=[];
  const alle=[...Object.values(OFFP),...Object.values(DEFP)],orig=alle.map(q=>q.skills),ST=["ice","coffin","retace","gunner","blockart"];

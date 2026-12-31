@@ -1,6 +1,6 @@
-// Messung: Hit Stick. Aufruf: node tests/messung_hitstick.js . [Versuche] [Stufe] [run|pass]
+// Messung: Hit Stick. Aufruf: node tests/messung/hitstick.js . [Versuche] [Stufe] [run|pass]
 // Stufe 0 bis 3 bekommen alle Linebacker und Defensive Backs; "kader" lässt die Skills, wie sie sind
-const {seite}=require('./helfer');
+const {seite}=require('../helfer');
 (async()=>{const{b,p,err}=await seite();
 console.log(await p.evaluate(([N,L,art])=>{still();computerSpielt();const g={n:0,y:0,td:0,ff:0,weg:0,tfl:0};
  PLAYS.filter(pl=>pl.type==art).forEach(pl=>{const h=[...pl.id].reduce((a,x)=>a*31+x.charCodeAt(0)|0,7)>>>0;for(let i=0;i<N;i++){startwert(h%100000+i);newGame();setup();choose(pl.id);lineUp();

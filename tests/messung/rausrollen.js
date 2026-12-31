@@ -1,5 +1,5 @@
-// Messung: Rausrollen und On the Run. Aufruf: node tests/messung_rausrollen.js . [Versuche] [nie|cpu|immer] [Stufe] [Werte als JSON]
-const {seite}=require('./helfer');
+// Messung: Rausrollen und On the Run. Aufruf: node tests/messung/rausrollen.js . [Versuche] [nie|cpu|immer] [Stufe] [Werte als JSON]
+const {seite}=require('../helfer');
 (async()=>{const{b,p,err}=await seite();
 console.log(await p.evaluate(([N,art,L,T])=>{still();computerSpielt();if(T)Object.assign(B.lauf,JSON.parse(T));const g={n:0,y:0,fd:0,sack:0,int:0,komp:0,roll:0,lauf:0};
  if(art=="nie")B.cpuQb.rollen=99;

@@ -4,25 +4,6 @@ const cover=r=>{const d=nearest(r,team(1).filter(free));return d?dist(r,d):99};
 const wurfweite=r=>dist(G.pl[0],r)*2.5;
 const hoechstweite=()=>B.pass.hoechstBasis+extern(G.pl[0].a.arm)*B.pass.hoechstJeArm;
 const erreichbar=r=>wurfweite(r)<=hoechstweite();
-// wer nach vorn in den Wurf steigen kann, gibt dem Ball mehr Zip; nicht, wenn schon einer direkt an ihm dran ist
-const mitZip=()=>{const qb=G.pl[0];return!!qb.stepUp&&qb.tiefe-qb.y>=B.stepUp.zipAb&&druckAuf().druck<2};
-// weit aus der Pocket geworfen kostet; wer gute Fußarbeit hat, steht trotzdem sauber
-const imLauf=()=>dist(G.pl[0],G.qbStart)>3.5&&G.pl[0].a.fus<B.fuss.wurfImLauf;
-// Abzug auf einen Wurf zu r aus der Bewegung; wer gerade erst abgedriftet ist, verliert höchstens 1
-const querWurf=r=>{const qb=G.pl[0];return!!qb.roll&&(r.x-qb.x)*qb.roll.seite<-B.lauf.quer};
-function laufAbzug(r){
- const qb=G.pl[0],Q=B.lauf,s=skillStufe(qb,"onrun");
- if(!qb.roll)return imLauf()&&!s?1:0;
- return Math.max(0,Q.abzug-s-(qb.a.fus>=B.fuss.wurfImLauf?1:0))+(querWurf(r)?Math.max(0,Q.querAbzug-Math.max(0,s-1)):0)}
-// Rausrollen: der QB verlässt die Pocket nach links (-1) oder rechts (1) und wird unterwegs neu gefragt
-function rollAus(seite){
- const qb=G.pl[0],Q=B.lauf;
- qb.roll={x:clamp(qb.x+seite*Q.weit,1-G.off,20-G.off),y:G.los+Q.tiefe,seite,ab:G.t};qb.stepUp=null;G.hurried=false;
- say(`${qb.name} rollt nach ${seite<0?"links":"rechts"} raus.`);go()}
-// weg vom nächsten freien Rusher, bei Gleichstand zur breiteren Seite
-const rollSeite=()=>{const qb=G.pl[0],r=nearest(qb,team(1).filter(d=>d.rush&&!d.down));return r&&Math.abs(r.x-qb.x)>.3?(r.x<qb.x?1:-1):qb.x+G.off<10.5?1:-1};
-// Quick Release: kürzer ausholen, Druck verzieht den Ball weniger, und der QB merkt ihn früher
-const quick=()=>skillStufe(G.pl[0],"quick");
 // Druck auf den QB: freie Verteidiger in seiner Nähe und Rusher, die ihm die Tasche eindrücken
 function druckAuf(){
  const qb=G.pl[0],frei=team(1).filter(d=>free(d)&&dist(d,qb)<3),eng=team(1).filter(d=>d.rush&&d.eng&&dist(d,qb)<2);

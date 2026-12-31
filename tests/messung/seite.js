@@ -1,5 +1,5 @@
-// Messung: Fänge an der Seitenlinie und Fußarbeit. Aufruf: node tests/messung_seite.js [. [Versuche]]
-const {seite}=require('./helfer');
+// Messung: Fänge an der Seitenlinie und Fußarbeit. Aufruf: node tests/messung/seite.js [. [Versuche]]
+const {seite}=require('../helfer');
 (async()=>{const{b,p,err}=await seite();
 console.log(await p.evaluate(N=>{still();computerSpielt();let c;const x={n:0,faenge:0,rand:0,aus:0},je={};
  const fd=window.fuesseDrin;window.fuesseDrin=function(q){const r=Math.min(q.x+G.off,21-G.off-q.x),ok=fd(q);x.faenge++;if(r<B.fuss.nah){x.rand++;const e=je[c]||=[0,0];e[0]++;if(!ok){x.aus++;e[1]++}}return ok};

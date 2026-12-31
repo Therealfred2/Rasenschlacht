@@ -32,6 +32,7 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 | js/ball.js | freier Ball und Rücklauf |
 | js/skills.js | Alle Skills mit Gruppen, Stufen und Zeichen |
 | js/pass.js | Der Wurf: Weite, Druck, Ballqualität, Deflection, Computer-QB |
+| js/qb.js | Der QB in der Pocket: Ausweichen, Step-up, Rausrollen |
 | js/fangen.js | Die Ankunft: Wahl beider Seiten, Duell, Fang, Interception |
 | js/defense.js | Defense-Testmodus und Computer-Offense |
 | js/drill.js | Two-Minute Drill mit Spieluhr |
@@ -43,6 +44,7 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/profil.js | Spielerprofil mit Werten, Kraft und Knöpfen |
+| js/abzeichen.js | Welche Skill-Zeichen am Helm gezeigt werden |
 | js/teams.js | Eigene Teams: als Tabelle exportieren und laden |
 | js/menue.js | Startmenü und Pause, Kopfzeile, Entscheidungen nach Schwierigkeit, Einstellungen |
 | js/auswahl.js | Playbook, Formation, Defense und Teams vor dem Snap |
@@ -54,6 +56,7 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 
 Balance (dauert länger):
 
+    node tests/messung/pass.js                  # Wirkung einzelner Mechaniken, je Thema eine Datei in tests/messung/
     node tests/nfl.js                           # wie nah ist die normale Paarung an NFL-Werten?
     node tests/abstimmen.js best.json 1800      # sucht bessere Stellschrauben
     node tests/staerke.js 1000 1000 lauf.jsonl  # All-Star- und Amateur-Teams (Stunden, setzt nach Abbruch fort)

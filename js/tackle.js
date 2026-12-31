@@ -56,9 +56,11 @@ const haltungVon=c=>c==G.pl[0]&&G.pass&&!G.carrier?(G.t>=G.playdef.first?"locker
 // von hinten getroffen, während der Ball locker ist: der gefährlichste Moment
 const vonHinten=(d,c)=>(d.x-c.x)*(c.x-(c.px??c.x))+(d.y-c.y)*(c.y-(c.py??c.y))<0;
 const haltFaktor=(c,d)=>{const h=haltungVon(c);return B.halten.risiko[h]*(h=="locker"&&vonHinten(d,c)?B.halten.hinten:1)};
+// Sichere Hände verringern jede Fumble-Chance
+const handschutz=c=>1-skillStufe(c,"haende")*B.allgemein.haende;
 // auch beim normalen Tackle geht selten der Ball verloren: öfter beim Sack und beim Truck, seltener bei sicherem Umklammern
 function fumbleChance(c,style,sack){const F=B.fumble;
- return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)*(1-skillStufe(c,"haende")*B.allgemein.haende)}
+ return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)*handschutz(c)}
 // Tackle mit den Würfeln wx (Verteidiger) und wy (Ballträger): beide Summen und ob das Tackle sitzt. Ändert nichts, dieselbe Formel gilt für Wurf und Anzeige
 function tackleWurf(wx,wy,d,c,move,style,hecht){
  const x=wx+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")+schwung(d)*B.dive.schwung-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=wy+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves*B.tackle.jeWeitererMove:0);
@@ -91,5 +93,8 @@ function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
  if(c.y<ENDZONE){touchdown();return true}
  if(qbHinten()){G.ausgang.sack=true;inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
  else if(c.y>G.los)inc(d,"TFL");
- if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]-skillStufe(c,"haende")>=B.hit.fumbleAb||rnd()<(fumbleChance(c,style,qbHinten())+stick*B.hitstick.fumble*(1-skillStufe(c,"haende")*B.allgemein.haende))*haltFaktor(c,d)){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
+ // Ball heraus: beim harten Treffen kann der Würfel allein reichen, sonst die Fumble-Chance (mit Hit Stick höher)
+ const wuchtig=()=>d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]-skillStufe(c,"haende")>=B.hit.fumbleAb;
+ const chance=()=>(fumbleChance(c,style,qbHinten())+stick*B.hitstick.fumble*handschutz(c))*haltFaktor(c,d);
+ if(style=="hit"&&wuchtig()||rnd()<chance()){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
  finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}

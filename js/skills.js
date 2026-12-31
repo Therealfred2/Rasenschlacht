@@ -88,7 +88,6 @@ const SPEZIAL={
  gunner:{sym:"➹",name:"Gunner",gruppe:"spezial"},
  blockart:{sym:"⛊\uFE0E",name:"Block Artist",gruppe:"spezial"}};
 const SKILL={...SPEZIAL,...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT,...HARTTREFFEN};
-const armFrei=(p,k)=>p.halt!="fest"||!B.halten.ohneArm.includes(k);
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 // wer den Ball fest in beiden Armen hat, hat keine Hand frei für Stiff Arm oder Spin Move
 const kannAktion=(p,k)=>(SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0)&&!(p.halt=="fest"&&B.halten.ohneArm.includes(k));

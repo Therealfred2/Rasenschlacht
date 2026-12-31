@@ -3,9 +3,15 @@ const MOVEINFO={juke:"",truck:"Sonst noch ½ Yard",stiff:"Ball nur in einem Arm"
 // STEUERUNG: wer die Entscheidungen einer Seite trifft, du oder der Computer.
 // Die Spielregeln fragen nur offCtl() und defCtl() und kennen den Modus nicht.
 const defMode=()=>spielart()=="fg"?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
+// ein Ziel zur Auswahl: als Text und mit den Angaben für die Knöpfe
+function passKnopf(p,k){
+ const yards=Math.round(wurfweite(p)),linie=anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17),quer=querWurf(p),rueck=nachHinten(p,G.pl[0].y);
+ const text=`${p.label} ${p.route}, ${yards} Yards: ${k}+${linie?" · an der Linie":""}${quer?" · quer":""}${rueck?" · Rückpass!":""}`;
+ const info=`${p.route}, ${yards} Yards${linie?", an der Linie":""}${quer?", gegen die Laufrichtung":""}${rueck?". Rückpass!":""}`;
+ return[text,()=>throwTo(p,k),{chance:(11-k)/10,wurf:k+"+",titel:p.label,info}]}
 const HUMAN_OFF={
  pass(list,why){
-  const o=list.map(({p,k})=>[`${p.label} ${p.route}, ${Math.round(wurfweite(p))} Yards: ${k}+${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}${querWurf(p)?" · quer":""}${nachHinten(p,G.pl[0].y)?" · Rückpass!":""}`,()=>throwTo(p,k),{chance:(11-k)/10,wurf:k+"+",titel:p.label,info:`${p.route}, ${Math.round(wurfweite(p))} Yards${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?", an der Linie":""}${querWurf(p)?", gegen die Laufrichtung":""}${nachHinten(p,G.pl[0].y)?". Rückpass!":""}`}]);
+  const o=list.map(({p,k})=>passKnopf(p,k));
   if(!G.pl[0].roll&&!G.playdef.screen)for(const[seite,wohin]of[[-1,"links"],[1,"rechts"]])o.push([`Nach ${wohin} rausrollen`,()=>rollAus(seite)]);
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
