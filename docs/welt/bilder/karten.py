@@ -101,7 +101,7 @@ def figur(t,po=None):
     if t.get("bart"):
         o.append(schnurrbart(cx,hy,k,*t["bart"]))
         if t["bau"]=="ork":
-            for q in(-1,1):o.append(f'<path d="M{cx+q*k*.62},{hy+k*.98} Q{cx+q*k*.7},{hy+k*.7} {cx+q*k*.6},{hy+k*.44} Q{cx+q*k*.42},{hy+k*.68} {cx+q*k*.34},{hy+k*.98}Z" fill="#f3ead2" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+            for q in(-1,1):o.append(f'<path d="M{cx+q*k*.44},{hy+k*.98} Q{cx+q*k*.52},{hy+k*.72} {cx+q*k*.44},{hy+k*.5} Q{cx+q*k*.26},{hy+k*.72} {cx+q*k*.18},{hy+k*.98}Z" fill="#f3ead2" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
     # Helm
     hf=t.get("helm",LE)
     o.append(P(f'M{cx-k*1.02},{hy+2} Q{cx-k*1.08},{hy-k*1.12} {cx},{hy-k*1.14} Q{cx+k*1.08},{hy-k*1.12} {cx+k*1.02},{hy+2} Q{cx},{hy-k*.28} {cx-k*1.02},{hy+2} Z',hf))

@@ -133,8 +133,8 @@ def kladde(t):
     h="#948d86";o=X('170,460 430,460 480,640 120,640',dkl(h,.2),r=30)+amtsrock(1.2,"proto")
     k=ohren("ork",h)+kopf('212,250 388,250 404,360 444,446 444,556 398,616 202,616 156,556 156,446 196,360',h,34,(300,592,64,18))
     for x in(258,342):k+=auge(x,378,h,20,19,0,6,9,.2)+f'<circle cx="{x}" cy="380" r="30" fill="#fff" fill-opacity=".2" stroke="{INK}" stroke-width="12"/><circle cx="{x}" cy="380" r="30" fill="none" stroke="{BR}" stroke-width="5"/>'
-    k+=L('M288,378 h24',8)+brauen('204,336 280,326 286,338 210,352',"#2f2a28",r=6)+nase(394,68,38,h,.5)+hauer(96,574,66,14)+bart("buerste","#2f2a28",10,.92)+mund(556,26,2)
-    k+=E(236,556,15,10,"#22386e",20).replace("/>",' opacity=".75"/>')+zylinder(-3)
+    k+=L('M288,378 h24',8)+brauen('204,336 280,326 286,338 210,352',"#2f2a28",r=6)+nase(394,68,38,h,.5)+bart("buerste","#2f2a28",10,.92)+mund(556,48,2)+hauer(52,566,50,13)
+    k+=E(208,506,15,10,"#22386e",20).replace("/>",' opacity=".75"/>')+zylinder(-3)
     o+=G(k,0,-14,.92,0,300,560)
     # Bauchladen mit Schreibmaschine und vier Durchschlaegen
     v=''.join(X(f'{190+i*9},{604-i*10} {412+i*9},{601-i*10} {418+i*9},{690} {196+i*9},{694}',c,r=3,w=5) for i,c in list(enumerate(("#f7efd8","#f2d5cf","#f3e6a2","#cfe0ea")))[::-1])
