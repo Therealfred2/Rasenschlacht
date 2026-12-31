@@ -1,6 +1,6 @@
 """Dienstbuch eines Kuriers, zugleich Vorlage fuer eine Spielerseite. Aufruf: python3 dienstbuch.py ziel.svg"""
 import sys,random
-import papiere as D, portraet as PO, stars as S
+import papiere as D, portraet as PO, stars as S, aktenzeichen as AZ
 from portraet import *
 tx,ab=D.tx,D.absatz;TI="#4a3524";BL="#22386e";ROT="#a3281c";GR="#1f7a50"
 SEP='<filter id="dbs" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".33 .50 .17 0 .035 .30 .46 .155 0 .012 .235 .36 .12 0 -.03 0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.04" exponent=".66"/><feFuncG type="gamma" amplitude="1.02" exponent=".70"/><feFuncB type="gamma" amplitude="1" exponent=".80"/></feComponentTransfer></filter>'
@@ -24,7 +24,7 @@ def buch():
         yy=y+40+i*50;li+=tx(x,yy,n,18,"buchf")+tx(x+612,yy,b,15,"buchk",TI,"r")+''.join(f'<rect x="{x+j*41}" y="{yy+10}" width="35" height="13" fill="{"#8f3a22" if j<w else "none"}" stroke="{INK}" stroke-width="1.8"/>' for j in range(15))
     y=714;li+=ueber(x,y,612,"Besoldungsgrad")+tx(x+612,y,"Bezüge: unverändert seit Jahr 100",15,"buchk",TI,"r")
     li+=f'<rect x="{x}" y="{y+26}" width="612" height="24" fill="none" stroke="{INK}" stroke-width="2.6"/><rect x="{x+3}" y="{y+29}" width="424" height="18" fill="{BR}"/>'+''.join(L(f'M{x+k*61.2:.0f},{y+26} v24',1.4,INK,.6) for k in range(1,10))+tx(x,y+78,"K 7",24,"titel",INK)+tx(x+306,y+75,"bis zur nächsten Beförderung",15,"buchk",TI,"m")+tx(x+612,y+78,"K 8",24,"titel",TI,"r")
-    y=834;li+=ueber(x,y,612,"Besondere Merkmale")
+    y=834;li+=ueber(x,y,612,"Besondere Merkmale")+tx(x+4,y+112,"Aktenzeichen (ohne Bedeutung):",15,"buchk",TI)
     a,_=ab(x+4,y+42,604,"Legt den Ball immer hinter die Linie. Auch im Training. Auch, wenn schon gepfiffen ist.",24,"hand",BL,ab=1.25,zit=.012);li+=a+tx(B/2,H-34,"2",16,"buch",TI,"m")
     # rechte Seite
     x=50;re_=ueber(x,72,620,"Vermerke")+tx(x+440,66,"I",15,"titel",TI,"m")+tx(x+512,66,"II",15,"titel",TI,"m")+tx(x+584,66,"III",15,"titel",TI,"m")
@@ -47,13 +47,14 @@ def buch():
     re_+=tx(x,H-60,"Verlust dieses Buches gilt als Neubeginn.",15,"buchk",TI)+tx(B/2,H-34,"3",16,"buch",TI,"m")
     L_=D.bogen_alt(li,B,H,"#efe2be",61,.7,4.5,.3,quer=(),flecken=40,rand=0,rau=1.2);R_=D.bogen_alt(re_,B,H,"#efe2be",62,.7,4.5,.3,quer=(),flecken=40,rand=0,rau=1.2)
     f_=lambda q:'<path d="M0,0 H60 V%d H0Z" fill="url(#falz%d)"/>'%(H,q)
+    ph_az=f'<g transform="translate({28+566},{28+948})">'+AZ.zeichen("wieder","WIEDERVORLAGE",BL,0,0,.58,-5)+'</g>'
     gr='<defs>'+SEP+''.join(f'<linearGradient id="falz{q}" x1="{0 if q else 1}" y1="0" x2="{1 if q else 0}" y2="0"><stop offset="0" stop-color="#2a180a" stop-opacity=".55"/><stop offset=".35" stop-color="#2a180a" stop-opacity=".16"/><stop offset="1" stop-color="#2a180a" stop-opacity="0"/></linearGradient>' for q in(0,1))+'</defs>'
     deck=X(f'0,0 {2*B+56},0 {2*B+56},{H+56} 0,{H+56}',"#5a2f1c",[(f'{B+28},0 {2*B+60},0 {2*B+60},{H+60} {B+28},{H+60}',"#4a2515")],16,w=6)+''.join(X(p,BR,r=8,w=5) for p in(f'-6,-6 54,-6 -6,54',f'{2*B+62},-6 {2*B+2},-6 {2*B+62},54',f'-6,{H+62} 54,{H+62} -6,{H+2}',f'{2*B+62},{H+62} {2*B+2},{H+62} {2*B+62},{H+2}'))
     seiten=''.join(f'<rect x="{28-k*3}" y="{28+k*2}" width="{2*B+k*6}" height="{H}" fill="#d9c79a" stroke="#8a6532" stroke-width="1"/>' for k in(3,2,1))
     ph=D.lege(X('0,0 260,0 260,318 0,318',"#f3ead2",r=3,w=2)+foto+f'<rect x="14" y="14" width="232" height="290" fill="none" stroke="#3a2410" stroke-width="2.5"/>',28+50,28+162,-2,.96)+f'<g transform="translate({28+466},{28+480})">'+schule()+'</g>'
     kl=f'<g transform="translate({28+192},{28+150}) rotate(3)">'+L('M0,58 V8 q0,-14 11,-14 t11,14 V66 q0,9 -7,9 t-7,-9 V20',6,"#5d6163")+L('M0,58 V8 q0,-14 11,-14 t11,14 V66 q0,9 -7,9 t-7,-9 V20',2.6,"#cfd4d6")+'</g>'
     band=Y(f'M{B+20},{H+20} V{H+92} L{B+32},{H+78} L{B+44},{H+92} V{H+20}Z',ROT,w=4)
-    o=gr+f'<g filter="url(#wurf)">{deck}</g>'+band+seiten+f'<g transform="translate(28,28)">{L_}<g transform="translate({B-60},0)">{f_(0)}</g></g><g transform="translate({28+B},28)">{R_}{f_(1)}</g>'+ph+kl
+    o=gr+f'<g filter="url(#wurf)">{deck}</g>'+band+seiten+f'<g transform="translate(28,28)">{L_}<g transform="translate({B-60},0)">{f_(0)}</g></g><g transform="translate({28+B},28)">{R_}{f_(1)}</g>'+ph+kl+ph_az
     return 2*B+56+100,H+56+110,f'<g transform="translate(50,44)">{o}</g>'
 if __name__=="__main__":
     w,h,a=D.baue(buch);open(sys.argv[1],"w").write(a);print(w,h,len(a)//1024,"KB")

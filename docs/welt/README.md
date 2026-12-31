@@ -10,6 +10,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [liga.md](liga.md) | Kurierliga: Saison, Dringlichkeit, Schiedsrichter, Wetter |
 | [post.md](post.md) | **Spoiler:** Post zwischen allen Spieltagen, mit Schlagzeilen und Hinweisen |
 | [ideen.md](ideen.md) | Schnapsideen, nichts davon festgelegt |
+| [aktenzeichen.md](aktenzeichen.md) | Statt Sternzeichen: acht Zeichen für den Charakter jedes Spielers |
 | [laufbahn.md](laufbahn.md) | Dienstbuch, Kurierschule Nr. 4, Dienstnummern, Erfahrung, Verletzungen und Alter in der Welt, eigene Teams und Ligen |
 | [spielplan.md](spielplan.md) | Saison 119: alle 28 Spiele mit Terminen, dazu Zustellung und Rückstellung |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
@@ -60,3 +61,4 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 11. **Neu gegründete Teams haben Amateurstatus.** Sie sind schwächer als die acht Ligateams. Durch Erfahrung können sie besser werden. Gespielt wird in Ligen, die der Spieler selbst gründet. Auf- und Abstieg soll technisch möglich sein, ist aber offen.
 12. **Erfahrung und Verletzungen kommen ins Spiel,** vielleicht auch Alter. Der Rahmen dafür steht in `laufbahn.md`, die Regeln sind Vorschläge.
 13. **Das Königsrätsel löst der Spieler selbst** (Spoiler), indem er „eigenhändig“ auf die Tasche schreibt. Wer es verpasst, bekommt im Februar eine zweite Chance. Danach droht ein ernstes schlechtes Ende: „Wie am Vortag“.
+14. **Jeder Spieler hat ein Aktenzeichen.** Es beschreibt den Charakter, unabhängig von Position und Volk. Die Wirkung im Spiel ist noch offen.

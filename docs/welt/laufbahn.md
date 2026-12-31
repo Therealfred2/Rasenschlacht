@@ -27,6 +27,8 @@ Verwechslungen sind damit ausgeschlossen, denn sie sind in der Vorschrift nicht 
 
 **Idee fürs Spiel:** Ganz selten kommt zwischen zwei Spieltagen Post für den Falschen. Ein Spieler erhält dann einen fremden Vermerk, eine fremde Beurlaubung oder eine fremde Torte. Man kann es melden oder behalten.
 
+Nicht verwechseln darf man sie mit dem [Aktenzeichen](aktenzeichen.md). Das sagt, was für ein Mensch, Zwerg, Elf oder Ork jemand ist, und hat amtlich keine Bedeutung.
+
 ## Erfahrung: Der Besoldungsgrad
 
 Wie erfahren ein Spieler ist, steht in seinem **Besoldungsgrad**, von K 1 bis K 10. Das K steht für Kurier. Zu jedem Grad gehört ein **Dienstgrad**, also der Titel, mit dem man angeredet werden möchte.
