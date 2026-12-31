@@ -100,7 +100,8 @@ function preSnapControls(){
 function modeSwitch(){
  $("mode").innerHTML="";
  for(const[mode,[label]]of Object.entries(MODI)){
-  const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}}
+  const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}
+ const t=el("button",{className:"btn",textContent:"Teams …"});t.onclick=teamsUmschalten;$("mode").append(t)}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
  snapBar(defName(s),"def",key,[["Snap!",snap,true]]);

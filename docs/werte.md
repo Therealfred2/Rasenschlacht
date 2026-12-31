@@ -213,3 +213,13 @@ Zahlen: `B.halten`. Das Spiel wählt selbst, je nach freien Gegnern in der Nähe
 
 Lockern geht sofort, Nachfassen hängt an Disziplin und Konzentration. Der QB hält den Ball beim Ausholen offen.
 Beim Tackle kannst du „Ball sichern“ wählen: kein Move, dafür fest bis zum Ende des Spielzugs. Der Computer tut das mit Führung im letzten Viertel.
+
+## Eigene Teams
+Unter „Teams …“ lässt sich jedes Team als Tabelle anzeigen, kopieren oder speichern, ändern und wieder laden.
+Die Tabelle hat drei Kopfzeilen (Team, Niveau Offense, Niveau Defense) und eine Zeile je Spieler (43 Plätze, `K` und `P` sind Kicker und Punter).
+
+- Werte: ganze Zahlen von 1 bis 15. Größe 150–230 cm, Gewicht 60–200 kg, Nummer 0–99.
+- Skills: Namen mit Stufe 1 bis 3, durch Komma getrennt, zum Beispiel `Juke 2, Cut Block 1`.
+- Niveau (−5 bis 5): Aufschlag auf alle Werte wie bei All-Stars und Amateuren. Es wirkt gegen den Gegner abgeschwächt (`B.staerke`).
+- Leere Zellen und fehlende Zeilen kommen aus dem Grundkader.
+- Gespeichert wird im Browser (`localStorage`). Zur Sicherung die Datei aufheben.

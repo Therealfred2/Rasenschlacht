@@ -28,6 +28,7 @@
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/profil.js | Spielerprofil mit Werten, Kraft und Knöpfen |
+| js/teams.js | Eigene Teams: als Tabelle exportieren und laden |
 | js/anzeige.js | Feld, Playbook, Eingaben |
 
     python3 build.py ziel.html        # eine Datei zum Veröffentlichen
