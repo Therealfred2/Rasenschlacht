@@ -124,7 +124,7 @@ const DEF_ANSWER=[0,0,1,1,1,1,3,3,3,3,4,5];
 
 // ---------- Routen: Wegpunkte relativ zum Start, d zeigt nach außen ----------
 const ROUTES={
- Go:d=>[[0,-22]], Slant:d=>[[0,-2],[-d*7,-9]], Out:d=>[[0,-5],[d*5,-5]], Curl:d=>[[0,-7],[0,-5.5]],
+ Go:d=>[[0,-22]], Slant:d=>[[0,-2],[-d*7,-9]], "Quick Slant":d=>[[0,-1.4],[-d*5,-5]], Out:d=>[[0,-5],[d*5,-5]], Curl:d=>[[0,-7],[0,-5.5]],
  Flat:d=>[[d*5,-3]], Cross:d=>[[0,-5],[-d*14,-6]], Post:d=>[[0,-8],[-d*5,-17]], Screen:d=>[[d*6,-.5]],
  Dig:d=>[[0,-5],[-d*7,-5]], Hitch:d=>[[0,-3],[0,-2.5]], Swing:d=>[[d*4,-3],[d*5,-7]],
  Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]],
@@ -145,6 +145,7 @@ const CONCEPTS={
  toss:{name:"Toss Sweep",cat:"Lauf",type:"toss",tip:"Schnell nach außen. Der Toss kann misslingen.",gaps:[["Toss links",3.5],["Toss rechts",17.5]]},
  quick:{name:"Quick Game",cat:"Kurzer Pass",type:"pass",first:8,tip:"Kurze Wege, schnell werfen.",routes:{WR1:"Slant",WR2:"Slant",WR3:"Hitch",WR4:"Hitch",WR5:"Flat",TE1:"Flat"}},
  slant:{name:"Slant und Flat",cat:"Kurzer Pass",type:"pass",first:9,tip:"Schneller Wurf gegen den Blitz.",routes:{WR1:"Slant",WR2:"Slant",WR3:"Flat",TE1:"Flat",FB:"Flat"}},
+ qslant:{name:"Quick Slants",cat:"Kurzer Pass",type:"pass",first:6,tip:"Ein Antritt, dann sofort nach innen. Der schnellste Wurf im Buch.",routes:{WR1:"Quick Slant",WR2:"Quick Slant",WR3:"Quick Slant",WR4:"Quick Slant",TE1:"Flat",RB:"Swing"}},
  hitch:{name:"Hitches",cat:"Kurzer Pass",type:"pass",first:8,tip:"Alle drehen sich früh um. Gut gegen tiefe Zonen.",routes:{WR1:"Hitch",WR2:"Hitch",WR3:"Hitch",WR4:"Hitch",WR5:"Hitch",TE1:"Hitch",RB:"Swing"}},
  mesh:{name:"Mesh",cat:"Kurzer Pass",type:"pass",first:13,tip:"Receiver kreuzen. Gut gegen Manndeckung.",routes:{WR1:"Curl",WR2:"Curl",WR3:"Cross",WR4:"Cross",TE1:"Cross",RB:"Swing"}},
  screen:{name:"Screen",cat:"Kurzer Pass",type:"pass",first:9,screen:true,tip:"Die Line lässt die Rusher durch und blockt für den RB.",routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go",RB:"Screen"}},
@@ -183,13 +184,13 @@ Object.assign(CONCEPTS,{
   gaps:[["Reverse nach links",3.5],["Reverse nach rechts",17.5]]}});
 // in welchen Formationen (Nummern wie in FORM[0]) es sie gibt: Draw braucht den RB, der Reverse Receiver auf beiden Seiten
 const TRICKS={draw:[3,6,7,8,9,10],reverse:[2,3,4,6,7,8,9,10]};
-const HEAVY="zone ozone power counter toss slant dig boot pa cross paover pcorner yankee",
- UNDER="zone ozone counter toss quick slant dig comeback pa boot chiphitch chipsmash levels sail curlflat outs cross paover sluggo mills pcorner yankee",
- GUN="zone ozone counter slant hitch mesh screen chiphitch chipsmash comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
+const HEAVY="zone ozone power counter toss slant qslant dig boot pa cross paover pcorner yankee",
+ UNDER="zone ozone counter toss quick slant qslant dig comeback pa boot chiphitch chipsmash levels sail curlflat outs cross paover sluggo mills pcorner yankee",
+ GUN="zone ozone counter slant qslant hitch mesh screen chiphitch chipsmash comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
 // welche Konzepte zu welcher Formation gehören, in der Reihenfolge von FORM[0]
-const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback curlflat outs mills stopgo","zone ozone power toss slant screen dig flood pa curlflat outs sail paover mills yankee",UNDER,UNDER,
- "zone ozone power toss slant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
- "zone counter quick mesh screen chiphitch chipsmash comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
+const BOOK=[HEAVY,"zone ozone power counter toss slant qslant boot pa",HEAVY+" comeback curlflat outs mills stopgo","zone ozone power toss slant qslant screen dig flood pa curlflat outs sail paover mills yankee",UNDER,UNDER,
+ "zone ozone power toss slant qslant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
+ "zone counter quick qslant mesh screen chiphitch chipsmash comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick qslant hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});

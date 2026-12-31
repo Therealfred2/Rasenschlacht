@@ -264,3 +264,7 @@ Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Team
 - Chip (Route `Chip`): Der RB wartet neben der Pocket, stößt den Edge Rusher auf seiner Seite an (Pass Block gegen Pass Rush) und läuft dann flach raus. Währenddessen ist er nicht anspielbar.
 - Steht ein Receiver hinter dem QB, steht „Rückpass!“ an der Wurfoption.
 - Spielzüge: „Chip und Hitches“ (kurz), „Chip Smash“ (mittel).
+
+## Quick Slant
+
+Route `Quick Slant`: 3,5 Yards Antritt, dann schräg nach innen. Der Spielzug „Quick Slants“ fragt den Wurf schon bei `first: 6` ab. Der ältere `Slant` bleibt als längere Variante (5 Yards Antritt).
