@@ -92,13 +92,13 @@ function koDead(text,n,behalten){
  if(G.kickingOff)return koDone(0);
  render()}
 // Ende eines Returns (von stOver aufgerufen)
-function koReturnEnde(text,msg){
- const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
+function koReturnEnde(msg){
+ const c=G.carrier,y=c?yd(G.returnStart-c.y):0,{td,safety,fumble}=G.ausgang;
  if(c){inc(c,"KO Returns");inc(c,"KO Return Yards",y)}
  // in der eigenen Endzone gestoppt ist ein Touchback, keine Safety
- const zurueck=/Safety/.test(text),n=td?0:zurueck?30:c?c.y-ENDZONE:G.n;
- G.puntResult={n,td,fumble:/Fumble/.test(text)};
- say(`${zurueck?"Touchback.":msg} Kickoff ${fmt(G.ko.yards)} Yards, Return ${fmt(y)} Yards.`);
+ const n=td?0:safety?30:c?c.y-ENDZONE:G.n;
+ G.puntResult={n,td,fumble};
+ say(`${safety?"Touchback.":msg} Kickoff ${fmt(G.ko.yards)} Yards, Return ${fmt(y)} Yards.`);
  if(G.kickingOff)return koDone(Math.max(1,Math.round((G.t-30)/10)));
  render()}
 // im Spiel: n = Abstand des Kicks zur Goal Line, nach einer Safety 32 (eigene 20)

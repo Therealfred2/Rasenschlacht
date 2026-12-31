@@ -125,17 +125,17 @@ function callCatch(){
  G.punt.call=land.y<ENDZONE+4?"roll":near?"fair":"return";return false}
 function landPunt(){
  const{land,aus,call}=G.punt,ret=ret1(),punter=stPlayer("P1"),P=B.st;G.air=null;
- if(land.y<ENDZONE)return deadPunt("Touchback.",32);
+ if(land.y<ENDZONE)return deadPunt("Touchback.",32,{touchback:true});
  const n=40-(land.y-ENDZONE); // Abstand des Return-Teams zur gegnerischen Endzone
  if(aus)return deadPunt("Der Punt geht ins Aus.",n);
  if(call=="roll"){
   const y=land.y-(d10()-3)*.6;
-  return y<ENDZONE?deadPunt("Der Ball rollt in die Endzone, Touchback.",32):deadPunt("Der Ball bleibt liegen.",40-(y-ENDZONE))}
+  return y<ENDZONE?deadPunt("Der Ball rollt in die Endzone, Touchback.",32,{touchback:true}):deadPunt("Der Ball bleibt liegen.",40-(y-ENDZONE))}
  ret.x=land.x;ret.y=land.y;G.ball=ret;
  const cover=team(0).filter(free),near=nearest(ret,cover),bedraengt=near&&dist(near,ret)<1.8;
  const sicher=d10()+((ret.a.cat+ret.a.kon)/2)>=P.fangAb+(bedraengt&&call!="fair"?P.fangBedraengt:0);
  if(!sicher){
-  if(near&&dist(near,ret)<3){fx(ret,"broke");return deadPunt(`Muff! ${near.label} sichert den Ball für das Punt-Team.`,40-(land.y-ENDZONE),true)}
+  if(near&&dist(near,ret)<3){fx(ret,"broke");return deadPunt(`Muff! ${near.label} sichert den Ball für das Punt-Team.`,40-(land.y-ENDZONE),{behalten:true})}
   ret.stun=8}
  fx(ret,"catch");
  if(call=="fair")return deadPunt("Fair Catch.",n);
@@ -150,9 +150,9 @@ function recordPunt(n,{returned,touchback}={}){
  inc(p,"Punt Yards",brutto);inc(p,"Netto Yards",netto);hoch(p,"Punt Lang",brutto);
  if(touchback)inc(p,"Touchbacks");else if(n>32)inc(p,"Inside 20")}
 // Ball tot: n = Abstand des neuen Offense-Teams zur Endzone
-function deadPunt(text,n,behalten){
+function deadPunt(text,n,{behalten,touchback}={}){
  clearInterval(timer);G.phase="post";G.air=null;
- recordPunt(n,{touchback:/Touchback/.test(text)});
+ recordPunt(n,{touchback});
  const wer=behalten?"Das Punt-Team":"Das Return-Team";
  say(`${text} Punt ${fmt(Math.max(0,G.punt.yards))} Yards. ${wer} beginnt an der ${eigene(behalten?40-n:n)}.`);
  G.puntResult={n:behalten?40-n:n,behalten:!!behalten};
@@ -183,15 +183,15 @@ function stOver(text){
  clearInterval(timer);G.phase="post";
  const msg=text.replace(/ \+\d+ Punkte\./,"").replace(/ [+-]?[\d,]+ Yards(, First Down!|\.)/,"").replace(" Turnover on Downs.","");
  if(G.play=="fake"){
-  const erreicht=/TOUCHDOWN|First Down/.test(text);
-  G.puntResult={fake:true,first:erreicht,td:/TOUCHDOWN/.test(text),safety:/Safety/.test(text)};
+  const{td,first,safety}=G.ausgang,erreicht=td||first;
+  G.puntResult={fake:true,first:erreicht,td,safety};
   say(`${msg} ${erreicht?"Der Fake klappt, First Down!":"Der Fake scheitert."}`)}
- else if(G.ko)return koReturnEnde(text,msg);
+ else if(G.ko)return koReturnEnde(msg);
  else{
-  const c=G.carrier,y=c?yd(G.returnStart-c.y):0,td=/TOUCHDOWN/.test(text);
+  const c=G.carrier,y=c?yd(G.returnStart-c.y):0,{td,safety,fumble}=G.ausgang;
   if(c){inc(c,"Returns");inc(c,"Return Yards",y)}
   recordPunt(td?0:c?c.y-ENDZONE:G.n,{returned:true});
-  G.puntResult={n:td?0:c?c.y-ENDZONE:G.n,td,fumble:/Fumble/.test(text),safety:/Safety/.test(text)};
+  G.puntResult={n:td?0:c?c.y-ENDZONE:G.n,td,fumble,safety};
   say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
  if(G.punting||G.kicking)return puntDone();
  render()}

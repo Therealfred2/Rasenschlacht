@@ -54,25 +54,25 @@ function cpuFourth(){
  if(G.n<=18&&fgChance({a:Object.fromEntries(Object.entries(spielerDaten(teamKicker()).a).map(([k,v])=>[k,intern(v)]))})>=50)return"fg";
  if(verzweifelt||togo<=1.5&&G.n<=22)return"go";
  return"punt"}
-function kneel(){G.t=20;G.carrier=null;G.gain=-1;finish("Der QB kniet ab.",G.n+.4)}
+function kneel(){G.t=20;G.carrier=null;G.gain=-1;G.ausgang.kniet=true;finish("Der QB kniet ab.",G.n+.4)}
 // wertet einen beendeten Spielzug aus
-function gameOver(text){
+function gameOver(){
  const secs=G.kicked?B.uhr.kick:Math.max(B.uhr.minSpielzug,Math.round(G.t/10));G.kicked=false;
- const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null),o=G.poss,d=other(o);
+ const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null),o=G.poss,d=other(o),a=G.ausgang;
  const vorher=G.clock;G.clock=Math.max(0,G.clock-secs);
  let extra="";G.plan=null;
- if(G.two)return finishTry(/TOUCHDOWN/.test(text)?2:0);
+ if(G.two)return finishTry(a.td?2:0);
  if(G.newDrive){
   G.running=false;
   const wechsel=(n,poss=d,off=0)=>({poss,n,off});
   // nach dem Touchdown kommt erst der Zusatzversuch, auch wenn die Uhr abgelaufen ist
-  if(/TOUCHDOWN/.test(text)){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
-  if(/Safety/.test(text)){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
-  else if(/Touchdown für die Defense/.test(text)){G.pts[d]+=6;G.try=d;G.turnSpot=null;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
-  else if(/Interception|Fumble!/.test(text)&&G.turnSpot!=null){const spot=(G.turnSpot??G.n);G.plan=wechsel(spot<=.5?32:40-spot)}
+  if(a.td){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+  if(a.safety){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
+  else if(a.defTd){G.pts[d]+=6;G.try=d;G.turnSpot=null;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+  else if(a.interception||a.fumble){const spot=G.turnSpot;G.plan=wechsel(spot<=.5?32:40-spot)}
   else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
- else G.running=!!holder&&!/ins Aus/.test(text)||/kniet/.test(text);
+ else G.running=!!holder&&!a.insAus||a.kniet;
  if(G.clock>0&&twoMinute(vorher))extra=" Two-Minute Warning!";
  endOfPlay(extra)}
 // Viertelende und Hinweis, wie es weitergeht

@@ -131,7 +131,7 @@ function tick(){
  const c=G.carrier,holder=c||qb;
  if(c)halten(c);
  if(c&&c.y<ENDZONE)return touchdown();
- if(c&&!inBounds(c.x))return finish(`${c.label} geht ins Aus.`,c.y-ENDZONE);
+ if(c&&!inBounds(c.x)){G.ausgang.insAus=true;return finish(`${c.label} geht ins Aus.`,c.y-ENDZONE)}
  if(tackleAttempts(c,holder))return;
  if(G.pass&&!c&&!G.wind&&!G.playdef.draw){
   const P=B.pass,h=cover(qb),first=G.playdef.first;
@@ -140,7 +140,7 @@ function tick(){
  // die Zeit läuft nur, solange noch niemand mit dem Ball unterwegs ist; notTicks fängt Endlosläufe ab
  if(G.t>(G.carrier?B.notTicks:B.maxTicks)){
   // der QB hält den Ball zu lange: mit guter Pass Awareness wirft er ihn noch weg, sonst wird er gesackt
-  if(G.pass&&!c&&!G.air){if(d10()<=qb.a.pas)return throwAway();G.pl[0].down=true;G.sack=true;inc(qb,"Sacks kassiert");return finish(`${qb.name} wird gesackt.`,qb.y-ENDZONE)}
+  if(G.pass&&!c&&!G.air){if(d10()<=qb.a.pas)return throwAway();G.pl[0].down=true;G.ausgang.sack=true;inc(qb,"Sacks kassiert");return finish(`${qb.name} wird gesackt.`,qb.y-ENDZONE)}
   finish("Der Spielzug ist tot.",holder.y-ENDZONE)}}
 // Spieler schieben sich auseinander
 function separate(){
