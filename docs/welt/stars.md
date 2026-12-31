@@ -92,7 +92,7 @@ Laborgehilfe und einziger Überlebender von Versuchsreihe neun. Seitdem kann er 
 <img src="bilder/stars/jansen.svg" width="240" alt="Jansen"> <img src="bilder/stars/jansen_hinten.svg" width="240" alt="Rückseite">
 
 **Goldmacher, Ork** · Schnelligkeit 13, Konzentration 6, Disziplin 5
-Er hat als Kind von der Achten Probe getrunken und seitdem Lücken im Gedächtnis. Für einen Ork ist das, als fehlte ein Arm. Seine Mitspieler erzählen ihm abends, was tagsüber war. Er behält davon immer nur die guten Stellen, und niemand hat ihm verraten, dass sie ihm nur die erzählen.
+Er hat als Kind von der Achten Probe getrunken und leuchtet seitdem, wenn er sich freut. Quill nennt es eine Nebenwirkung, seine Mannschaft nennt es gute Laune. Ist ein Pass für ihn geplant, sieht es das ganze Stadion. Ändern will er daran nichts. Im Winter, wenn am Südufer die Lampen ausfallen, sitzen die Kinder bei ihm und machen ihre Hausaufgaben. Er muss dann nur an etwas Schönes denken, und ihm fällt immer etwas ein.
 
 ## Kraus, C, Nr. 55
 <img src="bilder/stars/kraus.svg" width="240" alt="Kraus"> <img src="bilder/stars/kraus_hinten.svg" width="240" alt="Rückseite">

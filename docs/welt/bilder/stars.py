@@ -22,7 +22,10 @@ def schluessel(h,b):
     x,y=h["armL"];o=f'<circle cx="{x:.0f}" cy="{y+38:.0f}" r="20" fill="none" stroke="{INK}" stroke-width="11"/><circle cx="{x:.0f}" cy="{y+38:.0f}" r="20" fill="none" stroke="{BR}" stroke-width="5"/>'
     for g in(-38,-12,14,40):o+=f'<g transform="translate({x:.0f},{y+38:.0f}) rotate({g})"><path d="M0,20 V62 M0,54 h11 M0,44 h8" stroke="{INK}" stroke-width="10" fill="none"/><path d="M0,20 V62 M0,54 h11 M0,44 h8" stroke="#d9b45c" stroke-width="5" fill="none"/></g>'
     return o
-def fragen(h,b):return ''.join(T(x,y,"?",s,"#f3ead2",x2=f'font-weight="700" stroke="{INK}" stroke-width="6" paint-order="stroke" transform="rotate({g},{x},{y})"') for x,y,s,g in[(190,b["top"]-70,56,-16),(150,b["top"]-10,38,-26),(222,b["top"]-134,40,6)])
+def leuchten(h,b):
+    """Lichtstrahlen um den Kopf"""
+    x,y=300,b["top"]-70
+    return ''.join(L(f'M{x+92*c:.0f},{y+92*v:.0f} L{x+126*c:.0f},{y+126*v:.0f}',"#d8f25a",8) for c,v in((-1,0),(-.87,-.5),(-.5,-.87),(0,-1),(.5,-.87),(.87,-.5)))
 def wind(h,b):x,y=h["armL"];return P(f'M{x-7:.0f},{y-14:.0f} v-34 q7,-12 14,0 v34Z',LE)+''.join(L(f'M{x-90:.0f},{y-60+i*18:.0f} q34,-12 62,0 t54,0',"#fff",4,'opacity=".75"') for i in range(3))
 def striche(h,b):return ''.join(L(f'M{40+i*9},{b["top"]+60+i*62} h{74-i*8}',"#fff",5,'opacity=".6"') for i in range(4))
 def streifen_r(h,b):return ''.join(L(f'M{486-i*6},{b["top"]+70+i*66} h{70-i*7}',"#fff",5,'opacity=".6"') for i in range(4))
@@ -85,8 +88,8 @@ S=[
   tx="Einziger Überlebender von Versuchsreihe neun. Seitdem kann er stehen bleiben, ohne vorher langsamer zu werden. Er wüsste lieber, ob es wieder aufhört."),
  dict(id="jansen",n="Jansen",pos="Wide Receiver",nr=83,t="gold",bau="ork",mass="185 cm, 87 kg",schmal=1,
   w=[("Tempo",13),("Agilität",8),("Nerven",6),("Disziplin",5)],
-  po=dict(armL=(26,-6),armR=(116,238),beinL=(14,4),beinR=(16,8),neig=3,ball=("armL",-58,-34,22),extra=fragen),bart=("walross","#5a3a24"),
-  tx="Ein Ork mit Gedächtnislücken. Abends erzählen ihm die Mitspieler, was tagsüber war. Er behält nur die guten Stellen. Niemand hat ihm verraten, dass sie ihm nur die erzählen."),
+  po=dict(armL=(26,-6),armR=(116,238),beinL=(14,4),beinR=(16,8),neig=3,ball=("armL",-58,-34,22),extra=leuchten),bart=("walross","#5a3a24"),
+  tx="Hat als Kind von der Achten Probe getrunken und leuchtet seitdem, wenn er sich freut. Ist ein Pass für ihn geplant, sieht es das ganze Stadion. Er freut sich trotzdem jedes Mal."),
  dict(id="kraus",n="Kraus",pos="Center",nr=55,t="amt",bau="ork",mass="191 cm, 137 kg",
   w=[("Pass Aw.",15),("Lauf-Aw.",13),("Nerven",13),("Tempo",3)],
   po=dict(armL=(34,-4),armR=(92,176),beinL=(14,4),beinR=(14,4),dx=-14,ball=("armL",-58,-36,22),extra=stempel),bart=("buerste","#80552f"),

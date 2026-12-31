@@ -23,7 +23,7 @@ Tiefe Schüsse, Doppelbewegungen und Einfälle, die niemand geprüft hat. Die Go
 | 32 | RB | Kolben | Zwerg | Klein, rund und unter Druck gefährlich. | Explosivität | Ausdauer |
 | 85 | TE | Lakmus | Mensch | Wird rot, wenn er freisteht. Die Verteidiger wissen das inzwischen. | Fangen | Tarnung |
 | 14 | WR | **Petit ●** | Mensch | Bremst ohne Bremsweg. [Starspieler](../stars.md) | Agilität, Routen | Kraft |
-| 83 | WR | **Jansen ●** | Ork | Behält nur das Gute. [Starspieler](../stars.md) | Tempo | Konzentration |
+| 83 | WR | **Jansen ●** | Ork | Leuchtet, wenn er sich freut. [Starspieler](../stars.md) | Tempo | Konzentration |
 | 10 | WR | Phosphor | Elf | Leuchtet bei Abendspielen. Sehr praktisch, für beide Seiten. | Tempo | Verstecken |
 | 70 | LT | Bleiweiß | Ork | Trinkt alles in einem Zug und fragt hinterher, was es war. | Kraft | Disziplin |
 | 61 | LG | Schwefel | Mensch | Wird selten von nahem geblockt. | Abstand | Kabine |
