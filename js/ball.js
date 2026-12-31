@@ -67,13 +67,26 @@ function loseAus(b){
  const y=Math.max(b.y,b.y0);G.carrier=G.ball=von;von.x=b.x;von.y=y;
  return finish("Der freie Ball geht ins Aus.",y-ENDZONE)}
 // ---------- Rücklauf der Defense ----------
+// Wer macht was (B.ruecklauf): die nächsten Verfolger greifen an, die letzten Leute vor der Goal Line sichern ab,
+// alle anderen halten eine eigene Bahn neben dem Ballträger. Jeder Mitspieler nimmt sich einen eigenen Verfolger vor
+function ruecklaufRollen(c){
+ const R=B.ruecklauf,steht=q=>!q.down&&q!=c,jaeger=G.pl.filter(q=>q.side!=c.side&&steht(q)).sort((a,b)=>dist(a,c)-dist(b,c));
+ const frei=G.pl.filter(q=>q.side==c.side&&steht(q)),blockt=new Map();
+ for(const g of jaeger){const p=nearest(g,frei);if(!p)break;blockt.set(p,g);frei.splice(frei.indexOf(p),1)}
+ const hinten=jaeger.filter(q=>q.y>c.y+R.absichernAb).sort((a,b)=>b.y-a.y).slice(0,R.absichern),bahn=new Map(),n={"-1":0,1:0};
+ for(const q of jaeger.filter(q=>!hinten.includes(q)).slice(R.angreifer)){const s=q.x<c.x?-1:1;bahn.set(q,s*R.bahn*++n[s])}
+ return{blockt,hinten,bahn}}
 function zurueckTick(){
- const c=G.carrier,L=B.lose,ziel=eigeneLinie();
+ const c=G.carrier,L=B.lose,R=B.ruecklauf,ziel=eigeneLinie(),{blockt,hinten,bahn}=ruecklaufRollen(c);
  jederZug(p=>{
   if(p==c)return;
-  // Mitspieler stellen sich dem nächsten Verfolger in den Weg, alle anderen jagen
-  if(p.side==c.side){const g=nearest(c,G.pl.filter(q=>q.side!=p.side&&!q.down));moveTo(p,g?{x:(g.x+c.x)/2,y:(g.y+c.y)/2}:c)}
-  else{const k=dist(p,c)<2?0:Math.min(dist(p,c)/p.sp,8)*.5;moveTo(p,{x:c.x+(c.x-c.px)*k,y:c.y+(c.y-c.py)*k})}},2);
+  if(p.side==c.side){const g=blockt.get(p),w=g&&dist(g,c);
+   // Blocker: nah am Ballträger dazwischen, sonst direkt vor seinem Mann
+   return moveTo(p,g?w<R.kontakt*2?{x:(g.x+c.x)/2,y:(g.y+c.y)/2}:{x:g.x+(c.x-g.x)/w*R.kontakt,y:g.y+(c.y-g.y)/w*R.kontakt}:{x:c.x+(p.x<c.x?-1:1)*R.geleit,y:c.y+R.geleit})}
+  // absichern: zwischen Ballträger und Goal Line warten, statt ihm entgegenzulaufen
+  if(hinten.includes(p))return moveTo(p,{x:c.x+(p==hinten[0]?0:(p.x<c.x?-1:1)*R.geleit),y:Math.min(ziel,Math.max(p.y,c.y+R.absichernAb))});
+  if(bahn.has(p))return moveTo(p,{x:runX(c.x+bahn.get(p)),y:c.y+R.vor});
+  const l=dist(p,c),k=l<2?0:Math.min(l/p.sp,8)*.5;moveTo(p,{x:c.x+(c.x-c.px)*k+spurNeben(p,c),y:c.y+(c.y-c.py)*k})},2);
  // der Returner nimmt die Richtung mit dem meisten Platz
  const jaeger=G.pl.filter(q=>q.side!=c.side&&!q.down);
  const wert=g=>{const t={x:c.x+Math.sin(g)*2,y:c.y+Math.cos(g)*2};return t.y-c.y+Math.min(...jaeger.map(q=>dist(q,t)),4)*.8-(inBounds(t.x)?0:5)};

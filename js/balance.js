@@ -71,6 +71,10 @@ const B={
  // Freier Ball: sprung = wie weit er springt, rollt = Anteil, der je Tick bleibt; frei = so viele Ticks kann ihn keiner fassen.
  // merken/spaet = wer zu niedrig würfelt, reagiert später; greifen = W10 + Konzentration zum Sichern; platz = so viel Raum braucht es zum Aufheben
  lose:{sprung:.7,rollt:.8,frei:3,reichweite:.9,ende:45,merken:12,spaet:6,verdutzt:10,greifen:11,daneben:6,platz:1.6,tempo:.85},
+ // Rücklauf nach einem Fumble: absichern = so viele Verfolger bleiben vor der Goal Line, solange der Ballträger weiter als absichernAb weg ist;
+ // angreifer = so viele gehen direkt auf den Ballträger, die übrigen halten Bahnen im Abstand bahn und laufen vor voraus;
+ // kontakt = so nah steht ein Blocker vor seinem Mann, geleit = Abstand der Mitspieler ohne eigenen Gegner
+ ruecklauf:{absichern:3,absichernAb:3,angreifer:3,bahn:1.6,vor:1.5,kontakt:1,geleit:2},
  // Block-Schub: höchstens so weit je Tick, mehr als max staut sich nicht auf
  schub:{jeTick:.25,max:1.4},
  // Verfolgen: vorhalt = Anteil der vorausberechneten Strecke (bis vorhaltTicks), spur = seitlicher Abstand ab Entfernung "ab"

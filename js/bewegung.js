@@ -83,15 +83,16 @@ function defense(d){
  if(G.air&&G.air.age>(10-d.a.pas)/2)return moveTo(d,G.air.to,.9);
  if(d.man){const m=d.man;return moveTo(d,{x:m.x,y:m.y-1.2},.93)}
  if(d.zone)playZone(d)}
+// nur der Nächste geht direkt drauf, die anderen halten auf ihrer Seite eine Spur daneben, je näher, desto enger
+function spurNeben(d,c){
+ const V=B.verfolgen,l=dist(d,c),seite=d.x<c.x?-1:1,davor=team(d.side).filter(e=>e!=d&&free(e)&&dist(e,c)<l);
+ return davor.length?seite*Math.min(1+davor.filter(e=>(e.x<c.x?-1:1)==seite).length,3)*V.spur*clamp((l-V.ab)/3,0,1):0}
 function pursue(d,c){
  // wer wenig Disziplin hat, schießt in Laufrichtung über die Lücke hinaus
  const over=!G.pass&&d.pos!="DL"&&c.y>G.los-1&&G.gap!=null?Math.sign(G.gap-c.x)*Math.max(0,8-d.a.dis)*B.reaktion.overpursuit:0;
  // Vorhalten: dorthin, wo der Läufer gleich ist
  const V=B.verfolgen,l=dist(d,c),t=Math.min(l/d.sp,V.vorhaltTicks)*V.vorhalt,vx=clamp(c.x-(c.px??c.x),-c.sp,c.sp),vy=clamp(c.y-(c.py??c.y),-c.sp,c.sp);
- // nur der Nächste geht direkt drauf, die anderen halten auf ihrer Seite eine Spur daneben, je näher, desto enger
- const seite=d.x<c.x?-1:1,davor=team(1).filter(e=>e!=d&&free(e)&&dist(e,c)<l);
- const spur=davor.length?seite*Math.min(1+davor.filter(e=>(e.x<c.x?-1:1)==seite).length,3)*V.spur*clamp((l-V.ab)/3,0,1):0;
- moveTo(d,{x:c.x+vx*t+over+spur,y:c.y+vy*t-(d.y<c.y-2?V.tiefe:0)})}
+ moveTo(d,{x:c.x+vx*t+over+spurNeben(d,c),y:c.y+vy*t-(d.y<c.y-2?V.tiefe:0)})}
 function playZone(d){
  const rec=team(0).filter(o=>o.route);
  // Flat bei Bedarf: erst wenn eine kurze Route nach außen erkannt ist
@@ -139,7 +140,7 @@ function tick(){
  // die Zeit läuft nur, solange noch niemand mit dem Ball unterwegs ist; notTicks fängt Endlosläufe ab
  if(G.t>(G.carrier?B.notTicks:B.maxTicks)){
   // der QB hält den Ball zu lange: mit guter Pass Awareness wirft er ihn noch weg, sonst wird er gesackt
-  if(G.pass&&!c&&!G.air){if(d10()<=qb.a.pas)return throwAway();G.pl[0].down=true;inc(qb,"Sacks kassiert");return finish(`${qb.name} wird gesackt.`,qb.y-ENDZONE)}
+  if(G.pass&&!c&&!G.air){if(d10()<=qb.a.pas)return throwAway();G.pl[0].down=true;G.sack=true;inc(qb,"Sacks kassiert");return finish(`${qb.name} wird gesackt.`,qb.y-ENDZONE)}
   finish("Der Spielzug ist tot.",holder.y-ENDZONE)}}
 // Spieler schieben sich auseinander
 function separate(){

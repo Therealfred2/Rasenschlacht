@@ -81,7 +81,7 @@ function askGap(){
  ask(`Lauf! Wo greift #${d.nr} ${d.name} an?`,[["Links",attack(7.5)],["Mitte",attack(10.5)],["Rechts",attack(13.5)],["Abwarten",attack(null)]]);return true}
 function countDefense(text){
  const s=G.dstat;s.plays++;s.yards+=G.gain||0;
- if(/sackt/.test(text))s.sacks++;
+ if(G.sack)s.sacks++; // nicht aus dem Text: nach einem Fumble steht dort kein Sack mehr
  if(/Interception|Fumble/.test(text))s.turnovers++;
  if(/TOUCHDOWN/.test(text))s.td++}
 function startDefense(){G.dstat={plays:0,yards:0,sacks:0,turnovers:0,td:0};G.dsel={front:"43",cover:"c3",pressure:"none"};G.dbluff=null;setupDefense()}

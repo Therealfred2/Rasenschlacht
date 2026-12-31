@@ -157,13 +157,14 @@ function finish(text,spot){
  if(n>39.98)return endDrive(`${text} Safety.`,-2);
  G.n=n;
  if(n<=G.fd+.01){G.dn=1;G.fd=Math.max(0,n-4);return over(`${text} ${signed(yd(gain))} Yards, First Down!`)}
- if(G.dn==4)return endDrive(`${text} Turnover on Downs.`);
+ if(G.dn==4)return endDrive(`${text} Turnover on Downs.`,0,G.nextOff); // der Gegner beginnt dort, wo der Spielzug endete
  G.dn++;over(`${text} ${signed(yd(gain))} Yards.`)}
 function touchdown(){G.gain=yd(G.n);if(!stMode()||G.play=="fake")credit(yd(G.n));inc(G.carrier,G.flipped?"Return TD":G.thrower?"Rec TD":"Rush TD");if(G.thrower)inc(G.thrower,"Pass TD");endDrive(`TOUCHDOWN durch ${G.carrier.label}!`,7)}
-function endDrive(text,points=0){G.nextOff=0;G.score+=points;G.newDrive=true;over(text+(points>0?` +${points} Punkte.`:""))}
+// off: seitliche Lage des Balls für den nächsten Ballbesitz, sonst liegt er in der Mitte
+function endDrive(text,points=0,off=0){G.nextOff=off;G.score+=points;G.newDrive=true;over(text+(points>0?` +${points} Punkte.`:""))}
 function next(){
  if(defMode()){if(G.newDrive){G.newDrive=false;G.nextOff=0;G.n=30;G.dn=1;G.fd=26}return setupDefense()}
- if(G.newDrive){G.newDrive=false;
+ if(G.newDrive){G.newDrive=false;G.nextOff=0;
   if(G.drive==4){G.phase="over";say(`Ende. ${G.score} Punkte aus 4 Drives.`);return render()}
   G.drive++;G.n=30;G.dn=1;G.fd=26}
  setup();say("Wähle einen Spielzug.")}
