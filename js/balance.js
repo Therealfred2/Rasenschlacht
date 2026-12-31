@@ -51,7 +51,8 @@ const B={
  // dazu Sprungkraft, Größe und Techniken (fangen). sichern = Tacklebonus für "Mann sichern"
  ball:{reichweite:1.6,vorteilFaenger:5.5,aufDenBall:2,abstandInt:5,fangInt:11,abprallInt:14,fangIntFehlwurf:15,sichern:2,freiNachFehler:6},
  // Fang: Sprung- und Größenvorteil, Körperkontakt unter "koerper"; Sicher fangen, Diving, Einhand, Knock Loose, Deflection
- fangen:{schwung:1,diveSchwung:2,jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
+ // Rückpass ab so vielen Feldern hinter dem Werfer; absichtlich fallen lassen ab diesem Raumverlust 
+ fangen:{rueckAb:.25,lassenAbYards:1,schwung:1,diveSchwung:2,jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
   deflWeit:4,deflBreit:.8,deflBasis:.03,deflJeSprung:.006,deflJeCm:.002,deflJeStufe:.02,deflMax:.14,abprallWeit:3,deflInt:.3,cpuTechnik:.4},
  // Ballqualität beim Abwurf: weite = Abzug kurz/mittel/tief; fang = Zu- oder Abschlag beim Fangen;
  // spirale = Chance auf eine enge Spirale ohne Skill, mit Stufe I, II, III
@@ -111,7 +112,7 @@ const B={
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
  reverse:{treffX:2,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
- liegen:{pancake:26,tackle:20,jeAgi:1.3,normalKg:105,jeKg:.12},
+ liegen:{pancake:26,tackle:20,fang:16,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
   onside:{return:.26,hands:.09}},

@@ -132,7 +132,9 @@ function tick(){
  if(c)halten(c);
  if(c&&c.y<ENDZONE)return touchdown();
  if(c&&!inBounds(c.x)){G.ausgang.insAus=true;return finish(`${c.label} geht ins Aus.`,c.y-ENDZONE)}
- if(tackleAttempts(c,holder))return;
+ // wer beim Fang zu Boden ging und nicht berührt wird, steht wieder auf
+ if(c?.liegend){if(c.down){if(beruehrt(c,`${c.label} liegt noch.`))return}else{c.liegend=false;say(`${c.label} steht auf und läuft weiter!`)}}
+ if(!c?.liegend&&tackleAttempts(c,holder))return;
  if(G.pass&&!c&&!G.wind&&!G.playdef.draw){
   const P=B.pass,h=cover(qb),first=G.playdef.first;
   if(h<P.druckAbstand+qb.a.pas*P.druckJeAwareness&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}

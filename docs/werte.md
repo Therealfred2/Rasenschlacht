@@ -250,3 +250,9 @@ Zahlen in `B.allgemein`, Werte je Stufe.
 | Ⓒ Kapitän | Mentalität (Awareness, Konzentration, Disziplin) aller Mitspieler +0,5, solange er spielt |
 
 Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Teams ergeben sich daraus, wer gerade auf dem Feld steht.
+
+## Fangen: zu Boden, fallen lassen, Rückpass
+
+- Wer beim Fang zu Boden geht (sicher gefangen, tiefer Ball, Diving Catch), ist erst down, wenn ihn ein Verteidiger in Tackle-Reichweite berührt. Sonst steht er auf (`B.liegen.fang`, Agilität, Gewicht, Stehaufmännchen) und läuft weiter.
+- Fallen lassen: nur wenn er mindestens `B.fangen.lassenAbYards` hinter der Line zu Boden ginge und sofort berührt würde. Der Computer lässt dann immer fallen.
+- Rückpass (Fangpunkt mehr als `B.fangen.rueckAb` Felder hinter dem Werfer): Wird er nicht gefangen, ist der Ball ein freier Ball. Zurzeit hat kein Spielzug im Playbook einen Rückpass.

@@ -37,17 +37,18 @@ function deflection(p,spiral){
   if(vor<.3||vor>F.deflWeit||seit>F.deflBreit)return false;
   return rnd()<clamp(F.deflBasis+(d.a.spr-6)*F.deflJeSprung+(d.groesse-192)*F.deflJeCm+aktionsBonus(d,"deflect")*F.deflJeStufe,0,F.deflMax)*(spiral?.5:1)})}
 // Meist fällt der Ball zu Boden, selten fängt ihn ein anderer Verteidiger in der Nähe
-function abgefaelscht(d){
+function abgefaelscht(d,p){
  const F=B.fangen,m=nearest(d,team(1).filter(o=>o!=d&&free(o)));G.thrower=null;fx(d,"deflect");inc(d,"Abgewehrt");
  if(m&&dist(m,d)<F.abprallWeit&&rnd()<F.deflInt&&d10()+m.a.cat>=B.ball.fangInt)return interception(m,`${d.label} fälscht ab, ${m.label} fängt den Ball!`);
- finish(`${d.label} fälscht den Pass an der Line ab.`,G.n)}
+ const text=`${d.label} fälscht den Pass an der Line ab.`;
+ nachHinten(p,G.pl[0].y)?rueckpassFrei(p,text):finish(text,G.n)}
 // erst ausholen (Wurftempo), dann fliegt der Ball (Wurfgeschwindigkeit)
 function throwTo(p,k){G.wind={p,k,left:Math.max(1,Math.round((11-G.pl[0].a.rel)*.8))};say(`${G.pl[0].name} holt aus: ${p.label}, braucht ${k}+.`);go()}
 function launch(){
  const{p,k}=G.wind,qb=G.pl[0];G.wind=null;fx(qb,"throw");
  if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;
  G.thrower=qb;inc(qb,"Passversuche");inc(p,"Ziele");
- const q=ballQualitaet(p),spiral=spirale(q),d=deflection(p,spiral);if(d){abgefaelscht(d);return true}
+ const q=ballQualitaet(p),spiral=spirale(q),d=deflection(p,spiral);if(d){abgefaelscht(d,p);return true}
  G.air={p,k,q,spiral,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)*(spiral?B.ballart.spiralTempo:1)))};G.askBall=true}
 // ---------- Computer-QB ----------
 function cpuPass(list,last,pressed){
