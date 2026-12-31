@@ -13,7 +13,8 @@ for(let k=0;k<936;k++){if(G.phase=="over")newGame();if(G.phase=="post")next();if
 return lines.join("\n")});
 // alle Modi: zufällig Knöpfe drücken, nach jedem Schritt den Spielstand festhalten
 const q=await b.newPage();q.on('pageerror',e=>err.push(e.message));await q.goto('file://'+path.resolve(process.argv[2]||'index.html'));
-const alle=await q.evaluate(X=>{window.setInterval=()=>1;window.clearInterval=()=>{};const lines=[],r=v=>typeof v=="number"?Math.round(v*1000)/1000:v;
+const alle=await q.evaluate(X=>{draw=()=>{};sketch=dsketch=()=>document.createElement("i"); // nichts zeichnen, nur rechnen
+ window.setInterval=()=>1;window.clearInterval=()=>{};const lines=[],r=v=>typeof v=="number"?Math.round(v*1000)/1000:v;
  for(const[modus,mal]of[["game",25],["drill",60],["def",25],["st",25],["ko",25],["fg",25]])for(let k=0;k<mal*X;k++){
   startwert(1000+k);let seed=4711+k;const zufall=()=>(seed=(seed*48271)%2147483647)/2147483647;setMode(modus);
   for(let i=0;i<(modus=="game"?260:40)&&G.phase!="over";i++){
