@@ -56,7 +56,7 @@ function sichern(p,b){
 // Ballbesitz wechselt: y = wo der Ball tot ist
 function verloren(p,y,text,von=G.zurueck?.von){
  G.lose=G.zurueck=null;G.ausgang.fumble=true;
- G.turnSpot=y-ENDZONE;
+ G.turnSpot=y-ENDZONE;G.turnOff=seitlich(p.x);
  // bei Returns rechnet die Special-Teams-Auswertung mit dem Ort, an dem der Ballträger steht
  if(stMode()&&von){von.y=y;G.carrier=von}else G.carrier=p;
  return endDrive(text)}

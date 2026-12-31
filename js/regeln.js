@@ -12,6 +12,7 @@ const runX=x=>clamp(x,.4-G.off,20.6-G.off),runY=y=>clamp(y,.4,47.6); // Bewegung
 // Aufstellungsspalte an die Feldseite anpassen: innen bleibt alles, außen rückt es zusammen oder auseinander
 const fit=x=>x<5.5?x*(5.5+G.off)/5.5-G.off:x>15.5?15.5+(x-15.5)*(5.5-G.off)/5.5:x;
 const inBounds=x=>x>.6-G.off&&x<20.4-G.off;
+const seitlich=x=>clamp(x+G.off-10.5,-HASH,HASH); // seitliche Lage des Balls für den nächsten Snap: höchstens an der Hashmark
 const losY=()=>ENDZONE+G.n;
 const yd=v=>Math.round(v*25)/10; // Kästchen in Yards, auf Zehntel
 const fmt=v=>v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -153,7 +154,7 @@ function finish(text,spot){
  const n=Math.max(.04,Math.round(spot*25)/25),gain=G.n-n;
  // der nächste Ball liegt auf Höhe des Ballträgers, höchstens an der Hashmark; ohne Ballträger (unvollständig) bleibt er liegen
  const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null);
- if(holder)G.nextOff=clamp(holder.x+G.off-10.5,-HASH,HASH);if(!stMode()||G.play=="fake")credit(yd(gain));G.gain=yd(gain);
+ if(holder)G.nextOff=seitlich(holder.x);if(!stMode()||G.play=="fake")credit(yd(gain));G.gain=yd(gain);
  if(n>39.98){G.ausgang.safety=true;return endDrive(`${text} Safety.`,-2)}
  G.n=n;
  if(n<=G.fd+.01){G.ausgang.first=true;G.dn=1;G.fd=Math.max(0,n-4);return over(`${text} ${signed(yd(gain))} Yards, First Down!`)}

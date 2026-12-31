@@ -69,7 +69,7 @@ function gameOver(){
   if(a.td){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
   if(a.safety){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
   else if(a.defTd){G.pts[d]+=6;G.try=d;G.turnSpot=null;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
-  else if(a.interception||a.fumble){const spot=G.turnSpot;G.plan=wechsel(spot<=.5?32:40-spot)}
+  else if(a.interception||a.fumble){const spot=G.turnSpot;G.plan=spot<=.5?wechsel(32):wechsel(40-spot,d,-G.turnOff)}
   else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
  else G.running=!!holder&&!a.insAus||a.kniet;
