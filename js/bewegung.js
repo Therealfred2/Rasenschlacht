@@ -160,7 +160,7 @@ function tick(){
  if(!c?.liegend&&tackleAttempts(c,holder))return;
  if(G.pass&&!c&&!G.wind&&!G.playdef.draw){
   const P=B.pass,h=cover(qb),first=G.playdef.first;
-  if(h<P.druckAbstand+qb.a.pas*P.druckJeAwareness&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
+  if(h<P.druckAbstand+qb.a.pas*P.druckJeAwareness+quick()*B.wirkung.quick.frueh&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
   if(G.t>=first&&(G.t-first)%P.frageAlle==0)return askPass(G.t<first+P.letzteFrage?"Wohin mit dem Ball?":"Jetzt oder nie!")}
  // die Zeit läuft nur, solange noch niemand mit dem Ball unterwegs ist; notTicks fängt Endlosläufe ab
  if(G.t>(G.carrier?B.notTicks:B.maxTicks)){

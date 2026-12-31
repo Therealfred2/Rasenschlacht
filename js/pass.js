@@ -8,6 +8,8 @@ const erreichbar=r=>wurfweite(r)<=hoechstweite();
 const mitZip=()=>{const qb=G.pl[0];return!!qb.stepUp&&qb.tiefe-qb.y>=B.stepUp.zipAb&&druckAuf().druck<2};
 // weit aus der Pocket geworfen kostet; wer gute Fußarbeit hat, steht trotzdem sauber
 const imLauf=()=>dist(G.pl[0],G.qbStart)>3.5&&G.pl[0].a.fus<B.fuss.wurfImLauf;
+// Quick Release: kürzer ausholen, Druck verzieht den Ball weniger, und der QB merkt ihn früher
+const quick=()=>skillStufe(G.pl[0],"quick");
 // Druck auf den QB: freie Verteidiger in seiner Nähe und Rusher, die ihm die Tasche eindrücken
 function druckAuf(){
  const qb=G.pl[0],frei=team(1).filter(d=>free(d)&&dist(d,qb)<3),eng=team(1).filter(d=>d.rush&&d.eng&&dist(d,qb)<2);
@@ -28,7 +30,7 @@ const throwAway=()=>(inc(G.pl[0],"Passversuche"),finish(`${G.pl[0].name} wirft d
 // Wie der Ball kommt: W10 + Genauigkeit für diese Weite, weniger für weite Würfe, Druck und Werfen im Laufen
 function ballQualitaet(p){
  const qb=G.pl[0],F=B.ballart,P=B.pass,yards=wurfweite(p),i=yards<P.kurzBis?0:yards<P.mittelBis?1:2,{druck,pocket}=druckAuf();
- const w=d10()+[qb.a.acc,qb.a.acm,qb.a.acd][i]-F.weite[i]-druck-pocket-(imLauf()?1:0);
+ const w=d10()+[qb.a.acc,qb.a.acm,qb.a.acd][i]-F.weite[i]-Math.max(0,druck+pocket-(quick()?1:0))-(imLauf()?1:0);
  return w<=F.schlechtBis?"schlecht":w<=F.ungenauBis?(rnd()<.5?"hoch":"niedrig"):null}
 // Eine enge Spirale: öfter mit Skill, nie bei einem schlechten Wurf
 const spirale=q=>q!="schlecht"&&rnd()<B.ballart.spirale[skillStufe(G.pl[0],"spiral")];
@@ -47,7 +49,8 @@ function abgefaelscht(d,p){
  const text=`${d.label} fälscht den Pass an der Line ab.`;
  nachHinten(p,G.pl[0].y)?rueckpassFrei(p,text):finish(text,G.n)}
 // erst ausholen (Wurftempo), dann fliegt der Ball (Wurfgeschwindigkeit)
-function throwTo(p,k){G.wind={p,k,left:Math.max(1,Math.round((11-G.pl[0].a.rel)*.8))};say(`${G.pl[0].name} holt aus: ${p.label}, braucht ${k}+.`);go()}
+const ausholen=()=>Math.max(1,Math.round((11-G.pl[0].a.rel)*.8)-(quick()?B.wirkung.quick.ticks:0));
+function throwTo(p,k){G.wind={p,k,left:ausholen()};say(`${G.pl[0].name} holt aus: ${p.label}, braucht ${k}+.`);go()}
 function launch(){
  const{p,k}=G.wind,qb=G.pl[0];G.wind=null;fx(qb,"throw");
  if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;

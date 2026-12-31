@@ -148,6 +148,8 @@ Ohne gelernte Technik gibt es den üblichen Abzug (`skills.ohne`). Zahlen: `B.fa
 
 Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4), Druck und Werfen im Laufen. Bis 7 schlecht (−3 aufs Fangen), bis 10 ungenau (je zur Hälfte hoch oder niedrig), sonst gut. Hoch: Größe, Sprungkraft, High Point zählen doppelt, leichter abzufangen. Niedrig: −1, nicht abzufangen, keine Yards nach dem Fang. **Tight Spiral** (Technik, QB): schneller, +1 aufs Fangen, halb so oft abgefälscht, schwerer abzufangen. Zahlen: `B.ballart`.
 
+**Quick Release** (↯, Technik, QB): holt ab Stufe I einen Tick kürzer aus, ein Punkt Druck verzieht den Ball nicht, und je Stufe merkt der QB den Druck etwas früher. Träger: Brandt I. Am nötigen Wurf ändert der Skill nichts; das war in der Messung viel zu stark (Sacks von 5,3 auf 1 %). Zahlen: `B.wirkung.quick`, gemessen mit `tests/messung_quick.js`.
+
 ## Moves
 
 Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug hat 1 Abzug mehr (`B.tackle.jeWeitererMove`).

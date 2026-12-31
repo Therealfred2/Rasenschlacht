@@ -64,6 +64,8 @@ const B={
  // shed: je Stufe im Laufblock; wrap: je Stufe beim Tackle
  wirkung:{yacTempo:.2,yacTicks:6,yacTackle:1,pocket:.25,shed:.5,wrap:.7,
   // Laufblock je Stufe: mehr Schub, Bonus nach dem Pull, Chance zum Linebacker (und wie weit), Pancake schon früher
+  // quick: Ticks weniger Ausholen; je Stufe größerer Abstand, ab dem der QB den Druck merkt (1 Druck auf den Ball fällt weg)
+  quick:{ticks:1,frueh:.12},
   drive:.4,driveSchub:.02,pull:1.5,second:.25,secondWeite:4.5,secondHalt:22,flach:1},
  // Diving Tackle: Reichweite (je Stufe mehr) und Abzug gegenüber einem normalen Tackle
  // Fumble-Chance je normalem Tackle (sack und wrap als Faktor), jeKon = Einfluss der Konzentration um den Wert mitte.
