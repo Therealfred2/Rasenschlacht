@@ -226,6 +226,7 @@ Die Tabelle hat drei Kopfzeilen (Team, Niveau Offense, Niveau Defense) und eine 
 
 ## Situations-Skills
 Sie wirken nur in ihrer Lage und zeigen dann ein leuchtendes Zeichen am Helm. In Special Teams wirken sie nicht.
+↺ Comeback Kid wirkt für die Offense bei Rückstand in der zweiten Halbzeit und im Drill.
 
 | Skill | wirkt | für |
 |---|---|---|
@@ -237,3 +238,15 @@ Sie wirken nur in ihrer Lage und zeigen dann ein leuchtendes Zeichen am Helm. In
 
 Je Stufe +0,5 auf Technik-, Block- und Mentalitätswerte und Agilität (nicht auf Schnelligkeit), zusammen höchstens +1,5 (`B.lage`).
 Kleine Boni reichen: Ab +2 auf einen guten Receiver sprang die Quote für ein First Down bei 3. und 10 im Test von 25 % auf 40 %, weil der Computer-QB dann viel früher wirft.
+
+## Allgemeine Skills
+Zahlen in `B.allgemein`, Werte je Stufe.
+
+| Skill | Wirkung |
+|---|---|
+| ♥ Eisenlunge | 15 % weniger Ermüdung |
+| ↟ Stehaufmännchen | 20 % kürzer am Boden |
+| ◍ Sichere Hände | 25 % weniger Fumbles, schwerer herauszuschlagen |
+| Ⓒ Kapitän | Mentalität (Awareness, Konzentration, Disziplin) aller Mitspieler +0,5, solange er spielt |
+
+Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Teams ergeben sich daraus, wer gerade auf dem Feld steht.

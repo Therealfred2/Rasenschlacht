@@ -82,6 +82,8 @@ const B={
  // Blockwerte, die eine Position nicht hat (Skala 1-15)
  ohneWert:3,
  // Situations-Skills: Bonus je Stufe in Punkten (Skala 1-15), Grenzen in Yards und Punkten
+ // Allgemeine Skills, je Stufe: weniger Ermüdung, kürzer am Boden, weniger Fumbles (Anteile); Kapitän: Punkte Mentalität
+ allgemein:{lunge:.15,aufsteher:.2,haende:.25,kapitaen:.5},
  lage:{jeStufe:.5,hoechst:1.5,knapp:8,redZone:20,goalLine:5},
  // weiteSchwung und schwung: was ein Sprint zum Hechtsprung beiträgt (Reichweite und Wurf)
  dive:{weite:1.1,weiteSchwung:.35,jeStufe:.2,malus:6,schwung:2.5},

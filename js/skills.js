@@ -57,12 +57,23 @@ const LAGE={
  third:{sym:"③",name:"Third Down",gruppe:"spezial",wann:()=>G.dn>=3},
  redzone:{sym:"◈",name:"Red Zone",gruppe:"spezial",seite:0,wann:()=>yd(G.n)<=B.lage.redZone},
  goalline:{sym:"⊓",name:"Goal Line Stand",gruppe:"spezial",seite:1,wann:()=>yd(G.n)<=B.lage.goalLine},
- twomin:{sym:"◷",name:"Two-Minute",gruppe:"spezial",wann:()=>drillMode()||gameMode()&&lastTwo()}};
+ twomin:{sym:"◷",name:"Two-Minute",gruppe:"spezial",wann:()=>drillMode()||gameMode()&&lastTwo()},
+ comeback:{sym:"↺",name:"Comeback Kid",gruppe:"spezial",seite:0,wann:()=>drillMode()?G.score<drillDeficit:gameMode()&&G.quarter>=3&&lead(G.poss)<0}};
 const LAGE_WERTE=["agi","str","run","pas","kon","rbk","pbk","prs","rst","tck","cat","rte","cov","acc","acm","acd","arm"];
 // welche seiner Situations-Skills gerade wirken; in Special Teams keine
 const lagenAktiv=(skills,side)=>stMode()?[]:Object.keys(skills||{}).filter(k=>LAGE[k]&&(LAGE[k].seite??side)==side&&LAGE[k].wann());
 const lagenBonus=(skills,aktiv)=>Math.min(B.lage.hoechst,aktiv.reduce((s,k)=>s+skills[k]*B.lage.jeStufe,0));
-const SKILL={...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
+// Allgemeine Skills, für jede Position (B.allgemein). Vom Kapitän zählt je Aufstellung nur der höchste, solange er spielt
+const ALLGEMEIN={
+ lunge:{sym:"♥",name:"Eisenlunge",gruppe:"spezial"},
+ aufsteher:{sym:"↟",name:"Stehaufmännchen",gruppe:"spezial"},
+ haende:{sym:"◍",name:"Sichere Hände",gruppe:"spezial"},
+ kapitaen:{sym:"Ⓒ",name:"Kapitän",gruppe:"spezial"}};
+// der Kapitän hebt die Mentalität aller, die mit ihm auf dem Feld stehen
+function kapitaen(leute){
+ const stufe=Math.max(0,...leute.map(p=>skillStufe(p,"kapitaen"))),K=B.allgemein.kapitaen;if(!stufe)return;
+ for(const p of leute){p.kapitaen=stufe*K;for(const k of["run","pas","kon","dis"])p.a[k]=clamp(p.a[k]+p.kapitaen*B.skala.schritt,1,10)}}
+const SKILL={...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
 const armFrei=(p,k)=>p.halt!="fest"||!B.halten.ohneArm.includes(k);
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 // wer den Ball fest in beiden Armen hat, hat keine Hand frei für Stiff Arm oder Spin Move

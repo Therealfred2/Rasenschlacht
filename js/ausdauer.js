@@ -14,7 +14,7 @@ function ermueden(){
  for(const k in neu)if(!feld.has(k))neu[k]=Math.max(0,neu[k]-M.bank);
  for(const p of G.pl){
   const zaeh=1.5-extern(p.a.aus)/16,schwer=1+Math.max(-.2,(p.gewicht-100)*M.jeKilo);
-  neu[p.key]=Math.min(100,(neu[p.key]||0)+(M.basis+(p.arbeit||0))*zaeh*schwer)}
+  neu[p.key]=Math.min(100,(neu[p.key]||0)+(M.basis+(p.arbeit||0))*zaeh*schwer*(1-skillStufe(p,"lunge")*B.allgemein.lunge))}
  bankStand()}
 // Pause für alle: sek Sekunden bis zum nächsten Spielzug
 function erholen(sek){for(const k in G.muede)G.muede[k]=Math.max(0,G.muede[k]-sek*B.muede.jeSekunde);bankStand()}

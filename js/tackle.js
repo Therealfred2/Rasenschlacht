@@ -10,7 +10,7 @@ const wucht=p=>p.gewicht*(p.v||0);
 // Schwung: wie schnell er gerade ist, gemessen an seinem Höchsttempo (0 = steht, 1 = Sprint). Zählt für jeden Sprung
 const schwung=p=>clamp((p.v||0)/p.sp,0,1);
 // zu Boden gehen; wer beweglich ist, steht schneller wieder auf (Ballträger und QB bleiben liegen)
-function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round(B.liegen[art]-p.a.agi*B.liegen.jeAgi+(p.gewicht-B.liegen.normalKg)*B.liegen.jeKg))}
+function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round((B.liegen[art]-p.a.agi*B.liegen.jeAgi+(p.gewicht-B.liegen.normalKg)*B.liegen.jeKg)*(1-skillStufe(p,"aufsteher")*B.allgemein.aufsteher)))}
 // ---------- Tackle ----------
 // true, wenn gerade eine Frage offen ist oder der Spielzug vorbei ist
 function tackleAttempts(c,holder){
@@ -56,7 +56,7 @@ const vonHinten=(d,c)=>(d.x-c.x)*(c.x-(c.px??c.x))+(d.y-c.y)*(c.y-(c.py??c.y))<0
 const haltFaktor=(c,d)=>{const h=haltungVon(c);return B.halten.risiko[h]*(h=="locker"&&vonHinten(d,c)?B.halten.hinten:1)};
 // auch beim normalen Tackle geht selten der Ball verloren: öfter beim Sack und beim Truck, seltener bei sicherem Umklammern
 function fumbleChance(c,style,sack){const F=B.fumble;
- return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)}
+ return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)*(1-skillStufe(c,"haende")*B.allgemein.haende)}
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style,hecht){
  anstrengen(d,hecht?B.muede.einsatz:B.muede.tackle);if(hecht)fx(d,"hecht");if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
@@ -75,5 +75,5 @@ function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
  if(c.y<ENDZONE){touchdown();return true}
  if(qbHinten()){G.ausgang.sack=true;inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
  else if(c.y>G.los)inc(d,"TFL");
- if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())*haltFaktor(c,d)){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
+ if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]-skillStufe(c,"haende")>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())*haltFaktor(c,d)){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
  finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}

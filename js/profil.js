@@ -8,6 +8,7 @@ function profile(){
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${clocked()?kraftBalken(p):""}${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  if(p.skills)box.insertAdjacentHTML("beforeend",`<div class="skills">${skillText(p)}</div>`);
+ if(p.kapitaen)box.insertAdjacentHTML("beforeend",`<div>Kapitän auf dem Feld: Mentalität +${String(p.kapitaen).replace(".",",")}</div>`);
  if(p.lage?.length)box.insertAdjacentHTML("beforeend",`<div><b>Jetzt aktiv:</b> ${p.lage.map(k=>LAGE[k].name).join(", ")} (+${String(lagenBonus(p.skills,p.lage)).replace(".",",")})</div>`);
  if(G.sel?.key==p.key&&G.phase=="pre"&&(p.side?defMode()&&p.rush:!defMode()&&["OL","TE","FB","RB"].includes(p.pos))){
   const b=el("button",{className:"btn route",textContent:`Technik: ${SKILL[G.technik?.[p.key]]?.name||"automatisch"}`});
