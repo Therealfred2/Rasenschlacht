@@ -220,7 +220,7 @@ Beim Tackle kannst du „Ball sichern“ wählen: kein Move, dafür fest bis zum
 Unter „Teams …“ lässt sich jedes Team als Tabelle anzeigen, kopieren oder speichern, ändern und wieder laden.
 Die Tabelle hat drei Kopfzeilen (Team, Niveau Offense, Niveau Defense) und eine Zeile je Spieler (43 Plätze, `K` und `P` sind Kicker und Punter).
 
-- Werte: ganze Zahlen von 1 bis 15. Größe 150–230 cm, Gewicht 60–200 kg, Nummer 0–99.
+- Werte: ganze Zahlen von 1 bis 15. Größe 120–230 cm, Gewicht 60–200 kg, Nummer 0–99.
 - Skills: Namen mit Stufe 1 bis 3, durch Komma getrennt, zum Beispiel `Juke 2, Cut Block 1`.
 - Niveau (−5 bis 5): Aufschlag auf alle Werte wie bei All-Stars und Amateuren. Es wirkt gegen den Gegner abgeschwächt (`B.staerke`).
 - Leere Zellen und fehlende Zeilen kommen aus dem Grundkader.
@@ -288,3 +288,7 @@ Messskripte: `tests/messung_special.js`, `tests/messung_pass.js`.
 ## Fußarbeit
 
 Zahlen in `B.fuss`. Fängt ein Receiver näher als `nah` Felder an der Seitenlinie, würfelt er W10 + Fußarbeit (+`toeTap` je Stufe) gegen `noetig` (direkt auf der Linie `schwerer` mehr); sonst ist der Pass unvollständig. Gemessen mit `tests/messung_seite.js`: rund 9 % der Fänge sind an der Linie, davon misslingt etwa jeder fünfte.
+
+## Hebel und Get Low
+
+Im Block (Laufblock, Schieben, Bull Rush) bekommt der Kleinere je cm Unterschied `B.hebel.jeCm` Würfelpunkte, höchstens `hoechst`. **Get Low** (▽, Technik) legt je Stufe `getLow` dazu, und bei Kleineren noch bis `getLowDeckel` mehr. Träger: Kraus (C) und Tanaka (NT). Teams dürfen Spieler ab 120 cm haben. Gemessen mit `tests/messung_hebel.js`.

@@ -36,7 +36,7 @@ const OFFP={
  WR5:player("Jansen",83,{spd:13,agi:8,fus:7,spr:9,str:5,aus:7, cat:6,rbk:5,rte:6, run:5,pas:5,kon:6,dis:5}),
  OL1:player("Berger",72,{spd:5,agi:8,fus:10,spr:5,str:10,aus:9, rbk:8,pbk:13, run:10,pas:11,kon:10,dis:10},"LT",{mirror:2,second:1,lunge:1}),
  OL2:player("Adeyemi",66,{spd:6,agi:6,fus:8,spr:4,str:11,aus:8, rbk:13,pbk:8, run:11,pas:8,kon:10,dis:8},"LG",{anchor:2,pull:2}),
- OL3:player("Kraus",55,{spd:3,agi:3,fus:6,spr:3,str:11,aus:10, rbk:11,pbk:10, run:13,pas:15,kon:13,dis:13},"C",{punch:2,second:2}),
+ OL3:player("Kraus",55,{spd:3,agi:3,fus:6,spr:3,str:11,aus:10, rbk:11,pbk:10, run:13,pas:15,kon:13,dis:13},"C",{punch:2,second:2,getlow:1}),
  OL4:player("Rossi",63,{spd:3,agi:1,fus:4,spr:2,str:15,aus:6, rbk:13,pbk:8, run:11,pas:6,kon:8,dis:6},"RG",{anchor:1,drive:2}),
  OL5:player("Weber",77,{spd:3,agi:5,fus:7,spr:4,str:13,aus:8, rbk:10,pbk:11, run:10,pas:8,kon:10,dis:10},"RT",{punch:1,mirror:1,flach:1,aufsteher:1}),
  // Ersatzbank: etwas schwächer, dafür ausdauernd
@@ -47,7 +47,7 @@ const OFFP={
  OL7:player("Mendy",68,{spd:5,agi:5,fus:5,spr:4,str:11,aus:9, rbk:10,pbk:8, run:8,pas:8,kon:8,dis:8},"G",{cut:2})};
 const DEFP={
  DL1:player("Falk",91,{cov:1,spd:10,agi:10,fus:9,spr:9,str:10,aus:9, prs:11,rst:6,tck:8, run:8,pas:8,kon:8,dis:8},"DE",{swim:2,shed:1}),
- DL2:player("Tanaka",93,{cov:1,spd:3,agi:1,fus:3,spr:2,str:15,aus:5, prs:5,rst:13,tck:10, run:11,pas:5,kon:8,dis:10},"NT",{rip:2,deflect:1,shed:2,goalline:2}),
+ DL2:player("Tanaka",93,{cov:1,spd:3,agi:1,fus:3,spr:2,str:15,aus:5, prs:5,rst:13,tck:10, run:11,pas:5,kon:8,dis:10},"NT",{rip:2,deflect:1,shed:2,goalline:2,getlow:1}),
  DL3:player("Stein",97,{cov:1,spd:5,agi:5,fus:6,spr:7,str:13,aus:7, prs:10,rst:10,tck:10, run:8,pas:6,kon:8,dis:8},"DT",{club:2,deflect:2}),
  DL4:player("Diallo",99,{cov:1,spd:11,agi:11,fus:10,spr:11,str:8,aus:8, prs:13,rst:6,tck:8, run:8,pas:11,kon:10,dis:6},"DE",{spin:2,swim:1,third:1,lunge:1}),
  DL5:player("Voigt",95,{cov:1,spd:3,agi:3,fus:4,spr:4,str:11,aus:6, prs:6,rst:10,tck:8, run:6,pas:6,kon:6,dis:6},"DT",{deflect:1,blockart:1}),

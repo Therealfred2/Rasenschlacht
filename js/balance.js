@@ -11,7 +11,7 @@ const B={
  // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
  staerke:{team:.5,flach:.12,tempo:.85},
  // Laufblock
- laufblock:{schubJePunkt:.008,schubJeKg:.0002,kJeKg:.004,maxZurueck:0,maxVor:.09,
+ laufblock:{schubJePunkt:.008,schubJeKg:.0002,schubJeHebel:.008,kJeKg:.004,maxZurueck:0,maxVor:.09,
   abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
   betaeubtNachNiederlage:22},
  // Passblock: Differenz m = Blocker minus Rusher
@@ -25,7 +25,7 @@ const B={
  stepUp:{nah:3.5,hoehe:1,weit:1.6,minTiefe:2,gasse:1.5,schwelle:0,jeStufe:2,nochmal:6,vorbei:.4,halt:8,drehen:5,zip:1.35,zipAb:.5},
  chip:{tiefe:.3,bis:22,seite:3,entgegen:5,reichweite:1.1,bonus:3,halt:7},
  rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.045,
+  speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,bullJeHebel:.01,insideTempo:.045,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
@@ -90,6 +90,8 @@ const B={
  // Special-Teams-Skills, Werte je Stufe
  // Fußarbeit: Seitenlinie (Abstände in Feldern, Wurf W10 + Wert), Richtungswechsel, QB in der Pocket
  fuss:{nah:1.2,aufDerLinie:.6,noetig:13,schwerer:2,toeTap:2,schnitt:.5,pocket:.05,wurfImLauf:7},
+ // Hebel im Block (in Würfelpunkten): für jeden Kleineren; Get Low je Stufe zusätzlich
+ hebel:{jeCm:.02,hoechst:1.2,getLow:.4,getLowJeCm:.008,getLowDeckel:.4},
  spezial:{ice:{nerven:.5,ruhe:.05},coffin:{aus:1,kante:.2,breite:1.6},retace:{entgleiten:.35,auge:1,wahl:4},gunner:{duell:3,tempo:.07},blockart:{duell:1,weite:.2,frei:.01}},
  allgemein:{lunge:.15,aufsteher:.2,haende:.25,kapitaen:.5},
  lage:{jeStufe:.5,hoechst:1.5,knapp:8,redZone:20,goalLine:5},

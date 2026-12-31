@@ -47,7 +47,8 @@ const LAUFBLOCK={
  drive:{sym:"⇧",name:"Drive Block",gruppe:"technik"},
  pull:{sym:"➠",name:"Pull Lead",gruppe:"technik"},
  second:{sym:"⇈",name:"Second Level",gruppe:"technik"},
- flach:{sym:"▬",name:"Pancake",gruppe:"spezial"}};
+ flach:{sym:"▬",name:"Pancake",gruppe:"spezial"},
+ getlow:{sym:"▽",name:"Get Low",gruppe:"technik"}};
 // Hechten nach einem Ballträger, der gerade außer Reichweite vorbeizieht (B.dive)
 const HECHT={hecht:{sym:"⤵\uFE0E",name:"Diving Tackle",gruppe:"technik"}};
 // Situations-Skills: nur mit Skill, und nur solange die Lage passt (leuchtendes Zeichen). Je Stufe +B.lage.jeStufe auf
