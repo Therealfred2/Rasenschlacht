@@ -62,6 +62,8 @@ Ein Aktenzeichen sagt, **wie jemand ist**, nicht was er kann. Es hat nichts mit 
 
 Nach dem [Neuanfang](neuanfang.md) (Spoiler) füllen auch ausländische Mannschaften die Anträge des Amtes aus und bekommen dabei ein Aktenzeichen. Viele tragen es mit Stolz, obwohl niemand es ihnen erklären kann.
 
+**Für später:** Kommen weitere Länder oder Völker dazu, können sie eigene Entsprechungen bekommen. Das wird entschieden, wenn es so weit ist. Die Beispiele oben sind bis dahin nur Vorschläge.
+
 ## Im Spiel
 
 Jeder Spieler hat genau ein Zeichen. Es steht als Stempel im [Dienstbuch](laufbahn.md) und zeigt sich nur in bestimmten Augenblicken. So spielen sich zwei gleich starke Running Backs trotzdem verschieden.
@@ -79,4 +81,6 @@ Alle Wirkungen sind **Vorschläge**. Jedes Zeichen hat eine gute und eine schlec
 | **In Kopie** | besser neben einem guten Gespann | allein etwas schlechter |
 | **Unzustellbar** | kein schwieriges Gespann stört ihn | hält sich manchmal nicht an den Spielzug |
 
-**Offen:** Ob das Zeichen zufällig verteilt oder beim Anlegen eines Teams gewählt wird. Und ob Gespanne nur für Nachbarn auf dem Feld gelten oder für die ganze Umkleide.
+**Festgelegt:** Das Zeichen wird **ausgelost**, auch bei selbst angelegten Teams. Aussuchen kann man es sich nicht.
+
+**Offen:** Ob Gespanne nur für Nachbarn auf dem Feld gelten oder für die ganze Umkleide.

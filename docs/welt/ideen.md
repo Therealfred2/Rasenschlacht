@@ -12,6 +12,7 @@ Schnapsideen und Reste, die nicht festgelegt sind. Von hier kann etwas in die We
 - **Was sie wollen:** Sie bringen zurück, was angespült wurde. Alles. Sortiert, mit Liste.
 - **Der Alte, der unten schläft:** Es heißt, wenn er erwacht, endet die Welt. Er ist erwacht, hat eine Nummer gezogen und wartet.
 - **Auf dem Feld:** nass, geduldig und schwer zu greifen. An Land wird ihnen schnell trocken. Heimspiele wären bei Flut, sehr zur Freude der [Nassen Füße](teams/klippland.md).
+- **Statt [Aktenzeichen](aktenzeichen.md):** Sie bekämen eine eigene Entsprechung. Welche, ist offen.
 - **Ton:** erst unheimlich, dann höflich, am Ende rührend.
 
 Wichtig wäre, eigene Namen und Wesen zu erfinden, statt bekannte zu übernehmen.
