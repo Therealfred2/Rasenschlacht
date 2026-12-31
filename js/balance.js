@@ -21,6 +21,9 @@ const B={
   // Blocker: passt = Bonus des richtigen Konters, lesen = W10 + Pass-Awareness ab der er die Technik erkennt, ausgleich = Zuschlag für Rusher
   passt:.7,lesen:14,cutQuote:.25,ausgleich:.6},
  // Edge Rusher
+ // Step-up des QB (Abstände in Feldern) und Chip des RB
+ stepUp:{nah:3.5,hoehe:1,weit:1.6,minTiefe:2,gasse:1.5,schwelle:0,jeStufe:2,nochmal:6,vorbei:.4,halt:8,drehen:5},
+ chip:{tiefe:.3,bis:22,seite:3,entgegen:5,reichweite:1.1,bonus:3,halt:7},
  rush:{moveWechselNach:16,insideNach:7,
   speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,insideTempo:.045,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
@@ -35,7 +38,7 @@ const B={
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
- cpuQb:{abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
+ cpuQb:{rueckScheu:.6,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
  // Reaktion der Defense auf Läufe und Fänge

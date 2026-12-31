@@ -130,7 +130,7 @@ const ROUTES={
  Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]],
  Fade:d=>[[d*2,-7],[d*1,-13]], Wheel:d=>[[d*4,-1],[d*1.5,-14]], Over:d=>[[0,-6],[-d*6,-4],[-d*7,-2]], Drag:d=>[[-d*1,-2],[-d*13,-1]],
  "Deep Out":d=>[[0,-8],[d*5,0]], "Post-Corner":d=>[[0,-7],[-d*2,-3],[d*5,-8]], "Slant-and-Go":d=>[[-d*2,-4],[0,-14]],
- "Stop-and-Go":d=>[[0,-4],[0,1],[0,-16]], Block:null};
+ "Stop-and-Go":d=>[[0,-4],[0,1],[0,-16]], Chip:d=>[[d*4,0],[d*5,-3]], Block:null};
 
 // ---------- Playbook: Konzepte, die zu Formationen kombiniert werden ----------
 // form = Index in FORM[0]; first = frühester Zeitpunkt für die Passfrage
@@ -172,7 +172,9 @@ Object.assign(CONCEPTS,{
  stopgo:T("Stop-and-Go","Anhalten antäuschen, dann tief.",{WR1:"Stop-and-Go",WR2:"Stop-and-Go",WR3:"Out",WR4:"Out",TE1:"Out",RB:"Flat"},{first:19}),
  pcorner:T("Post-Corner","Erst nach innen täuschen, dann zur Ecke.",{WR1:"Post-Corner",WR2:"Dig",WR3:"Post-Corner",WR4:"Curl",TE1:"Out",TE2:"Flat",FB:"Flat",RB:"Swing"}),
  mills:T("Mills","Dig lockt den Safety, Post dahinter.",{WR1:"Post",WR2:"Go",WR3:"Dig",WR4:"Dig",TE1:"Dig",TE2:"Flat",RB:"Swing"}),
- yankee:T("Yankee","Play Action mit tiefer Post und Crosser.",{WR1:"Post",WR2:"Over",TE1:"Over",TE2:"Drag",RB:"Fake"},{fake:true,first:14})});
+ yankee:T("Yankee","Play Action mit tiefer Post und Crosser.",{WR1:"Post",WR2:"Over",TE1:"Over",TE2:"Drag",RB:"Fake"},{fake:true,first:14}),
+ chiphitch:{name:"Chip und Hitches",cat:"Kurzer Pass",type:"pass",first:12,tip:"Der RB stößt den Edge Rusher an und wird dann zur Anspielstation. Vorsicht: Hinter dem QB ist es ein Rückpass.",routes:{WR1:"Hitch",WR2:"Hitch",WR3:"Hitch",WR4:"Hitch",TE1:"Hitch",RB:"Chip"}},
+ chipsmash:M("Chip Smash","Mehr Zeit gegen den Edge Rush durch den Chip, Curl und Corner darüber.",{WR1:"Curl",WR2:"Curl",WR3:"Corner",WR4:"Corner",TE1:"Corner",RB:"Chip"},{first:15})});
 // Trickläufe
 Object.assign(CONCEPTS,{
  draw:{name:"Draw",cat:"Lauf",type:"run",draw:true,tip:"Der QB geht zurück wie beim Pass und übergibt spät. Gut gegen Pass Rush, bei langem Weg.",
@@ -182,12 +184,12 @@ Object.assign(CONCEPTS,{
 // in welchen Formationen (Nummern wie in FORM[0]) es sie gibt: Draw braucht den RB, der Reverse Receiver auf beiden Seiten
 const TRICKS={draw:[3,6,7,8,9,10],reverse:[2,3,4,6,7,8,9,10]};
 const HEAVY="zone ozone power counter toss slant dig boot pa cross paover pcorner yankee",
- UNDER="zone ozone counter toss quick slant dig comeback pa boot levels sail curlflat outs cross paover sluggo mills pcorner yankee",
- GUN="zone ozone counter slant hitch mesh screen comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
+ UNDER="zone ozone counter toss quick slant dig comeback pa boot chiphitch chipsmash levels sail curlflat outs cross paover sluggo mills pcorner yankee",
+ GUN="zone ozone counter slant hitch mesh screen chiphitch chipsmash comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
 // welche Konzepte zu welcher Formation gehören, in der Reihenfolge von FORM[0]
 const BOOK=[HEAVY,"zone ozone power counter toss slant boot pa",HEAVY+" comeback curlflat outs mills stopgo","zone ozone power toss slant screen dig flood pa curlflat outs sail paover mills yankee",UNDER,UNDER,
  "zone ozone power toss slant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
- "zone counter quick mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
+ "zone counter quick mesh screen chiphitch chipsmash comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});

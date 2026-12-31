@@ -38,15 +38,36 @@ function offense(p){
  // der Läufer greift schon vor der Übergabe die Line an
  if(!G.pass&&p==G.runner&&!c){if(G.play=="run"&&!p.pull)return moveTo(p,{x:G.gap,y:G.los+1.5});
   return moveTo(p,G.play=="toss"?{x:clamp((G.gap??10.5),fit(3),fit(18)),y:G.los+5}:{x:qb.x,y:qb.y+.3})}
+ if(p.chip&&!G.run)return chip(p);
  if(p.wp){if(G.run)return block(p);return runRoute(p)}
  block(p)}
 // QB weicht in der Pocket aus
 function dropBack(p){
+ stepUp(p);
  const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));
- let t={x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)};
- if(team(1).some(d=>d.edge&&d.turned&&dist(d,p)<4))t.y=Math.max(G.los+2.5,t.y-1.8);
- if(r&&dist(r,p)<3)t={x:clamp(p.x+(p.x>=r.x?3:-3),1-G.off,20-G.off),y:p.y};
+ let t=p.stepUp||{x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)};
+ if(r&&dist(r,p)<3&&!(p.stepUp&&(r.y>p.y-.3||dist(r,p)>2)))t={x:clamp(p.x+(p.x>=r.x?3:-3),1-G.off,20-G.off),y:p.y};
  moveTo(p,t)}
+// Step-up: kommt der Druck von außen und ist die Mitte frei, rückt der QB nach vorn, und die Edge Rusher laufen an ihm vorbei
+function stepUp(qb){
+ const S=B.stepUp,edge=team(1).filter(d=>d.rush&&d.edge&&!d.down);
+ if(!qb.stepUp){
+  if(G.t<qb.sieht||qb.y-S.weit<G.los+S.minTiefe||!edge.some(d=>Math.abs(d.x-qb.x)>.8&&d.y>qb.y-S.hoehe&&dist(d,qb)<S.nah))return;
+  const ziel={x:qb.x,y:qb.y-S.weit};
+  if(team(1).some(d=>d.rush&&!d.down&&dist(d,ziel)<S.gasse))return;
+  // ob er es merkt, hängt an seiner Pass Awareness; Pocket Presence hilft
+  if(d10()+S.schwelle>qb.a.pas+S.jeStufe*skillStufe(qb,"pocket")){qb.sieht=G.t+S.nochmal;return}
+  qb.stepUp=ziel;qb.tiefe=qb.y;say(`${qb.label} rückt in der Pocket nach vorn.`)}
+ for(const d of edge)if(!d.vorbei&&d.y>qb.y+S.vorbei){d.vorbei=true;
+  if(d.eng)d.boost=-S.halt;else d.stun=Math.max(d.stun,S.drehen)}}
+// Chip: erst den Edge Rusher auf der eigenen Seite anstoßen, dann in die Route
+function chip(p){
+ const C=B.chip,seite=p.x<10.5?-1:1,d=nearest(p,team(1).filter(d=>d.rush&&d.edge&&!d.down&&(d.x-10.5)*seite>0));
+ if(d&&G.t<=C.bis){
+  // er wartet außen neben der Pocket, bis der Rusher herankommt
+  moveTo(p,dist(p,d)<C.entgegen?d:{x:clamp(G.qbStart.x+seite*C.seite,1-G.off,20-G.off),y:G.qbStart.y-C.tiefe});if(dist(p,d)>C.reichweite)return;
+  if(d10()+p.a.pbk+C.bonus>d10()+d.a.prs){if(d.eng)d.boost=-C.halt;else d.stun=Math.max(d.stun,C.halt);say(`${p.label} chippt ${d.label}.`)}}
+ p.chip=false;p.wp=ROUTES.Chip(seite).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}
 function runRoute(p){
  const t=p.wp[0];
  // gute Receiver suchen nach der Route freien Raum
@@ -97,7 +118,7 @@ function playZone(d){
  const rec=team(0).filter(o=>o.route);
  // Flat bei Bedarf: erst wenn eine kurze Route nach außen erkannt ist
  if(d.flat!=null){
-  const out=G.t>13-d.a.pas&&rec.find(o=>["Flat","Swing","Screen","Out"].includes(o.route)&&(d.flat<10.5?o.x<8:o.x>13)&&o.y>G.los-7);
+  const out=G.t>13-d.a.pas&&rec.find(o=>["Flat","Swing","Screen","Out","Chip"].includes(o.route)&&(d.flat<10.5?o.x<8:o.x>13)&&o.y>G.los-7);
   return moveTo(d,out?{x:out.x,y:out.y-.8}:d.zone,.93)}
  const deepest=()=>rec.filter(o=>Math.abs(o.x-d.zone.x)<4.5).sort((a,b)=>a.y-b.y)[0];
  if(d.corner){const t=deepest();return moveTo(d,{x:t?(t.x+d.zone.x)/2:d.zone.x,y:t?Math.min(d.startY,t.y-2):d.startY},.95)}

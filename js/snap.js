@@ -14,7 +14,7 @@ function snap(){
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
  for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)/2)?B.playAction.tickBiss:0;
  const cover=team(1).filter(p=>p.man);
- for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.move=d.rush?pickMove(d):null}
+ for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.vorbei=false;d.move=d.rush?pickMove(d):null}
  // Zuteilung der O-Line: beim Pass und beim Lauf übernehmen die Tackles die äußersten Rusher
  if(G.pass||G.play=="run")assignProtection();
  for(const o of team(0))o.keep=G.play=="run"&&o.pos=="OL"?o.target:null;
@@ -27,11 +27,12 @@ function snap(){
 function startOffense(pl,los){
  const pull=pl.gaps?pulls(pl,G.gap):{};
  for(const p of team(0)){
-  p.wp=null;p.route=null;p.pull=pull[p.id]??pull[p.pos];
+  p.wp=null;p.route=null;p.chip=false;p.stepUp=null;p.sieht=0;p.pull=pull[p.id]??pull[p.pos];
   if(p.pull!=null)p.pull={x:p.pull,y:los+(p.pos=="OL"?.8:-.5)};
   if(G.pass&&!["QB","OL"].includes(p.pos)){
    const r=G.routes[p.id]||"Block";
-   if(ROUTES[r]){const d=p.x<10.5?-1:1;p.route=r;p.wp=ROUTES[r](d).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}}}}
+   if(r=="Chip"){p.route=r;p.chip=true}
+   else if(ROUTES[r]){const d=p.x<10.5?-1:1;p.route=r;p.wp=ROUTES[r](d).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}}}}
 // jeder Lineman bekommt einen Rusher, die Tackles die äußersten
 function assignProtection(){
  const rush=team(1).filter(d=>d.rush).sort((a,b)=>a.x-b.x),ol=team(0).filter(o=>o.pos=="OL").sort((a,b)=>a.x-b.x),left=[...rush];

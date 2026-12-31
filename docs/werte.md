@@ -159,7 +159,7 @@ Ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.
 | Skill | Gruppe | Wirkung je Stufe |
 |---|---|---|
 | YAC Attack | Technik | nach dem Fang ein Antritt, der erste Tackle wird schwerer (nicht bei Sicher fangen und niedrigem Ball) |
-| Pocket Presence | Spezialität | 25 % Chance, einmal je Spielzug dem Sack auszuweichen |
+| Pocket Presence | Spezialität | 25 % Chance, einmal je Spielzug dem Sack auszuweichen; merkt eher, wann ein Step-up geht |
 | Shed | Technik | löst sich beim Lauf eher vom Block |
 | Wrap Up | Technik | Bonus beim Tackle |
 
@@ -256,3 +256,10 @@ Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Team
 - Wer beim Fang zu Boden geht (sicher gefangen, tiefer Ball, Diving Catch), ist erst down, wenn ihn ein Verteidiger in Tackle-Reichweite berührt. Sonst steht er auf (`B.liegen.fang`, Agilität, Gewicht, Stehaufmännchen) und läuft weiter.
 - Fallen lassen: nur wenn er mindestens `B.fangen.lassenAbYards` hinter der Line zu Boden ginge und sofort berührt würde. Der Computer lässt dann immer fallen.
 - Rückpass (Fangpunkt mehr als `B.fangen.rueckAb` Felder hinter dem Werfer): Wird er nicht gefangen, ist der Ball ein freier Ball. Zurzeit hat kein Spielzug im Playbook einen Rückpass.
+
+## Step-up und Chip
+
+- Step-up: Kommt ein Edge Rusher von außen auf die Tiefe des QB und ist die Mitte frei, rückt der QB `B.stepUp.weit` Felder nach vorn. Ob er es merkt, hängt an Pass Awareness und Pocket Presence. Rusher, die dann hinter ihm sind, laufen vorbei.
+- Chip (Route `Chip`): Der RB wartet neben der Pocket, stößt den Edge Rusher auf seiner Seite an (Pass Block gegen Pass Rush) und läuft dann flach raus. Währenddessen ist er nicht anspielbar.
+- Steht ein Receiver hinter dem QB, steht „Rückpass!“ an der Wurfoption.
+- Spielzüge: „Chip und Hitches“ (kurz), „Chip Smash“ (mittel).
