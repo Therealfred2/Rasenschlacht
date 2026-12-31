@@ -47,9 +47,8 @@ function chips(label,items){
 // fester Balken am unteren Rand mit dem gewählten Call
 function snapBar(name,kind,key,buttons){
  const bar=el("div",{className:"bar"});
- for(const[text,fn,go]of buttons){const b=el("button",{className:"btn"+(go?" go":""),textContent:text});b.onclick=fn;bar.append(b)}
- bar.append(el("span",{textContent:name}));
- const star=el("button",{className:"btn",textContent:favs[kind].includes(key)?"★":"☆",title:"Favorit"});
+ for(const[text,fn,go]of buttons){const b=el("button",{className:"btn"+(go?" go":""),textContent:text});if(go)b.append(el("small",{textContent:name}));b.onclick=fn;bar.append(b)}
+ const star=el("button",{className:"btn stern",textContent:favs[kind].includes(key)?"★":"☆",title:"Favorit"});
  star.setAttribute("aria-label","Als Favorit merken");star.onclick=()=>toggleFav(kind,key);bar.append(star);
  $("ctl").append(bar)}
 const playName=pl=>`${FORM[0][pl.form][0]}: ${pl.name}`;
@@ -97,11 +96,6 @@ function preSnapControls(){
  if(drillMode()&&G.clock==B.uhr.start)chips("Rückstand",Object.keys(SCENARIOS).map(k=>[k+" Punkte",drillDeficit==k,()=>{drillDeficit=+k;setMode("drill")}]));
  teamPicks();$("ctl").append(el("br",{}),"Defense: ");
  for(const[k,l]of[["auto","Computer wählt"],...Object.entries(CALLS),...Object.entries(BLUFFS)])btn(l,()=>{G.dcall=k;render()},G.dcall==k)}
-function modeSwitch(){
- $("mode").innerHTML="";
- for(const[mode,[label]]of Object.entries(MODI)){
-  const b=el("button",{className:"btn",textContent:label});b.setAttribute("aria-pressed",(G.mode||"off")==mode);b.onclick=()=>{if((G.mode||"off")!=mode)setMode(mode)};$("mode").append(b)}
- const t=el("button",{className:"btn",textContent:"Teams …"});t.onclick=teamsUmschalten;$("mode").append(t)}
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
  snapBar(defName(s),"def",key,[["Snap!",snap,true]]);
@@ -118,9 +112,9 @@ function defenseControls(){
   const l=el("label",{className:"pick",textContent:label+" "}),sel=el("select",{id:key2});
   for(const k in list)sel.add(new Option(list[k].name,k,false,k==G[key2]));
   sel.onchange=()=>{G[key2]=sel.value;setupDefense()};l.append(sel);$("ctl").append(l)}}
-function controls(){
- modeSwitch();$("ctl").innerHTML="";
- if(G.phase=="ask")G.options.forEach(([l,f])=>btn(l,f));
+function controls(){$("ctl").innerHTML="";knoepfe();aktionsleiste()}
+function knoepfe(){
+ if(G.phase=="ask")entscheidungen(G.options);
  if(gameMode()&&["setup","post","over"].includes(G.phase))return gameControls();
  if(stMode()&&G.phase!="ask")return ART[spielart()].knoepfe();
  if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
@@ -129,18 +123,21 @@ function controls(){
  if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
 
 // ---------- Spielfeld ----------
-const cv=$("cv"),ROWS=28;let cam=0,cell=20;
+const cv=$("cv");let cam=0,cell=20,ROWS=28;
+// so viele Reihen, dass darunter Platz für die Entscheidungen bleibt; während des Spielzugs ändert sich das nicht
+const PLATZ_UNTEN=330;
+const reihen=()=>clamp(Math.floor((document.documentElement.clientHeight-$("kopf").offsetHeight-PLATZ_UNTEN)/cell),18,28);
 // Beim Punt Return rechnet das Spiel mit gedrehtem Feld; die Ansicht dreht es zurück, damit nichts umspringt
 const vx=x=>G.flipped?21-x:x,vy=y=>G.flipped?48-y:y;
 const X=x=>(vx(x)+G.off)*cell,Y=y=>(vy(y)-cam)*cell;
 const playerFont=()=>`bold ${Math.max(8,cell*.45)}px system-ui`;
 function draw(){
- const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;
- if(cv.width!=Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(cell*ROWS*r);cv.style.height=cell*ROWS+"px"}
+ const w=cv.clientWidth||360,r=window.devicePixelRatio||1;cell=w/21;ROWS=reihen();
+ if(cv.width!=Math.round(w*r)||cv.height!=Math.round(cell*ROWS*r)){cv.width=Math.round(w*r);cv.height=Math.round(cell*ROWS*r);cv.style.height=cell*ROWS+"px"}
  const g=cv.getContext("2d");g.setTransform(r,0,0,r,0,0);
  const focus=G.air||(G.phase=="pre"?{y:G.play=="ko"?losY()-9:losY()}:G.carrier||G.ball);
  // die Kamera fährt während des Spielzugs mit, statt zu springen
- const ziel=clamp(vy(focus.y)-(G.flipped?11:17),0,48-ROWS);
+ const ziel=clamp(vy(focus.y)-(ROWS*(G.flipped?.39:.61)),0,48-ROWS);
  cam=stMode()&&G.phase!="pre"?cam+clamp(ziel-cam,-.7,.7):ziel;
  drawField(g,w);
  if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
@@ -253,18 +250,14 @@ function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p
  if(p.pull)return SYM.pull;if(p.side&&G.pass&&p.move&&!G.air&&!G.carrier)return SYM[p.move]}
 
 // ---------- Aktualisieren und Eingaben ----------
-const drillStatus=()=>`${clockText(clockNow())}${G.running?" läuft":""} · Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""} · Timeouts ${G.timeouts} · ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`;
-const defStatus=()=>{const s=G.dstat;return `Defense: ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}. Spielzüge ${s.plays}, Ø zugelassen ${fmt(s.plays?s.yards/s.plays:0)}, Sacks ${s.sacks}, Turnovers ${s.turnovers}, TD ${s.td}.`};
-const offStatus=()=>{const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;return `${G.score} Punkte. Drive ${G.drive}/4. ${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}, Ball: ${mark(G.n)}.`+(live?` Aktuell ${signed(yd(G.n-(G.carrier.y-ENDZONE)))} Yards.`:"")};
 // Schlussphase: rote Spielstandzeile; das Banner zur Warnung bleibt bis zum nächsten Snap oder bis man es antippt
 function schlussAnzeige(){
  const b=$("warnung");if(G.phase=="live")G.warnung=false;
  $("s").classList.toggle("schluss",drillMode()||gameMode()&&G.phase!="over"&&lastTwo());
  b.hidden=!(gameMode()&&G.warnung);
  if(!b.hidden){b.lastElementChild.textContent=`${G.quarter}. Viertel · ${clockText(G.clock)} · Die Uhr steht`;b.onclick=()=>{G.warnung=false;b.hidden=true}}}
-const statusText=()=>gameMode()?gameStatus():stMode()?ART[spielart()].status():drillMode()?drillStatus():defMode()?defStatus():offStatus();
 function render(ticking){
- $("s").textContent=statusText();schlussAnzeige();
+ kopfzeile();schlussAnzeige();nachOben();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
@@ -278,4 +271,5 @@ cv.onpointermove=e=>{if(e.pointerType!="mouse")return;const q=fieldPoint(e),p=ne
  if(k!=G.hover){G.hover=k;profile()}};
 cv.onpointerleave=()=>{G.hover=null;profile()};
 addEventListener("resize",()=>draw());
-newGame();
+farbenSetzen(farbreihe);newGame();
+menueAuf();

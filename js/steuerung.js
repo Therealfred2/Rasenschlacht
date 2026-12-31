@@ -1,3 +1,5 @@
+// kurze Texte für die Knöpfe: Wie schwer der Move ist, zeigt die Chance
+const MOVEINFO={juke:"",truck:"Sonst noch ½ Yard",stiff:"Ball nur in einem Arm",wirbel:"Sonst Raumverlust"};
 // STEUERUNG: wer die Entscheidungen einer Seite trifft, du oder der Computer.
 // Die Spielregeln fragen nur offCtl() und defCtl() und kennen den Modus nicht.
 const defMode=()=>spielart()=="fg"?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
@@ -9,7 +11,7 @@ const HUMAN_OFF={
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(mitZip()?`${why} Der QB steht im Step-up: Der Ball kommt mit mehr Zip.`:why,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k),{chance:1-tackleChance(d,c,k)}]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern"),{chance:1-tackleChance(d,c,null)}]]))},
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k),{chance:1-tackleChance(d,c,k),info:MOVEINFO[k]}]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern"),{chance:1-tackleChance(d,c,null),info:"Kaum Fumble, langsamer"}]]))},
  catchWahl:()=>askCatch(),
  beforeSnap(){}};
 const CPU_OFF={

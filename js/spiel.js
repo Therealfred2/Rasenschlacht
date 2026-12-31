@@ -144,7 +144,3 @@ function gameControls(){
   if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,gameSpike)}
  else if(G.running){btn("Weiter",()=>gameNext("huddle"),"go");to()}
  else btn("Nächster Spielzug",()=>gameNext("huddle"),"go")}
-function gameStatus(){
- const time=clockText(clockNow()),down=`${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}`,ball=mark(G.n);
- return`Du ${G.pts.h} : ${G.pts.a} Gegner · Q${G.quarter} ${time}${G.running?" läuft":""} · Timeouts ${G.to.h}:${G.to.a}`+
-  (G.phase=="setup"?"":G.kickingOff?" · Kickoff":G.punting?" · Punt":G.kicking?" · Kick":` · ${G.poss=="h"?"Dein Ball":"Gegner am Ball"}: ${down}, ${G.poss=="h"?ball:ball.replace("eigene","seine")}.`)}
