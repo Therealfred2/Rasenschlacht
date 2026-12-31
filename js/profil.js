@@ -8,6 +8,7 @@ function profile(){
  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${p.tag||p.pos}${p.move&&G.phase!="pre"?`, ${MOVES[p.move]}`:""}<div>${(p.groesse/100).toFixed(2).replace(".",",")} m · ${p.gewicht} kg</div>${clocked()?kraftBalken(p):""}${attrGroups(p)}${statLine(p)}`;
  if(G.sel?.key==p.key&&!defMode()&&G.phase=="pre"&&G.play=="pass"&&!p.side&&!["QB","OL"].includes(p.pos))box.append(routeButton(p));
  if(p.skills)box.insertAdjacentHTML("beforeend",`<div class="skills">${skillText(p)}</div>`);
+ if(p.lage?.length)box.insertAdjacentHTML("beforeend",`<div><b>Jetzt aktiv:</b> ${p.lage.map(k=>LAGE[k].name).join(", ")} (+${String(lagenBonus(p.skills,p.lage)).replace(".",",")})</div>`);
  if(G.sel?.key==p.key&&G.phase=="pre"&&(p.side?defMode()&&p.rush:!defMode()&&["OL","TE","FB","RB"].includes(p.pos))){
   const b=el("button",{className:"btn route",textContent:`Technik: ${SKILL[G.technik?.[p.key]]?.name||"automatisch"}`});
   b.onclick=()=>naechsteTechnik(p);box.append(b)}
@@ -42,7 +43,7 @@ function routeButton(p){
 // Abzeichen am Helm: welche Techniken dieser Spieler gelernt hat. Vor dem Snap, sonst wäre es zu voll.
 const ABZEICHEN={grund:"#cfd6dd",technik:"#ffffff",spezial:"#ffd23f"};
 function abzeichen(g,p,x,y){
- const l=Object.keys(p.skills||{});if(!l.length||G.phase!="pre")return;
+ const l=Object.keys(p.skills||{}).filter(k=>!LAGE[k]);if(!l.length||G.phase!="pre")return;
  const r=cell*.34;g.font=`bold ${Math.round(r*1.7)}px system-ui`;
  l.forEach((k,i)=>{const bx=x+(i-(l.length-1)/2)*r*2.1,by=y+aussen(p)*cell*.82;
   g.beginPath();g.arc(bx,by,r,0,7);g.fillStyle=ABZEICHEN[SKILL[k].gruppe];g.fill();g.strokeStyle="#10202e";g.lineWidth=1;g.stroke();

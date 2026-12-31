@@ -223,3 +223,17 @@ Die Tabelle hat drei Kopfzeilen (Team, Niveau Offense, Niveau Defense) und eine 
 - Niveau (−5 bis 5): Aufschlag auf alle Werte wie bei All-Stars und Amateuren. Es wirkt gegen den Gegner abgeschwächt (`B.staerke`).
 - Leere Zellen und fehlende Zeilen kommen aus dem Grundkader.
 - Gespeichert wird im Browser (`localStorage`). Zur Sicherung die Datei aufheben.
+
+## Situations-Skills
+Sie wirken nur in ihrer Lage und zeigen dann ein leuchtendes Zeichen am Helm. In Special Teams wirken sie nicht.
+
+| Skill | wirkt | für |
+|---|---|---|
+| ♛ Clutch | 4. Viertel, höchstens 8 Punkte Abstand | beide Seiten |
+| ③ Third Down | 3. und 4. Down | beide Seiten |
+| ◈ Red Zone | Ball höchstens 20 Yards vor der Endzone | Offense |
+| ⊓ Goal Line Stand | Ball höchstens 5 Yards vor der Endzone | Defense |
+| ◷ Two-Minute | letzte 2 Minuten einer Halbzeit und im Drill | beide Seiten |
+
+Je Stufe +0,5 auf Technik-, Block- und Mentalitätswerte und Agilität (nicht auf Schnelligkeit), zusammen höchstens +1,5 (`B.lage`).
+Kleine Boni reichen: Ab +2 auf einen guten Receiver sprang die Quote für ein First Down bei 3. und 10 im Test von 25 % auf 40 %, weil der Computer-QB dann viel früher wirft.

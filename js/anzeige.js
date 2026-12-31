@@ -151,6 +151,7 @@ function draw(){
  for(const p of G.pl)abzeichen(g,p,X(p.x),Y(p.y));
  drawSymbols(g);
  drawHaltung(g);
+ drawLage(g);
  if(G.air)drawBall(g);
  if(G.lose)drawLose(g);
  g.textBaseline="alphabetic"}
@@ -200,6 +201,14 @@ function drawSymbols(g){
   g.fillStyle="#fff";g.strokeStyle=COLOR.ink;g.lineWidth=1;g.beginPath();g.arc(x,y,cell*.38,0,7);g.fill();g.stroke();
   g.fillStyle=COLOR.ink;g.font=`bold ${cell*.55}px system-ui`;g.fillText(f,x,y+.5);g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
  drawDruck(g,druck)}
+// leuchtendes Zeichen schräg am Helm: ein Situations-Skill wirkt gerade
+function drawLage(g){
+ for(const p of G.pl){
+  if(!p.lage?.length)continue;const r=cell*.33;
+  p.lage.forEach((k,i)=>{const x=X(p.x)+cell*.62+i*r*1.7,y=Y(p.y)-aussen(p)*cell*.42;
+   g.save();g.shadowColor="#ffd23f";g.shadowBlur=cell*.7;g.fillStyle="#ffd23f";g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fill();g.restore();
+   g.strokeStyle=COLOR.ink;g.lineWidth=1;g.stroke();g.fillStyle=COLOR.ink;g.font=`bold ${Math.round(r*1.7)}px system-ui`;g.fillText(SYM[k],x,y+.5)})}
+ g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
 function drawBall(g){
  g.beginPath();g.ellipse(X(G.air.x),Y(G.air.y),cell*.35,cell*.22,-.7,0,7);g.fillStyle="#7a3f17";g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke();
  // Zeichen am Ball: wie er kommt, und ob er als enge Spirale fliegt

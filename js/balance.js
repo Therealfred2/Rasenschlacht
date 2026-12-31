@@ -81,6 +81,8 @@ const B={
  verfolgen:{vorhalt:.3,vorhaltTicks:8,spur:.9,ab:1.5,tiefe:1.2,abstand:1.05},
  // Blockwerte, die eine Position nicht hat (Skala 1-15)
  ohneWert:3,
+ // Situations-Skills: Bonus je Stufe in Punkten (Skala 1-15), Grenzen in Yards und Punkten
+ lage:{jeStufe:.5,hoechst:1.5,knapp:8,redZone:20,goalLine:5},
  // weiteSchwung und schwung: was ein Sprint zum Hechtsprung beiträgt (Reichweite und Wurf)
  dive:{weite:1.1,weiteSchwung:.35,jeStufe:.2,malus:6,schwung:2.5},
  press:{reichweite:2.3,vorsprung:2,dauer:7},
