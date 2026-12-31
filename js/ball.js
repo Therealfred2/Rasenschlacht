@@ -55,8 +55,8 @@ function sichern(p,b){
  p.down=true;verloren(p,p.y,`Fumble! ${p.label} sichert den Ball.`,b.von)}
 // Ballbesitz wechselt: y = wo der Ball tot ist
 function verloren(p,y,text,von=G.zurueck?.von){
- G.lose=G.zurueck=null;
- G.turnSpot=y-ENDZONE;
+ G.lose=G.zurueck=null;G.ausgang.fumble=true;
+ G.turnSpot=y-ENDZONE;G.turnOff=seitlich(p.x);
  // bei Returns rechnet die Special-Teams-Auswertung mit dem Ort, an dem der Ballträger steht
  if(stMode()&&von){von.y=y;G.carrier=von}else G.carrier=p;
  return endDrive(text)}
@@ -65,7 +65,7 @@ function loseAus(b){
  if(b.y<=ENDZONE)return verloren(von,ENDZONE,"Fumble! Der Ball geht durch die Endzone: Touchback.",von)
  // nach vorn ins Aus zählt nur bis zur Stelle des Fumbles
  const y=Math.max(b.y,b.y0);G.carrier=G.ball=von;von.x=b.x;von.y=y;
- return finish("Der freie Ball geht ins Aus.",y-ENDZONE)}
+ G.ausgang.insAus=true;return finish("Der freie Ball geht ins Aus.",y-ENDZONE)}
 // ---------- Rücklauf der Defense ----------
 // Wer macht was (B.ruecklauf): die nächsten Verfolger greifen an, die letzten Leute vor der Goal Line sichern ab,
 // alle anderen halten eine eigene Bahn neben dem Ballträger. Jeder Mitspieler nimmt sich einen eigenen Verfolger vor
@@ -95,8 +95,8 @@ function zurueckTick(){
  separate();
  messeTempo();
  const yards=()=>fmt(Math.max(0,yd(c.y-G.zurueck.start)));
- if(c.y>=ziel){const t=`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück: Touchdown für die Defense!`;inc(c,"Def TD");return verloren(c,ziel,t)}
- if(!inBounds(c.x))return verloren(c,c.y,`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück und geht ins Aus.`);
+ if(c.y>=ziel){const t=`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück: Touchdown für die Defense!`;inc(c,"Def TD");G.ausgang.defTd=true;return verloren(c,ziel,t)}
+ if(!inBounds(c.x)){G.ausgang.insAus=true;return verloren(c,c.y,`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück und geht ins Aus.`)}
  for(const d of jaeger){if(d.stun||d.cool>G.t)continue;
   // knapp außer Reichweite hechtet er, wie im Spielzug einmal
   const l=dist(d,c),hecht=l>B.tackle.reichweite;if(hecht){if(d.gehechtet||l>B.dive.weite+B.dive.weiteSchwung)continue;d.gehechtet=true;fx(d,"hecht")}

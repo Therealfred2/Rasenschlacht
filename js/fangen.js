@@ -73,4 +73,4 @@ function gefangen(p,decker,text,liegt){
  if(!liegt){if(!p.fx||p.fx.until<=G.t)fx(p,"catch");return say(yac?`${text} YAC Attack!`:text)}
  if(p.y<ENDZONE)return touchdown();
  p.down=true;finish(liegt,p.y-ENDZONE)}
-function interception(d,text){G.turnSpot=d.y-ENDZONE;G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
+function interception(d,text){G.ausgang.interception=true;G.turnSpot=d.y-ENDZONE;G.turnOff=seitlich(d.x);G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}

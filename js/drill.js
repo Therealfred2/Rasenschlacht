@@ -15,11 +15,11 @@ function drillResult(){
  G.result=d>0?"Gewonnen!":d==0?"Ausgleich, es geht in die Verlängerung.":"Verloren.";
  G.phase="over";G.running=false;return G.result}
 // nach jedem Spielzug: Zeit abziehen, Uhr stoppen oder weiterlaufen lassen
-function drillOver(text){
+function drillOver(){
  const secs=G.kicked?B.uhr.kick:Math.max(B.uhr.minSpielzug,Math.round(G.t/10));
  const holder=G.carrier||(G.pl[0]?.down?G.pl[0]:null);
  G.clock=Math.max(0,G.clock-secs);G.kicked=false;
- G.running=!!holder&&!/ins Aus|TOUCHDOWN/.test(text);
+ G.running=!!holder&&!G.ausgang.insAus&&!G.ausgang.td;
  const ende=G.newDrive||G.clock<=0;
  say(`${$("msg").textContent} ${ende?drillResult():G.running?"Die Uhr läuft.":"Die Uhr steht."}`);render()}
 // Wie es weitergeht, solange die Uhr läuft
