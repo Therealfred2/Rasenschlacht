@@ -6,6 +6,8 @@ const hoechstweite=()=>B.pass.hoechstBasis+extern(G.pl[0].a.arm)*B.pass.hoechstJ
 const erreichbar=r=>wurfweite(r)<=hoechstweite();
 // wer nach vorn in den Wurf steigen kann, gibt dem Ball mehr Zip; nicht, wenn schon einer direkt an ihm dran ist
 const mitZip=()=>{const qb=G.pl[0];return!!qb.stepUp&&qb.tiefe-qb.y>=B.stepUp.zipAb&&druckAuf().druck<2};
+// weit aus der Pocket geworfen kostet; wer gute Fußarbeit hat, steht trotzdem sauber
+const imLauf=()=>dist(G.pl[0],G.qbStart)>3.5&&G.pl[0].a.fus<B.fuss.wurfImLauf;
 // Druck auf den QB: freie Verteidiger in seiner Nähe und Rusher, die ihm die Tasche eindrücken
 function druckAuf(){
  const qb=G.pl[0],frei=team(1).filter(d=>free(d)&&dist(d,qb)<3),eng=team(1).filter(d=>d.rush&&d.eng&&dist(d,qb)<2);
@@ -17,7 +19,7 @@ function need(r){
  const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.kurzBis?0:yards<P.mittelBis?P.mittelPlus:P.tiefPlus);
  const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
  const deckung=c<1.4?2:c<3?1:0,lockdown=d&&d.man==r&&c<3?skillStufe(d,"lockdown"):0;
- const unterwegs=dist(qb,G.qbStart)>3.5?1:0;
+ const unterwegs=imLauf()?1:0;
  return clamp(P.grundwurf+weite+deckung+lockdown+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
 function askPass(why){
  const list=team(0).filter(p=>p.route&&!p.chip&&!p.down&&erreichbar(p)).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
@@ -26,7 +28,7 @@ const throwAway=()=>(inc(G.pl[0],"Passversuche"),finish(`${G.pl[0].name} wirft d
 // Wie der Ball kommt: W10 + Genauigkeit für diese Weite, weniger für weite Würfe, Druck und Werfen im Laufen
 function ballQualitaet(p){
  const qb=G.pl[0],F=B.ballart,P=B.pass,yards=wurfweite(p),i=yards<P.kurzBis?0:yards<P.mittelBis?1:2,{druck,pocket}=druckAuf();
- const w=d10()+[qb.a.acc,qb.a.acm,qb.a.acd][i]-F.weite[i]-druck-pocket-(dist(qb,G.qbStart)>3.5?1:0);
+ const w=d10()+[qb.a.acc,qb.a.acm,qb.a.acd][i]-F.weite[i]-druck-pocket-(imLauf()?1:0);
  return w<=F.schlechtBis?"schlecht":w<=F.ungenauBis?(rnd()<.5?"hoch":"niedrig"):null}
 // Eine enge Spirale: öfter mit Skill, nie bei einem schlechten Wurf
 const spirale=q=>q!="schlecht"&&rnd()<B.ballart.spirale[skillStufe(G.pl[0],"spiral")];

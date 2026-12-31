@@ -66,7 +66,7 @@ function teamLesen(text){
   for(const[k,titel]of Object.entries(ATTR))if(zelle(titel))a[k]=zahl(zelle(titel),1,15,`${platz}, ${titel}`);
   kader[id]={name:sauber(zelle("Name"))||basis.name,nr:zahl(zelle("Nr")||basis.nr,0,99,`${platz}, Nr`),a,role:basis.role,
    skills:"skills"in spalte?skillsLesen(zelle("Skills"),platz):basis.skills,art:"eigenes Team",
-   body:[zahl(zelle("Größe")||BODY[id][0],150,230,`${platz}, Größe`),zahl(zelle("Gewicht")||BODY[id][1],60,200,`${platz}, Gewicht`)]}}
+   body:[zahl(zelle("Größe")||BODY[id][0],120,230,`${platz}, Größe`),zahl(zelle("Gewicht")||BODY[id][1],60,200,`${platz}, Gewicht`)]}}
  return{name,niveau,kader,fehlen:[...offen]}}
 
 // ---------- Anmelden und speichern ----------

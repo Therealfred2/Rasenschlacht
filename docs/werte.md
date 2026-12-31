@@ -27,6 +27,7 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 |---|---|
 | Schnelligkeit | Lauftempo, Speed Rush außen |
 | Agilität | Juke, Edge Rush, Release gegen Press, schneller wieder auf den Beinen |
+| Fußarbeit | Fänge an der Seitenlinie, Pass-Schutz gegen Speed Rusher, Bewegung des QB in der Pocket und Werfen im Laufen, scharfe Richtungswechsel in Route und Deckung |
 | Ausdauer | wie schnell ein Spieler im Spiel müde wird |
 | Kraft | Truck, Bull Rush, Schieben im Block, Ball herausschlagen beim harten Tackle |
 | Fangen | Pässe fangen, Interceptions, sichere Punt- und Kick-Returns |
@@ -132,6 +133,7 @@ Beim Passspielzug, solange der QB den Ball hat: rotes **!** (nötiger Wurf +1) o
 |---|---|---|
 | Catch in Traffic | Technik | im Fangduell, wenn der Verteidiger ganz nah ist |
 | High Point | Technik | im Fangduell, wenn etwas Abstand ist |
+| Toe Tap | Technik | +2 je Stufe, um an der Seitenlinie die Füße im Feld zu halten |
 | Diving Catch | Spezialität | rettet knapp verfehlte Bälle, der Receiver liegt danach |
 | Einhand-Fang | Spezialität | fängt manchmal trotz knapp verlorenem Duell |
 | Swat | Technik | schlägt leichter weg, fängt nie ab |
@@ -218,7 +220,7 @@ Beim Tackle kannst du „Ball sichern“ wählen: kein Move, dafür fest bis zum
 Unter „Teams …“ lässt sich jedes Team als Tabelle anzeigen, kopieren oder speichern, ändern und wieder laden.
 Die Tabelle hat drei Kopfzeilen (Team, Niveau Offense, Niveau Defense) und eine Zeile je Spieler (43 Plätze, `K` und `P` sind Kicker und Punter).
 
-- Werte: ganze Zahlen von 1 bis 15. Größe 150–230 cm, Gewicht 60–200 kg, Nummer 0–99.
+- Werte: ganze Zahlen von 1 bis 15. Größe 120–230 cm, Gewicht 60–200 kg, Nummer 0–99.
 - Skills: Namen mit Stufe 1 bis 3, durch Komma getrennt, zum Beispiel `Juke 2, Cut Block 1`.
 - Niveau (−5 bis 5): Aufschlag auf alle Werte wie bei All-Stars und Amateuren. Es wirkt gegen den Gegner abgeschwächt (`B.staerke`).
 - Leere Zellen und fehlende Zeilen kommen aus dem Grundkader.
@@ -268,3 +270,29 @@ Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Team
 ## Quick Slant
 
 Route `Quick Slant`: 3,5 Yards Antritt, dann schräg nach innen. Der Spielzug „Quick Slants“ fragt den Wurf schon bei `first: 6` ab. Der ältere `Slant` bleibt als längere Variante (5 Yards Antritt).
+
+## Special-Teams-Skills
+
+Nur mit Skill, Werte in `B.spezial`, Angaben je Stufe. Alle Testteams haben dieselben Träger.
+
+| Skill | Träger | Wirkung |
+|---|---|---|
+| Ice in the Veins | alle Kicker | unter Druck (knappe Schlussphase) halbe Nervosität und 5 % weniger Streuung |
+| Coffin Corner | alle Punter | trifft das Aus eher; ein Ball, der in die Endzone ginge, bleibt zu 20 % kurz davor |
+| Return Ace | Petit (WR3) | erster Tackle geht zu 35 % ins Leere; +1 Run Awareness und Konzentration beim Return; wird eher Returner |
+| Gunner | Sommer (WR1), Moreau (TE2) | in der Deckung 7 % schneller, kommt leichter am Jammer vorbei |
+| Block Artist | Voigt (DL5), Santos (LB3) | kommt öfter ungeblockt durch und reicht weiter an den Kick |
+
+Messskripte: `tests/messung_special.js`, `tests/messung_pass.js`.
+
+## Fußarbeit
+
+Zahlen in `B.fuss`. Fängt ein Receiver näher als `nah` Felder an der Seitenlinie, würfelt er W10 + Fußarbeit (+`toeTap` je Stufe) gegen `noetig` (direkt auf der Linie `schwerer` mehr); sonst ist der Pass unvollständig. Gemessen mit `tests/messung_seite.js`: rund 9 % der Fänge sind an der Linie, davon misslingt etwa jeder fünfte.
+
+## Hebel und Get Low
+
+Im Block (Laufblock, Schieben, Bull Rush) bekommt der Kleinere je cm Unterschied `B.hebel.jeCm` Würfelpunkte, höchstens `hoechst`. **Get Low** (▽, Technik) legt je Stufe `getLow` dazu, und bei Kleineren noch bis `getLowDeckel` mehr. Träger: Kraus (C) und Tanaka (NT). Teams dürfen Spieler ab 120 cm haben. Gemessen mit `tests/messung_hebel.js`.
+
+## Masse im Block
+
+Gegenstück zum Hebel: Wiegt jemand mehr als das `B.masse.ab`-fache seines Gegenübers, bekommt er im Blockduell (Laufblock, Bull Rush) `(Gewichtsverhältnis − ab) × faktor` Würfelpunkte, höchstens `hoechst`. Unterhalb der Schwelle (etwa Lineman gegen Linebacker) ändert sich nichts. Leichte Zwerge verlieren dadurch einen großen Teil ihres Hebelvorteils. Gemessen mit `tests/messung_zwerge.js`.

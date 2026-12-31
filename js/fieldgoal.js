@@ -9,8 +9,9 @@ const FG_DEF={
  fake:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-2,6],["LB2",-3,10],["LB3",-2,14],["DB1",-2,2],["DB2",-2,18],["DB3",-5,6],["DB4",-5,14],["DB5",-9,10]]};
 const kickYards=()=>Math.round(yd(G.n)+17);
 // Streuung am Tor (in Kästchen): wächst mit der Weite, sinkt mit der Genauigkeit; Winkel und Nervosität kommen dazu
-function fgStreuung(k){const P=B.fg;
- return kickYards()*(P.streuung-k.a.kge*P.jeGenauigkeit)*(1+Math.abs(G.off)*P.winkel)*(1+(G.druck?Math.max(0,8-k.a.kon)*P.jeNerven:0))}
+function fgStreuung(k){const P=B.fg,eis=G.druck?skillStufe(k,"ice"):0,I=B.spezial.ice;
+ const nerven=G.druck?Math.max(0,8-k.a.kon)*P.jeNerven*Math.max(0,1-eis*I.nerven):0;
+ return kickYards()*(P.streuung-k.a.kge*P.jeGenauigkeit)*(1+Math.abs(G.off)*P.winkel)*(1+nerven)*(1-eis*I.ruhe)}
 // Reichweite in Yards: Grundwert + Schusskraft + W10
 const fgReichweite=(k,w)=>B.fg.weiteBasis+k.a.kst*B.fg.weiteJeKraft+w;
 // Erfolgschance ohne Block
@@ -43,7 +44,7 @@ function snapFg(fake){
  G.sel=G.hover=null;G.los=losY();
  for(const p of team(1))p.rush=p.pos=="DL"||p.y>G.los-1.5;
  if(fake)return fakeFg();
- if(rnd()<B.fg.frei[front]){const l=team(1).filter(p=>p.rush);G.frei=l[rnd()*l.length|0];G.frei.sp*=1.5}
+ G.frei=freierRusher(B.fg.frei[front]);if(G.frei)G.frei.sp*=1.5;
  G.ball=stPlayer("P1");say("Snap zum Holder!");render();anpfiff()}
 // Fake: der Holder läuft selbst
 function fakeFg(){
@@ -62,9 +63,8 @@ function kickFg(){
  const k=kicker(),spot={x:stPlayer("P1").x,y:G.los+2.8};
  k.x=spot.x-.5;k.y=spot.y+.3;fx(k,"throw");
  inc(k,G.pat?"PAT Versuche":"FG Versuche");
- const r=nearest(spot,team(1).filter(free));
- if(G.frei&&dist(G.frei,spot)<B.fg.blockReichweite)return blockedFg(G.frei);
- if(r&&dist(r,spot)<.5)return blockedFg(r);
+ if(G.frei&&dist(G.frei,spot)<blockWeite(G.frei,B.fg.blockReichweite))return blockedFg(G.frei);
+ const r=kickBlocker(spot,.5);if(r)return blockedFg(r);
  const weite=fgReichweite(k,d10()),seite=(rnd()+rnd()-1)*fgStreuung(k),mitte=10.5-G.off,kurz=weite<kickYards();
  // zu kurze Bälle fallen vor dem Tor herunter
  const ziel={x:mitte+seite*(kurz?weite/kickYards():1),y:kurz?spot.y-weite/2.5:.15};

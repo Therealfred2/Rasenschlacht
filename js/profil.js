@@ -4,7 +4,7 @@ const attrGroups=p=>GROUPS.map(([name,keys])=>{
  return l.length?`<h3>${name}</h3><dl>${l.map(k=>`<dt>${ATTR[k]}</dt><dd>${w[k]}${k=="spd"?` <small>${sekunden40(w[k]).toFixed(1).replace(".",",")} s</small>`:""}</dd>`).join("")}</dl>`:""}).join("");
 const POSNAME={QB:"Quarterback",RB:"Running Back",FB:"Fullback",TE:"Tight End",WR:"Wide Receiver",OL:"Offensive Line",DL:"Defensive Line",LB:"Linebacker",CB:"Cornerback",S:"Safety",DB:"Defensive Back",K:"Kicker",P:"Punter"};
 const komma=v=>String(v).replace(".",",");
-const masse=p=>`${POSNAME[p.pos]||p.pos}, ${komma((p.groesse/100).toFixed(2))} m, ${p.gewicht} kg`;
+const koerperText=p=>`${POSNAME[p.pos]||p.pos}, ${komma((p.groesse/100).toFixed(2))} m, ${p.gewicht} kg`;
 // Werte als Balken, die besten hervorgehoben
 const werteBalken=p=>{const w=p.zeigen||p.a;return GROUPS.map(([name,keys])=>{
  const l=keys.filter(k=>w[k]!=null);
@@ -19,14 +19,14 @@ function profile(){
  const fest=G.sel?.key==p.key;box.className=fest?"blatt":"";
  if(!fest){
   profilStand="";box.style.height="";box.style.width="";
-  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${masse(p)}${clocked()?kraftBalken(p):""}${attrGroups(p)}${p.skills?`<div class="skills">${skillText(p)}</div>`:""}`;return placeBeside(box,p)}
+  box.innerHTML=`<b>#${p.nr} ${p.name}</b>, ${koerperText(p)}${clocked()?kraftBalken(p):""}${attrGroups(p)}${p.skills?`<div class="skills">${skillText(p)}</div>`:""}`;return placeBeside(box,p)}
  const inhalt=profilReiter=="Werte"?(clocked()?kraftBalken(p):"")+werteBalken(p):profilReiter=="Skills"?skillKarten(p):statLine(p);
  const zusatz=[p.move&&G.phase!="pre"&&MOVES[p.move]].filter(Boolean).join(", ");
  // nur neu aufbauen, wenn sich etwas geändert hat: sonst gingen im laufenden Spielzug Tipps und Wischposition verloren
  const stand=[p.key,G.phase,profilReiter,inhalt,zusatz,G.routes?.[p.id],G.technik?.[p.key],wechselbar(p)].join("|");
  if(stand!=profilStand){
   const gleich=profilStand.startsWith(p.key+"|"+G.phase+"|"+profilReiter+"|"),oben=gleich?box.querySelector(".inhalt")?.scrollTop||0:0;profilStand=stand;
-  box.innerHTML=`<div class="wer ${p.side!=(defMode()?1:0)?"er":""}"><b>${p.nr}</b><span><strong>${p.name}</strong><small>${masse(p)}${zusatz?`, ${zusatz}`:""}</small></span><button type="button" class="zu" aria-label="Profil schließen"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  box.innerHTML=`<div class="wer ${p.side!=(defMode()?1:0)?"er":""}"><b>${p.nr}</b><span><strong>${p.name}</strong><small>${koerperText(p)}${zusatz?`, ${zusatz}`:""}</small></span><button type="button" class="zu" aria-label="Profil schließen"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
   box.querySelector(".zu").onclick=()=>{G.sel=G.hover=null;render(G.phase=="live")};
   const leiste=el("div",{className:"reiter"});
   for(const n of["Werte","Skills","Statistik"]){const b=el("button",{type:"button",textContent:n});b.setAttribute("aria-pressed",n==profilReiter);b.onclick=()=>{profilReiter=n;profile()};leiste.append(b)}

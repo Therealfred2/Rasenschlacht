@@ -18,6 +18,7 @@ function newKo(){
  G.cpuFront=rnd()<.9?"return":"hands";
  line(0,[...KO_COVER,[koSetup.kicker,1.2,10]]);line(1,KO_RETURN[koSetup.role=="return"?koSetup.front:G.cpuFront]);
  for(const p of G.pl)fillSkills(p);
+ gunnerTempo();
  G.ball=koKicker();
  say(koSetup.role=="punt"?`Kickoff von der eigenen ${fmt(yd(40-G.n))}. Wähle deinen Kick.`:`Der Gegner kickt von seiner ${fmt(yd(40-G.n))}. Wähle deine Aufstellung.`);render()}
 function kickoff(){
@@ -71,7 +72,7 @@ function koLand(){
  if(aus)return koDead("Der Kickoff geht ins Aus.",24,{x:land.x});
  if(land.y<0||call=="knie"){inc(k,"KO Touchbacks");return koDead("Touchback.",30)}
  ret.x=land.x;ret.y=land.y;G.ball=ret;
- const near=nearest(ret,team(0).filter(free)),sicher=d10()+((ret.a.cat+ret.a.kon)/2)>=B.st.fangAb;
+ const near=nearest(ret,team(0).filter(free)),sicher=d10()+((ret.a.cat+ret.a.kon)/2)+skillStufe(ret,"retace")*B.spezial.retace.auge>=B.st.fangAb;
  if(!sicher){
   if(near&&dist(near,ret)<3){fx(ret,"broke");return koDead(`Muff! ${near.label} sichert den Ball für das Kickoff-Team.`,Math.max(.4,land.y-ENDZONE),{behalten:true,x:land.x})}
   ret.stun=8}

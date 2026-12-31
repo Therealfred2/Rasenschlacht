@@ -65,9 +65,13 @@ function tackleWurf(wx,wy,d,c,move,style,hecht){
 // Wahrscheinlichkeit (0 bis 1), dass das Tackle sitzt: alle 100 Würfelpaare durchgezählt
 function tackleChance(d,c,move,style,hecht){
  let n=0;for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)if(tackleWurf(a,b,d,c,move,style,hecht).sitzt)n++;
- return n/100}
+ // Return Ace: der erste Zugriff kann vorher ins Leere gehen
+ return n/100*(1-(c.entgleitet||0))}
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style,hecht){
+ // Return Ace: der erste Tackle greift manchmal ins Leere
+ if(c.entgleitet){const p=c.entgleitet;c.entgleitet=0;
+  if(rnd()<p){umwerfen(d,"tackle");fx(c,"retace");say(`${c.label} entwischt ${d.label} beim ersten Zugriff!`);return false}}
  anstrengen(d,hecht?B.muede.einsatz:B.muede.tackle);if(hecht)fx(d,"hecht");if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
  const{x,y,mehr,sitzt}=tackleWurf(d10(),d10(),d,c,move,style,hecht);if(move)G.moves++;c.frisch=0;
  if(move=="juke"||move=="wirbel"){c.x=setX(c.x+(c.x>=d.x?1:-1))}

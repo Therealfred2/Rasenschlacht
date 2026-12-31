@@ -25,6 +25,7 @@ const WURF={spiral:{sym:"✦",name:"Tight Spiral",gruppe:"technik"}};
 // Fang-Techniken der Receiver, sie greifen von selbst
 const FANG={
  traffic:{sym:"⁂",name:"Catch in Traffic",gruppe:"technik"},
+ toetap:{sym:"⊥",name:"Toe Tap",gruppe:"technik"},
  highpoint:{sym:"⤒",name:"High Point",gruppe:"technik"},
  diving:{sym:"⤓",name:"Diving Catch",gruppe:"spezial"},
  onehand:{sym:"☝\uFE0E",name:"Einhand-Fang",gruppe:"spezial"}};
@@ -46,7 +47,8 @@ const LAUFBLOCK={
  drive:{sym:"⇧",name:"Drive Block",gruppe:"technik"},
  pull:{sym:"➠",name:"Pull Lead",gruppe:"technik"},
  second:{sym:"⇈",name:"Second Level",gruppe:"technik"},
- flach:{sym:"▬",name:"Pancake",gruppe:"spezial"}};
+ flach:{sym:"▬",name:"Pancake",gruppe:"spezial"},
+ getlow:{sym:"▽",name:"Get Low",gruppe:"technik"}};
 // Hechten nach einem Ballträger, der gerade außer Reichweite vorbeizieht (B.dive)
 const HECHT={hecht:{sym:"⤵\uFE0E",name:"Diving Tackle",gruppe:"technik"}};
 // Situations-Skills: nur mit Skill, und nur solange die Lage passt (leuchtendes Zeichen). Je Stufe +B.lage.jeStufe auf
@@ -59,7 +61,7 @@ const LAGE={
  goalline:{sym:"⊓",name:"Goal Line Stand",gruppe:"spezial",seite:1,wann:()=>yd(G.n)<=B.lage.goalLine},
  twomin:{sym:"◷",name:"Two-Minute",gruppe:"spezial",wann:()=>drillMode()||gameMode()&&lastTwo()},
  comeback:{sym:"↺",name:"Comeback Kid",gruppe:"spezial",seite:0,wann:()=>drillMode()?G.score<drillDeficit:gameMode()&&G.quarter>=3&&lead(G.poss)<0}};
-const LAGE_WERTE=["agi","str","run","pas","kon","rbk","pbk","prs","rst","tck","cat","rte","cov","acc","acm","acd","arm"];
+const LAGE_WERTE=["agi","fus","str","run","pas","kon","rbk","pbk","prs","rst","tck","cat","rte","cov","acc","acm","acd","arm"];
 // welche seiner Situations-Skills gerade wirken; in Special Teams keine
 const lagenAktiv=(skills,side)=>stMode()?[]:Object.keys(skills||{}).filter(k=>LAGE[k]&&(LAGE[k].seite??side)==side&&LAGE[k].wann());
 const lagenBonus=(skills,aktiv)=>Math.min(B.lage.hoechst,aktiv.reduce((s,k)=>s+skills[k]*B.lage.jeStufe,0));
@@ -73,7 +75,14 @@ const ALLGEMEIN={
 function kapitaen(leute){
  const stufe=Math.max(0,...leute.map(p=>skillStufe(p,"kapitaen"))),K=B.allgemein.kapitaen;if(!stufe)return;
  for(const p of leute){p.kapitaen=stufe*K;for(const k of["run","pas","kon","dis"])p.a[k]=clamp(p.a[k]+p.kapitaen*B.skala.schritt,1,10)}}
-const SKILL={...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
+// Special Teams, nur mit Skill (B.spezial)
+const SPEZIAL={
+ ice:{sym:"❄\uFE0E",name:"Ice in the Veins",gruppe:"spezial"},
+ coffin:{sym:"⚰\uFE0E",name:"Coffin Corner",gruppe:"spezial"},
+ retace:{sym:"★",name:"Return Ace",gruppe:"spezial"},
+ gunner:{sym:"➹",name:"Gunner",gruppe:"spezial"},
+ blockart:{sym:"⛊\uFE0E",name:"Block Artist",gruppe:"spezial"}};
+const SKILL={...SPEZIAL,...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
 const armFrei=(p,k)=>p.halt!="fest"||!B.halten.ohneArm.includes(k);
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 // wer den Ball fest in beiden Armen hat, hat keine Hand frei für Stiff Arm oder Spin Move
