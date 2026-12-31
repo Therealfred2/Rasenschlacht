@@ -7,6 +7,10 @@ const out=await p.evaluate(()=>{still();const f=[],soll=(ok,was)=>{if(!ok)f.push
  // Druck von außen, Mitte frei: nach vorn, der Edge Rusher läuft vorbei
  let qb=start("hitch");qb.a={...qb.a,pas:20};let e=edge(qb);const y=qb.y;
  for(let i=0;i<14;i++)dropBack(qb);soll(qb.stepUp&&qb.y<y-1.2,"rückt nicht nach vorn "+(y-qb.y));soll(e.vorbei&&e.stun>0,"Rusher läuft nicht vorbei");
+ // Wurf aus dem Step-up: kürzere Flugzeit, außer ein Verteidiger ist direkt dran
+ const flug=()=>{const r=G.pl.find(q=>q.id=="WR1");r.x=2;r.y=qb.y-10;for(const d of team(1))if(d.y<qb.y-3||d==e){d.x=19;d.y=2}G.wind={p:r,k:2};launch();return G.air.left};
+ soll(mitZip(),"kein Zip");const mit=flug();G.air=null;const st=qb.stepUp;qb.stepUp=null;const ohne=flug();G.air=null;qb.stepUp=st;soll(mit<ohne,"Flug "+mit+"/"+ohne);
+ e.x=qb.x+.5;e.y=qb.y;e.stun=0;e.eng=null;soll(!mitZip(),"Zip trotz Gegner am Mann");
  // Mitte zu: kein Step-up
  qb=start("hitch");qb.a={...qb.a,pas:20};edge(qb);const m=team(1).find(d=>d.rush&&!d.edge);m.x=qb.x;m.y=qb.y-1.6;dropBack(qb);soll(!qb.stepUp,"Step-up trotz Druck von innen");
  // ohne Awareness merkt er es nicht

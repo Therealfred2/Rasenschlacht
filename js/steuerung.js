@@ -7,7 +7,7 @@ const HUMAN_OFF={
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
-  ask(why,o)},
+  ask(mitZip()?`${why} Der QB steht im Step-up: Der Ball kommt mit mehr Zip.`:why,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
  move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k)]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern")]]))},
  catchWahl:()=>askCatch(),

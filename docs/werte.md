@@ -260,6 +260,7 @@ Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Team
 ## Step-up und Chip
 
 - Step-up: Kommt ein Edge Rusher von außen auf die Tiefe des QB und ist die Mitte frei, rückt der QB `B.stepUp.weit` Felder nach vorn. Ob er es merkt, hängt an Pass Awareness und Pocket Presence. Rusher, die dann hinter ihm sind, laufen vorbei.
+- Zip: Wirft er aus dem Step-up (mindestens `B.stepUp.zipAb` vorgerückt, kein Verteidiger direkt an ihm), fliegt der Ball um den Faktor `B.stepUp.zip` schneller.
 - Chip (Route `Chip`): Der RB wartet neben der Pocket, stößt den Edge Rusher auf seiner Seite an (Pass Block gegen Pass Rush) und läuft dann flach raus. Währenddessen ist er nicht anspielbar.
 - Steht ein Receiver hinter dem QB, steht „Rückpass!“ an der Wurfoption.
 - Spielzüge: „Chip und Hitches“ (kurz), „Chip Smash“ (mittel).

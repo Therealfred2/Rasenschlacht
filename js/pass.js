@@ -4,6 +4,8 @@ const cover=r=>{const d=nearest(r,team(1).filter(free));return d?dist(r,d):99};
 const wurfweite=r=>dist(G.pl[0],r)*2.5;
 const hoechstweite=()=>B.pass.hoechstBasis+extern(G.pl[0].a.arm)*B.pass.hoechstJeArm;
 const erreichbar=r=>wurfweite(r)<=hoechstweite();
+// wer nach vorn in den Wurf steigen kann, gibt dem Ball mehr Zip; nicht, wenn schon einer direkt an ihm dran ist
+const mitZip=()=>{const qb=G.pl[0];return!!qb.stepUp&&qb.tiefe-qb.y>=B.stepUp.zipAb&&druckAuf().druck<2};
 // Druck auf den QB: freie Verteidiger in seiner Nähe und Rusher, die ihm die Tasche eindrücken
 function druckAuf(){
  const qb=G.pl[0],frei=team(1).filter(d=>free(d)&&dist(d,qb)<3),eng=team(1).filter(d=>d.rush&&d.eng&&dist(d,qb)<2);
@@ -49,7 +51,7 @@ function launch(){
  if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;
  G.thrower=qb;inc(qb,"Passversuche");inc(p,"Ziele");
  const q=ballQualitaet(p),spiral=spirale(q),d=deflection(p,spiral);if(d){abgefaelscht(d,p);return true}
- G.air={p,k,q,spiral,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)*(spiral?B.ballart.spiralTempo:1)))};G.askBall=true}
+ G.air={p,k,q,spiral,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)*(spiral?B.ballart.spiralTempo:1)/(mitZip()?B.stepUp.zip:1))),zip:mitZip()};G.askBall=true}
 // ---------- Computer-QB ----------
 function cpuPass(list,last,pressed){
  const Q=B.cpuQb,T=Q.tiefSpiel,tiefSpiel=G.playdef.cat=="Tiefer Pass",weit=p=>(G.los-p.y)*2.5;
