@@ -59,6 +59,9 @@ function fumbleChance(c,style,sack){const F=B.fumble;
  return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)*(1-skillStufe(c,"haende")*B.allgemein.haende)}
 // true, wenn der Spielzug vorbei ist
 function tackle(d,c,move,style,hecht){
+ // Return Ace: der erste Tackle greift manchmal ins Leere
+ if(c.entgleitet){const p=c.entgleitet;c.entgleitet=0;
+  if(rnd()<p){umwerfen(d,"tackle");fx(c,"retace");say(`${c.label} entwischt ${d.label} beim ersten Zugriff!`);return false}}
  anstrengen(d,hecht?B.muede.einsatz:B.muede.tackle);if(hecht)fx(d,"hecht");if(move){fx(c,move);anstrengen(c,B.muede.move[LAUFMOVES[move].gruppe])}
  const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),x=d10()+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")+schwung(d)*B.dive.schwung-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=d10()+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves++*B.tackle.jeWeitererMove:0);c.frisch=0;
  if(move=="juke"||move=="wirbel"){c.x=setX(c.x+(c.x>=d.x?1:-1))}

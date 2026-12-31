@@ -73,7 +73,14 @@ const ALLGEMEIN={
 function kapitaen(leute){
  const stufe=Math.max(0,...leute.map(p=>skillStufe(p,"kapitaen"))),K=B.allgemein.kapitaen;if(!stufe)return;
  for(const p of leute){p.kapitaen=stufe*K;for(const k of["run","pas","kon","dis"])p.a[k]=clamp(p.a[k]+p.kapitaen*B.skala.schritt,1,10)}}
-const SKILL={...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
+// Special Teams, nur mit Skill (B.spezial)
+const SPEZIAL={
+ ice:{sym:"❄\uFE0E",name:"Ice in the Veins",gruppe:"spezial"},
+ coffin:{sym:"⚰\uFE0E",name:"Coffin Corner",gruppe:"spezial"},
+ retace:{sym:"★",name:"Return Ace",gruppe:"spezial"},
+ gunner:{sym:"➹",name:"Gunner",gruppe:"spezial"},
+ blockart:{sym:"⛊\uFE0E",name:"Block Artist",gruppe:"spezial"}};
+const SKILL={...SPEZIAL,...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
 const armFrei=(p,k)=>p.halt!="fest"||!B.halten.ohneArm.includes(k);
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 // wer den Ball fest in beiden Armen hat, hat keine Hand frei für Stiff Arm oder Spin Move

@@ -54,7 +54,7 @@ function besterReturner(list,verein){
  const belegt=new Set([...list.map(e=>e[0]),...G.pl.filter(p=>p.side).map(p=>p.key.slice(1).split("|")[0])]);
  const frei=[...Object.keys(OFFP),...Object.keys(DEFP)].filter(id=>/^(WR|DB)/.test(id)&&!belegt.has(id));
  const wert=id=>{const a=spielerDaten(id,verein.slice(1)).a,m=einheit(id,verein.slice(1)).mod[id.replace(/\d/,"")]||{};
-  return["spd","agi","cat"].reduce((s,k)=>s+a[k]+(m[k]||0),0)};
+  return["spd","agi","cat"].reduce((s,k)=>s+a[k]+(m[k]||0),0)+(spielerDaten(id,verein.slice(1)).skills?.retace||0)*B.spezial.retace.wahl};
  const frisch=frei.filter(id=>!draussen((istDefense(id)?1:0)+id+verein,verein));
  return(frisch.length?frisch:frei).sort((a,b)=>wert(b)-wert(a))[0]}
  // Spielerwert (1 bis 15) in den Wert umrechnen, mit dem gewürfelt wird, und zurück

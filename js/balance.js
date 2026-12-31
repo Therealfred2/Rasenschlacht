@@ -87,6 +87,8 @@ const B={
  ohneWert:3,
  // Situations-Skills: Bonus je Stufe in Punkten (Skala 1-15), Grenzen in Yards und Punkten
  // Allgemeine Skills, je Stufe: weniger Ermüdung, kürzer am Boden, weniger Fumbles (Anteile); Kapitän: Punkte Mentalität
+ // Special-Teams-Skills, Werte je Stufe
+ spezial:{ice:{nerven:.5,ruhe:.05},coffin:{aus:1,kante:.2,breite:1.6},retace:{entgleiten:.35,auge:1,wahl:4},gunner:{duell:3,tempo:.07},blockart:{duell:1,weite:.2,frei:.01}},
  allgemein:{lunge:.15,aufsteher:.2,haende:.25,kapitaen:.5},
  lage:{jeStufe:.5,hoechst:1.5,knapp:8,redZone:20,goalLine:5},
  // weiteSchwung und schwung: was ein Sprint zum Hechtsprung beiträgt (Reichweite und Wurf)

@@ -268,3 +268,17 @@ Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Team
 ## Quick Slant
 
 Route `Quick Slant`: 3,5 Yards Antritt, dann schräg nach innen. Der Spielzug „Quick Slants“ fragt den Wurf schon bei `first: 6` ab. Der ältere `Slant` bleibt als längere Variante (5 Yards Antritt).
+
+## Special-Teams-Skills
+
+Nur mit Skill, Werte in `B.spezial`, Angaben je Stufe. Alle Testteams haben dieselben Träger.
+
+| Skill | Träger | Wirkung |
+|---|---|---|
+| Ice in the Veins | alle Kicker | unter Druck (knappe Schlussphase) halbe Nervosität und 5 % weniger Streuung |
+| Coffin Corner | alle Punter | trifft das Aus eher; ein Ball, der in die Endzone ginge, bleibt zu 20 % kurz davor |
+| Return Ace | Petit (WR3) | erster Tackle geht zu 35 % ins Leere; +1 Run Awareness und Konzentration beim Return; wird eher Returner |
+| Gunner | Sommer (WR1), Moreau (TE2) | in der Deckung 7 % schneller, kommt leichter am Jammer vorbei |
+| Block Artist | Voigt (DL5), Santos (LB3) | kommt öfter ungeblockt durch und reicht weiter an den Kick |
+
+Messskripte: `tests/messung_special.js`, `tests/messung_pass.js`.
