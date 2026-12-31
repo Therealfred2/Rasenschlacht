@@ -25,6 +25,7 @@ const WURF={spiral:{sym:"✦",name:"Tight Spiral",gruppe:"technik"}};
 // Fang-Techniken der Receiver, sie greifen von selbst
 const FANG={
  traffic:{sym:"⁂",name:"Catch in Traffic",gruppe:"technik"},
+ toetap:{sym:"⊥",name:"Toe Tap",gruppe:"technik"},
  highpoint:{sym:"⤒",name:"High Point",gruppe:"technik"},
  diving:{sym:"⤓",name:"Diving Catch",gruppe:"spezial"},
  onehand:{sym:"☝\uFE0E",name:"Einhand-Fang",gruppe:"spezial"}};
@@ -59,7 +60,7 @@ const LAGE={
  goalline:{sym:"⊓",name:"Goal Line Stand",gruppe:"spezial",seite:1,wann:()=>yd(G.n)<=B.lage.goalLine},
  twomin:{sym:"◷",name:"Two-Minute",gruppe:"spezial",wann:()=>drillMode()||gameMode()&&lastTwo()},
  comeback:{sym:"↺",name:"Comeback Kid",gruppe:"spezial",seite:0,wann:()=>drillMode()?G.score<drillDeficit:gameMode()&&G.quarter>=3&&lead(G.poss)<0}};
-const LAGE_WERTE=["agi","str","run","pas","kon","rbk","pbk","prs","rst","tck","cat","rte","cov","acc","acm","acd","arm"];
+const LAGE_WERTE=["agi","fus","str","run","pas","kon","rbk","pbk","prs","rst","tck","cat","rte","cov","acc","acm","acd","arm"];
 // welche seiner Situations-Skills gerade wirken; in Special Teams keine
 const lagenAktiv=(skills,side)=>stMode()?[]:Object.keys(skills||{}).filter(k=>LAGE[k]&&(LAGE[k].seite??side)==side&&LAGE[k].wann());
 const lagenBonus=(skills,aktiv)=>Math.min(B.lage.hoechst,aktiv.reduce((s,k)=>s+skills[k]*B.lage.jeStufe,0));

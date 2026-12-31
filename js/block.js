@@ -30,7 +30,7 @@ function drive(o){
  if(d.since==R.insideNach&&d.move=="inside"&&d10()+d.a.pas>d10()+o.a.pas+1){
   release(o,d);d.beat=o;o.stun=6;d.cool=G.t+6;fx(d,"shed");say(`${d.label} geht innen vorbei!`);return}
  if(d.since>R.moveWechselNach){d.move=pickMove(d,d.move);d.since=0;d.turned=false}
- let v=d.move=="speed"?d.sp*(R.speedFaktor+(d.a.spd+d.a.agi-o.a.agi-o.a.pbk)*R.speedJePunkt)
+ let v=d.move=="speed"?d.sp*(R.speedFaktor+(d.a.spd+d.a.agi-o.a.fus-o.a.pbk)*R.speedJePunkt)
   :d.move=="bull"?R.bullBasis+(d.gewicht-o.gewicht)*R.bullJeKg+(d.a.str-o.a.str)*R.bullJeKraft+(d.a.prs-o.a.pbk)*R.bullJeRush:R.insideTempo;
  v=clamp(v,R.minTempo,R.maxTempo);
  if(d.boost>0){v*=1.8;d.boost--}else if(d.boost<0){v=0;d.boost++}

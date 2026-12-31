@@ -79,6 +79,7 @@ function line(side,list){
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);
    a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1)+(LAGE_WERTE.includes(k)?extra:0)-(MUEDE_WERTE.includes(k)?malus*(k=="spd"?B.muede.tempo:1):0))}
   // nicht jede Position hat jeden Blockwert; wer doch in die Lage kommt, ist darin schwach
+  a.fus??=a.agi;
   for(const k of["rbk","pbk","prs","rst","tck"])a[k]??=intern(B.ohneWert);
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   const[groesse,gewicht]=data.body||BODY[wer],rolle=id=="RET"?"KR":spielerDaten(stamm,club).role;

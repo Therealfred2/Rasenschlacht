@@ -45,9 +45,11 @@ function offense(p){
 function dropBack(p){
  stepUp(p);
  const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));
- let t=p.stepUp||{x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)};
+ let f=1,t=p.stepUp||{x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)};
  if(r&&dist(r,p)<3&&!(p.stepUp&&(r.y>p.y-.3||dist(r,p)>2)))t={x:clamp(p.x+(p.x>=r.x?3:-3),1-G.off,20-G.off),y:p.y};
- moveTo(p,t)}
+ // gute Füße bringen den QB schneller aus der Gefahr und nach vorn
+ if(r&&dist(r,p)<3||p.stepUp)f=1+(p.a.fus-B.skala.mitteIntern)*B.fuss.pocket;
+ moveTo(p,t,f)}
 // Step-up: kommt der Druck von außen und ist die Mitte frei, rückt der QB nach vorn, und die Edge Rusher laufen an ihm vorbei
 function stepUp(qb){
  const S=B.stepUp,edge=team(1).filter(d=>d.rush&&d.edge&&!d.down);
@@ -76,7 +78,7 @@ function runRoute(p){
  moveTo(p,t);
  if(dist(p,t)<.3){p.wp.shift();
   // scharfer Haken: ein weniger wendiger Manndecker verliert Zeit
-  if(p.wp.length)for(const d of team(1))if(d.man==p)d.stun=Math.max(d.stun,Math.round((p.a.rte-d.a.cov)*1.2))}}
+  if(p.wp.length)for(const d of team(1))if(d.man==p)d.stun=Math.max(d.stun,Math.round((p.a.rte-d.a.cov+(p.a.fus-d.a.fus)*B.fuss.schnitt)*1.2))}}
 function block(p){
  const c=G.carrier,qb=G.pl[0],protect=protecting();
  // beim Lauf bleibt der Lineman an seinem Gegenspieler

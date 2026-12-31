@@ -43,7 +43,7 @@ function arrive(){
  if(decker)inc(decker,"Targets");
  // nicht gefangen: nach vorn ist der Pass tot, nach hinten ist der Ball frei
  const rueck=nachHinten(p,vonY),tot=text=>rueck?rueckpassFrei(p,text):finish(text,G.n),
-  faengt=(text,liegt)=>rueck||!liegt?gefangen(p,decker,text,liegt):fangenOderLassen(p,()=>gefangen(p,decker,text,liegt));
+  faengt=(text,liegt)=>!fuesseDrin(p)?finish(`${p.label} bekommt die Füße nicht ins Feld: unvollständig.`,G.n):rueck||!liegt?gefangen(p,decker,text,liegt):fangenOderLassen(p,()=>gefangen(p,decker,text,liegt));
  if(swat||loose)anstrengen(d,B.muede.einsatz);
  let einhand=false;
  if(x>=k&&near){
@@ -68,6 +68,13 @@ function arrive(){
  // knapp verfehlt und niemand dran: oft lag der Ball schon an den Händen
  if(!near&&!sicher&&x>=k-P.dropKnapp&&d10()+p.a.cat<=P.dropBis){inc(p,"Drops");return tot(`${p.label} lässt den Ball fallen (${x}, nötig ${k}+).`)}
  tot(`Pass unvollständig (${x}, nötig ${k}+).`)}
+const anDerLinie=p=>Math.min(p.x+G.off,21-G.off-p.x)<B.fuss.nah;
+// An der Seitenlinie muss der Receiver die Füße im Feld behalten (B.fuss)
+function fuesseDrin(p){
+ const F=B.fuss,rand=Math.min(p.x+G.off,21-G.off-p.x);if(stMode()||!anDerLinie(p))return true;
+ const s=skillStufe(p,"toetap"),ok=d10()+p.a.fus+s*F.toeTap>=F.noetig+(rand<F.aufDerLinie?F.schwerer:0);
+ if(ok){if(s)fx(p,"toetap")}else G.thrower=null;
+ return ok}
 // Ein Pass nach hinten (vom Werfer aus gesehen) ist kein Vorwärtspass
 const nachHinten=(p,vonY)=>!stMode()&&p.y>vonY+B.fangen.rueckAb;
 function rueckpassFrei(p,text){

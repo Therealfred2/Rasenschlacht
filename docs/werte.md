@@ -27,6 +27,7 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 |---|---|
 | Schnelligkeit | Lauftempo, Speed Rush außen |
 | Agilität | Juke, Edge Rush, Release gegen Press, schneller wieder auf den Beinen |
+| Fußarbeit | Fänge an der Seitenlinie, Pass-Schutz gegen Speed Rusher, Bewegung des QB in der Pocket und Werfen im Laufen, scharfe Richtungswechsel in Route und Deckung |
 | Ausdauer | wie schnell ein Spieler im Spiel müde wird |
 | Kraft | Truck, Bull Rush, Schieben im Block, Ball herausschlagen beim harten Tackle |
 | Fangen | Pässe fangen, Interceptions, sichere Punt- und Kick-Returns |
@@ -132,6 +133,7 @@ Beim Passspielzug, solange der QB den Ball hat: rotes **!** (nötiger Wurf +1) o
 |---|---|---|
 | Catch in Traffic | Technik | im Fangduell, wenn der Verteidiger ganz nah ist |
 | High Point | Technik | im Fangduell, wenn etwas Abstand ist |
+| Toe Tap | Technik | +2 je Stufe, um an der Seitenlinie die Füße im Feld zu halten |
 | Diving Catch | Spezialität | rettet knapp verfehlte Bälle, der Receiver liegt danach |
 | Einhand-Fang | Spezialität | fängt manchmal trotz knapp verlorenem Duell |
 | Swat | Technik | schlägt leichter weg, fängt nie ab |
@@ -282,3 +284,7 @@ Nur mit Skill, Werte in `B.spezial`, Angaben je Stufe. Alle Testteams haben dies
 | Block Artist | Voigt (DL5), Santos (LB3) | kommt öfter ungeblockt durch und reicht weiter an den Kick |
 
 Messskripte: `tests/messung_special.js`, `tests/messung_pass.js`.
+
+## Fußarbeit
+
+Zahlen in `B.fuss`. Fängt ein Receiver näher als `nah` Felder an der Seitenlinie, würfelt er W10 + Fußarbeit (+`toeTap` je Stufe) gegen `noetig` (direkt auf der Linie `schwerer` mehr); sonst ist der Pass unvollständig. Gemessen mit `tests/messung_seite.js`: rund 9 % der Fänge sind an der Linie, davon misslingt etwa jeder fünfte.
