@@ -149,6 +149,7 @@ function draw(){
  for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down){const dr=druckJetzt(),n=G.phase=="pre"?Object.keys(p.skills||{}).length:(symbol(p)?1:0)+(dr&&(p==G.pl[0]||dr.leute.includes(p))?1:0);tropfen(g,X(p.x)+(n?cell*(n*.36+.4):0),Y(p.y),aussen(p))}
  for(const p of G.pl)abzeichen(g,p,X(p.x),Y(p.y));
  drawSymbols(g);
+ drawHaltung(g);
  if(G.air)drawBall(g);
  if(G.lose)drawLose(g);
  g.textBaseline="alphabetic"}
@@ -206,6 +207,12 @@ function drawBall(g){
   g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=farbe;g.fill();g.strokeStyle=COLOR.ink;g.lineWidth=1;g.stroke();
   g.fillStyle=k=="schlecht"?"#fff":COLOR.ink;g.font=`bold ${Math.round(r*1.6)}px system-ui`;g.fillText(SYM[k],x,y+.5)});
  g.font=`bold ${Math.max(8,cell*.42)}px system-ui`}
+// wie der Ballträger den Ball hält: locker weit vom Körper (rot umrandet), normal am Arm, fest mitten am Körper
+function drawHaltung(g){
+ const c=G.carrier;if(!c||G.phase=="pre"||G.air||G.lose||c.down)return;
+ const h=c.halt||"normal",dir=(c.side?-1:1)*(G.flipped?-1:1),[dx,dy]={locker:[.85,.25],normal:[.45,.45],fest:[0,.5]}[h];
+ g.beginPath();g.ellipse(X(c.x)+dir*dx*cell,Y(c.y)+dy*cell,cell*.26,cell*.17,-.7*dir,0,7);
+ g.fillStyle="#7a3f17";g.fill();g.strokeStyle=h=="locker"?"#ff5a4a":"#fff";g.lineWidth=1.3;g.stroke()}
 // der freie Ball hüpft und bekommt einen Ring, damit man ihn im Gedränge findet
 function drawLose(g){
  const b=G.lose,x=X(b.x),y=Y(b.y),h=Math.abs(Math.sin(b.t*1.3))*cell*.25*(Math.hypot(b.vx,b.vy)>.05?1:0);

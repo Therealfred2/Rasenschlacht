@@ -64,7 +64,10 @@ const B={
  // Diving Tackle: Reichweite (je Stufe mehr) und Abzug gegenüber einem normalen Tackle
  // Fumble-Chance je normalem Tackle (sack und wrap als Faktor), jeKon = Einfluss der Konzentration um den Wert mitte.
  // snap = Chance auf einen schlechten Snap; Shotgun/Pistol ab so vielen Kästchen Abstand des QB zur Line
- fumble:{tackle:.012,sack:5,wrap:.5,mitte:6,jeKon:.15,snap:{center:.003,pistol:.009,shotgun:.012},pistolAb:3,shotgunAb:4.5},
+ fumble:{tackle:.015,sack:3,wrap:.5,mitte:6,jeKon:.15,snap:{center:.003,pistol:.009,shotgun:.012},pistolAb:3,shotgunAb:4.5},
+ // Ballhaltung: zwei Gegner näher als eng = fest, einer näher als weit = normal. Nachfassen gelingt je Tick mit greift + (Disziplin+Konzentration)/2*jeWert.
+ // risiko = Faktor auf die Fumble-Chance (hinten: locker und von hinten), hart = Zuschlag beim harten Tackle
+ halten:{eng:1.5,weit:3.2,greift:.2,jeWert:.07,risiko:{locker:2,normal:1,fest:.4},hinten:1.5,hart:{locker:2,normal:0,fest:-3},tempo:.97,ohneArm:["stiff","wirbel"]},
  // Freier Ball: sprung = wie weit er springt, rollt = Anteil, der je Tick bleibt; frei = so viele Ticks kann ihn keiner fassen.
  // merken/spaet = wer zu niedrig würfelt, reagiert später; greifen = W10 + Konzentration zum Sichern; platz = so viel Raum braucht es zum Aufheben
  lose:{sprung:.7,rollt:.8,frei:3,reichweite:.9,ende:45,merken:12,spaet:6,verdutzt:10,greifen:11,daneben:6,platz:1.6,tempo:.85},

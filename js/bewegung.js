@@ -25,7 +25,7 @@ function steer(p){
 function offense(p){
  const qb=G.pl[0],c=G.carrier,pd=G.playdef;
  if(p==c&&!(G.reverser&&p==G.runner)){const gx=G.gap,aussen=G.playdef.reverse&&gx!=null&&Math.abs(p.x-gx)>2&&p.y>G.los;
-  const t=aussen?{x:gx,y:Math.max(G.los+1.5,p.y-1)}:gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,.95+(p.antritt>0&&p.antritt--?B.wirkung.yacTempo:0));
+  const t=aussen?{x:gx,y:Math.max(G.los+1.5,p.y-1)}:gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,(.95+(p.antritt>0&&p.antritt--?B.wirkung.yacTempo:0))*(p.halt=="fest"?B.halten.tempo:1));
   if(clocked()&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
  if(p.eng)return;
  if(p.pull){p.pulled=true;moveTo(p,p.pull,p.pos=="OL"?1.8:1.2);if(dist(p,p.pull)<.5)p.pull=null;return}
@@ -129,6 +129,7 @@ function tick(){
  messeTempo();
  if(G.air){const a=G.air;a.age++;a.x+=(a.to.x-a.x)/a.left;a.y+=(a.to.y-a.y)/a.left;if(--a.left<=0)arrive();return}
  const c=G.carrier,holder=c||qb;
+ if(c)halten(c);
  if(c&&c.y<ENDZONE)return touchdown();
  if(c&&!inBounds(c.x))return finish(`${c.label} geht ins Aus.`,c.y-ENDZONE);
  if(tackleAttempts(c,holder))return;

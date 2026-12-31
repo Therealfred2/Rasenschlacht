@@ -200,3 +200,15 @@ Deflections an der Line bleiben davon unberührt.
 - Offense sichert: nächster Versuch vom Fundort. Defense sichert oder trägt ihn zurück: Ballbesitz wechselt. Erreicht sie die Goal Line, sind es 6 Punkte.
 - Seitenaus: die Offense behält den Ball. Durch die gegnerische Endzone: Touchback.
 - Beim Punt- und Kickoff-Return wirft sich jeder drauf, es gibt keinen zweiten Rücklauf.
+
+## Ballhaltung
+Zahlen: `B.halten`. Das Spiel wählt selbst, je nach freien Gegnern in der Nähe.
+
+| Haltung | wann | Fumble-Faktor | Folge |
+|---|---|---|---|
+| locker | kein Gegner in der Nähe | 2 (von hinten 3) | volles Tempo |
+| normal | ein Gegner in der Nähe | 1 | – |
+| fest | zwei Gegner dicht dran | 0,4 | etwas langsamer, kein Stiff Arm und kein Spin Move |
+
+Lockern geht sofort, Nachfassen hängt an Disziplin und Konzentration. Der QB hält den Ball beim Ausholen offen.
+Beim Tackle kannst du „Ball sichern“ wählen: kein Move, dafür fest bis zum Ende des Spielzugs. Der Computer tut das mit Führung im letzten Viertel.

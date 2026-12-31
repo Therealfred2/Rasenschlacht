@@ -50,8 +50,10 @@ const LAUFBLOCK={
 // Hechten nach einem Ballträger, der gerade außer Reichweite vorbeizieht (B.dive)
 const HECHT={hecht:{sym:"⤵\uFE0E",name:"Diving Tackle",gruppe:"technik"}};
 const SKILL={...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
+const armFrei=(p,k)=>p.halt!="fest"||!B.halten.ohneArm.includes(k);
 const skillStufe=(p,k)=>p.skills?.[k]||0;
-const kannAktion=(p,k)=>SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0;
+// wer den Ball fest in beiden Armen hat, hat keine Hand frei für Stiff Arm oder Spin Move
+const kannAktion=(p,k)=>(SKILL[k].gruppe!="spezial"||skillStufe(p,k)>0)&&!(p.halt=="fest"&&B.halten.ohneArm.includes(k));
 // Zu- oder Abschlag aufs Duell: ohne Skill kostet eine Technik, Stufe 1 hebt das auf, darüber gibt es Boni
 function aktionsBonus(p,k){
  const s=skillStufe(p,k),g=SKILL[k].gruppe,S=B.skills;
