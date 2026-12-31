@@ -75,7 +75,7 @@ Jeder Hinweis ist für sich harmlos. Erst zusammen ergeben sie ein Bild. Wer ein
 | Spieltag 3 (31. 10.) | Ein neuer Antrag „liegt dem König vor“, zusammen mit allen anderen seit dem Jahr 100 | Theophil Zapf |
 | Spieltag 4 (7. 11.) | Der Tag, an dem die Helle klar war | ein Fischer vom Landsturm |
 | Spieltag 5 ★ (14. 11.) | **Es gibt keinen Nachfolger, weil die Karte dafür fehlt** | ein Techniker am Aktenkessel |
-| Spieltag 6 ★ (21. 11.) | **Der Wortlaut des letzten Befehls** | Kraus, wenn man ihn offiziell fragt |
+| Spieltag 6 ★ (21. 11.) | **Der Wortlaut des letzten Befehls** | Kraus, wenn man ihn mit der [Zeugenvorladung](post.md#6-spieltag-letzte-fristen) offiziell fragt |
 | Spieltag 7 ★ (29. 11.) | **Das Kurierrecht:** „eigenhändig“ öffnet jede Tür | Oberfeldprüferin Stich, die das alte Regelbuch auswendig kennt |
 | Vor dem Finale (12. 12.) | „Er antwortet nicht mehr. Ich grüße trotzdem.“ | Brandt |
 
