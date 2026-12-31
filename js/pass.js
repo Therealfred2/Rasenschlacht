@@ -8,6 +8,19 @@ const erreichbar=r=>wurfweite(r)<=hoechstweite();
 const mitZip=()=>{const qb=G.pl[0];return!!qb.stepUp&&qb.tiefe-qb.y>=B.stepUp.zipAb&&druckAuf().druck<2};
 // weit aus der Pocket geworfen kostet; wer gute Fußarbeit hat, steht trotzdem sauber
 const imLauf=()=>dist(G.pl[0],G.qbStart)>3.5&&G.pl[0].a.fus<B.fuss.wurfImLauf;
+// Abzug auf einen Wurf zu r aus der Bewegung; wer gerade erst abgedriftet ist, verliert höchstens 1
+const querWurf=r=>{const qb=G.pl[0];return!!qb.roll&&(r.x-qb.x)*qb.roll.seite<-B.lauf.quer};
+function laufAbzug(r){
+ const qb=G.pl[0],Q=B.lauf,s=skillStufe(qb,"onrun");
+ if(!qb.roll)return imLauf()&&!s?1:0;
+ return Math.max(0,Q.abzug-s-(qb.a.fus>=B.fuss.wurfImLauf?1:0))+(querWurf(r)?Math.max(0,Q.querAbzug-Math.max(0,s-1)):0)}
+// Rausrollen: der QB verlässt die Pocket nach links (-1) oder rechts (1) und wird unterwegs neu gefragt
+function rollAus(seite){
+ const qb=G.pl[0],Q=B.lauf;
+ qb.roll={x:clamp(qb.x+seite*Q.weit,1-G.off,20-G.off),y:G.los+Q.tiefe,seite,ab:G.t};qb.stepUp=null;G.hurried=false;
+ say(`${qb.name} rollt nach ${seite<0?"links":"rechts"} raus.`);go()}
+// weg vom nächsten freien Rusher, bei Gleichstand zur breiteren Seite
+const rollSeite=()=>{const qb=G.pl[0],r=nearest(qb,team(1).filter(d=>d.rush&&!d.down));return r&&Math.abs(r.x-qb.x)>.3?(r.x<qb.x?1:-1):qb.x+G.off<10.5?1:-1};
 // Quick Release: kürzer ausholen, Druck verzieht den Ball weniger, und der QB merkt ihn früher
 const quick=()=>skillStufe(G.pl[0],"quick");
 // Druck auf den QB: freie Verteidiger in seiner Nähe und Rusher, die ihm die Tasche eindrücken
@@ -21,8 +34,7 @@ function need(r){
  const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.kurzBis?0:yards<P.mittelBis?P.mittelPlus:P.tiefPlus);
  const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
  const deckung=c<1.4?2:c<3?1:0,lockdown=d&&d.man==r&&c<3?skillStufe(d,"lockdown"):0;
- const unterwegs=imLauf()?1:0;
- return clamp(P.grundwurf+weite+deckung+lockdown+duel+druck+pocket+unterwegs-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
+ return clamp(P.grundwurf+weite+deckung+lockdown+duel+druck+pocket+laufAbzug(r)-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
 function askPass(why){
  const list=team(0).filter(p=>p.route&&!p.chip&&!p.down&&erreichbar(p)).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
  offCtl().pass(list,why)}
@@ -30,7 +42,7 @@ const throwAway=()=>(inc(G.pl[0],"Passversuche"),finish(`${G.pl[0].name} wirft d
 // Wie der Ball kommt: W10 + Genauigkeit für diese Weite, weniger für weite Würfe, Druck und Werfen im Laufen
 function ballQualitaet(p){
  const qb=G.pl[0],F=B.ballart,P=B.pass,yards=wurfweite(p),i=yards<P.kurzBis?0:yards<P.mittelBis?1:2,{druck,pocket}=druckAuf();
- const w=d10()+[qb.a.acc,qb.a.acm,qb.a.acd][i]-F.weite[i]-Math.max(0,druck+pocket-(quick()?1:0))-(imLauf()?1:0);
+ const w=d10()+[qb.a.acc,qb.a.acm,qb.a.acd][i]-F.weite[i]-Math.max(0,druck+pocket-(quick()?1:0))-laufAbzug(p);
  return w<=F.schlechtBis?"schlecht":w<=F.ungenauBis?(rnd()<.5?"hoch":"niedrig"):null}
 // Eine enge Spirale: öfter mit Skill, nie bei einem schlechten Wurf
 const spirale=q=>q!="schlecht"&&rnd()<B.ballart.spirale[skillStufe(G.pl[0],"spiral")];
@@ -70,5 +82,7 @@ function cpuPass(list,last,pressed){
  const best=list.filter(gut).sort((a,b)=>value(b)-value(a))[0];
  if(best)return throwTo(best.p,best.k);
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
+ // unter Druck ohne gutes Ziel rollt ein wacher QB mit On the Run aus der Pocket
+ if(pressed&&!G.pl[0].roll&&!G.playdef.screen&&skillStufe(G.pl[0],"onrun")&&d10()+Q.rollen<=G.pl[0].a.pas)return rollAus(rollSeite());
  if(!list.length||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
  return go()}

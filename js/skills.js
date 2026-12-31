@@ -20,9 +20,11 @@ const LAUFMOVES={
  truck:{sym:"▲",name:"Truck",gruppe:"grund",wert:c=>c.a.str,info:"bei Misserfolg noch ein halber Yard"},
  stiff:{sym:"✋",name:"Stiff Arm",gruppe:"technik",wert:c=>c.a.str+1,info:"Kraft, Ball nur in einem Arm"},
  wirbel:{sym:"↻",name:"Spin Move",gruppe:"spezial",wert:c=>c.a.agi+2,info:"am schwersten zu fassen, sonst Raumverlust"}};
-// Wurftechniken des QB: spiral, wie oft der Ball als enge Spirale fliegt; quick, wie viel kürzer er ausholt
+// Wurftechniken des QB: spiral, wie oft der Ball als enge Spirale fliegt; quick, wie viel kürzer er ausholt;
+// onrun, wie wenig ihn das Werfen in der Bewegung stört
 const WURF={spiral:{sym:"✦",name:"Tight Spiral",gruppe:"technik"},
- quick:{sym:"↯",name:"Quick Release",gruppe:"technik"}};
+ quick:{sym:"↯",name:"Quick Release",gruppe:"technik"},
+ onrun:{sym:"⇝",name:"On the Run",gruppe:"technik"}};
 // Fang-Techniken der Receiver, sie greifen von selbst
 const FANG={
  traffic:{sym:"⁂",name:"Catch in Traffic",gruppe:"technik"},

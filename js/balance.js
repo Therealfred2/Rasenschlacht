@@ -38,7 +38,7 @@ const B={
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
- cpuQb:{rueckScheu:.6,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
+ cpuQb:{rollen:2,rueckScheu:.6,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
  // Reaktion der Defense auf Läufe und Fänge
@@ -92,6 +92,10 @@ const B={
  // Special-Teams-Skills, Werte je Stufe
  // Fußarbeit: Seitenlinie (Abstände in Feldern, Wurf W10 + Wert), Richtungswechsel, QB in der Pocket
  fuss:{nah:1.2,aufDerLinie:.6,noetig:13,schwerer:2,toeTap:2,schnitt:.5,pocket:.05,wurfImLauf:7},
+ // Rausrollen: weit zur Seite und tiefe hinter der Line (Felder); nach frage Ticks wird neu gefragt. abzug auf Würfe
+ // aus der Bewegung (je Stufe On the Run und bei guten Füßen 1 weniger); wer mehr als quer Felder gegen die
+ // Laufrichtung wirft, bekommt querAbzug dazu (ab Stufe II je Stufe 1 weniger)
+ lauf:{weit:5,tiefe:3.5,abbruch:2,frage:5,abzug:2,quer:2,querAbzug:2},
  // Hebel im Block (in Würfelpunkten): für jeden Kleineren; Get Low je Stufe zusätzlich
  // Masse im Blockwurf: zählt erst ab diesem Gewichtsverhältnis (ein Lineman gegen einen Linebacker liegt darunter)
  masse:{ab:1.35,faktor:5,hoechst:2},

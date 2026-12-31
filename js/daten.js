@@ -23,7 +23,7 @@ const OFFP={
  K1:Object.assign(player("Reyes",3,{spd:5,agi:6,fus:7,spr:6,str:5,aus:8,kst:10,kge:11,kon:11,dis:10},"K",{ice:1}),{art:"ausgewogen"}),
  K2:Object.assign(player("Bauer",7,{spd:5,agi:5,fus:5,spr:5,str:8,aus:7,kst:15,kge:6,kon:8,dis:8},"K",{ice:1}),{art:"Kraft"}),
  K3:Object.assign(player("Ito",9,{spd:6,agi:8,fus:9,spr:7,str:3,aus:9,kst:6,kge:15,kon:13,dis:11},"K",{ice:1}),{art:"präzise"}),
- QB:player("Brandt",12,{spd:6,agi:8,fus:10,spr:7,str:6,aus:10, acc:11,acm:10,acd:9,arm:10,rel:10, run:6,pas:13,kon:13,dis:11},"",{spiral:1,quick:1,pocket:1,clutch:1,twomin:1,comeback:1,kapitaen:2}),
+ QB:player("Brandt",12,{spd:6,agi:8,fus:10,spr:7,str:6,aus:10, acc:11,acm:10,acd:9,arm:10,rel:10, run:6,pas:13,kon:13,dis:11},"",{spiral:1,quick:1,onrun:1,pocket:1,clutch:1,twomin:1,comeback:1,kapitaen:2}),
  QB2:player("Seidel",16,{spd:7,agi:7,fus:8,spr:6,str:6,aus:11, acc:9,acm:8,acd:7,arm:9,rel:9, run:6,pas:9,kon:10,dis:10},""),
  RB:player("Okafor",22,{spd:13,agi:11,fus:11,spr:10,str:10,aus:11, cat:10,rbk:6,pbk:5,rte:8, run:11,pas:6,kon:10,dis:8},"",{wirbel:1,cut:1,yac:2,redzone:1,haende:1}),
  FB:player("Huber",44,{spd:6,agi:5,fus:7,spr:6,str:11,aus:9, rbk:11,pbk:10,cat:5,rte:5, run:10,pas:6,kon:11,dis:11},"",{stiff:2,pull:1,kapitaen:1}),

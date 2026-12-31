@@ -27,7 +27,7 @@ function snap(){
 function startOffense(pl,los){
  const pull=pl.gaps?pulls(pl,G.gap):{};
  for(const p of team(0)){
-  p.wp=null;p.route=null;p.chip=false;p.stepUp=null;p.sieht=0;p.pull=pull[p.id]??pull[p.pos];
+  p.wp=null;p.route=null;p.chip=false;p.stepUp=null;p.roll=null;p.sieht=0;p.pull=pull[p.id]??pull[p.pos];
   if(p.pull!=null)p.pull={x:p.pull,y:los+(p.pos=="OL"?.8:-.5)};
   if(G.pass&&!["QB","OL"].includes(p.pos)){
    const r=G.routes[p.id]||"Block";

@@ -43,9 +43,14 @@ function offense(p){
  block(p)}
 // QB weicht in der Pocket aus
 function dropBack(p){
- stepUp(p);
  const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));
- let f=1,t=p.stepUp||{x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)};
+ // wer rausrollt, läuft erst seinen Weg (gute Füße sind schneller) und weicht danach dort draußen weiter aus
+ const roll=p.roll;
+ // kommt ihm dort einer entgegen, bricht er ab, statt in ihn hineinzulaufen
+ if(roll&&!roll.da){if(r&&(r.x-p.x)*roll.seite>0&&dist(r,p)<B.lauf.abbruch){roll.da=true;roll.x=p.x;roll.y=p.y}
+  else if(dist(p,roll)<.3)roll.da=true;else return moveTo(p,roll,1+(p.a.fus-B.skala.mitteIntern)*B.fuss.pocket)}
+ if(!roll)stepUp(p);
+ let f=1,t=p.stepUp||(roll?{x:roll.x,y:roll.y}:{x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)});
  if(r&&dist(r,p)<3&&!(p.stepUp&&(r.y>p.y-.3||dist(r,p)>2)))t={x:clamp(p.x+(p.x>=r.x?3:-3),1-G.off,20-G.off),y:p.y};
  // gute Füße bringen den QB schneller aus der Gefahr und nach vorn
  if(r&&dist(r,p)<3||p.stepUp)f=1+(p.a.fus-B.skala.mitteIntern)*B.fuss.pocket;
@@ -161,6 +166,7 @@ function tick(){
  if(G.pass&&!c&&!G.wind&&!G.playdef.draw){
   const P=B.pass,h=cover(qb),first=G.playdef.first;
   if(h<P.druckAbstand+qb.a.pas*P.druckJeAwareness+quick()*B.wirkung.quick.frueh&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
+  if(qb.roll&&!qb.roll.gefragt&&G.t>=qb.roll.ab+B.lauf.frage){qb.roll.gefragt=true;return askPass("Der QB ist rausgerollt.")}
   if(G.t>=first&&(G.t-first)%P.frageAlle==0)return askPass(G.t<first+P.letzteFrage?"Wohin mit dem Ball?":"Jetzt oder nie!")}
  // die Zeit läuft nur, solange noch niemand mit dem Ball unterwegs ist; notTicks fängt Endlosläufe ab
  if(G.t>(G.carrier?B.notTicks:B.maxTicks)){

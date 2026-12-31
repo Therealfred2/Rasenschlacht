@@ -5,9 +5,10 @@ const MOVEINFO={juke:"",truck:"Sonst noch ½ Yard",stiff:"Ball nur in einem Arm"
 const defMode=()=>spielart()=="fg"?fgSetup.role=="block":stMode()?stSetup.role==(G.flipped?"punt":"return"):G.mode=="def"||G.mode=="game"&&G.poss=="a";
 const HUMAN_OFF={
  pass(list,why){
-  const o=list.map(({p,k})=>[`${p.label} ${p.route}, ${Math.round(wurfweite(p))} Yards: ${k}+${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}${nachHinten(p,G.pl[0].y)?" · Rückpass!":""}`,()=>throwTo(p,k),{chance:(11-k)/10,wurf:k+"+",titel:p.label,info:`${p.route}, ${Math.round(wurfweite(p))} Yards${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?", an der Linie":""}${nachHinten(p,G.pl[0].y)?". Rückpass!":""}`}]);
+  const o=list.map(({p,k})=>[`${p.label} ${p.route}, ${Math.round(wurfweite(p))} Yards: ${k}+${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?" · an der Linie":""}${querWurf(p)?" · quer":""}${nachHinten(p,G.pl[0].y)?" · Rückpass!":""}`,()=>throwTo(p,k),{chance:(11-k)/10,wurf:k+"+",titel:p.label,info:`${p.route}, ${Math.round(wurfweite(p))} Yards${anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17)?", an der Linie":""}${querWurf(p)?", gegen die Laufrichtung":""}${nachHinten(p,G.pl[0].y)?". Rückpass!":""}`}]);
   if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
+  if(!G.pl[0].roll&&!G.playdef.screen)for(const[seite,wohin]of[[-1,"links"],[1,"rechts"]])o.push([`Nach ${wohin} rausrollen`,()=>rollAus(seite)]);
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(mitZip()?`${why} Der QB steht im Step-up: Der Ball kommt mit mehr Zip.`:why,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter

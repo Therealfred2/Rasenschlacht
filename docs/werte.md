@@ -150,6 +150,12 @@ Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4),
 
 **Quick Release** (↯, Technik, QB): holt ab Stufe I einen Tick kürzer aus, ein Punkt Druck verzieht den Ball nicht, und je Stufe merkt der QB den Druck etwas früher. Träger: Brandt I. Am nötigen Wurf ändert der Skill nichts; das war in der Messung viel zu stark (Sacks von 5,3 auf 1 %). Zahlen: `B.wirkung.quick`, gemessen mit `tests/messung_quick.js`.
 
+### Rausrollen und On the Run
+
+Bei jeder Passfrage kann der QB nach links oder rechts aus der Pocket rollen (einmal je Spielzug, nicht beim Screen). Er läuft `B.lauf.weit` Felder zur Seite, bricht ab, wenn ihm dort ein Rusher auf `abbruch` Felder entgegenkommt, und weicht draußen weiter aus. Nach `frage` Ticks wird neu gefragt.
+
+Würfe aus der Bewegung kosten `abzug` (2) Punkte, gute Fußarbeit nimmt 1 davon. Ein Wurf quer über den Körper (mehr als `quer` Felder gegen die Laufrichtung) kostet `querAbzug` (2) dazu. **On the Run** (⇝, Technik, QB) nimmt je Stufe 1 vom Abzug und ab Stufe II je Stufe 1 vom Querwurf. Träger: Brandt I. Der Computer-QB rollt nur mit dem Skill, und nur unter Druck. Gemessen mit `tests/messung_rausrollen.js`.
+
 ## Moves
 
 Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug hat 1 Abzug mehr (`B.tackle.jeWeitererMove`).
