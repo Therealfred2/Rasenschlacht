@@ -98,7 +98,7 @@ Bei jedem Duell im Passblock wählt der Rusher eine Handtechnik.
 
 Ohne Skill kostet eine Technik 1,5 Punkte im Duell. Stufe 1 hebt das auf, jede weitere bringt 0,7. Grundaktionen gewinnen 0,7 je Stufe. Vor dem Snap kann man in der Defense je Rusher eine Technik vorgeben.
 
-Spieler mit Skills tragen vor dem Snap kleine Abzeichen über dem Helm: weiß für Techniken, gold für Spezialitäten, grau für Grundaktionen.
+Spieler mit Skills tragen kleine Abzeichen am Helm: weiß für Techniken, gold für Spezialitäten, grau für Grundaktionen. Gezeigt wird nur, was gerade zählt: vor dem Snap die Skills, die zu Spielzugart und Position passen (spielst du Defense, hängt das bei der Offense nicht vom unbekannten Spielzug ab), und bei einer Entscheidung die der Beteiligten. Alle Skills stehen weiter im Profil des Spielers.
 
 ## Statistik: Drops, YAC, Targets
 
