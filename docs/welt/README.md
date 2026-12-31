@@ -57,3 +57,4 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 10. **Der Thronfolger ist von Dohlen** (Spoiler), Receiver der Garde-Falken. Wie und warum er es wird, ist noch offen. Vor dem Ende der Kampagne deutet nur sein Kadereintrag darauf hin.
 11. **Neu gegründete Teams haben Amateurstatus.** Sie sind schwächer als die acht Ligateams. Durch Erfahrung können sie besser werden. Gespielt wird in Ligen, die der Spieler selbst gründet. Auf- und Abstieg soll technisch möglich sein, ist aber offen.
 12. **Erfahrung und Verletzungen kommen ins Spiel,** vielleicht auch Alter. Der Rahmen dafür steht in `laufbahn.md`, die Regeln sind Vorschläge.
+13. **Das Königsrätsel löst der Spieler selbst** (Spoiler), indem er „eigenhändig“ auf die Tasche schreibt. Wer es verpasst, bekommt im Februar eine zweite Chance. Danach droht ein ernstes schlechtes Ende: „Wie am Vortag“.

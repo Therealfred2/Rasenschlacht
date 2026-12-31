@@ -28,6 +28,7 @@ Was der Spieler im Arbeitszimmer entschieden hat, ändert den Auslöser. Das Zie
 |---|---|
 | **Einwerfen** | Die Kessel sind aus, die Kesselmark friert. Diesmal schreibt sie nach Varn und bittet um Holz. Der Brief gilt dort als schlechte Nachricht und bleibt liegen. Nach fünf Briefen gehen die Ersten über die Grenze. |
 | **Liegen lassen** (kanonisch) | Die Kohlezüge, wie oben. |
+| **Tür nie geöffnet** | Ebenfalls die Kohlezüge. Am fünften Tag bietet Brandt [die zweite Chance](geheimnis.md#wenn-er-es-nicht-tut). |
 | **Karte stanzen** | Die Automaten gehorchen dem Spieler und legen ihm als Erstes die älteste offene Frage vor: „Krieg fortsetzen? Für Nein ist die Unterschrift des Gegners beizufügen. Frist: vierzehn Tage.“ |
 
 ## Die Lücke in den Vorschriften
@@ -107,7 +108,27 @@ Das ist das **kanonische Ende**. Wie danach der letzte Befehl ausgeführt wird, 
 
 **2. Gewonnen.** Nur eine Seite hat zugestellt. Es fällt kein Schuss, denn die Zustellung gilt als „teilweise erfolgt, Fortsetzung im nächsten Jahr“. Damit entsteht das jährliche Grenzspiel. Der Krieg ist nicht vorbei, er wird nur jedes Mal um ein Jahr verschoben, von elf Leuten auf jeder Seite. Ein gutes Ende für alle, die weiterspielen wollen.
 
-**3. Abgebrochen.** Zu viele Dienstvergehen, zu viele Verletzte, irgendwann geht einer nicht mehr vom Feld. Die Zustellung ist unterbrochen. Einen Augenblick lang ist es ganz still. Dann beginnt der achte Winter.
+**3. Abgebrochen.** Zu viele Dienstvergehen, zu viele Verletzte, irgendwann geht einer nicht mehr vom Feld. Die Zustellung ist unterbrochen. Einen Augenblick lang ist es ganz still. Dann beginnt der achte Winter. Danach sieht man dieselben Bilder wie im folgenden Abschnitt.
+
+## „Wie am Vortag“
+
+Das schlechte Ende. Es kommt, wenn die vierzehn Tage ablaufen und niemand das Blatt geholt hat. Es ist nie Pech: Man hat vorher beide Chancen gehabt.
+
+Um sechs Uhr früh bringt die Rohrpost den Angriffsbefehl. Er ist freundlich formuliert und dankt für die Geduld seit dem Jahr 100. Das Siegesfest findet trotzdem statt. Vom Krieg selbst sieht man nichts. Es folgen nur fünf Bilder, ohne Musik:
+
+1. **Die Umkleide.** Dreiundvierzig Haken, an allen hängen noch die Jacken. Kuriere werden wieder gebraucht.
+2. **Das Amt für Verbleib.** Ein Schreiber ändert eine Zahl. Neunzehn Jahre lang stand dort 57.318. Jetzt steht dort **57.361**.
+3. **Ein Kind** öffnet einen Brief. Es ist bis auf Namen und Datum derselbe Bescheid, den im Jahr 101 der Schüler Okafor bekam.
+4. **Das Schloss.** Pankraz trägt den vollen Teller zurück in die Küche.
+5. **Die Wand an der Rohrpostklappe.** Jemand hängt den Spielplan 120 auf. Acht Mannschaften, eine davon mit lauter fremden Namen.
+
+![Bescheid an ein Kind, Jahr 120](bilder/endspiel/vortag.svg)
+
+Kein Abspann. Man steht wieder im Hauptmenü, als wäre nichts gewesen. Von dort kann man am ersten der vierzehn Tage neu beginnen.
+
+**Ton:** Hier gibt es keine Pointe. Niemand war böse. Es hat nur keiner nachgefragt.
+
+**Im Spiel:** Der Name im Brief richtet sich nach der Mannschaft des Spielers. Im Bild ist es das Kind von Huber, dem Fullback der Rammböcke.
 
 ## Danach
 

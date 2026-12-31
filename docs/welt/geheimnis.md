@@ -66,7 +66,7 @@ So löst am Ende der Football selbst das Rätsel. Unterwegs sammelt man die Teil
 
 ## Hinweise im Lauf einer Saison
 
-Jeder Hinweis ist für sich harmlos. Erst zusammen ergeben sie ein Bild. Wer einen verpasst, kann das Rätsel trotzdem lösen: Nötig sind nur die drei mit Stern.
+Jeder Hinweis ist für sich harmlos. Erst zusammen ergeben sie ein Bild. Wer einen verpasst, kann das Rätsel trotzdem lösen. Die drei mit Stern sind die wichtigsten.
 
 | Zeitpunkt | Hinweis | Von wem |
 |---|---|---|
@@ -80,6 +80,44 @@ Jeder Hinweis ist für sich harmlos. Erst zusammen ergeben sie ein Bild. Wer ein
 | Vor dem Finale (12. 12.) | „Er antwortet nicht mehr. Ich grüße trotzdem.“ | Brandt |
 
 Die Termine stehen im [Spielplan](spielplan.md). Dort passen einige Orte gut zu den Hinweisen: An Spieltag 1 spielt man auf der Schlossinsel, an Spieltag 4 ist der Landsturm in der Stadt, und an den Spieltagen 3, 5 und 6 ist im Zentralarchiv ein Heimspiel. Weil der Spieler jedes Team führen kann, darf kein Hinweis am Gegner hängen. Wer nicht selbst dort spielt, erfährt ihn zwischen den Spielen.
+
+## Wie der Spieler die Fäden zusammenführt
+
+Das Spiel verrät die Lösung nicht. Es gibt drei Schritte, und nur der letzte ist nötig.
+
+**1. Sammeln.** Jeder Hinweis landet als loser Zettel hinten im [Dienstbuch](laufbahn.md).
+
+**2. Verbinden.** Der Spieler legt zwei Zettel nebeneinander. Passen sie zusammen, schreibt seine Figur einen Gedanken dazu:
+
+| Zettel | Gedanke |
+|---|---|
+| Der volle Teller + der Druck ändert sich nie | „In dem Zimmer bewegt sich niemand.“ |
+| Anträge liegen beim König + die Karte für den Nachfolger fehlt | „Es kann niemand mehr etwas entscheiden.“ |
+| Der Wortlaut des Befehls + der Tag, an dem die Helle klar war | „Es gab einen letzten Befehl. Er kam nie an.“ |
+| Brandts Gruß + das Kurierrecht | „Man muss hinein. Und es gibt einen Weg.“ |
+
+Passen sie nicht, steht dort: „Ein Zusammenhang wurde nicht beantragt.“
+
+**3. Handeln.** Nach dem gewonnenen Finale füllt der Spieler wie jedes Jahr den Anhänger der Tasche aus. Das Feld „Vermerk“ ist leer, und das Spiel sagt nichts dazu. Wer selbst **„eigenhändig“** hineinschreibt, dem öffnet sich die Tür. Es gilt auch, wenn er vorher keinen einzigen Zettel verbunden hat.
+
+## Wenn er es nicht tut
+
+| Was geschieht | Folge |
+|---|---|
+| **Finale gewonnen, Feld leer** | Eine normale Siegesfeier. Nachts hört man die Klappe, am Morgen ist die Tasche weg |
+| **Finale verpasst** | Ein anderes Team bringt die Tasche zur Tür. Die Zettel bleiben erhalten |
+
+In beiden Fällen bleibt der Befehl liegen, und im Februar rollen die [Kohlezüge](endspiel.md). Das ist die **zweite Chance**: Am fünften der vierzehn Tage steht Brandt vor der Umkleide. Er salutiert, diesmal vor dem Spieler, und sagt: „Ich weiß seit zwanzig Jahren, was hinter der Tür ist. Kommen Sie.“ Stich schreibt den Vermerk auf die Tasche.
+
+Das kanonische Ende bleibt so für jeden erreichbar. Wer selbst auf die Lösung kommt, hat aber mehr davon:
+
+| | Selbst gelöst | Von Brandt geführt |
+|---|---|---|
+| Im Zimmer | allein, mit Zeit zum Umsehen | Brandt wartet an der Tür |
+| Auswahl | drei Enden | nur das Blatt holen |
+| Bis zum Angriff | vierzehn Tage | noch neun |
+
+Wer auch Brandt abweist oder die Frist verstreichen lässt, kommt zum schlechten Ende: [„Wie am Vortag“](endspiel.md#wie-am-vortag).
 
 ## Was hinter der Tür wartet
 
