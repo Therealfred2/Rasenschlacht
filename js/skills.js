@@ -39,6 +39,8 @@ const PASSD={
  deflect:{sym:"Ψ",name:"Deflection",gruppe:"technik"},
  ballhawk:{sym:"◎",name:"Ballhawk",gruppe:"spezial"},
  lockdown:{sym:"▣",name:"Lockdown",gruppe:"spezial"}};
+// Hit Stick (Linebacker und Safeties): wer ihn hat, trifft hart, ohne dafür schwerer zu fassen zu bekommen
+const HARTTREFFEN={hitstick:{sym:"✺",name:"Hit Stick",gruppe:"technik"}};
 // Skills einzelner Positionen. Ohne den Skill ändert sich nichts, jede Stufe wirkt (B.wirkung)
 const POSITION={
  yac:{sym:"➟",name:"YAC Attack",gruppe:"technik"},
@@ -85,7 +87,7 @@ const SPEZIAL={
  retace:{sym:"★",name:"Return Ace",gruppe:"spezial"},
  gunner:{sym:"➹",name:"Gunner",gruppe:"spezial"},
  blockart:{sym:"⛊\uFE0E",name:"Block Artist",gruppe:"spezial"}};
-const SKILL={...SPEZIAL,...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT};
+const SKILL={...SPEZIAL,...ALLGEMEIN,...LAGE,...AKTIONEN,...KONTER,...LAUFMOVES,...WURF,...FANG,...PASSD,...POSITION,...LAUFBLOCK,...HECHT,...HARTTREFFEN};
 const armFrei=(p,k)=>p.halt!="fest"||!B.halten.ohneArm.includes(k);
 const skillStufe=(p,k)=>p.skills?.[k]||0;
 // wer den Ball fest in beiden Armen hat, hat keine Hand frei für Stiff Arm oder Spin Move

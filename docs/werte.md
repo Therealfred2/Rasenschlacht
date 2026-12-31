@@ -162,6 +162,8 @@ Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug h
 
 Tackles, Moves und Techniken kosten Ausdauer, Spezialitäten am meisten (`B.muede`).
 
+**Hit Stick** (✺, Technik, Linebacker und Safeties): Hartes Treffen kostet keinen Abzug mehr, je Stufe kommen 1,5 Prozentpunkte Fumble-Chance dazu (mal Ballhaltung, Sichere Hände mindert sie), und der Ballträger fällt nicht mehr nach vorn. Wer ihn hat, trifft auch als Computer und beim Sack hart. Träger: Keller und Schulz I. Zahlen: `B.hitstick`, gemessen mit `tests/messung_hitstick.js`.
+
 ## Positions-Skills
 
 Ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.

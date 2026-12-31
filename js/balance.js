@@ -49,6 +49,8 @@ const B={
  bluff:{chance:.35,anteilShowBlitz:.5,tarnung:.15,centerMalus:3},
  // Tackle-Wahl im Testmodus: Zu- oder Abschlag, Fumble wenn W10 + Kraft - Konzentration >= fumbleAb
  hit:{wrap:2,hit:-1,fumbleAb:12},
+ // Hit Stick: ausgleich hebt den Abzug beim harten Treffen auf, je Stufe kommt Fumble-Chance dazu, der Läufer fällt nicht nach vorn
+ hitstick:{ausgleich:1,fumble:.015},
  // Juke: so weit (in Kästchen) weicht der Läufer dafür nach hinten aus
  // Kampf um den Ball, wenn ein Verteidiger in Reichweite ist: W10+Coverage gegen W10+(Fangen+Konzentration)/2
  // dazu Sprungkraft, Größe und Techniken (fangen). sichern = Tacklebonus für "Mann sichern"

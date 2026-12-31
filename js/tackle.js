@@ -12,6 +12,8 @@ const schwung=p=>clamp((p.v||0)/p.sp,0,1);
 // zu Boden gehen; wer beweglich ist, steht schneller wieder auf (Ballträger und QB bleiben liegen)
 function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round((B.liegen[art]-p.a.agi*B.liegen.jeAgi+(p.gewicht-B.liegen.normalKg)*B.liegen.jeKg)*(1-skillStufe(p,"aufsteher")*B.allgemein.aufsteher)))}
 // ---------- Tackle ----------
+// ohne Ansage trifft nur hart, wer den Hit Stick hat (bei ihm kostet es nichts)
+const selbstStil=d=>skillStufe(d,"hitstick")?"hit":undefined;
 // true, wenn gerade eine Frage offen ist oder der Spielzug vorbei ist
 function tackleAttempts(c,holder){
  for(const d of team(1)){
@@ -20,7 +22,7 @@ function tackleAttempts(c,holder){
   if(dist(d,holder)>B.tackle.reichweite){if(c&&kannHechten(d,c)&&hechten(d,c))return true;continue}
   if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode())){duel(d,c);return true}
   if(holder==G.pl[0]&&holder.y>=G.los&&entwischt(holder,d))continue;
-  if(tackle(d,holder)||G.lose)return true}
+  if(tackle(d,holder,null,selbstStil(d))||G.lose)return true}
  return false}
 // Diving Tackle: der Läufer ist knapp außer Reichweite und zieht davon. Einmal je Verteidiger und Spielzug
 function kannHechten(d,c){
@@ -60,7 +62,7 @@ function fumbleChance(c,style,sack){const F=B.fumble;
 // Tackle mit den Würfeln wx (Verteidiger) und wy (Ballträger): beide Summen und ob das Tackle sitzt. Ändert nichts, dieselbe Formel gilt für Wurf und Anzeige
 function tackleWurf(wx,wy,d,c,move,style,hecht){
  const x=wx+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")+schwung(d)*B.dive.schwung-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=wy+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves*B.tackle.jeWeitererMove:0);
- const hit=B.hit[style]||0,T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
+ const hit=(B.hit[style]||0)+(style=="hit"&&skillStufe(d,"hitstick")?B.hitstick.ausgleich:0),T=B.tackle,mehr=wucht(c)-wucht(d),anlauf=clamp(mehr*T.jeWucht,-T.wuchtMax,T.wuchtMax)*(move=="truck"?2:1);
  return{x,y,mehr,sitzt:x+T.bonus+hit+(d.secure?B.ball.sichern:0)>=y+anlauf}}
 // Wahrscheinlichkeit (0 bis 1), dass das Tackle sitzt: alle 100 Würfelpaare durchgezählt
 function tackleChance(d,c,move,style,hecht){
@@ -81,11 +83,13 @@ function tackle(d,c,move,style,hecht){
 // der Ballträger geht zu Boden: Touchdown, Sack, Fumble oder einfach das Ende des Spielzugs
 function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
  const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),T=B.tackle;
- fx(d,hecht?"hecht":"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
+ const stick=style=="hit"?skillStufe(d,"hitstick"):0;
+ fx(d,hecht?"hecht":stick?"hitstick":"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
  // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
- if(!qbHinten())c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
+ // wer mit Hit Stick getroffen wird, kippt nicht mehr nach vorn
+ if(!qbHinten()&&!stick)c.y-=clamp(mehr*T.jeSchub,0,T.schubMax);
  if(c.y<ENDZONE){touchdown();return true}
  if(qbHinten()){G.ausgang.sack=true;inc(d,"Sacks");inc(c,"Sacks kassiert");if(d.beat)inc(d.beat,"Sacks zugelassen")}
  else if(c.y>G.los)inc(d,"TFL");
- if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]-skillStufe(c,"haende")>=B.hit.fumbleAb||rnd()<fumbleChance(c,style,qbHinten())*haltFaktor(c,d)){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
+ if(style=="hit"&&d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]-skillStufe(c,"haende")>=B.hit.fumbleAb||rnd()<(fumbleChance(c,style,qbHinten())+stick*B.hitstick.fumble*(1-skillStufe(c,"haende")*B.allgemein.haende))*haltFaktor(c,d)){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
  finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}
