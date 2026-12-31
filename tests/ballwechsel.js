@@ -1,7 +1,7 @@
 // Liegt der Ball nach jedem Ballwechsel dort, wo der Spielzug endete (für den Gegner gespiegelt, Touchbacks in der Mitte)? Aufruf: node tests/ballwechsel.js
 const {seite}=require('./helfer');
 (async()=>{const{b,p,err}=await seite();
-const r=await p.evaluate(()=>{still();startwert(11);computerSpielt();const fehler=[],soll=(ok,was)=>{if(!ok)fehler.push(was)},z={downs:0,links:0,rechts:0,fake:0,ueben:0,interception:0,fumble:0,touchback:0,puntTot:0,puntReturn:0,puntFumble:0,muff:0,kickReturn:0,kickFumble:0,kickTouchback:0,onside:0};
+const r=await p.evaluate(()=>{still();startwert(11);computerSpielt();const fehler=[],soll=(ok,was)=>{if(!ok)fehler.push(was)},z={downs:0,links:0,rechts:0,fake:0,ueben:0,interception:0,fumble:0,touchback:0,puntTot:0,puntReturn:0,puntFumble:0,muff:0,kickReturn:0,kickFumble:0,kickTouchback:0,onside:0,returnTouchback:0};
  const laeufe=PLAYS.filter(q=>q.gaps),soller=()=>{const c=G.carrier;return-clamp(c.x+G.off-10.5,-HASH,HASH)};
  // im ganzen Spiel
  for(let i=0;i<500;i++){
@@ -43,6 +43,13 @@ const r=await p.evaluate(()=>{still();startwert(11);computerSpielt();const fehle
   else if(G.flipped){z[art=="punt"?"puntReturn":"kickReturn"]++;gleich(off,hash(G.carrier.x),art+" Return")}
   else{const eigen=p.poss=="h";/Muff/.test(t)?z.muff++:/Onside/.test(t)?z.onside++:z.puntTot++;gleich(off,eigen?hash(land.x):-hash(land.x),art+" tot")}
   danach(art)}
+ // der Returner verliert den Ball durch die gegnerische Endzone: Touchback an der eigenen 20 des Teams, das gekickt hat
+ for(let i=0;i<80;i++)for(const art of["punt","ko"]){
+  setMode("game");kickoffGame();ablaufen();G.kickingOff=false;
+  if(art=="punt"){startPossession({poss:"h",n:30},"");Object.assign(G,{dn:4,fd:5});startPunt();snapPunt(false)}else{startKickoff("h");koSetup.kick="tief";kickoff()}
+  let weg=false;ablaufen(undefined,()=>{const c=G.carrier;if(!weg&&G.flipped&&c&&!G.lose){weg=true;c.y=4.6;umwerfen(c,"tackle");fumble(c,"Test.");Object.assign(G.lose,{x:c.x+3,vy:-1.5})}});
+  if(!/durch die Endzone/.test($("msg").textContent)||!G.plan)continue;
+  z.returnTouchback++;soll(G.plan.poss=="h"&&G.plan.n==32&&!G.plan.off,`${art}: Touchback nach Return-Fumble bei ${JSON.stringify(G.plan)}`)}
  B.fumble.tackle=tackle0;B.st.fangAb=fang0;
  for(const k in z)soll(z[k]>0,"nie vorgekommen: "+k);
  return{fehler:[...new Set(fehler)].slice(0,6),...z}});

@@ -51,7 +51,7 @@ function puntDone(){
   if(r.td)return touchdown(d);
   if(r.behalten)G.plan=ball(o,r.n,r.off);
   else if(r.safety){G.pts[o]+=2;G.plan={kickoff:d,n:32}}
-  else G.plan=r.fumble?ball(o,40-r.n,r.off):ball(d,r.n,r.off)}
+  else G.plan=r.fumble?r.n<=.5?ball(o,32):ball(o,40-r.n,r.off):ball(d,r.n,r.off)} // in der Endzone gesichert oder hindurch: Touchback
  endOfPlay("")}
 
 // ---------- Snap ----------

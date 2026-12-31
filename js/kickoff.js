@@ -113,7 +113,7 @@ function koDone(secs){
  const o=G.poss,d=other(o),x=G.puntResult,ball=(poss,n)=>({poss,n,off:x.off||0});
  G.clock=Math.max(0,G.clock-secs);G.running=false;G.kicked=false;G.plan=null;
  if(x.td&&!x.behalten){G.pts[d]+=6;G.try=d;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
- G.plan=x.behalten?ball(o,x.n):x.fumble?ball(o,40-x.n):ball(d,x.n);
+ G.plan=x.behalten?ball(o,x.n):x.fumble?x.n<=.5?{poss:o,n:32,off:0}:ball(o,40-x.n):ball(d,x.n);
  endOfPlay("")}
 function koControls(){
  if(G.phase=="post"&&!G.kickingOff)return btn("Nächster Kickoff",newKo,"go");
