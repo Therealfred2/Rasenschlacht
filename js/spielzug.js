@@ -7,7 +7,7 @@ const SPIELZUG=()=>({
  t:0,caught:0,carrier:null,air:null,wind:null,run:false,pass:false,gap:null,moves:0,thrower:null,hurried:false,askBall:false,
  qbStart:null,playdef:{},runner:null,options:null,
  // Ergebnis, das nach dem Spielzug ausgewertet wird
- gain:0,n0:null,turnSpot:null,kicked:false,lose:null,zurueck:null,
+ gain:0,sack:false,n0:null,turnSpot:null,kicked:false,lose:null,zurueck:null,
  // Punt und Return
  punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null,
  // Field Goal
