@@ -91,6 +91,8 @@ const B={
  // Fußarbeit: Seitenlinie (Abstände in Feldern, Wurf W10 + Wert), Richtungswechsel, QB in der Pocket
  fuss:{nah:1.2,aufDerLinie:.6,noetig:13,schwerer:2,toeTap:2,schnitt:.5,pocket:.05,wurfImLauf:7},
  // Hebel im Block (in Würfelpunkten): für jeden Kleineren; Get Low je Stufe zusätzlich
+ // Masse im Blockwurf: zählt erst ab diesem Gewichtsverhältnis (ein Lineman gegen einen Linebacker liegt darunter)
+ masse:{ab:1.35,faktor:5,hoechst:2},
  hebel:{jeCm:.02,hoechst:1.2,getLow:.4,getLowJeCm:.008,getLowDeckel:.4},
  spezial:{ice:{nerven:.5,ruhe:.05},coffin:{aus:1,kante:.2,breite:1.6},retace:{entgleiten:.35,auge:1,wahl:4},gunner:{duell:3,tempo:.07},blockart:{duell:1,weite:.2,frei:.01}},
  allgemein:{lunge:.15,aufsteher:.2,haende:.25,kapitaen:.5},

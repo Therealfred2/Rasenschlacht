@@ -292,3 +292,7 @@ Zahlen in `B.fuss`. Fängt ein Receiver näher als `nah` Felder an der Seitenlin
 ## Hebel und Get Low
 
 Im Block (Laufblock, Schieben, Bull Rush) bekommt der Kleinere je cm Unterschied `B.hebel.jeCm` Würfelpunkte, höchstens `hoechst`. **Get Low** (▽, Technik) legt je Stufe `getLow` dazu, und bei Kleineren noch bis `getLowDeckel` mehr. Träger: Kraus (C) und Tanaka (NT). Teams dürfen Spieler ab 120 cm haben. Gemessen mit `tests/messung_hebel.js`.
+
+## Masse im Block
+
+Gegenstück zum Hebel: Wiegt jemand mehr als das `B.masse.ab`-fache seines Gegenübers, bekommt er im Blockduell (Laufblock, Bull Rush) `(Gewichtsverhältnis − ab) × faktor` Würfelpunkte, höchstens `hoechst`. Unterhalb der Schwelle (etwa Lineman gegen Linebacker) ändert sich nichts. Leichte Zwerge verlieren dadurch einen großen Teil ihres Hebelvorteils. Gemessen mit `tests/messung_zwerge.js`.

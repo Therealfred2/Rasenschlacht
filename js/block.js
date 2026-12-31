@@ -14,6 +14,9 @@ function aim(d){const qb=G.pl[0],side=d.x<qb.x?-1:1;
  if(d.move=="inside")return d.since<B.rush.insideNach?{x:clamp(d.x+side*3,1-G.off,20-G.off),y:d.y+3}:{x:qb.x+side*.8,y:qb.y};
  return qb}
 // ---------- Blockduelle ----------
+// Masse: wer im Verhältnis deutlich schwerer ist als sein Gegenüber, drückt ihn leichter weg (das Gegenstück zum Hebel)
+const masse=(p,gegen)=>{const M=B.masse;return clamp((p.gewicht/gegen.gewicht-M.ab)*M.faktor,0,M.hoechst)};
+const koerperBonus=(p,gegen)=>hebel(p,gegen)+masse(p,gegen);
 // Hebel: wer kleiner ist als sein Gegenüber, kommt leichter darunter. Get Low macht mehr daraus, auch ohne Größenunterschied
 function hebel(p,gegen){
  const H=B.hebel,kleiner=Math.max(0,gegen.groesse-p.groesse),s=skillStufe(p,"getlow");
@@ -50,14 +53,14 @@ function passContest(o){
  anstrengen(d,B.muede.technik[A.gruppe]);anstrengen(o,B.muede.technik[KONTER[c].gruppe]);
  if(c=="cut"){o.next=G.t+P.abstandWurf;return cutBlock(o,d)}
  // beim Bull Rush geht es ums Drücken, da zählt auch der Hebel
- const drueckt=d.move=="bull",x=d10()+o.a.pbk+help+konterBonus(o,d,k,c)+(drueckt?hebel(o,d):0),y=d10()+d.a.prs+aktionsBonus(d,k)+vorteil(d,o,k)+B.skills.ausgleich+(drueckt?hebel(d,o):0),m=x-y;o.next=G.t+P.abstandWurf;fx(d,k);
+ const drueckt=d.move=="bull",x=d10()+o.a.pbk+help+konterBonus(o,d,k,c)+(drueckt?koerperBonus(o,d):0),y=d10()+d.a.prs+aktionsBonus(d,k)+vorteil(d,o,k)+B.skills.ausgleich+(drueckt?koerperBonus(d,o):0),m=x-y;o.next=G.t+P.abstandWurf;fx(d,k);
  if(m<=P.durchbruch+A.durch*B.skills.leichter){release(o,d);d.beat=o;o.stun=P.betaeubtNachDurchbruch;d.cool=G.t+P.betaeubtNachDurchbruch;d.turned=true;say(`${d.label} ist mit ${A.name} durch!`)}
  else if(m<=P.druck+A.druck*B.skills.leichter)d.boost=5;
  else if(m>=P.pancake-A.kipp*B.skills.leichter){release(o,d);umwerfen(d,"pancake");inc(o,"Pancakes");fx(o,"pancake");say(`Pancake! ${o.label} legt ${d.label} flach.`)}
  else if(m>=P.anker){d.boost=-A.halt;schieben(d,0,-.35)}}
 function runContest(o){
  const d=o.eng,L=B.laufblock,help=blockHelp(o,d,1.4,"rbk");
- const x=d10()+blockValue(o.a.rbk)+help+(o.pulled?skillStufe(o,"pull")*B.wirkung.pull:0)+hebel(o,d),y=d10()+blockValue(d.a.rst)+skillStufe(d,"shed")*B.wirkung.shed+hebel(d,o),m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
+ const x=d10()+blockValue(o.a.rbk)+help+(o.pulled?skillStufe(o,"pull")*B.wirkung.pull:0)+koerperBonus(o,d),y=d10()+blockValue(d.a.rst)+skillStufe(d,"shed")*B.wirkung.shed+koerperBonus(d,o),m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
  o.next=G.t+L.abstandWurf;
  if(m<L.patt)return;
  if(m>=L.pancake-(win==o?skillStufe(o,"flach")*B.wirkung.flach:0)){release(o,d);umwerfen(lose,"pancake");inc(win,"Pancakes");fx(win,"pancake");say(`Pancake! ${win.label} legt ${lose.label} flach (${roll(x)}:${roll(y)}).`);return}
