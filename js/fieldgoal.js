@@ -107,7 +107,7 @@ function fgControls(){
  if(!G.kicking){chips("Rolle",[["Du kickst",fgSetup.role=="kick",set("role","kick")],["Du blockst",fgSetup.role=="block",set("role","block")]]);
  chips("Weite",FG_DIST.map(([n,l])=>[l,fgSetup.n==n,set("n",n)]));
  chips("Ball",[[-1,"linke Hashmark"],[0,"Mitte"],[1,"rechte Hashmark"]].map(([h,l])=>[l,fgSetup.hash==h,set("hash",h)]));
- chips("Kicker",["K1","K2","K3"].map(id=>[`${OFFP[id].name} (${OFFP[id].art})`,fgSetup.kicker==id,set("kicker",id)]))}
+ chips("Kicker",["K1","K2","K3"].map(id=>[`${spielerDaten(id).name} (${spielerDaten(id).art})`,fgSetup.kicker==id,set("kicker",id)]))}
  if(fgSetup.role=="kick"){btn("Kick!",()=>snapFg(false),"go");if(!G.pat)btn("Fake: laufen",()=>snapFg(true));
   if(G.kicking&&!G.pat)btn("Zurück zum Playbook",()=>{G.kicking=false;nextDown()})}
  else{chips("Aufstellung",Object.entries(FG_FRONTS).map(([k,l])=>[l,fgSetup.front==k,set("front",k)]));btn("Snap!",()=>snapFg(false),"go")}}

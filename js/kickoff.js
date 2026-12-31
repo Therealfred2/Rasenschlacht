@@ -122,7 +122,7 @@ function koControls(){
  if(!G.kickingOff)chips("Rolle",[["Du kickst",koSetup.role=="punt",set("role","punt")],["Du returnst",koSetup.role=="return",set("role","return")]]);
  if(koSetup.role=="punt"){
   chips("Kick",Object.entries(KO_KICKS).map(([k,l])=>[l,koSetup.kick==k,()=>{koSetup.kick=k;render()}]));
-  if(!G.kickingOff)chips("Kicker",["K1","K2","K3"].map(id=>[`${OFFP[id].name} (${OFFP[id].art})`,koSetup.kicker==id,set("kicker",id)]));
+  if(!G.kickingOff)chips("Kicker",["K1","K2","K3"].map(id=>[`${spielerDaten(id).name} (${spielerDaten(id).art})`,koSetup.kicker==id,set("kicker",id)]));
   btn("Kickoff!",kickoff,"go")}
  else{chips("Aufstellung",Object.entries(KO_FRONTS).map(([k,l])=>[l,koSetup.front==k,set("front",k)]));btn("Bereit!",kickoff,"go")}}
 const koStatus=()=>`Special Teams: ${koSetup.role=="punt"?"Du kickst":"Du returnst"}, Kickoff.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;

@@ -34,7 +34,7 @@ const STATS=[
  ["Punt Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]]];
 // alle Spieler einer Kategorie, die besten zuerst
 const statRows=([,side,has,rank],club)=>Object.entries(G.st).filter(([key,s])=>+key[0]==side&&(key.split("|")[1]||"")==club&&has(s))
- .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:(side?DEFP:OFFP)[key.slice(1).split("|")[0]],s}));
+ .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:spielerDaten(key.slice(1).split("|")[0],club),s}));
 const statTable=(cols,rows)=>`<div class="scroll"><table><thead><tr><th>Spieler</th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([name,s])=>`<tr><th>${name}</th>${cols.map(([,f])=>`<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function statsPanel(){
  const teil=club=>STATS.map(cat=>{const rows=statRows(cat,club);

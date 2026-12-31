@@ -15,7 +15,7 @@ function profile(){
  placeBeside(box,p)}
 // verbleibende Kraft in Prozent; die Werte darunter sind die ausgeruhten
 function wechselButton(p){
- const stamm=(p.side?DEFP:OFFP)[p.stammKey.slice(1).split("|")[0]],ersatz=p.key!=p.stammKey;
+ const[id,club]=p.stammKey.slice(1).split("|"),stamm=spielerDaten(id,club),ersatz=p.key!=p.stammKey;
  const b=el("button",{className:"btn route",textContent:ersatz?`Zurück: #${stamm.nr} ${stamm.name}`:"Auswechseln"});
  b.onclick=()=>wechsleHand(p);return b}
 const kraftBalken=p=>`<div class="kraft">Kraft ${100-Math.round(p.muede)} %${muedeMalus(p.muede)>=.5?` · Werte −${muedeMalus(p.muede).toFixed(1).replace(".",",")}`:""}<i><b style="width:${100-p.muede}%"></b></i></div>`;

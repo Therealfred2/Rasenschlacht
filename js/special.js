@@ -202,7 +202,7 @@ function puntControls(){
  if(!G.punting){chips("Rolle",[["Du puntest",stSetup.role=="punt",set("role","punt")],["Du returnst",stSetup.role=="return",set("role","return")]]);
  chips("Ball",[[32,"eigene 20"],[26,"eigene 35"],[20,"Mittellinie"]].map(([n,l])=>[l,stSetup.spot==n,set("spot",n)]))}
  if(stSetup.role=="punt"){
-  if(!G.punting)chips("Punter",["P1","P2","P3"].map(id=>[`${OFFP[id].name} (${OFFP[id].art})`,stSetup.punter==id,set("punter",id)]));
+  if(!G.punting)chips("Punter",["P1","P2","P3"].map(id=>[`${spielerDaten(id).name} (${spielerDaten(id).art})`,stSetup.punter==id,set("punter",id)]));
   chips("Punt",Object.entries(KICKS).map(([k,l])=>[l,stSetup.kick==k,()=>{stSetup.kick=k;render()}]));
   btn("Punt!",()=>snapPunt(false),"go");btn("Fake: laufen",()=>snapPunt(true));
   if(G.punting)btn("Zurück zum Playbook",()=>{G.punting=false;nextDown()})}

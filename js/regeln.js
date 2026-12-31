@@ -40,6 +40,13 @@ function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...p
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
 // ---------- Aufstellung ----------
+// Ein Verein hat eine Offense- und eine Defense-Einheit. Jede darf eigene Spieler mitbringen
+// (team.kader, je Spieler optional mit body:[Größe,Gewicht]); was fehlt, kommt aus dem Grundkader.
+const istDefense=id=>/^(DL|LB|DB|RET)/.test(id);
+const einheiten=verein=>G.mode!="game"||!verein?[TEAMS_O[G.teamO],TEAMS_D[G.teamD]]:
+ verein=="h"?[TEAMS_O[spielSetup.myO],TEAMS_D[spielSetup.myD]]:[TEAMS_O[spielSetup.cpuO],TEAMS_D[spielSetup.cpuD]];
+const einheit=(id,verein)=>einheiten(verein)[istDefense(id)?1:0];
+const spielerDaten=(id,verein)=>einheit(id,verein).kader?.[id]||(istDefense(id)?DEFP:OFFP)[id];
  // Spielerwert (1 bis 15) in den Wert umrechnen, mit dem gewürfelt wird, und zurück
 const intern=v=>clamp(B.skala.mitteIntern+(v-B.skala.mitte)*B.skala.schritt,1,10);
 const extern=a=>B.skala.mitte+(a-B.skala.mitteIntern)/B.skala.schritt;
@@ -53,8 +60,8 @@ function line(side,list){
  const los=losY();
  for(const[id,row,col]of list){
   const pos=id.replace(/\d/,""),stamm=id=="P1"?punterId():id,verein=G.mode=="game"?"|"+(side?other(G.poss):G.poss):"";
-  const wer=vertreter(side,stamm,verein,pos),data=(side?DEFP:OFFP)[wer],a={...data.a};
-  const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],mod=team.mod[pos]||{},rel=staerkePlus(side),zeigen={...a};
+  const wer=vertreter(side,stamm,verein,pos),club=verein.slice(1),data=spielerDaten(wer,club),a={...data.a};
+  const team=einheit(wer,club),mod=team.mod[pos]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
   const key=side+wer+verein,muede=ermuedung(key),malus=muedeMalus(muede);
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);
@@ -62,7 +69,7 @@ function line(side,list){
   // nicht jede Position hat jeden Blockwert; wer doch in die Lage kommt, ist darin schwach
   for(const k of["rbk","pbk","prs","rst","tck"])a[k]??=intern(B.ohneWert);
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  const[groesse,gewicht]=BODY[wer],rolle=(side?DEFP:OFFP)[stamm].role;
+  const[groesse,gewicht]=data.body||BODY[wer],rolle=spielerDaten(stamm,club).role;
   G.pl.push({id,pos,side,stammKey:side+stamm+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
    skills:data.skills,sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();

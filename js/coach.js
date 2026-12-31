@@ -25,7 +25,7 @@ const erfolg=k=>{const e=coachErfolg[angreifer()+k];return e?e.summe/(e.n+2):0};
 // ---------- Wer ist worin stärker? ----------
 // Durchschnitt eines Wertes über die Stammspieler, mit den Zu- und Abschlägen des Teams
 function staerke(side,positionen,attrs){
- const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],daten=side?DEFP:OFFP;let s=0,n=0;
+ const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],daten={...side?DEFP:OFFP,...team.kader};let s=0,n=0;
  for(const pos of positionen)for(const id of Object.keys(daten).filter(k=>k.replace(/\d/,"")==pos))for(const a of attrs)
   if(daten[id].a[a]!=null){s+=intern(daten[id].a[a]+(team.alle||0)+(team.mod[pos]?.[a]||0));n++}
  return n?s/n:5}
