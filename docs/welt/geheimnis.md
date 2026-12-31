@@ -85,7 +85,7 @@ Die Termine stehen im [Spielplan](spielplan.md). Dort passen einige Orte gut zu 
 
 Das Spiel verrät die Lösung nicht. Es gibt drei Schritte, und nur der letzte ist nötig.
 
-**1. Sammeln.** Jeder Hinweis landet als loser Zettel hinten im [Dienstbuch](laufbahn.md).
+**1. Sammeln.** Jeder Hinweis kommt mit der [Post zwischen den Spieltagen](post.md) und landet als loser Zettel hinten im [Dienstbuch](laufbahn.md).
 
 **2. Verbinden.** Der Spieler legt zwei Zettel nebeneinander. Passen sie zusammen, schreibt seine Figur einen Gedanken dazu:
 
