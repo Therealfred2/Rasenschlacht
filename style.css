@@ -57,7 +57,6 @@ h1{font:36px/1.05 var(--titel);margin:0 0 8px}
 canvas.preview{border-radius:6px;margin:6px 0 0}.hint{margin:8px 0;font-size:15px}
 .chips{margin:10px 0}.chips>b,.klappe>b{display:block;margin:0 0 6px;font-size:15px}.chips>div{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:700 15px/1.25 system-ui;padding:4px 14px;min-height:46px;border:0;border-radius:10px;background:var(--karte);color:var(--ink);cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chips.reihe>div{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.chips.reihe .chip{flex:none;white-space:nowrap}
 .chips.raster>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.chips.spalte>div{display:grid}.chips.spalte .chip{text-align:left}
 .chips.arten>div{justify-content:space-between;gap:0}.chips.arten .chip,.chips.arten .chip[aria-pressed=true]{padding:0 8px;border-radius:0;background:none;color:var(--ink);border-bottom:4px solid transparent}.chips.arten .chip[aria-pressed=true]{border-color:var(--ink)}
 .reiter{display:flex;gap:2px;padding:4px;margin:4px 0 10px;border-radius:12px;background:var(--rinne)}.reiter button{flex:1 1 auto;min-height:44px;padding:0 4px;border:0;border-radius:9px;background:none;color:var(--ink);font:700 15px system-ui;cursor:pointer}.reiter button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -103,3 +102,4 @@ h2{font-size:14px;margin:10px 0 4px}
 #stats th:first-child{padding:0;text-align:left}#stats tbody button{width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15px system-ui;text-align:left;cursor:pointer}#stats tbody button::after{content:" ▾";opacity:.6}#stats tbody [aria-expanded=true]::after{content:" ▴"}
 #stats .mehr td{height:auto;padding:4px 0 10px;border:0}#stats dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin:0;font-size:14px}#stats dl div{display:flex;justify-content:space-between}#stats dd{margin:0;font-weight:700}
 #menue h3{font:19px var(--titel);margin:16px 0 4px}#menue .reiter{--rinne:#22382a}
+.formation{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;margin:10px 0}.formation button,.formation select{height:48px;box-sizing:border-box;border:0;border-radius:10px;background:var(--karte);color:var(--ink);font:700 16px system-ui;cursor:pointer}.formation button{padding:0 0 4px;font-size:28px;line-height:1}.formation select{min-width:0;padding:0 12px}

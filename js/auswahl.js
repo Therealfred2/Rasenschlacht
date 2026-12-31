@@ -30,13 +30,11 @@ function toggleFav(kind,key){
  try{localStorage.setItem("rs-fav",JSON.stringify(favs))}catch{}
  render()}
 const hinweis=text=>$("ctl").append(el("p",{className:"hint",textContent:text}));
-// Überschrift mit Auswahlknöpfen; items: [Text, gewählt?, Funktion]. art: "" umbrechen, "reihe" seitlich wischen, "raster" zwei Spalten
+// Überschrift mit Auswahlknöpfen; items: [Text, gewählt?, Funktion]. art: "" umbrechen, "raster" zwei Spalten
 function chips(label,items,art=""){
  const box=el("div",{className:"chips "+art}),row=el("div",{});if(label)box.append(el("b",{textContent:label}));
  for(const[text,on,fn]of items){const b=el("button",{className:"chip",textContent:text});b.setAttribute("aria-pressed",on);b.onclick=fn;row.append(b)}
  box.append(row);$("ctl").append(box);
- // in einer Wischreihe bleibt die Wahl im Bild
- if(art=="reihe"){const an=row.querySelector("[aria-pressed=true]");if(an)row.scrollLeft=an.offsetLeft-row.offsetLeft-(row.clientWidth-an.offsetWidth)/2}
  return box}
 // Reiter gelten je Seite und bleiben über die Spielzüge hinweg stehen
 const reiterJetzt={off:"Coach",def:"Coach"};
@@ -73,6 +71,12 @@ function pickFormation(form){
  choose((l.find(p=>p.cat==G.ofilter)||l[0]).id)}
 function karten(ids,breit){
  const row=el("div",{className:breit?"liste":"book"});row.append(...ids.map(id=>card(playById(id),breit)));$("ctl").append(row)}
+// Formation: Liste in voller Breite, mit den Pfeilen blättert man zur vorigen und nächsten
+function formationWahl(jetzt){
+ const box=el("div",{className:"formation"}),sel=el("select",{}),n=FORM[0].length;sel.setAttribute("aria-label","Formation");
+ FORM[0].forEach(([name],i)=>sel.add(new Option(name,i,false,i==jetzt)));sel.onchange=()=>pickFormation(+sel.value);
+ const pfeil=(text,name,d)=>{const b=el("button",{type:"button",textContent:text});b.setAttribute("aria-label",name);b.onclick=()=>pickFormation((jetzt+d+n)%n);return b};
+ box.append(pfeil("‹","Vorige Formation",-1),sel,pfeil("›","Nächste Formation",1));$("ctl").append(box)}
 function offenseBook(){
  // nach dem Aufstellen und ohne Huddle bleibt die Formation, wie sie ist
  const current=playById(G.pid),locked=G.set||clocked()&&!G.huddle,usable=id=>playById(id)&&(!locked||playById(id).form==current.form);
@@ -81,7 +85,7 @@ function offenseBook(){
  if(r=="Favoriten"){
   const l=favs.off.filter(usable);if(l.length)return karten(l,true);
   return hinweis(favs.off.length?"Keiner deiner Favoriten passt zu dieser Formation.":"Noch keine Favoriten. Der Stern unten links merkt sich den gewählten Spielzug.")}
- if(!locked)chips("Formation",FORM[0].map(([name],i)=>[name,i==current.form,()=>pickFormation(i)]),"reihe");
+ if(!locked)formationWahl(current.form);
  chips("",[[null,"Alle"],...CATS.map(c=>[c,c.replace("Mittlerer","Mittel").replace(/(er)? Pass$/,"")])].map(([c,text])=>[text,G.ofilter==c,()=>{G.ofilter=c;render()}]),"arten");
  const l=PLAYS.filter(pl=>pl.form==current.form&&(!G.ofilter||pl.cat==G.ofilter));
  if(l.length)karten(l.map(pl=>pl.id));else hinweis("In dieser Formation gibt es keinen Spielzug dieser Art.")}
