@@ -1,3 +1,18 @@
+# Rasenschlacht
+
+**American Football im Dampfzeitalter.**
+
+Im Königreich Kesselmark hat alles seine Ordnung: Jeder Antrag braucht einen Stempel, jeder Stempel einen Antrag. Nur auf dem Rasen geht es anders zu. Dort treten acht Bezirke gegeneinander an, mit Menschen, Orks, Elfen und Zwergen, viel Dampf und noch mehr Schnurrbärten.
+
+Rasenschlacht ist ein Footballspiel für den Browser:
+
+- **Offense und Defense** mit Formationen, Spielzügen und Deckungen
+- **Ganze Spiele** mit Vierteln und Spieluhr oder ein schneller **Two-Minute Drill**
+- **Special Teams:** Kickoff, Punt, Field Goal und Extrapunkt
+- **Spieler mit eigenen Werten und Skills**, die im Lauf des Spiels ermüden
+- **Eigene Teams** als Tabelle exportieren und laden
+
+Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 # Rasenschlacht Live
 
 | Datei | Inhalt |
