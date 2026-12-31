@@ -7,9 +7,9 @@ const KICKS={weit:"Weit",hoch:"Hoch",aus:"Ins Aus"};
 const FRONTS_ST={block:"Block rushen",return:"Return aufbauen",sicher:"Auf Fake achten"};
 const PUNT_TEAM=[["P1",5.5,10],["FB",2.5,9],["OL1",0,8],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12],["TE1",0,13],["TE2",0,7],["WR1",0,1],["WR2",0,19]];
 const RETURN_TEAMS={
- block:[["DL1",-1,7],["DL2",-1,8.5],["DL3",-1,10],["DL4",-1,11.5],["DL5",-1,13],["LB1",-1,6],["LB3",-1,14],["DB1",-2,1],["DB2",-2,19],["LB2",-4,10],["RET1",-17,10]],
- return:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["DL5",-1,14],["LB1",-5,7],["LB3",-5,13],["DB1",-2,1],["DB2",-2,19],["DB3",-9,6],["DB4",-9,14],["RET1",-17,10]],
- sicher:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-3,7],["LB2",-4,10],["LB3",-3,13],["DB1",-2,1],["DB2",-2,19],["DB3",-6,6],["DB4",-6,14],["RET1",-17,10]]};
+ block:[["DL1",-1,7],["DL2",-1,8.5],["DL3",-1,10],["DL4",-1,11.5],["DL5",-1,13],["LB1",-1,6],["LB3",-1,14],["DB1",-2,1],["DB2",-2,19],["LB2",-4,10],["RET",-17,10]],
+ return:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["DL5",-1,14],["LB1",-5,7],["LB3",-5,13],["DB1",-2,1],["DB2",-2,19],["DB3",-9,6],["DB4",-9,14],["RET",-17,10]],
+ sicher:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-3,7],["LB2",-4,10],["LB3",-3,13],["DB1",-2,1],["DB2",-2,19],["DB3",-6,6],["DB4",-6,14],["RET",-17,10]]};
 const stPlayer=id=>G.pl.find(p=>p.id==id);
 const punterId=()=>G.mode=="st"?stSetup.punter:TEAMS_O[G.teamO].punter;
 const eigene=n=>n>20?`eigenen ${fmt(yd(40-n))}`:n<20?`gegnerischen ${fmt(yd(n))}`:"Mittellinie";
@@ -80,7 +80,7 @@ function holdUp(blocker,runner,a,b){
   blocker.next=G.t+B.st.duellAlle;
   if(d10()+b>d10()+a+B.st.blockBonus){release(blocker,runner);blocker.stun=8;runner.cool=G.t+8}}}
 function puntTick(){
- G.t++;const P=B.st,punter=stPlayer("P1"),ret=stPlayer("RET1"),kicked=!!G.punt;
+ G.t++;const P=B.st,punter=stPlayer("P1"),ret=stPlayer("RET"),kicked=!!G.punt;
  const blocker=team(0).filter(p=>["OL","TE","FB"].includes(p.pos)),gunner=team(0).filter(p=>p.pos=="WR");
  const rusher=team(1).filter(p=>p.rush),jammer=team(1).filter(p=>p.pos=="DB"&&p.id<"DB3");
  for(const p of G.pl)if(p.stun>0)p.stun--;
@@ -115,7 +115,7 @@ function kickPunt(){
  G.punt={land:{x,y},yards,aus,call:null,spot:G.n};
  G.air={p:ret1(),to:{x,y},x:punter.x,y:punter.y,age:0,left:hang};G.ball=punter;fx(punter,"throw");inc(punter,"Punts");
  say(shank?"Der Punt ist dem Punter über den Spann gerutscht!":`Punt! ${KICKS[k]}.`)}
-const ret1=()=>stPlayer("RET1");
+const ret1=()=>stPlayer("RET");
 // Entscheidung des Returners, kurz bevor der Ball kommt; true, wenn eine Frage offen ist
 function callCatch(){
  const ret=ret1(),land=G.punt.land,near=team(0).filter(p=>!p.eng&&dist(p,land)<B.st.bedraengt).length;

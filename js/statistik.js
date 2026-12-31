@@ -30,10 +30,10 @@ const STATS=[
   ["Punts",s=>n(s,"Punts")],["Yards",s=>fmt(n(s,"Punt Yards"))],["Ø",s=>schnitt(n(s,"Punt Yards"),n(s,"Punts"))],
   ["Netto",s=>fmt(n(s,"Netto Yards"))],["Netto Ø",s=>schnitt(n(s,"Netto Yards"),n(s,"Punts"))],["Lang",s=>s["Punt Lang"]!=null?fmt(s["Punt Lang"]):"–"],
   ["Inside 20",s=>n(s,"Inside 20")],["Touchbacks",s=>n(s,"Touchbacks")],["Geblockt",s=>n(s,"Geblockt")]]],
- ["Kickoff Returns",1,s=>s["KO Returns"],s=>n(s,"KO Return Yards"),[["Returns",s=>n(s,"KO Returns")],["Yards",s=>fmt(n(s,"KO Return Yards"))],["Ø",s=>schnitt(n(s,"KO Return Yards"),n(s,"KO Returns"))],["TD",s=>n(s,"Return TD")]]],
- ["Punt Returns",1,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]]];
+ ["Kickoff Returns",null,s=>s["KO Returns"],s=>n(s,"KO Return Yards"),[["Returns",s=>n(s,"KO Returns")],["Yards",s=>fmt(n(s,"KO Return Yards"))],["Ø",s=>schnitt(n(s,"KO Return Yards"),n(s,"KO Returns"))],["TD",s=>n(s,"Return TD")]]],
+ ["Punt Returns",null,s=>s["Returns"],s=>n(s,"Return Yards"),[["Returns",s=>n(s,"Returns")],["Yards",s=>fmt(n(s,"Return Yards"))],["Ø",s=>schnitt(n(s,"Return Yards"),n(s,"Returns"))],["TD",s=>n(s,"Return TD")]]]];
 // alle Spieler einer Kategorie, die besten zuerst
-const statRows=([,side,has,rank],club)=>Object.entries(G.st).filter(([key,s])=>+key[0]==side&&(key.split("|")[1]||"")==club&&has(s))
+const statRows=([,side,has,rank],club)=>Object.entries(G.st).filter(([key,s])=>(side==null||+key[0]==side)&&(key.split("|")[1]||"")==club&&has(s))
  .sort((a,b)=>rank(b[1])-rank(a[1])).map(([key,s])=>({player:spielerDaten(key.slice(1).split("|")[0],club),s}));
 const statTable=(cols,rows)=>`<div class="scroll"><table><thead><tr><th>Spieler</th>${cols.map(([h])=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([name,s])=>`<tr><th>${name}</th>${cols.map(([,f])=>`<td>${f(s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function statsPanel(){
@@ -44,5 +44,5 @@ function statsPanel(){
 // im Spielerprofil: nur die eigenen Kategorien
 function statLine(p){
  const s=G.st[p.key];
- const html=s?STATS.filter(c=>c[1]==+p.key[0]&&c[2](s)).map(([name,,,,cols])=>`<h3>${name}</h3><dl>${cols.map(([h,f])=>`<dt>${h}</dt><dd>${f(s)}</dd>`).join("")}</dl>`).join(""):"";
+ const html=s?STATS.filter(c=>(c[1]==null||c[1]==+p.key[0])&&c[2](s)).map(([name,,,,cols])=>`<h3>${name}</h3><dl>${cols.map(([h,f])=>`<dt>${h}</dt><dd>${f(s)}</dd>`).join("")}</dl>`).join(""):"";
  return html||"<p>Noch keine Stats.</p>"}

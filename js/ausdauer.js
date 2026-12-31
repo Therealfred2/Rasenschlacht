@@ -20,8 +20,8 @@ function ermueden(){
 function erholen(sek){for(const k in G.muede)G.muede[k]=Math.max(0,G.muede[k]-sek*B.muede.jeSekunde);bankStand()}
 
 // ---------- Auswechslungen ----------
-// Ersatzleute je Position (Offense, Defense); Quarterback, Fullback und Kicker haben keine
-const BANK=[{RB:["RB2"],TE:["TE3"],WR:["WR6","WR7"],OL:["OL6","OL7"]},{DL:["DL6","DL7"],LB:["LB5"],DB:["DB8","DB9"]}];
+// Ersatzleute je Position (Offense, Defense); Fullback, Kicker und Punter haben keine
+const BANK=[{QB:["QB2"],RB:["RB2"],TE:["TE3"],WR:["WR6"],OL:["OL6","OL7"]},{DL:["DL6","DL7"],LB:["LB5"],DB:["DB8"]}];
 let autoWechsel=true; // für dein Team; der Computer wechselt immer selbst
 // wer erschöpft ist, geht raus und kommt erst erholt zurück (G.ruht); G.hand: von Hand entschieden
 function bankStand(){

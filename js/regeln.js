@@ -42,11 +42,20 @@ function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...p
 // ---------- Aufstellung ----------
 // Ein Verein hat eine Offense- und eine Defense-Einheit. Jede darf eigene Spieler mitbringen
 // (team.kader, je Spieler optional mit body:[Größe,Gewicht]); was fehlt, kommt aus dem Grundkader.
-const istDefense=id=>/^(DL|LB|DB|RET)/.test(id);
+const istDefense=id=>/^(DL|LB|DB)/.test(id);
 const einheiten=verein=>G.mode!="game"||!verein?[TEAMS_O[G.teamO],TEAMS_D[G.teamD]]:
  verein=="h"?[TEAMS_O[spielSetup.myO],TEAMS_D[spielSetup.myD]]:[TEAMS_O[spielSetup.cpuO],TEAMS_D[spielSetup.cpuD]];
 const einheit=(id,verein)=>einheiten(verein)[istDefense(id)?1:0];
 const spielerDaten=(id,verein)=>einheit(id,verein).kader?.[id]||(istDefense(id)?DEFP:OFFP)[id];
+// Returns übernimmt der schnellste, wendigste und fangsicherste Receiver oder Defensive Back,
+// der nicht schon in der Aufstellung steht und nicht erschöpft ist
+function besterReturner(list,verein){
+ const belegt=new Set([...list.map(e=>e[0]),...G.pl.filter(p=>p.side).map(p=>p.key.slice(1).split("|")[0])]);
+ const frei=[...Object.keys(OFFP),...Object.keys(DEFP)].filter(id=>/^(WR|DB)/.test(id)&&!belegt.has(id));
+ const wert=id=>{const a=spielerDaten(id,verein.slice(1)).a,m=einheit(id,verein.slice(1)).mod[id.replace(/\d/,"")]||{};
+  return["spd","agi","cat"].reduce((s,k)=>s+a[k]+(m[k]||0),0)};
+ const frisch=frei.filter(id=>!draussen((istDefense(id)?1:0)+id+verein,verein));
+ return(frisch.length?frisch:frei).sort((a,b)=>wert(b)-wert(a))[0]}
  // Spielerwert (1 bis 15) in den Wert umrechnen, mit dem gewürfelt wird, und zurück
 const intern=v=>clamp(B.skala.mitteIntern+(v-B.skala.mitte)*B.skala.schritt,1,10);
 const extern=a=>B.skala.mitte+(a-B.skala.mitteIntern)/B.skala.schritt;
@@ -60,17 +69,18 @@ function line(side,list){
  const los=losY();
  for(const[id,row,col]of list){
   const pos=id.replace(/\d/,""),stamm=id=="P1"?punterId():id,verein=G.mode=="game"?"|"+(side?other(G.poss):G.poss):"";
-  const wer=vertreter(side,stamm,verein,pos),club=verein.slice(1),data=spielerDaten(wer,club),a={...data.a};
-  const team=einheit(wer,club),mod=team.mod[pos]||{},rel=staerkePlus(side),zeigen={...a};
+  const wer=id=="RET"?besterReturner(list,verein):vertreter(side,stamm,verein,pos),club=verein.slice(1),data=spielerDaten(wer,club),a={...data.a};
+  const team=einheit(wer,club),mod=team.mod[wer.replace(/\d/,"")]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
-  const key=side+wer+verein,muede=ermuedung(key),malus=muedeMalus(muede);
+  // der Schlüssel hängt an der Einheit, nicht an der Feldseite: ein Receiver bleibt auch als Returner derselbe
+  const key=(istDefense(wer)?1:0)+wer+verein,muede=ermuedung(key),malus=muedeMalus(muede);
   for(const k in a){const m=mod[k]||0;zeigen[k]=clamp(a[k]+m+(team.alle||0),1,15);
    a[k]=intern(a[k]+m+rel*(k=="spd"?B.staerke.tempo:1)-(MUEDE_WERTE.includes(k)?malus*(k=="spd"?B.muede.tempo:1):0))}
   // nicht jede Position hat jeden Blockwert; wer doch in die Lage kommt, ist darin schwach
   for(const k of["rbk","pbk","prs","rst","tck"])a[k]??=intern(B.ohneWert);
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  const[groesse,gewicht]=data.body||BODY[wer],rolle=spielerDaten(stamm,club).role;
-  G.pl.push({id,pos,side,stammKey:side+stamm+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
+  const[groesse,gewicht]=data.body||BODY[wer],rolle=id=="RET"?"KR":spielerDaten(stamm,club).role;
+  G.pl.push({id,pos,side,stammKey:side+(id=="RET"?wer:stamm)+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
    skills:data.skills,sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}

@@ -75,7 +75,8 @@ Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Ste
 
 ## Auswechslungen
 
-- Ersatz gibt es für Running Back, Tight End, Receiver (2), Offensive Line (2), Defensive Line (2), Linebacker (1) und Defensive Back (2).
+- Ersatz gibt es für Quarterback, Running Back, Tight End, Receiver (1), Offensive Line (2), Defensive Line (2), Linebacker (1) und Defensive Back (1).
+- Der Kader hat 43 Spieler: 21 Offense, 20 Defense, 1 Kicker, 1 Punter. Returns übernimmt der beste freie Receiver oder Defensive Back (Schnelligkeit, Agilität, Fangen).
 - Automatisch: unter 40 % Kraft geht ein Spieler raus und kommt ab 65 % zurück. Für dein Team abschaltbar, der Computer wechselt immer selbst.
 - Von Hand: vor dem Aufstellen den Spieler antippen, dann „Auswechseln“ oder „Zurück“.
 

@@ -20,7 +20,7 @@ const out=await p.evaluate(N=>{still();startwert(9);
  // Punter-Statistik: Netto = Brutto minus Return minus 20 je Touchback (ohne Blocks)
  const statfehler=[];stSetup.role="punt";setMode("st");stSetup.kick="weit";
  for(let i=0;i<N;i++){snapPunt(false);spiele();
-  const s=G.st["0P1"],r=G.st["1RET1"]||{},v=k=>s?.[k]||0;
+  const s=G.st["0P1"],r=G.st[stPlayer("RET").key]||{},v=k=>s?.[k]||0;
   if(s&&!v("Geblockt")&&G.play!="fake"){const soll=v("Punt Yards")-(r["Return Yards"]||0)-20*v("Touchbacks");if(Math.abs(soll-v("Netto Yards"))>1.5){statfehler.push([i,soll,v("Netto Yards"),document.getElementById("msg").textContent]);break}}
   if(v("Inside 20")+v("Touchbacks")>v("Punts")){statfehler.push("zu viele");break}newPunt()}
  return{rows,hang,statfehler}},N);
