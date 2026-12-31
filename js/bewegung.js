@@ -1,7 +1,7 @@
 // BEWEGUNG: wohin jeder nach dem Snap läuft, und der Takt des Spielzugs.
 
 // ---------- Spieluhr ----------
-function go(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{takt()();render(true)},110)}
+function go(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{takt()();render(true)},TEMPO[einstellung.tempo][1])}
 // wie go(), zeigt vorher aber die Aufstellung beim Start
 function anpfiff(){G.phase="live";render();go()}
 function ask(text,options){G.phase="ask";clearInterval(timer);say(text);G.options=options;render()}

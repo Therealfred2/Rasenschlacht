@@ -21,9 +21,11 @@ function knoepfe(){
 const cv=$("cv");let cam=0,cell=20,ROWS=28;
 // so viele Reihen, dass darunter Platz für die Entscheidungen bleibt; während des Spielzugs ändert sich das nicht.
 // Beim Aussuchen des Spielzugs ist das Feld kleiner, damit die Vorschläge zu sehen sind
+// sichtbare Höhe; ohne Doctype (index.html direkt geöffnet) stimmt clientHeight nicht
+const fensterHoehe=()=>document.compatMode=="CSS1Compat"?document.documentElement.clientHeight:innerHeight;
 const PLATZ_UNTEN=330,PLATZ_WAHL=470;
 const sucht=()=>G.phase=="pre"&&!G.set&&!defMode()&&!stMode();
-const reihen=()=>clamp(Math.floor((document.documentElement.clientHeight-$("kopf").offsetHeight-(sucht()?PLATZ_WAHL:PLATZ_UNTEN))/cell),sucht()?14:18,28);
+const reihen=()=>clamp(Math.floor((fensterHoehe()-$("kopf").offsetHeight-(sucht()?PLATZ_WAHL:PLATZ_UNTEN))/cell),sucht()?14:18,28);
 // Beim Punt Return rechnet das Spiel mit gedrehtem Feld; die Ansicht dreht es zurück, damit nichts umspringt
 const vx=x=>G.flipped?21-x:x,vy=y=>G.flipped?48-y:y;
 const X=x=>(vx(x)+G.off)*cell,Y=y=>(vy(y)-cam)*cell;
@@ -168,5 +170,5 @@ cv.onpointermove=e=>{if(e.pointerType!="mouse")return;const q=fieldPoint(e),p=ne
  if(k!=G.hover){G.hover=k;profile()}};
 cv.onpointerleave=()=>{G.hover=null;profile()};
 addEventListener("resize",()=>draw());
-farbenSetzen(farbreihe);newGame();
+farbenSetzen(farbreihe);ansichtSetzen();einstellungen();newGame();
 menueAuf();
