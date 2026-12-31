@@ -1,4 +1,4 @@
-"""Der Landsturm: Uniform von vorn und hinten, fuenf Koepfe (Reihe E). Aufruf: python3 landsturm.py zielordner"""
+"""Der Landsturm: Uniform von vorn und hinten, sieben Koepfe (Reihe E). Aufruf: python3 landsturm.py zielordner"""
 import sys,os,math,random
 import karten as K, stars as S
 from portraet import *
@@ -119,6 +119,39 @@ def acker(t):
     ta=an(L('M-84,-70 Q-110,-190 0,-190 Q110,-190 84,-70',19)+L('M-84,-70 Q-110,-190 0,-190 Q110,-190 84,-70',9,"#5d3a1f")+Y('M-100,-66 Q0,-88 100,-66 L104,56 Q0,86 -104,56Z',"#7a4a28",[('10,-100 130,-100 130,100 24,100',"#5c3519")])+Y('M-100,-66 Q0,-88 100,-66 L92,4 Q0,40 -92,4Z',"#8f5a33",[('10,-100 130,-100 130,60 20,60',"#6b4022")])+R(-10,6,20,30,BR,1,3)+F('M-90,40 q20,-20 40,2 q-10,20 -40,14Z M40,-50 q26,-10 40,8 q-20,16 -44,6Z',"#4a3a22",.7)+T(0,-28,"dringend",19,"#e0c48e",x2='font-style="italic"'),456,692,-6,1.0)
     sf=an(C(0,0,46,"#f3eee0",1)+C(-44,18,36,"#f3eee0",1)+C(42,16,38,"#f3eee0",1)+C(0,30,44,"#f3eee0")+E(0,-14,34,42,"#3a3532",0,1)+C(-13,-24,9,"#fff")+C(13,-24,9,"#fff")+C(-11,-22,4.5,INK)+C(15,-22,4.5,INK)+L('M-9,8 q9,8 18,0',4,"#cfc8b6")+Y('M-34,-34 q-26,-6 -30,12 q18,12 34,2Z',"#3a3532",w=5)+Y('M34,-34 q26,-6 30,12 q-18,12 -34,2Z',"#3a3532",w=5)+C(0,-52,24,"#f3eee0",1),104,690,-4,1.15)
     return o+ta+faust(LE,364,752,1.05,20,1)+faust(LE,552,752,1.05,-20)+sf,''.join(L(f'M{x},{y} l26,34 m0,-34 l-26,34',7,c) for x,y,c in((40,470,"#5a5344"),(120,440,"#5a5344"),(470,430,"#5a5344"),(540,470,"#5a5344")))+L('M0,486 Q150,430 300,470 T600,480',4,"#5a5344")+''.join(F(weich(f'{x-30},{y} {x-8},{y-30} {x+20},{y-26} {x+40},{y}',10),"#6e6545",.8) for x,y in((90,560),(520,556)))
+def eimer(c="#8b9094"):
+    o=X('206,284 178,128 422,128 394,284 300,262',c,[('330,100 450,100 450,310 344,310',dkl(c,.28))],8)+L('M186,166 Q300,196 414,166 M194,212 Q300,242 406,212',6,INK,.55)+L('M210,146 L222,252',11,"#fff",.5)
+    return o+X('168,140 172,110 428,110 432,140',dkl(c,.16),r=7)
+def dorfschulze(t):
+    h="#c98f6c";z="#8a7358";o=sack(1.14,"KOHLEN-","GRUND","50 kg")
+    k=ohren("mensch",h,8)+kopf('204,262 396,262 412,380 436,454 414,560 354,606 246,606 186,560 164,454 188,380',h,38,(300,580,50,18))+wange(212,478,o=.45)+wange(388,478,o=.45)
+    for x,q in((246,-1),(354,1)):k+=auge(x,390,h,28,25,0,3,12,.2,.08,q=q,iris="#5a6b4a")
+    k+=brauen('200,342 226,316 288,338 282,356 240,344 210,362',z)+bart("walross",z,18,1.08)+L('M276,572 Q300,582 324,572',7)
+    k+=X('278,394 322,394 348,448 354,480 332,504 268,504 246,480 252,448',h,[('308,360 390,360 390,520 304,520',dkl(h,.2))],22)+eimer()
+    k+=DL('M196,280 Q176,430 190,560 M404,280 Q424,430 410,560',"#6b6f72",4)
+    o+=G(k,0,40,.98)
+    # Amtskette
+    o+=''.join(C(300+math.cos(a)*166,640+math.sin(a)*104,12,BR,1) for a in(math.pi*(.06+i*.88/12) for i in range(13)))+C(300,762,34,BR,1)+C(300,762,24,"#f3e6c4",1).replace('stroke-width="7"','stroke-width="4"')+X('284,772 284,756 300,744 316,756 316,772',"#8f4a32",r=2,w=4)
+    sl=an(L('M0,40 V-108 M0,-104 H40 M0,-76 H30',25)+L('M0,40 V-108 M0,-104 H40 M0,-76 H30',11,"#8a8f92")+f'<circle cy="70" r="34" fill="none" stroke="{INK}" stroke-width="25"/><circle cy="70" r="34" fill="none" stroke="#8a8f92" stroke-width="11"/>',506,600,14)
+    # das Rathaus: vom Turm schaut noch die Uhr heraus
+    ra=an(X('-46,120 -46,-20 46,-20 46,120',"#c9b48e",r=2)+X('-60,-14 0,-92 60,-14',"#8f4a32",r=3)+C(0,28,26,"#fbf5e2",1)+L('M0,28 V12 M0,28 L12,34',5)+L('M0,-92 V-128 M-16,-116 H16',6),92,430,-9)+Y('M-20,528 Q90,478 210,524 V580 H-20Z',"#5a5450",w=6)
+    return o+sl+faust(LE,502,716,1.1,10),ra
+def kraehe(x,y,s=1,q=1):return f'<g transform="translate({x},{y}) scale({s*q},{s})">'+L('M-8,30 V52 M10,30 V52 M-16,52 H0 M2,52 H18',6)+Y('M-70,20 L-34,-6 Q-20,-34 12,-30 Q22,-60 48,-56 Q72,-52 70,-30 Q60,10 20,30 Q-20,42 -44,26Z',"#33333d",[('-90,14 90,14 90,60 -90,60',"#22222a")])+Y('M66,-44 L104,-34 L68,-26Z',"#c98a2c",w=5)+C(50,-38,7,"#fff",0)+C(52,-38,3.6,INK)+L('M-20,-2 Q6,10 30,-4',5,INK,.8)+'</g>'
+def stroh(x,y,d,n=9,s=1):return an(''.join(L(f'M{-22+i*5.5},0 L{-34+i*8.5+(i%3-1)*5},{40+(i%2)*14}',9)+L(f'M{-22+i*5.5},0 L{-34+i*8.5+(i%3-1)*5},{40+(i%2)*14}',4.5,("#e6c25a","#cfa53c")[i%2]) for i in range(n)),x,y,d,s)
+def vogelscheuch(t):
+    h="#e3b592";g="#d8b04a"
+    # Arme auf der Stange, ausgebreitet
+    o=L('M-20,636 H620',30)+L('M-20,636 H620',16,"#8a5a34")+X('250,500 350,500 366,620 234,620',dkl(h,.2),r=18)+sack(.92,"WEIZEN-","BÖRDE","50 kg")
+    o+=X('-30,596 150,584 176,668 -30,684',SACK,[('-40,648 200,648 200,700 -40,700',dkl(SACK,.2))],14)+X('630,596 450,584 424,668 630,684',dkl(SACK,.12),[('640,648 400,648 400,700 640,700',dkl(SACK,.3))],14)+L('M40,600 l22,18 m0,-18 l-22,18 M96,640 l16,14 m0,-14 l-16,14 M520,606 l20,18 m0,-18 l-20,18',4,"#5a3a1c")
+    o+=''.join(L(f'M{300+q*(96+i*9)},{300+i*6} Q{300+q*(130+i*12)},{380+i*14} {300+q*(118+i*15)},{470+i*20}',10)+L(f'M{300+q*(96+i*9)},{300+i*6} Q{300+q*(130+i*12)},{380+i*14} {300+q*(118+i*15)},{470+i*20}',5,g if i%2 else "#eccb6e") for q in(-1,1) for i in range(5))
+    o+=ohren("mensch",h,4)+kopf('210,262 390,262 400,380 404,462 370,548 324,580 276,580 230,548 196,462 200,380',h,34,(300,556,30,13))+wange(228,478,o=.45)+wange(372,478,o=.45)
+    o+=''.join(C(x,y,4,"#b5794e") for x,y in((226,448),(244,456),(238,438),(356,448),(374,456),(364,438),(290,470),(312,468)))
+    for x,q in((248,-1),(352,1)):o+=auge(x,392,h,33,34,0,0,10,.0,wimp=1,q=q,iris="#7a8f4a")
+    o+=brauen('212,336 250,320 284,332 280,344 250,334 220,350',"#a8812c",r=5)+nase(414,48,18,h,.5,10)+L('M262,522 H338',7)
+    # Milchkanne als Helm
+    c="#b3bab0";o+=X('188,292 184,214 226,176 226,150 374,150 374,176 416,214 412,292 300,264',c,[('330,120 450,120 450,320 348,320',dkl(c,.26))],14)+X('206,152 214,122 386,122 394,152',dkl(c,.14),r=7)+L('M204,226 L202,268',10,"#fff",.6)+X('170,286 300,254 430,286 428,310 300,280 172,310',dkl(c,.16),r=6)
+    o+=kraehe(302,84,.95)+kraehe(74,554,.78)+kraehe(536,558,.7,-1)+stroh(204,300,64,7,.7)+stroh(396,300,-64,7,.7)
+    return o,aehre(96,350,-10,1.3)+aehre(140,380,6,1.1)+aehre(500,360,10,1.3)+aehre(456,388,-6,1.1)
 LK=[("senk","Wenzel Senk",senk,"C","Bergmann","Zwerg","Kohlengrund",("#4a4642","#c2b79a","#3a3532"),
  "Bergmann in Untersenken, wo die Haustür inzwischen ins Dachgeschoss führt. Hält die Mitte der Linie. Seine Grundsteuer beträgt noch vier Pfennig.","„Wir sind nicht klein. Wir sind gesunken.“"),
 ("krume","Berta Krume",krume,"QB","Bäckerin","Mensch","Weizenbörde",("#c79a3a","#f3e3ae","#a37c22"),
@@ -128,16 +161,20 @@ LK=[("senk","Wenzel Senk",senk,"C","Bergmann","Zwerg","Kohlengrund",("#4a4642","
 ("jahrring","Almut Jahrring",jahrring,"FS","Lehrerin","Elfe","Silberwalde",("#6d8a6a","#e6e4c4","#8fa283"),
  "Dorfschullehrerin in Tausendlinden. Bringt den Kindern die Bäume an den Stümpfen bei. Den Schatten müssen sie sich dazu denken.","„Nicht drauftreten. Das ist eine Linde.“"),
 ("acker","Bruno Acker",acker,"RB","Schäfer und Zusteller","Ork","Grenzstreifen",("#7d765c","#ded4ae","#8a8268"),
- "Pflügt Depeschentaschen aus dem Boden und bringt sie selbst zur Adresse. Hat noch nie einen Ball fallen lassen. Sein Schaf heißt Vorsicht.","„Die Adresse stimmt noch. Meistens nur die.“")]
+ "Pflügt Depeschentaschen aus dem Boden und bringt sie selbst zur Adresse. Hat noch nie einen Ball fallen lassen. Sein Schaf heißt Vorsicht.","„Die Adresse stimmt noch. Meistens nur die.“"),
+("dorfschulze","Eckart Dorfschulze",dorfschulze,"MIKE","Bürgermeister","Zwerg","Kohlengrund",("#55504a","#c9bb98","#3f3a35"),
+ "Bürgermeister von Tiefenbach. Entscheidet schnell, denn das Rathaus sinkt, und lange Sitzungen kosten eine Stufe. Den Schlüssel zum Dorf trägt er immer bei sich.","„Das Schloss dazu haben wir. Man muss nur graben.“"),
+("vogelscheuch","Rike Vogelscheuch",vogelscheuch,"WILL","Vogelscheuche","Mensch","Weizenbörde",("#7fb0c9","#f3e3ae","#c79a3a"),
+ "Stand drei Sommer lang als Vogelscheuche im Feld, weil Stroh abgabepflichtig ist und sie nicht. Bewegt hat sie sich dabei nie. Läufer merken es zu spät.","„ “")]
 def karte(i,x):
     sid,n,f,po,be,vo,pr,(a,z,c),_,_=x;fig,mo=f(None)
     o=f'<defs><linearGradient id="lg{sid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient><clipPath id="lc{sid}"><rect x="30" y="30" width="540" height="740" rx="10"/></clipPath></defs>'+R(0,0,600,900,"#ecdfbf",0,18)
     o+=f'<g clip-path="url(#lc{sid})">'+R(0,0,600,800,f"url(#lg{sid})",0)+strahlen("#fff")+F('M-20,520 Q300,440 620,520 V820 H-20Z',c,.75)+F('M-20,610 Q300,550 620,610 V820 H-20Z',dkl(c,.12),.8)+mo+fig+'</g>'
-    return o+f'<rect x="30" y="30" width="540" height="740" rx="10" fill="none" stroke="{INK}" stroke-width="5"/><rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{RAND}" stroke-width="6"/>'+wappen(70,822,.56)+T(534,836,f"E{i+1}",26,INK)+T(302,824,n.upper(),33 if len(n)<14 else 28,INK)+T(302,860,f'{po} · {be} · {pr}',20 if len(be)<14 else 17,"#6b4a2a",x2='font-style="italic"')
+    return o+f'<rect x="30" y="30" width="540" height="740" rx="10" fill="none" stroke="{INK}" stroke-width="5"/><rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{RAND}" stroke-width="6"/>'+wappen(70,822,.56)+T(534,836,f"E{i+1}",26,INK)+T(302,824,n.upper(),33 if len(n)<14 else 28 if len(n)<17 else 25,INK)+T(302,860,f'{po} · {be} · {pr}',20 if len(be)<14 else 17,"#6b4a2a",x2='font-style="italic"')
 def wappen(x,y,s):return an(f'<path d="M-50,-50 H50 V14 Q50,46 0,62 Q-50,46 -50,14Z" fill="#5f7a4a" {K.S}/>'+w_sturm(),x,y,0,s)
 def hinten(i,x):
     sid,n,f,po,be,vo,pr,_,tx,zi=x;fb=RAND
-    o=R(0,0,600,900,"#ecdfbf",0,18)+f'<rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{fb}" stroke-width="6"/><rect x="26" y="26" width="548" height="848" rx="8" fill="none" stroke="{fb}" stroke-width="2"/>'+T(300,66,"KÖNIGSDRUCKER KURIERBILDER",23,fb,x2='font-weight="700" letter-spacing="2"')+T(300,92,f"Reihe E · Bild {i+1} von 5",18,"#6b4a2a",x2='font-style="italic"')+L('M60,110 H540',2,fb)
+    o=R(0,0,600,900,"#ecdfbf",0,18)+f'<rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{fb}" stroke-width="6"/><rect x="26" y="26" width="548" height="848" rx="8" fill="none" stroke="{fb}" stroke-width="2"/>'+T(300,66,"KÖNIGSDRUCKER KURIERBILDER",23,fb,x2='font-weight="700" letter-spacing="2"')+T(300,92,f"Reihe E · Bild {i+1} von 7",18,"#6b4a2a",x2='font-style="italic"')+L('M60,110 H540',2,fb)
     o+=wappen(300,196,1.1)+T(300,322,n,33,INK)+T(300,356,f'{be} · {vo}',21,"#6b4a2a",x2='font-style="italic"');zz=S.umbruch(tx,41)
     for j,l in enumerate(zz):o+=T(300,416+j*32,l,21,INK,x2="")
     y=416+len(zz)*32+30;o+=L(f'M200,{y-20} H400',2,fb)
@@ -146,4 +183,4 @@ def hinten(i,x):
 if __name__=="__main__":
     os.makedirs(OUT,exist_ok=True);VO=[karte(i,x) for i,x in enumerate(LK)];HN=[hinten(i,x) for i,x in enumerate(LK)];U=[uniform(vorn,9),uniform(rueck,9)]
     for x,v,h in zip(LK,VO,HN):open(f'{OUT}/{x[0]}.svg',"w").write(K.svg(600,900,v));open(f'{OUT}/{x[0]}_hinten.svg',"w").write(K.svg(600,900,h))
-    open(f"{OUT}/uniform.svg","w").write(tafel(U,2));open(f"{OUT}/tafel.svg","w").write(tafel(VO,5));open(f"{OUT}/tafel_hinten.svg","w").write(tafel(HN,5))
+    open(f"{OUT}/uniform.svg","w").write(tafel(U,2));open(f"{OUT}/tafel.svg","w").write(tafel(VO,4));open(f"{OUT}/tafel_hinten.svg","w").write(tafel(HN,4))

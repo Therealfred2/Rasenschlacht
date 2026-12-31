@@ -67,7 +67,7 @@ Die Provinzen fahren vierter Klasse. Der Wagen ist geflickt, eine Latte fehlt, u
 
 Als im Jahr 114 ein Wagen unterwegs auseinanderfiel, wurde das Schild geborgen und am nächsten Morgen an den nächsten geschraubt. Die Fahrgäste kamen zwei Tage später zu Fuß. In der Statistik gilt die Fahrt als pünktlich.
 
-### Fünf Köpfe
+### Sieben Köpfe
 
 ![Reihe E: Der Landsturm](bilder/landsturm/tafel.svg)
 
@@ -102,3 +102,11 @@ Die Bilder gehören als Reihe E zu den Kurierbildern und haben [Rückseiten](bil
 *„Die Adresse stimmt noch. Meistens nur die.“*
 
 **Bruno Acker, RB.** Ork, Schäfer aus Pfostenwerda im Grenzstreifen. Beim Pflügen findet er Depeschentaschen und bringt sie selbst zur Adresse. Er hat noch nie eine fallen lassen, deshalb gibt man ihm den Ball. Wohnt der Empfänger nicht mehr dort, liest er den Brief am Grab vor. Sein Schaf heißt Vorsicht. Es geht immer voraus.
+
+<img src="bilder/landsturm/dorfschulze.svg" width="240" alt="Eckart Dorfschulze">
+
+**Eckart Dorfschulze, MIKE.** Zwerg, Bürgermeister von Tiefenbach im Kohlengrund. Er entscheidet schnell, denn das Rathaus sinkt, und lange Sitzungen kosten eine Stufe. Vom Turm sieht man noch die Uhr. Seinen Eimer trägt er auch zu Hause, der Decke wegen.
+
+<img src="bilder/landsturm/vogelscheuch.svg" width="240" alt="Rike Vogelscheuch">
+
+**Rike Vogelscheuch, WILL.** Mensch, aus der Weizenbörde. Sie stand drei Sommer als Vogelscheuche im Feld, weil Stroh abgabepflichtig ist und sie nicht. Die Krähen hatten bald keine Angst mehr. Sie sind ihr nachgereist und sitzen bei jedem Spiel an ihrem Platz.

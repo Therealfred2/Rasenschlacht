@@ -39,6 +39,8 @@ Einen Huddle gibt es nicht, dafür ist keine Zeit. Jelle ruft den Spielzug, wäh
 | 66 | RG | Gesche Seepocke | Zwergin | Setzt sich an den Gegner und ist nicht mehr abzukratzen. Holding, sagen die Feldprüfer. | Hartnäckigkeit | Disziplin |
 | 79 | RT | Knut Treibholz | Ork | Wird geblockt, wohin man ihn schiebt, und findet das angenehm. | Masse | Kraft im Stand |
 
+<img src="../bilder/welt/pfuetze.svg" width="240" alt="Jelle Pfütze">
+
 **Jelle Pfütze, QB.** Er hat den Antrag ausgefüllt und beim Trainer „meine Mutter“ eingetragen, weil sie danebenstand. Seine Pässe sind kurz, denn weiter draußen ist Wasser. Hauptberuflich zieht er mit ihr die Fähre. Mitten im Spiel sieht er nach dem Horizont, auch in Königsdruck, auch in der Halle.
 
 ## Defense: Aufhalten, bis die Flut kommt
@@ -63,6 +65,8 @@ Sie müssen nicht gewinnen. Es reicht, wenn der Gegner beim Wasser noch nicht fe
 | 32 | SS | Theda Deichsel | Mensch | Fährt den Postkarren durchs Watt und weicht nicht aus. | Härte | Coverage |
 | 35 | FS | Onno Ausguck | Elf | Sieht jedes Schiff auf zwölf Meilen und jeden Pass zu spät. | Weitblick | Nähe |
 | 29 | Nickel | Silke Springtide | Mensch | Kommt nur bei Vollmond richtig in Fahrt. | Sprungkraft | Beständigkeit |
+
+<img src="../bilder/welt/tidenhub.svg" width="240" alt="Tjalda Tidenhub">
 
 **Tjalda Tidenhub, MIKE.** Sie schreibt den Gezeitenkalender und weiß immer auf die Minute, wie lange noch zu spielen ist. In Klippland ist sie damit die wichtigste Spielerin auf dem Platz. Woanders gibt es Uhren.
 

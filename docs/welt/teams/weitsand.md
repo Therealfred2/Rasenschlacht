@@ -41,7 +41,11 @@ Alle stellen sich so weit auseinander wie möglich. Zu Hause sind das vier Kilom
 | 60 | RG | Pell Trockenfuß | Zwerg | Der Einzige, der sich mit den Nassen Füßen gestritten hat. Es ging um Grundsätzliches. | Ausdauer | Laune |
 | 77 | RT | Hanno Windschatten | Ork | Hinter ihm ist es angenehm. Deshalb steht dort immer jemand herum. | Breite | Tempo |
 
+<img src="../bilder/welt/kurzwort.svg" width="240" alt="Sela Kurzwort">
+
 **Sela Kurzwort, QB.** Sie hat einen starken Arm und sagt vor dem Snap ein einziges Wort. Es bedeutet jedes Mal etwas anderes, und ihre Mannschaft muss es raten. Den Antrag in Königsdruck hat sie mit „ja“ ausgefüllt. Er wurde genehmigt.
+
+<img src="../bilder/welt/immerfort.svg" width="240" alt="Tamo Immerfort">
 
 **Tamo Immerfort, WR.** Er lief beim ersten Training eine Go-Route und kam nach zwei Tagen zurück. Den Ball hatte er noch. Seitdem hängt an der Endzone eine Glocke, damit er hört, wo sie ist.
 
@@ -67,6 +71,8 @@ Im Sand wird jeder Läufer irgendwann müde. Man muss nur länger stehen bleiben
 | 30 | SS | Kara Distel | Mensch | Klein, unscheinbar und sehr unangenehm. | Tackling | Reichweite |
 | 38 | FS | Yorn Horizont | Elf | Steht so weit hinten, dass man ihm schreiben muss. | Übersicht | Rechtzeitigkeit |
 | 29 | Nickel | Tilda Oase | Mensch | Alle laufen zu ihr hin. Manchmal ist sie wirklich da. | Anziehung | Verlässlichkeit |
+
+<img src="../bilder/welt/halmwacht.svg" width="240" alt="Mira Halmwacht">
 
 **Mira Halmwacht, MIKE.** Sie steht nicht zufällig in der Mitte. Ihr Vater hat den Halm gefunden, sie gießt ihn, und sie spielt mit, damit ihm nichts passiert. Von Football versteht sie wenig. Auf Reisen nimmt sie den Halm im Topf mit und stellt ihn an die Seitenlinie. In Königsdruck fragte sie, wem der ganze Rasen gehört, und zog vor dem Betreten die Schuhe aus.
 

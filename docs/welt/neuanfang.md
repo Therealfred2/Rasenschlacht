@@ -113,6 +113,10 @@ Schlecht gelaunt macht das niemanden. Zum ersten Mal spielen Leute, für die nic
 | [Die Schräglage](teams/hohenstieg.md) | Hohenstieg, Berge | Lauf, angeseilt | Lawinenschutz | ebener Boden |
 | [Die Wanderdünen](teams/weitsand.md) | Weitsand, Wüste | sehr weit auseinander, tiefe Pässe | abwarten, bis der Gegner müde ist | Verständigung |
 
+![Reihe G: Aus aller Welt](bilder/welt/koepfe.svg)
+
+Ihre Köpfe gibt es als Reihe G der Kurierbilder, mit [Rückseiten](bilder/welt/koepfe_hinten.svg).
+
 Alle drei haben volle Kader mit 43 Leuten und können als Vorlagen für den Team-Editor dienen.
 
 ## Was das Spiel davon hat

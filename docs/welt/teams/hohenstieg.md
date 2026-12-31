@@ -39,7 +39,11 @@ Die Offensive Line geht angeseilt. Fällt einer, stehen acht Leute fest. Fallen 
 | 67 | RG | Jakob Schotter | Zwerg | Gibt langsam nach, aber mit viel Geräusch. | Ausdauer | standfest |
 | 74 | RT | Emmi Almabtrieb | Orkfrau | Setzt sich nur einmal im Jahr in Bewegung. Dann geht man besser zur Seite. | Masse | Antritt |
 
+<img src="../bilder/welt/geroell.svg" width="240" alt="Vreni Geröll">
+
 **Vreni Geröll, RB.** Bergab hält sie niemand auf, sie sich auch nicht. In Hohenstieg steht hinter der unteren Endzone deshalb ein Heuhaufen. In Königsdruck stand dort eine Blaskapelle. Vreni hat sich bei jedem einzeln entschuldigt.
+
+<img src="../bilder/welt/mittelstation.svg" width="240" alt="Alois Mittelstation">
 
 **Alois Mittelstation, C.** Er ist der Knoten in der Mitte des Seils. Früher hat er die Gondel bedient und dabei gelernt, dass man sich für die eine Hälfte des Lebens nach oben sehnt und für die andere nach unten. Sein Snap kommt immer zur vollen Minute.
 

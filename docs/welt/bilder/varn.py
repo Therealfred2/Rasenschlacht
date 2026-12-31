@@ -159,6 +159,27 @@ def vorabend(t):
     tu=X('20,150 128,150 128,800 20,800',"#a8653a",r=3)+X('36,180 112,180 112,420 36,420',"#8b4a2a",r=3,w=6)+X('36,450 112,450 112,700 36,700',"#8b4a2a",r=3,w=6)
     v=aermel('' if 0 else PET,'150,880 120,760 150,650 210,640 236,720 220,880')+faust(WS,146,612,1.05,-14,1)+L('M92,566 l-20,-14 M88,600 h-24 M94,632 l-20,12',6,"#fff",.85)
     return tu+G(o,24,10)+ta+v,""
+def tortenschlacht(t):
+    h="#aaa49b";o=X('160,470 440,470 500,640 100,640',dkl(h,.22),r=34)+trikot(1.12,GEL)+X('206,640 394,640 420,880 180,880',WS,[('306,620 440,620 440,900 306,900',dkl(WS,.1))],14)
+    k=ohren("ork",h)+kopf('212,252 388,252 402,362 434,450 436,552 392,608 208,608 164,552 166,450 198,362',h,36,(300,588,58,18))+wange(216,486,ROS,.5)+wange(384,486,ROS,.5)
+    for x,q in((250,-1),(350,1)):k+=auge(x,384,h,27,26,0,5,12,.2,.06,wimp=1,q=q,iris="#7a5a3a")
+    k+=brauen('208,340 252,320 286,336 280,346 250,336 216,352',"#4a3a3a",r=6)+nase(404,58,30,h,.5)+hauer(88,566,46,12)+L('M250,540 Q300,566 350,540',8)+E(232,430,20,9,"#fff",-20).replace("/>",' opacity=".85"/>')+E(372,322,15,8,"#fff",14).replace("/>",' opacity=".85"/>')
+    # Kochmuetze ueber dem Helm
+    k+=''.join(C(x,y,r_,WS if x<=310 else dkl(WS,.08),1) for x,y,r_ in((214,150,50),(386,150,50),(300,112,64)))+X('204,130 396,130 402,250 198,250',WS,[('320,110 420,110 420,270 330,270',dkl(WS,.1))],6)+R(212,120,176,40,WS,0)+L('M246,150 V226 M300,140 V226 M354,150 V226',4,INK,.3)+X('186,286 192,226 408,226 414,286 300,262',PET,[('330,210 440,210 440,300 340,300',dkl(PET,.25))],7)+L('M196,250 Q300,226 404,250',6,GOLD)
+    o+=G(k,0,30,.94,0,300,560)
+    # zwei gleich grosse Tortenstuecke und das Mass dazu
+    def st(x,f,q):return an(E(0,46,92,17,"#dfe6e4",0,1)+Y('M-66,38 V-12 L62,-36 V34 Q0,50 -66,38Z',"#f0d49a",w=6)+Y('M-66,14 L62,-6 V8 L-66,28Z',f,w=4)+Y('M-70,-12 Q-60,-44 -4,-50 Q40,-60 66,-36 Q30,-22 -8,-14 Q-40,-2 -70,-12Z',WS,w=6)+C(4,-56,14,"#c8283c",1)+L('M6,-70 q4,-16 16,-20',4,"#4f6b2c"),x,668,0,.98*q)
+    ma=X('132,772 468,772 468,804 132,804',"#e8c25a",r=2,w=5)+''.join(L(f'M{x},774 v{16 if i%2==0 else 10}',3) for i,x in enumerate(range(148,462,16)))
+    return o+st(110,ROS,1)+st(490,ROS,1)+faust(LE,92,742,.98,0,1)+faust(LE,508,742,.98)+an(ma,0,-52),""
+def stillerabend(t):
+    h="#d8d3cf";z="#6b7690";o=''.join(X(' '.join(f'{300+q*a},{b}' for a,b in((86,300),(122,340),(128,470),(108,560),(76,540))),z if q<0 else dkl(z,.2),r=20) for q in(-1,1))+X('256,500 344,500 358,620 242,620',dkl(h,.2),r=16)+trikot(.9,LIL)
+    o+=G(ohren("elf",h,2),0,0,1.16,0,300,360)+kopf('218,262 382,262 390,380 380,466 340,554 300,578 260,554 220,466 210,380',h,30,(300,558,22,11))+wange(234,476,ROS,.25)+wange(366,476,ROS,.25)
+    for x,q in((250,-1),(350,1)):o+=auge(x,398,h,28,0,zu=1,q=q)
+    o+=brauen('212,352 250,336 284,344 282,354 250,348 220,362',z,r=5)+nase(414,56,15,h,.5,8)+bart("menjou",z,14)+L('M278,524 Q300,532 322,524',7)
+    c="#6b3f24";o+=X('196,316 182,214 226,148 300,124 374,148 418,214 404,316 300,280',c,[('330,100 440,100 440,330 344,330',dkl(c,.28))],28)+X('190,304 300,256 410,304 408,326 300,280 192,326',SILB,[('306,240 420,240 420,340 306,340',dkl(SILB,.2))],6)+L('M202,312 L300,270 L398,312',4,GOLD)+feder(330,140,10,.92)
+    o+=X('606,850 616,600 580,500 506,500 500,640 450,760',PET,[('560,480 640,480 640,860 560,860',dkl(PET,.25))],26)+X('492,512 588,502 580,466 488,478',GOLD,r=8,w=6)+hand(LE,520,418,1.0,-34,1)
+    st=''.join(L(f'M{x-s},{y} H{x+s} M{x},{y-s} V{y+s}',4,"#fff8d8",.9) for x,y,s in((70,90,8),(150,190,5),(210,70,6),(420,60,5),(330,40,4),(560,210,6),(60,260,5)))
+    return o,F('M-20,400 H620 V800 H-20Z',"#1d2744",.42)+C(500,120,54,"#fff3cf")+C(478,106,50,"#46547c")+st
 VK=[("amaranthe","Amaranthe von Quittenthal",amaranthe,"Wochenfürstin","Zwergin",("#5fb7c9","#fbe3b0"),
  "Regiert Varn in dieser Woche. Ihr Fürstentum hat vierzig Einwohner, neununddreißig davon sind Hofstaat. Der vierzigste ist Bäcker und sehr müde.","„Das klärt gewiss mein Nachfolger!“"),
 ("glockenfest","Valentin Glockenfest",glockenfest,"Zeremonienmeister","Elf",("#f0a35a","#fde8b8"),
@@ -176,19 +197,23 @@ VK=[("amaranthe","Amaranthe von Quittenthal",amaranthe,"Wochenfürstin","Zwergin
 ("kehraus","Lutz Kehraus",kehraus,"Feldwebel und Center","Mensch",("#7fb0bd","#f3e6bd"),
  "Fegt nach jedem Fest die Straßen und steht bei den Bunten Boten in der Mitte der Linie. Konfetti findet er noch im August. Im übernächsten.","„Füße hoch.“"),
 ("vorabend","Wilma Vorabend",vorabend,"Zustellerin","Elfe",("#6f7f8f","#cfd6d3"),
- "Trägt an grauen Tagen die Briefe aus, die sonst niemand bringen darf. Danach bleibt sie auf eine Tasse Tee. So steht es in keiner Vorschrift.","„Ich habe Zeit.“")]
+ "Trägt an grauen Tagen die Briefe aus, die sonst niemand bringen darf. Danach bleibt sie auf eine Tasse Tee. So steht es in keiner Vorschrift.","„Ich habe Zeit.“"),
+("tortenschlacht","Philippa Tortenschlacht",tortenschlacht,"Tackle und Köchin","Orkfrau",("#e79aa8","#fdeab8"),
+ "Leitet die Feldküche des Dienstes und backt für zweiundfünfzig Fürstentümer. Den Kuchen für das Grenzspiel hat sie für beide Seiten gleich groß geschnitten.","„Ich habe nachgemessen.“"),
+("stillerabend","Leonhard Stillerabend",stillerabend,"Free Safety","Elf",("#33406a","#8c86a8"),
+ "Geboren an dem einen Abend im Jahr, an dem in Reigen keine Musik spielt. Er hört deshalb Dinge, die anderen entgehen. Einen Schritt zum Beispiel.","„Psst.“")]
 def tuerme(c):
     r=random.Random(9);o=F('M-20,470 Q120,400 260,450 T620,420 V820 H-20Z',"#7fae62")+F('M-20,540 Q200,480 380,530 T620,510 V820 H-20Z',"#92bd6c")
     return ''.join(X(f'{x},470 {x},{y} {x+b},{y} {x+b},470',f,r=2,w=4)+X(f'{x-6},{y} {x+b/2},{y-h} {x+b+6},{y}',g,r=2,w=4)+R(x+b/2-5,y+16,10,16,"#fff6c9",0,5) for x,y,b,h,f,g in((36,330,44,70,"#f6e2c4",ROS),(92,280,34,90,"#dff0ee",TUE),(470,300,40,86,"#fbe9b4",LIL),(522,350,50,60,"#f6d2dc",HIM)))+o
 def karte(i,x):
     sid,n,f,ro,vo,(a,z),_,_=x;fig,mo=f(None)
     o=f'<defs><linearGradient id="vg{sid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{z}"/></linearGradient><clipPath id="vc{sid}"><rect x="30" y="30" width="540" height="740" rx="10"/></clipPath></defs>'+R(0,0,600,900,"#fbf0d4",0,18)
-    o+=f'<g clip-path="url(#vc{sid})">'+R(0,0,600,800,f"url(#vg{sid})",0)+strahlen("#fff")+(tuerme(z) if sid!="frostfest" else F('M-20,470 Q160,420 300,460 T620,430 V820 H-20Z',"#eef5f8"))+(konfetti(46,i+3) if sid not in("frostfest","zwischentag","werktag","vorabend") else "")+mo+(wimpel(24,40,580,40,14,34,1.0,i) if sid in("siebentanz","glockenfest") else "")+fig+'</g>'
+    o+=f'<g clip-path="url(#vc{sid})">'+R(0,0,600,800,f"url(#vg{sid})",0)+strahlen("#fff")+(tuerme(z) if sid!="frostfest" else F('M-20,470 Q160,420 300,460 T620,430 V820 H-20Z',"#eef5f8"))+(konfetti(46,i+3) if sid not in("frostfest","zwischentag","werktag","vorabend","stillerabend") else "")+mo+(wimpel(24,40,580,40,14,34,1.0,i) if sid in("siebentanz","glockenfest") else "")+fig+'</g>'
     rn=''.join(f'<rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{c}" stroke-width="7" stroke-dasharray="40 {40*3}" stroke-dashoffset="{-40*j}"/>' for j,c in enumerate((ROS,TUE,GEL,LIL)))
-    return o+f'<rect x="30" y="30" width="540" height="740" rx="10" fill="none" stroke="{INK}" stroke-width="5"/>'+rn+wappen(70,822,.56)+T(534,836,f"F{i+1}",26,INK)+T(302,824,n.upper(),27 if len(n)<19 else 24 if len(n)<22 else 19,INK)+T(302,860,f'{ro} · Varn',20,"#6b4a2a",x2='font-style="italic"')
+    return o+f'<rect x="30" y="30" width="540" height="740" rx="10" fill="none" stroke="{INK}" stroke-width="5"/>'+rn+wappen(70,822,.56)+T(534,836,f"F{i+1}",26,INK)+T(302,824,n.upper(),27 if len(n)<19 else 24 if len(n)<21 else 21 if len(n)<24 else 19,INK)+T(302,860,f'{ro} · Varn',20,"#6b4a2a",x2='font-style="italic"')
 def hinten(i,x):
     sid,n,f,ro,vo,_,tx,zi=x;fb=RAND
-    o=R(0,0,600,900,"#fbf0d4",0,18)+''.join(f'<rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{c}" stroke-width="7" stroke-dasharray="40 120" stroke-dashoffset="{-40*j}"/>' for j,c in enumerate((ROS,TUE,GEL,LIL)))+T(300,66,"VARNISCHE FESTBILDER",25,fb,x2='font-weight="700" letter-spacing="2"')+T(300,92,f"Bild {i+1} von 9 · Einfuhr nicht vorgesehen",18,"#6b4a2a",x2='font-style="italic"')+wimpel(60,112,540,112,14,14,.8,i)
+    o=R(0,0,600,900,"#fbf0d4",0,18)+''.join(f'<rect x="14" y="14" width="572" height="872" rx="12" fill="none" stroke="{c}" stroke-width="7" stroke-dasharray="40 120" stroke-dashoffset="{-40*j}"/>' for j,c in enumerate((ROS,TUE,GEL,LIL)))+T(300,66,"VARNISCHE FESTBILDER",25,fb,x2='font-weight="700" letter-spacing="2"')+T(300,92,f"Bild {i+1} von 11 · Einfuhr nicht vorgesehen",18,"#6b4a2a",x2='font-style="italic"')+wimpel(60,112,540,112,14,14,.8,i)
     o+=wappen(300,216,1.0)+T(300,330,n,33 if len(n)<22 else 30,INK)+T(300,362,f'{ro} · {vo}',21,"#6b4a2a",x2='font-style="italic"');zz=S.umbruch(tx,41)
     for j,l in enumerate(zz):o+=T(300,418+j*32,l,21,INK,x2="")
     y=418+len(zz)*32+30;o+=L(f'M200,{y-20} H400',3,TUE)
@@ -316,5 +341,5 @@ if __name__=="__main__":
     import papiere
     os.makedirs(OUT,exist_ok=True);VO=[karte(i,x) for i,x in enumerate(VK)];HN=[hinten(i,x) for i,x in enumerate(VK)]
     for x,v,h in zip(VK,VO,HN):open(f'{OUT}/{x[0]}.svg',"w").write(K.svg(600,900,v));open(f'{OUT}/{x[0]}_hinten.svg',"w").write(K.svg(600,900,h))
-    open(f"{OUT}/uniform.svg","w").write(K.svg(600,900,uniform()));open(f"{OUT}/tafel.svg","w").write(tafel(VO,3));open(f"{OUT}/tafel_hinten.svg","w").write(tafel(HN,3))
+    open(f"{OUT}/uniform.svg","w").write(K.svg(600,900,uniform()));open(f"{OUT}/tafel.svg","w").write(tafel(VO,4));open(f"{OUT}/tafel_hinten.svg","w").write(tafel(HN,4))
     for n,f in(("reigen",postkarte),("festkalender",kalender)):w,h,a=papiere.baue(f);open(f"{OUT}/{n}.svg","w").write(a)

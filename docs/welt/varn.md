@@ -151,3 +151,11 @@ Auch in Varn gibt es Sammelbilder, mit [Rückseiten](bilder/varn/tafel_hinten.sv
 *„Ich habe Zeit.“*
 
 **Wilma Vorabend, Zustellerin.** Elfe. An grauen Tagen trägt sie die Briefe aus, die sonst niemand bringen darf. Sie klopft leise, wartet, bis jemand sitzt, und bleibt danach auf eine Tasse Tee. Das steht in keiner Vorschrift. Zweiundzwanzig Mal im Jahr geht sie erst nach Mitternacht heim, und am nächsten Morgen hängt sie Girlanden auf.
+
+<img src="bilder/varn/tortenschlacht.svg" width="240" alt="Philippa Tortenschlacht">
+
+**Philippa Tortenschlacht, Tackle und Köchin.** Orkfrau. Sie leitet die Feldküche des Dienstes und steht in der Mitte der Defensive Line. Vorbeigelassen wird nur, wer sich angestellt hat. Kuchen schneidet sie mit dem Maßband.
+
+<img src="bilder/varn/stillerabend.svg" width="240" alt="Leonhard Stillerabend">
+
+**Leonhard Stillerabend, Free Safety.** Elf. Geboren an dem einen Abend im Jahr, an dem in Reigen keine Musik spielt. Er hört, wenn ein Quarterback zu lange überlegt. Die Augen macht er dabei zu.
