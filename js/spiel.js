@@ -21,7 +21,7 @@ function startGame(){
  Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,muede:{},ruht:{},hand:{},warned:0,warnung:false,huddle:true,plan:null,aim:"normal",pl:[],
   dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
  G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
- say("Stell die Teams ein und starte mit dem Anstoß.");render()}
+ say(laufspiel?"Wähle die Länge der Viertel und starte mit dem Anstoß.":"Stell die Teams ein und starte mit dem Anstoß.");render()}
 function kickoffGame(){
  coachVergessen();
  G.first=rnd()<.5?"h":"a";
@@ -97,23 +97,30 @@ function finishTry(points){
 function cpuTry(){
  const d=lead("a");
  if(G.quarter==4&&[-2,-5,-10,1,5].includes(d))goForTwo();else extraPoint()}
+// Der Computer und die Uhr, vor der Halbzeit und am Spielende. Ohne Huddle: bei Rückstand, vor der Halbzeit auch sonst, außer tief in der eigenen Hälfte
+const cpuEilt=()=>lastTwo()&&(lead("a")<0||G.quarter==2&&G.n<=B.spiel.tief);
+// Nimmt er ein Timeout? mine: du hast den Ball
+function cpuTimeout(mine){
+ const S=B.spiel;if(!G.to.a||!lastTwo())return false;
+ if(mine)return G.quarter==4?lead("a")<0:G.dn>=3&&G.clock>=S.rest&&G.n>18; // vor der Halbzeit: nur wenn er den Ball wohl zurückbekommt
+ if(G.clock>S.eilig||G.dn==4&&cpuFourth()=="punt")return false;
+ return G.quarter==4?lead("a")<0||lead("a")==0&&G.n<=S.tief:G.n<=S.tief}
 // weiter zum nächsten Spielzug; choice: hurry, huddle, timeout
 function gameNext(choice){
- let text="";
+ let text="",auszeit=choice=="timeout";
  G.warnung=false;
  if(G.plan)return G.plan.kickoff?startKickoff(G.plan.kickoff,"",G.plan.n):startPossession(G.plan,"");
  const mine=G.poss=="h";
  if(choice=="timeout"){G.to.h--;G.running=false;text="Timeout."}
  else if(G.running){
-  // liegt der Computer spät zurück, hält er mit Timeouts die Uhr an
-  if(mine&&G.quarter==4&&G.clock<=B.spiel.schlussPhase&&lead("a")<0&&G.to.a){G.to.a--;G.running=false;text="Der Gegner nimmt ein Timeout."}
+  if(choice!="hurry"&&cpuTimeout(mine)){G.to.a--;G.running=false;auszeit=true;text=`Der Gegner nimmt ein Timeout (noch ${G.to.a}).`}
   else{
-   const s=mine?(choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle):lastTwo()&&lead("a")<0?B.uhr.noHuddle:B.uhr.huddle;
+   const s=mine?(choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle):cpuEilt()?B.uhr.noHuddle:B.uhr.huddle;
    const vorher=G.clock;G.clock-=s;
    if(twoMinute(vorher)){G.clock=B.spiel.schlussPhase;text="Two-Minute Warning! Die Uhr steht."}
    else if(G.clock<=0)return clockOut()}}
  G.huddle=choice!="hurry";
- erholen((choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle)+(choice=="timeout"?B.muede.timeout:0));nextDown(text)}
+ erholen((choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle)+(auszeit?B.muede.timeout:0));nextDown(text)}
 // die Uhr läuft zwischen zwei Spielzügen ab
 function clockOut(){
  G.running=false;
@@ -129,17 +136,19 @@ function gameSpike(){
 function gameControls(){
  if(G.phase=="setup"){
   chips("Viertel",Object.entries(QUARTERS).map(([k,l])=>[l,spielSetup.qlen==k,()=>{spielSetup.qlen=+k;startGame()}]));
+  if(laufspiel){hinweis(`Gegner: ${TEAMS_O[spielSetup.cpuO].name}`);return btn("Anstoß",kickoffGame,"go")}
   const waehle=(k,v)=>{spielSetup[k]=v;startGame()};
   teamwahl([["Deine Offense","myO",TEAMS_O,spielSetup.myO],["Deine Defense","myD",TEAMS_D,spielSetup.myD]],waehle,"ich");
   teamwahl([["Offense des Gegners","cpuO",TEAMS_O,spielSetup.cpuO],["Defense des Gegners","cpuD",TEAMS_D,spielSetup.cpuD]],waehle,"er");
   return btn("Anstoß",kickoffGame,"go")}
+ if(G.phase=="over"&&laufspiel)return btn("Zur Auswertung",laufspielAuswerten,"go");
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
  if(G.try=="h"){btn("Extrapunkt",extraPoint,"go");return btn("Two-Point Conversion",goForTwo)}
  if(G.try)return btn("Weiter",cpuTry,"go");
  if(G.plan)return btn("Weiter",()=>gameNext(),"go");
  const to=()=>{if(G.to.h)btn(`Timeout (${G.to.h})`,()=>gameNext("timeout"))};
  if(G.poss=="h"&&G.running){
-  btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>gameNext("hurry"),"go");btn(`Huddle (${B.uhr.huddle} s)`,()=>gameNext("huddle"));to();
+  btn(`Huddle (${B.uhr.huddle} s)`,()=>gameNext("huddle"),"go");btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>gameNext("hurry"));to();
   if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,gameSpike)}
  else if(G.running){btn("Weiter",()=>gameNext("huddle"),"go");to()}
  else btn("Nächster Spielzug",()=>gameNext("huddle"),"go")}

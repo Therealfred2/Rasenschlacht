@@ -136,7 +136,9 @@ const B={
  // tackle: je Versuch des Verteidigers; move: je Move des Ballträgers; technik: je Duell im Pass Rush (Rusher und Blocker);
  // einsatz: Diving Catch, Einhand-Fang, Swat, Knock Loose, Pocket Presence, YAC
  muede:{tackle:1.5,move:{grund:2.5,technik:3.5,spezial:5},technik:{grund:.2,technik:.4,spezial:.7},einsatz:3,basis:6,jeWeg:.9,jeBlock:.11,jeKilo:.004,jeSekunde:.1,bank:5,timeout:40,viertel:100,ab:25,malus:3,tempo:.6,zeigen:55,raus:60,rein:35},
- spiel:{schlussPhase:120},
+ // Timeouts des Computers: eilig = letzte Minute mit eigenem Ball, rest = so viel muss noch auf der Uhr sein, damit sich das Stoppen lohnt,
+ // tief = Abstand zur Endzone, ab dem er vor der Halbzeit nichts mehr riskiert
+ spiel:{schlussPhase:120,eilig:60,rest:40,tief:32},
  // Field Goal: Weite in Yards, Streuung in Kästchen je Yard (Tor: 1,23 Kästchen zu jeder Seite)
  fg:{weiteBasis:36,weiteJeKraft:2,streuung:.09,jeGenauigkeit:.005,winkel:.08,jeNerven:.05,kickTick:13,flugTicks:14,blockReichweite:1.8,
   frei:{block:.09,normal:.025,fake:.005},fakeChance:.06,blockTdAb:9},

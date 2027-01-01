@@ -4,7 +4,7 @@ const attrGroups=p=>GROUPS.map(([name,keys])=>{
  return l.length?`<h3>${name}</h3><dl>${l.map(k=>`<dt>${ATTR[k]}</dt><dd>${w[k]}${k=="spd"?` <small>${sekunden40(w[k]).toFixed(1).replace(".",",")} s</small>`:""}</dd>`).join("")}</dl>`:""}).join("");
 const POSNAME={QB:"Quarterback",RB:"Running Back",FB:"Fullback",TE:"Tight End",WR:"Wide Receiver",OL:"Offensive Line",DL:"Defensive Line",LB:"Linebacker",CB:"Cornerback",S:"Safety",DB:"Defensive Back",K:"Kicker",P:"Punter"};
 const komma=v=>String(v).replace(".",",");
-const koerperText=p=>`${POSNAME[p.pos]||p.pos}, ${komma((p.groesse/100).toFixed(2))} m, ${p.gewicht} kg`;
+const koerperText=p=>`${POSNAME[p.pos]||p.pos}, ${komma((p.groesse/100).toFixed(2))} m, ${p.gewicht} kg${p.laufbahn?`, ${typVon(p.laufbahn).name}, K ${p.laufbahn.grad}`:""}`;
 // Werte als Balken, die besten hervorgehoben
 const werteBalken=p=>{const w=p.zeigen||p.a;return GROUPS.map(([name,keys])=>{
  const l=keys.filter(k=>w[k]!=null);

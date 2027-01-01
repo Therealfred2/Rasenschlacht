@@ -12,7 +12,10 @@ const RETURN_TEAMS={
  sicher:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-3,7],["LB2",-4,10],["LB3",-3,13],["DB1",-2,1],["DB2",-2,19],["DB3",-6,6],["DB4",-6,14],["RET",-17,10]]};
 const stPlayer=id=>G.pl.find(p=>p.id==id);
 const punterId=()=>G.mode=="st"?stSetup.punter:TEAMS_O[G.teamO].punter;
-const eigene=n=>n>20?`eigenen ${fmt(yd(40-n))}`:n<20?`gegnerischen ${fmt(yd(n))}`:"Mittellinie";
+// Ort aus Sicht des Teams, das den Ball hat oder bekommt: eigene(n) in Worten, seite(n) für Sätze über den Gegner
+const ort=(n,drueben,hueben)=>{const y=clamp(Math.round(yd(n)),1,99);return y==50?"":y>50?`${drueben} ${100-y}`:`${hueben} ${y}`};
+const seite=n=>ort(n,"seiner","deiner")||"der Mittellinie";
+const eigene=n=>ort(n,"eigenen","gegnerischen")||"Mittellinie";
 
 function startSpecial(){Object.assign(G,{st:{},note:""});newPunt()}
 function newPunt(){
@@ -26,7 +29,7 @@ function newPunt(){
  for(const p of G.pl)fillSkills(p);
  gunnerTempo();
  G.ball=stPlayer("OL3");
- say(stSetup.role=="punt"?`4. Versuch an der ${eigene(G.n)}. Wähle deinen Punt.`:`Der Gegner puntet von seiner ${fmt(yd(40-G.n))}. Wähle deine Aufstellung.`);render()}
+ say(stSetup.role=="punt"?`4. Versuch an der ${eigene(G.n)}. Wähle deinen Punt.`:`Der Gegner puntet von ${seite(G.n)}. Wähle deine Aufstellung.`);render()}
 // in den Special Teams blockt und tackelt jeder; fehlende Werte werden aus der Physis abgeleitet
 const ST_TCK={WR:6,FB:6,TE:5,OL:4,P:3};
 function fillSkills(p){const a=p.a,m=Math.round((a.str+a.agi)/2);
@@ -187,7 +190,7 @@ function blockedPunt(r){
  inc(r,"Geblockte Punts");fx(r,"shed");clearInterval(timer);G.phase="post";
  const spot=stPlayer("P1").y-ENDZONE,td=d10()>=B.st.blockTdAb,p=stPlayer("P1");
  inc(p,"Punts");inc(p,"Geblockt");inc(p,"Netto Yards",yd(G.n+(td?0:clamp(40-spot,1,39))-40));
- say(`${r.label} blockt den Punt! ${td?"TOUCHDOWN für das Return-Team!":`Das Return-Team übernimmt an der gegnerischen ${fmt(yd(40-Math.min(40,spot)))}.`}`);
+ say(`${r.label} blockt den Punt! ${td?"TOUCHDOWN für das Return-Team!":`Das Return-Team übernimmt an der ${eigene(clamp(40-spot,1,39))}.`}`);
  G.puntResult={n:clamp(40-spot,1,39),td};
  if(G.punting)return puntDone();
  render()}
