@@ -45,7 +45,7 @@ function lage(){
  const schluss=gameMode()&&G.clock<=B.spiel.schlussPhase;
  const aufholen=drillMode()||schluss&&(G.quarter==2||G.quarter==4&&lead(o)<0);
  const halten=gameMode()&&G.quarter==4&&G.clock<=B.spiel.schlussPhase*1.5&&lead(o)>0;
- const text=[`${G.dn}. & ${G.fd?Math.max(1,Math.round(togo)):"Goal"}`,ziel<=5?"Goal Line":ziel<=20?"Red Zone":ziel>=90?"eigene Endzone":"",aufholen?"Uhr läuft ab":halten?"Führung halten":""].filter(Boolean).join(", ");
+ const text=[downText(),ziel<=5?"Goal Line":ziel<=20?"Red Zone":ziel>=90?"eigene Endzone":"",aufholen?"Uhr läuft ab":halten?"Führung halten":""].filter(Boolean).join(", ");
  const b=befund();
  return{togo,ziel,dn:G.dn,aufholen,halten,befund:b,
   text:[text,b.vorteil&&`Vorteil ${b.vorteil}`,b.druck&&"starker Pass Rush"].filter(Boolean).join(", ")}}

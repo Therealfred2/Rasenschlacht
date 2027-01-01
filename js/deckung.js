@@ -18,9 +18,12 @@ const PRESSURES={
  zblitz:{name:"Zone Blitz",blitz:true,drop:true,pick:rest=>mikeLast(lbList(rest)).slice(0,2).map(d=>[d,d.x])},
  spy:{name:"QB Spy",pick:()=>[]}};
 
+// so tief stehen Linebacker vor dem Snap; in ihre Zone laufen sie erst danach
+function lbTiefe(){const S=B.stellung,weg=yd(G.n-(G.fd||0));
+ return weg<=S.kurzAb?S.kurz:G.dn>=3&&weg>=S.langAb?S.lang:S.lb}
 function assignDefense(spec){
  const los=losY(),cover=spec.cover,pressure=PRESSURES[spec.pressure||"none"];
- const put=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-depth)};
+ const put=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-(d.pos=="LB"&&!d.rush?Math.min(depth,lbTiefe()):depth))};
  for(const d of team(1)){d.man=null;d.zone=null;d.flat=null;d.spy=false;d.aggressive=false;d.deep=d.corner=false;d.rush=d.pos=="DL"}
  let rest=team(1).filter(d=>d.pos!="DL").sort((a,b)=>(a.pos=="LB")-(b.pos=="LB"));
  const drop=d=>{rest=rest.filter(v=>v!=d)};
@@ -42,11 +45,15 @@ function assignDefense(spec){
  if(cover=="runfit")runFit()}
 // übrige Verteidiger nebeneinander um die Mitte verteilen
 const spread=(list,place)=>list.forEach((d,i)=>place(d,10.5+(i-(list.length-1)/2)*4));
-function assignZones(zones,cover,take,put,rest){
+// tief spielen nur Defensive Backs: sind es zu wenige, teilen sie sich das Feld hinten neu auf
+const TIEF_ERSATZ={1:[10.5],2:[5,16],3:[3.5,10.5,17.5]};
+function assignZones(alle,cover,take,put,rest){
+ const dbs=rest().filter(d=>d.pos=="DB").length,tief=alle.filter(z=>z[2]);
+ const zones=dbs<tief.length?[...(TIEF_ERSATZ[dbs]||[]).map(x=>[x,11,1]),...alle.filter(z=>!z[2])]:alle,eng=dbs<tief.length+2;
  const los=losY(),outer=x=>x<5||x>16;
- const forCb=z=>outer(z[0])&&(z[2]||cover=="c2"),prio=z=>forCb(z)?0:z[2]?1:2;
+ const forCb=z=>outer(z[0])&&(z[2]||cover=="c2"),prio=z=>eng&&z[2]?-1:forCb(z)?0:z[2]?1:2;
  for(const zone of[...zones].sort((a,b)=>prio(a)-prio(b))){
-  const[x,depth,deep]=zone,d=take(x,forCb(zone)?["CB"]:deep?["FS","SS","CB"]:["MIKE WILL SAM ILB","OLB","SS","CB"]);
+  const[x,depth,deep]=zone,d=take(x,forCb(zone)?deep?["CB","SS","FS"]:["CB","WILL SAM","SS"]:deep?["FS","SS","CB"]:["MIKE WILL SAM ILB","OLB","SS","CB"]);
   if(!d)break;
   d.deep=!!deep;d.zone={x:fit(x),y:setY(los-depth)};d.corner=d.deep&&outer(x);
   put(d,fit(x),d.corner?3:deep?6:depth);d.startY=d.y}
@@ -57,12 +64,13 @@ function assignMan(take,put,rest){
  for(const o of targets){
   const d=take(o.x,o.pos=="WR"?["CB","SS","WILL","MIKE SAM ILB","FS","OLB"]:o.pos=="TE"?["SS","SAM","MIKE WILL ILB","CB","FS","OLB"]:["WILL","MIKE SAM ILB","SS","CB","FS","OLB"]);
   if(!d)break;d.man=o;put(d,o.x,o.pos=="WR"?2:3.5)}
- spread(rest(),(d,x)=>{d.deep=true;d.zone={x,y:setY(los-11)};put(d,x,9)})}
+ // übrige Linebacker sichern die kurze Mitte, tief steht nur ein Safety
+ spread(rest(),(d,x)=>{d.deep=d.pos!="LB";d.zone={x,y:setY(los-(d.deep?11:B.stellung.loch))};put(d,x,9)})}
 // Front Seven eng zusammen; WILL und Strong Safety gehen nur in die Flat, wenn dort jemand auftaucht
 function runFit(){
  const los=losY();
  const home=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-depth);d.zone={x:d.x,y:d.y};d.man=null;d.deep=d.corner=false;d.aggressive=true};
- lbList(team(1)).filter(d=>!d.rush&&!d.spy).sort((a,b)=>a.x-b.x).forEach((d,i)=>{home(d,7.5+i*3,3);if(d.tag=="WILL")d.flat=fit(3)});
+ lbList(team(1)).filter(d=>!d.rush&&!d.spy).sort((a,b)=>a.x-b.x).forEach((d,i)=>{home(d,7.5+i*3,lbTiefe());if(d.tag=="WILL")d.flat=fit(3)});
  const ss=team(1).find(d=>d.tag=="SS"&&!d.rush);if(ss){home(ss,14.8,2.3);ss.flat=fit(18)}
  // die Corner stehen vor ihren Receivern, damit außen nicht zwei Backs nebeneinander stehen
  const xs=team(0).map(o=>o.x),outside=[Math.min(...xs),Math.max(...xs)];

@@ -13,13 +13,17 @@ const B={
  // Laufblock
  laufblock:{schubJePunkt:.008,schubJeKg:.0002,schubJeHebel:.008,kJeKg:.004,maxZurueck:0,maxVor:.09,
   abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
-  betaeubtNachNiederlage:22},
+  betaeubtNachNiederlage:23},
  // Passblock: Differenz m = Blocker minus Rusher
  passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
  // Handtechniken: ohne = Abzug ohne Skill, jeStufe = Bonus je Stufe, jeWert = je Punkt Wertunterschied, leichter = Gewicht von Belohnung und Preis
  skills:{ohne:1.5,jeStufe:.7,jeWert:.2,leichter:.5,
   // Blocker: passt = Bonus des richtigen Konters, lesen = W10 + Pass-Awareness ab der er die Technik erkennt, ausgleich = Zuschlag für Rusher
   passt:.7,lesen:14,cutQuote:.25,ausgleich:.6},
+ // Linebacker vor dem Snap: Abstand zur Line in Kästchen (1 = 2,5 Yards). kurz bis kurzAb Yards zum First Down, lang beim 3. und 4. Versuch ab langAb; loch = Tiefe ihrer Zone, wenn bei Manndeckung keiner mehr übrig ist
+ stellung:{lb:2,kurz:1.6,kurzAb:2,lang:2.4,langAb:8,loch:4},
+ // Blitzer ohne Gegenspieler: so weit außen (Kästchen) geht er am Tackle vorbei
+ blitzweg:{neben:1.1},
  // Edge Rusher
  // Step-up des QB (Abstände in Feldern) und Chip des RB
  stepUp:{nah:3.5,hoehe:1,weit:1.6,minTiefe:2,gasse:1.5,schwelle:0,jeStufe:2,nochmal:6,vorbei:.4,halt:8,drehen:5,zip:1.35,zipAb:.5},
@@ -42,7 +46,7 @@ const B={
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
  // Reaktion der Defense auf Läufe und Fänge
- reaktion:{lb:9,db:8,jeRunAwareness:1.5,overpursuit:1},
+ reaktion:{lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes

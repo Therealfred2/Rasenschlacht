@@ -42,15 +42,14 @@ function farbwahl(){
 
 // ---------- Kopfzeile ----------
 const kurz=text=>text.replace(/,0(?!\d)/g,"");
-const downText=()=>kurz(`${G.dn}. & ${G.fd?fmt(yd(G.n-G.fd)):"Goal"}`);
 // {stand: [du, Gegner], oben, unten, timeouts}
 function kopfDaten(){
  if(gameMode()){
-  const mein=G.poss=="h",ort=mein?mark(G.n).replace("gegnerische","gegn."):mark(G.n).replace("eigene","seine").replace("gegnerische","deine");
-  const was=G.phase=="setup"?"Neues Spiel":G.phase=="over"?"Spielende":G.kickingOff?"Kickoff":G.punting?"Punt":G.kicking?G.pat?"Extrapunkt":"Field Goal":G.try||G.two?"Zusatzversuch":`${mein?"":"Gegner: "}${downText()}, ${kurz(ort)}`;
+  const mein=G.poss=="h",ort=mein?markGanz(G.n).replace("gegnerische","gegn."):markGanz(G.n).replace("eigene","seine").replace("gegnerische","deine");
+  const was=G.phase=="setup"?"Neues Spiel":G.phase=="over"?"Spielende":G.kickingOff?"Kickoff":G.punting?"Punt":G.kicking?G.pat?"Extrapunkt":"Field Goal":G.try||G.two?"Zusatzversuch":`${mein?"":"Gegner: "}${downText()}, ${ort}`;
   return{stand:[G.pts.h,G.pts.a],oben:was,unten:`${G.quarter}. Viertel, ${clockText(clockNow())}${G.running?" läuft":""}`,timeouts:G.to.h}}
  if(stMode())return{oben:MODUSTEXT[G.mode][0],unten:kurz(ART[spielart()].status()).replace("Special Teams: ","")};
- const lage=`${downText()}, ${kurz(mark(G.n)).replace("gegnerische","gegn.")}`;
+ const lage=`${downText()}, ${markGanz(G.n).replace("gegnerische","gegn.")}`;
  if(drillMode())return{oben:lage,unten:`${clockText(clockNow())}${G.running?" läuft":""}, Rückstand ${drillDeficit}${G.score?`, erzielt ${G.score}`:""}`,timeouts:G.timeouts};
  if(defMode()){const s=G.dstat;return{oben:lage,unten:kurz(`${s.plays} Spielzüge, Ø ${fmt(s.plays?s.yards/s.plays:0)} Yards, ${s.sacks} Sacks`)}}
  const live=(G.phase=="live"||G.phase=="ask")&&G.carrier;

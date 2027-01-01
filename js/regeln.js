@@ -18,6 +18,13 @@ const yd=v=>Math.round(v*25)/10; // Kästchen in Yards, auf Zehntel
 const fmt=v=>v.toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
 const signed=v=>(v>0?"+":"")+fmt(v);
 const mark=n=>{const y=yd(n);return y==50?"Mittellinie":y>50?`eigene ${fmt(100-y)}`:`gegnerische ${fmt(y)}`};
+// Anzeige in ganzen Yards; gerechnet wird weiter genau
+const markGanz=n=>{const y=clamp(Math.round(yd(n)),1,99);return y==50?"Mittellinie":y>50?`eigene ${100-y}`:`gegnerische ${y}`};
+// „4. & Inches“ unter einem halben Yard, „3. & Long (9)“ beim 3. und 4. Versuch ab 7 Yards
+function downText(){
+ if(!G.fd)return`${G.dn}. & Goal`;
+ const weg=yd(G.n-G.fd),ganz=Math.round(weg);
+ return`${G.dn}. & ${weg<.5?"Inches":G.dn>=3&&ganz>=7?`Long (${ganz})`:ganz}`}
 
 let G,timer;
 const say=m=>document.getElementById("msg").textContent=m;

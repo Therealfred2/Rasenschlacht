@@ -10,9 +10,16 @@ function pickMove(d,not){
 function aim(d){const qb=G.pl[0],side=d.x<qb.x?-1:1;
  // der Bogen zielt auf die Tiefe des Drops, auch wenn der QB inzwischen nach vorn gerückt ist
  const tiefe=qb.stepUp?qb.tiefe:qb.y;
+ // Blitzer, den niemand blockt: ohne Antäuschen dicht am Tackle vorbei zum QB
+ if(!d.edge&&d.pos!="DL"&&!d.eng)return blitzWeg(d,qb,side);
  if(d.move=="speed"){if(d.y>tiefe-1.2)d.turned=true;return d.turned?qb:{x:clamp(qb.x+side*5,1-G.off,20-G.off),y:tiefe-.3}}
  if(d.move=="inside")return d.since<B.rush.insideNach?{x:clamp(d.x+side*3,1-G.off,20-G.off),y:d.y+3}:{x:qb.x+side*.8,y:qb.y};
  return qb}
+function blitzWeg(d,qb,side){
+ const ol=team(0).filter(o=>o.pos=="OL"&&!o.down&&!o.stun),tackle=ol.reduce((a,o)=>!a||(o.x-a.x)*side>0?o:a,null);
+ // innen oder schon an ihm vorbei: geradeaus
+ if(!tackle||(d.x-tackle.x)*side<0||d.y>tackle.y)return qb;
+ return{x:clamp(tackle.x+side*B.blitzweg.neben,1-G.off,20-G.off),y:Math.min(tackle.y+.5,qb.y)}}
 // ---------- Blockduelle ----------
 // Masse: wer im Verhältnis deutlich schwerer ist als sein Gegenüber, drückt ihn leichter weg (das Gegenstück zum Hebel)
 const masse=(p,gegen)=>{const M=B.masse;return clamp((p.gewicht/gegen.gewicht-M.ab)*M.faktor,0,M.hoechst)};
