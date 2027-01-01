@@ -8,7 +8,7 @@ const SPIELZUG=()=>({
  qbStart:null,playdef:{},runner:null,screenMann:null,options:null,
  // Ausgang: was passiert ist. Punkte, Ballbesitz, Uhr und Zähler richten sich nur hiernach, nie nach dem angezeigten Text.
  // td: Touchdown des Ballträgers, defTd: der Defense, first: First Down, downs: Turnover on Downs, fumble: verlorener Fumble
- ausgang:{td:false,defTd:false,safety:false,first:false,downs:false,interception:false,fumble:false,insAus:false,kniet:false,sack:false},
+ ausgang:{td:false,defTd:false,safety:false,first:false,downs:false,interception:false,fumble:false,insAus:false,kniet:false,sack:false,slide:false},
  gain:0,n0:null,turnSpot:null,turnOff:0,kicked:false,lose:null,zurueck:null,
  // Punt und Return
  punting:false,punt:null,puntResult:null,flipped:false,returnStart:0,kick:null,cpuFront:null,frei:null,

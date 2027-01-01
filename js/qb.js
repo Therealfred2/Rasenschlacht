@@ -1,4 +1,13 @@
-// DER QB IN DER POCKET: ausweichen, Step-up, Rausrollen und was davon in seinen Wurf eingeht.
+// DER QB: ausweichen, Step-up, Rausrollen, was davon in seinen Wurf eingeht, und der Slide beim Laufen.
+// Slide: nur der QB als Ballträger jenseits der Line of Scrimmage
+const kannSlide=c=>c==G.pl[0]&&c.y<G.los&&!stMode();
+// der Computer rutscht, wenn das First Down geschafft ist oder nicht mehr erreichbar scheint;
+// nicht kurz vor der Endzone und nicht beim 4. Versuch vor dem First Down
+function slideLieber(c){
+ if(!kannSlide(c))return false;
+ const S=B.slide,zurEndzone=(c.y-ENDZONE)*2.5,zumFirst=(c.y-ENDZONE-G.fd)*2.5;
+ if(zurEndzone<=S.endzone)return false;
+ return zumFirst<=0||G.dn<4&&zumFirst>S.weit}
 // QB weicht in der Pocket aus
 function dropBack(p){
  const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));

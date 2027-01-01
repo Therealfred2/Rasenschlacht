@@ -14,6 +14,9 @@ function umwerfen(p,art){p.down=true;p.liegt=Math.max(6,Math.round((B.liegen[art
 // ---------- Tackle ----------
 // ohne Ansage trifft nur hart, wer den Hit Stick hat (bei ihm kostet es nichts)
 const selbstStil=d=>skillStufe(d,"hitstick")?"hit":undefined;
+// der QB lässt sich fallen: der Spielzug endet hier, ohne Tackle und ohne Fumble; die Uhr läuft wie nach einem Tackle
+function qbSlide(c){
+ c.down=true;G.ausgang.slide=true;finish(`${c.label} rutscht mit einem Slide zu Boden.`,c.y-ENDZONE)}
 // true, wenn gerade eine Frage offen ist oder der Spielzug vorbei ist
 function tackleAttempts(c,holder){
  for(const d of team(1)){
