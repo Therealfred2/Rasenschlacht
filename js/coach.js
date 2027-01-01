@@ -25,7 +25,7 @@ const erfolg=k=>{const e=coachErfolg[angreifer()+k];return e?e.summe/(e.n+2):0};
 // ---------- Wer ist worin stärker? ----------
 // Durchschnitt eines Wertes über die Stammspieler, mit den Zu- und Abschlägen des Teams
 function staerke(side,positionen,attrs){
- const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],daten=side?DEFP:OFFP;let s=0,n=0;
+ const team=side?TEAMS_D[G.teamD]:TEAMS_O[G.teamO],daten={...side?DEFP:OFFP,...team.kader};let s=0,n=0;
  for(const pos of positionen)for(const id of Object.keys(daten).filter(k=>k.replace(/\d/,"")==pos))for(const a of attrs)
   if(daten[id].a[a]!=null){s+=intern(daten[id].a[a]+(team.alle||0)+(team.mod[pos]?.[a]||0));n++}
  return n?s/n:5}
@@ -45,7 +45,7 @@ function lage(){
  const schluss=gameMode()&&G.clock<=B.spiel.schlussPhase;
  const aufholen=drillMode()||schluss&&(G.quarter==2||G.quarter==4&&lead(o)<0);
  const halten=gameMode()&&G.quarter==4&&G.clock<=B.spiel.schlussPhase*1.5&&lead(o)>0;
- const text=[`${G.dn}. & ${G.fd?Math.max(1,Math.round(togo)):"Goal"}`,ziel<=5?"Goal Line":ziel<=20?"Red Zone":ziel>=90?"eigene Endzone":"",aufholen?"Uhr läuft ab":halten?"Führung halten":""].filter(Boolean).join(", ");
+ const text=[downText(),ziel<=5?"Goal Line":ziel<=20?"Red Zone":ziel>=90?"eigene Endzone":"",aufholen?"Uhr läuft ab":halten?"Führung halten":""].filter(Boolean).join(", ");
  const b=befund();
  return{togo,ziel,dn:G.dn,aufholen,halten,befund:b,
   text:[text,b.vorteil&&`Vorteil ${b.vorteil}`,b.druck&&"starker Pass Rush"].filter(Boolean).join(", ")}}
@@ -69,7 +69,7 @@ function coachOffense(usable){
  // beim langen Weg zählt der Draw wie ein kurzer Pass: er kommt, wenn alle auf den Wurf warten
  const art=pl=>pl.draw&&L.togo>6&&!L.halten&&L.ziel>5?1:CATS.indexOf(pl.cat);
  const trick=pl=>pl.reverse?kurz||L.halten||L.ziel>=90?.1:.4:pl.draw?kurz?.15:L.befund.druck?2:1:1;
- const passt=pl=>trick(pl)*(1+erfolg(pl.concept))*(kurz||L.halten?pl.form<=3?3:1:lang?pl.form>=6?2:1:1)*(pl.concept=="toss"&&(kurz||L.halten)?.3:1)*
+ const passt=pl=>trick(pl)*(1+erfolg(pl.concept))*(kurz||L.halten?schwereForm(pl.form)?3:1:lang?weiteForm(pl.form)?2:1:1)*(pl.concept=="toss"&&(kurz||L.halten)?.3:1)*
   (L.aufholen&&["outs","sail","flood","comeback"].includes(pl.concept)?3:1); // an die Seitenlinie
  const picks=[];
  while(picks.length<3){
@@ -89,16 +89,21 @@ const DEF_PLAENE={
  mittel:[["43","c3","none"],["42","c2","none"],["34","c1","edge"],["42","c3","lb"],["33","c6","none"],["43u","c2","none"],["42","c4","none"],["43o","c3","safety"],["34","c3","zblitz"],["dime","c1","cb"]],
  lang:[["42","c4","none"],["dime","c2man","none"],["33","c3","zblitz"],["dime","c4","none"],["33","c2man","spy"],["dime","c2","cb"],["42","c6","edge"],["34","c2","none"],["43","c4","none"]],
  prevent:[["prev","c4","none"],["dime","c4","none"],["dime","c2man","none"],["prev","c6","spy"]]};
-// welche Fronts zur Aufstellung der Offense passen (nach Zahl der Receiver)
-const frontPasst=(front,wr)=>wr>=4?["dime","33","42","prev"].includes(front):wr<=1?["goal","43","43o","43u","34"].includes(front):true;
+// mit eigenem Buch: fehlende Fronts werden durch ähnliche ersetzt, die eigene Spezialität kommt dazu
+function planMitBuch(plan,name){
+ const buch=buchVon("def");if(!buch)return plan;
+ const da=k=>buch.def.includes(k),art=k=>LEICHT.includes(k)?LEICHT:SCHWER,eigen=buch.def[buch.def.length-1];
+ const l=plan.map(([f,c,p])=>[da(f)?f:buch.def.filter(k=>art(f).includes(k)&&k!="goal"&&k!="prev")[0]||buch.def[0],c,p]);
+ if(art(eigen)==SCHWER?name!="lang"&&name!="prevent":name!="goal"&&name!="kurz")l.push([eigen,"c3","none"],[eigen,"c1","none"]);
+ return l.filter((q,i)=>l.findIndex(x=>x.join()==q.join())==i)}
 function coachDefense(){
  const L=lage(),r=coachZufall(),wr=G.pl.filter(p=>!p.side&&p.pos=="WR").length;
  const name=L.ziel<=5?"goal":L.aufholen&&L.ziel>30?"prevent":L.halten||L.togo<=2?"kurz":L.togo<=6?"mittel":"lang";
- const alle=DEF_PLAENE[name],passend=alle.filter(p=>frontPasst(p[0],wr));
+ const alle=planMitBuch(DEF_PLAENE[name],name),passend=alle.filter(p=>frontPasst(p[0],wr));
  let pool=[...(passend.length>=3?passend:alle)];const picks=[];
  // läuft der Gegner besser (Werte oder heutiger Verlauf), stehen Calls gegen den Lauf höher, sonst gegen den Pass
  const trend=(L.befund.vorteil=="Lauf"?.6:L.befund.vorteil=="Pass"?-.6:0)+erfolg("#lauf")-erfolg("#pass");
- const gegenLauf=q=>["runfit","c1"].includes(q[1])||["goal","43","43o","43u"].includes(q[0]),gegenPass=q=>["c4","c2man","c6","c2"].includes(q[1]);
+ const gegenLauf=q=>["runfit","c1"].includes(q[1])||["goal","43","43o","43u","46","52"].includes(q[0]),gegenPass=q=>["c4","c2man","c6","c2"].includes(q[1]);
  const passt=q=>clamp(1+trend*(gegenLauf(q)?1:gegenPass(q)?-1:0),.3,2.5);
  while(picks.length<3&&pool.length){
   const p=ziehe(pool,q=>passt(q)*(picks.some(x=>x[1]==q[1])?.3:1),r); // möglichst verschiedene Deckungen

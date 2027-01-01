@@ -1,15 +1,40 @@
+# Rasenschlacht
+
+**American Football im Dampfzeitalter.**
+
+Im Königreich Kesselmark hat alles seine Ordnung: Jeder Antrag braucht einen Stempel, jeder Stempel einen Antrag. Nur auf dem Rasen geht es anders zu. Dort treten acht Bezirke gegeneinander an, mit Menschen, Orks, Elfen und Zwergen, viel Dampf und noch mehr Schnurrbärten.
+
+Rasenschlacht ist ein Footballspiel für den Browser:
+
+- **Offense und Defense** mit Formationen, Spielzügen und Deckungen
+- **Ganze Spiele** mit Vierteln und Spieluhr oder ein schneller **Two-Minute Drill**
+- **Special Teams:** Kickoff, Punt, Field Goal und Extrapunkt
+- **Spieler mit eigenen Werten und Skills**, die im Lauf des Spiels ermüden
+- **Eigene Teams** als Tabelle exportieren und laden
+
+Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 # Rasenschlacht Live
 
 | Datei | Inhalt |
 |---|---|
 | js/daten.js | Spieler, Teams, Formationen, Spielzüge, Deckungen |
+| js/playbook.js | Playbooks der Teams: wer welche Formationen und Fronts hat |
 | js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
 | js/spielzug.js | Was nur für einen Spielzug gilt, zurückgesetzt an einer Stelle |
 | js/spielart.js | Modi und Spielarten: welcher Takt, welche Knöpfe, welche Statuszeile |
+| js/ausdauer.js | Ermüdung und Erholung |
 | js/regeln.js | Spielstand, Aufstellung, Downs, Punkte |
 | js/deckung.js | Aufgaben der Defense: Deckungen und Druck |
 | js/steuerung.js | Wer welche Seite steuert (Mensch oder Computer) |
-| js/bewegung.js | alles nach dem Snap |
+| js/bewegung.js | wohin jeder läuft, Takt des Spielzugs |
+| js/snap.js | Snap, Hand Off, Reverse |
+| js/block.js | Pass Rush und Blockduelle |
+| js/tackle.js | Tackle, Diving Tackle, Umwerfen |
+| js/ball.js | freier Ball und Rücklauf |
+| js/skills.js | Alle Skills mit Gruppen, Stufen und Zeichen |
+| js/pass.js | Der Wurf: Weite, Druck, Ballqualität, Deflection, Computer-QB |
+| js/qb.js | Der QB in der Pocket: Ausweichen, Step-up, Rausrollen |
+| js/fangen.js | Die Ankunft: Wahl beider Seiten, Duell, Fang, Interception |
 | js/defense.js | Defense-Testmodus und Computer-Offense |
 | js/drill.js | Two-Minute Drill mit Spieluhr |
 | js/spiel.js | Ganzes Spiel: Ballwechsel, Viertel, Uhr |
@@ -19,31 +44,26 @@
 | js/coach.js | Vorschläge des Coaches für Offense und Defense |
 | js/statistik.js | Spielerstatistik nach Kategorien |
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
-| js/anzeige.js | Feld, Playbook, Profil, Eingaben |
+| js/profil.js | Spielerprofil mit Werten, Kraft und Knöpfen |
+| js/abzeichen.js | Welche Skill-Zeichen am Helm gezeigt werden |
+| js/laufbahn.js | Besoldungsgrade, Archetypen, Aufstieg, Generator für Spieler und Teams |
+| js/teams.js | Eigene Teams: als Tabelle exportieren und laden |
+| js/menue.js | Startmenü und Pause, Kopfzeile, Entscheidungen nach Schwierigkeit, Einstellungen |
+| js/auswahl.js | Playbook, Formation, Defense und Teams vor dem Snap |
+| js/anzeige.js | Feld und Eingaben |
 
-    python3 build.py ziel.html                 # eine Datei zum Veröffentlichen
-    node tests/verhalten.js index.html | diff tests/vorher.txt -   # Spielverhalten unverändert?
-    node tests/anzeige.js alt.html neu.html    # Aussehen unverändert?
-    node tests/profil.js index.html            # Profil verdeckt keinen Spieler?
-    node tests/defense.js                      # alle Defense-Kombinationen ohne Hänger?
-    node tests/bluff.js                        # Bluffs ohne Sprünge, echte Deckung?
-    node tests/drill.js                        # Two-Minute Drills ohne Hänger? Wie oft ins Aus?
-    node tests/zufall.js                       # gleicher Startwert = gleiches Spiel?
-    node tests/spielzug.js                     # ist jedes Feld in G als bleibend oder je Spielzug eingeordnet?
-    node tests/fieldgoal.js                    # angezeigte Chance = gemessene Trefferquote?
-    node tests/kickoff.js                      # Kickoffs ohne Hänger? Feldposition je Kick
-    node tests/koerper.js                      # hat jeder Größe und Gewicht? Wucht bei den Tackles
-    node tests/coach.js                        # passen die Vorschläge des Coaches zur Lage?
-    node tests/nfl.js                          # wie nah ist die normale Paarung an NFL-Werten?
-    node tests/trick.js                        # Draw und Reverse im Vergleich zu Zone und Toss
+    python3 build.py ziel.html        # eine Datei zum Veröffentlichen
+    bash tests/alle.sh                # alle schnellen Tests
+    bash tests/vergleich.sh [Commit]  # Spielverhalten und Aussehen gegenüber einem früheren Stand
 
-Gemeinsames der Tests (Seite öffnen, Spielzug ablaufen lassen) steht in tests/helfer.js.
-    node tests/staerke.js 1000 1000           # Werte mit All-Star- und Amateur-Teams (rund 1,5 Stunden, setzt nach Abbruch fort)
-    node tests/spiel.js                        # ganze Spiele ohne Hänger?
-    node tests/special.js                      # Punts ohne Hänger? Ergebnisse je Punt-Art
+Balance (dauert länger):
 
-Nach gewollten Regeländerungen die Referenz neu schreiben:
-`node tests/verhalten.js index.html > tests/vorher.txt`
+    node tests/messung/pass.js                  # Wirkung einzelner Mechaniken, je Thema eine Datei in tests/messung/
+    node tests/nfl.js                           # wie nah ist die normale Paarung an NFL-Werten?
+    node tests/abstimmen.js best.json 1800      # sucht bessere Stellschrauben
+    node tests/staerke.js 1000 1000 lauf.jsonl  # All-Star- und Amateur-Teams (Stunden, setzt nach Abbruch fort)
+
+Jeder Test sagt in seinem Kopf, was er prüft. Gemeinsames steht in tests/helfer.js und tests/messen.js.
 
 In `zugversion/` liegt die ältere Zug-um-Zug-Version (eine Datei, wird nicht mehr weiterentwickelt).
 

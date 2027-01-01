@@ -1,0 +1,46 @@
+// DER QB IN DER POCKET: ausweichen, Step-up, Rausrollen und was davon in seinen Wurf eingeht.
+// QB weicht in der Pocket aus
+function dropBack(p){
+ const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));
+ // wer rausrollt, läuft erst seinen Weg (gute Füße sind schneller) und weicht danach dort draußen weiter aus
+ const roll=p.roll;
+ // kommt ihm dort einer entgegen, bricht er ab, statt in ihn hineinzulaufen
+ if(roll&&!roll.da){if(r&&(r.x-p.x)*roll.seite>0&&dist(r,p)<B.lauf.abbruch){roll.da=true;roll.x=p.x;roll.y=p.y}
+  else if(dist(p,roll)<.3)roll.da=true;else return moveTo(p,roll,1+(p.a.fus-B.skala.mitteIntern)*B.fuss.pocket)}
+ if(!roll)stepUp(p);
+ let f=1,t=p.stepUp||(roll?{x:roll.x,y:roll.y}:{x:G.qbStart.x,y:Math.max(G.qbStart.y,G.los+4)});
+ if(r&&dist(r,p)<3&&!(p.stepUp&&(r.y>p.y-.3||dist(r,p)>2)))t={x:clamp(p.x+(p.x>=r.x?3:-3),1-G.off,20-G.off),y:p.y};
+ // gute Füße bringen den QB schneller aus der Gefahr und nach vorn
+ if(r&&dist(r,p)<3||p.stepUp)f=1+(p.a.fus-B.skala.mitteIntern)*B.fuss.pocket;
+ moveTo(p,t,f)}
+// Step-up: kommt der Druck von außen und ist die Mitte frei, rückt der QB nach vorn, und die Edge Rusher laufen an ihm vorbei
+function stepUp(qb){
+ const S=B.stepUp,edge=team(1).filter(d=>d.rush&&d.edge&&!d.down);
+ if(!qb.stepUp){
+  if(G.t<qb.sieht||qb.y-S.weit<G.los+S.minTiefe||!edge.some(d=>Math.abs(d.x-qb.x)>.8&&d.y>qb.y-S.hoehe&&dist(d,qb)<S.nah))return;
+  const ziel={x:qb.x,y:qb.y-S.weit};
+  if(team(1).some(d=>d.rush&&!d.down&&dist(d,ziel)<S.gasse))return;
+  // ob er es merkt, hängt an seiner Pass Awareness; Pocket Presence hilft
+  if(d10()+S.schwelle>qb.a.pas+S.jeStufe*skillStufe(qb,"pocket")){qb.sieht=G.t+S.nochmal;return}
+  qb.stepUp=ziel;qb.tiefe=qb.y;say(`${qb.label} rückt in der Pocket nach vorn.`)}
+ for(const d of edge)if(!d.vorbei&&d.y>qb.y+S.vorbei){d.vorbei=true;
+  if(d.eng)d.boost=-S.halt;else d.stun=Math.max(d.stun,S.drehen)}}
+// wer nach vorn in den Wurf steigen kann, gibt dem Ball mehr Zip; nicht, wenn schon einer direkt an ihm dran ist
+const mitZip=()=>{const qb=G.pl[0];return!!qb.stepUp&&qb.tiefe-qb.y>=B.stepUp.zipAb&&druckAuf().druck<2};
+// weit aus der Pocket geworfen kostet; wer gute Fußarbeit hat, steht trotzdem sauber
+const imLauf=()=>dist(G.pl[0],G.qbStart)>3.5&&G.pl[0].a.fus<B.fuss.wurfImLauf;
+// Abzug auf einen Wurf zu r aus der Bewegung; wer gerade erst abgedriftet ist, verliert höchstens 1
+const querWurf=r=>{const qb=G.pl[0];return!!qb.roll&&(r.x-qb.x)*qb.roll.seite<-B.lauf.quer};
+function laufAbzug(r){
+ const qb=G.pl[0],Q=B.lauf,s=skillStufe(qb,"onrun");
+ if(!qb.roll)return imLauf()&&!s?1:0;
+ return Math.max(0,Q.abzug-s-(qb.a.fus>=B.fuss.wurfImLauf?1:0))+(querWurf(r)?Math.max(0,Q.querAbzug-Math.max(0,s-1)):0)}
+// Rausrollen: der QB verlässt die Pocket nach links (-1) oder rechts (1) und wird unterwegs neu gefragt
+function rollAus(seite){
+ const qb=G.pl[0],Q=B.lauf;
+ qb.roll={x:clamp(qb.x+seite*Q.weit,1-G.off,20-G.off),y:G.los+Q.tiefe,seite,ab:G.t};qb.stepUp=null;G.hurried=false;
+ say(`${qb.name} rollt nach ${seite<0?"links":"rechts"} raus.`);go()}
+// weg vom nächsten freien Rusher, bei Gleichstand zur breiteren Seite
+const rollSeite=()=>{const qb=G.pl[0],r=nearest(qb,team(1).filter(d=>d.rush&&!d.down));return r&&Math.abs(r.x-qb.x)>.3?(r.x<qb.x?1:-1):qb.x+G.off<10.5?1:-1};
+// Quick Release: kürzer ausholen, Druck verzieht den Ball weniger, und der QB merkt ihn früher
+const quick=()=>skillStufe(G.pl[0],"quick");

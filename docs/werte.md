@@ -27,12 +27,14 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 |---|---|
 | Schnelligkeit | Lauftempo, Speed Rush außen |
 | Agilität | Juke, Edge Rush, Release gegen Press, schneller wieder auf den Beinen |
+| Fußarbeit | Fänge an der Seitenlinie, Pass-Schutz gegen Speed Rusher, Bewegung des QB in der Pocket und Werfen im Laufen, scharfe Richtungswechsel in Route und Deckung |
+| Ausdauer | wie schnell ein Spieler im Spiel müde wird |
 | Kraft | Truck, Bull Rush, Schieben im Block, Ball herausschlagen beim harten Tackle |
 | Fangen | Pässe fangen, Interceptions, sichere Punt- und Kick-Returns |
 | Route Running | sich von der Deckung lösen |
 | Tackling | den Ballträger zu Boden bringen |
 | Coverage | am Receiver bleiben, Press, Bälle wegschlagen |
-| Genauigkeit | nötiger Wurf beim Pass |
+| Genauigkeit kurz / mittel / tief | nötiger Wurf beim Pass, getrennt nach Weite: unter 10, unter 32 und ab 32 Yards Flugweite |
 | Wurfgeschwindigkeit | Flugzeit und Reichweite von Pässen |
 | Wurftempo | wie schnell der Ball nach der Entscheidung wegkommt |
 | Run Blocking | Blocks bei Läufen |
@@ -57,3 +59,259 @@ Nur die Schnelligkeit wird im Spiel direkt aus der Zeit berechnet. Die Messwerte
 ## Umrechnung
 
 Gewürfelt wird mit einem W10. Deshalb rechnet das Spiel jeden Wert an einer Stelle um (`intern()` in js/regeln.js): 8 entspricht 6, jeder Punkt zählt 0,6.
+
+## Wurfdistanz
+
+- Gezählt wird die Flugweite vom QB bis zum Ziel. Sie steht bei jedem Ziel mit dabei.
+- Bis 5 Yards gibt es keinen Aufschlag, danach etwa +1 je 11 Yards. Ein starker Arm macht diese Stufen länger.
+- Höchstweite: 25 Yards plus 2,5 je Armwert. Weiter entfernte Receiver werden nicht angeboten.
+
+## Ausdauer
+
+- Gilt im Ganzen Spiel und im Two-Minute Drill. Beim Üben sind alle frisch.
+- Jeder Spielzug kostet Kraft, dazu gelaufene Strecke und Blocken. Schwere Spieler kostet er mehr.
+- Erholung: mit Huddle mehr als bei No Huddle, extra bei Timeout und Viertelende, auf der Bank je Spielzug. Zur Halbzeit sind alle frisch.
+- Unter 75 % Kraft sinken Physis, Technik, Blocking und Konzentration, bei leerem Akku um bis zu 3 Punkte (Schnelligkeit um 1,8).
+- Unter 45 % Kraft zeigt ein Tropfen am Helm, dass der Spieler müde ist.
+
+## Auswechslungen
+
+- Ersatz gibt es für Quarterback, Running Back, Tight End, Receiver (1), Offensive Line (2), Defensive Line (2), Linebacker (1) und Defensive Back (1).
+- Der Kader hat 43 Spieler: 21 Offense, 20 Defense, 1 Kicker, 1 Punter. Returns übernimmt der beste freie Receiver oder Defensive Back (Schnelligkeit, Agilität, Fangen).
+- Automatisch: unter 40 % Kraft geht ein Spieler raus und kommt ab 65 % zurück. Für dein Team abschaltbar, der Computer wechselt immer selbst.
+- Von Hand: vor dem Aufstellen den Spieler antippen, dann „Auswechseln“ oder „Zurück“.
+
+## Computer-QB bei tiefen Spielzügen
+
+Er wartet nach der ersten Frage noch 2 Sekunden auf eine Route ab 15 Yards und übersieht so lange die kurzen Ziele. Ein tiefes Ziel nimmt er ab einem Wurf von 6 oder leichter. Ohne Geduld bleiben Druck und die letzte Frage.
+
+## Pass-Rush-Techniken
+
+Bei jedem Duell im Passblock wählt der Rusher eine Handtechnik.
+
+| Technik | Gruppe | Lohn | Preis, wenn klar verloren |
+|---|---|---|---|
+| Rip | Grundaktion | keiner | kurz festgehalten |
+| Swim | Technik | kommt leichter durch | Pancake etwas früher möglich |
+| Club | Technik | macht leichter Druck | lange aus dem Tritt |
+| Spin | Spezialität, nur mit Skill | kommt deutlich leichter durch | Pancake früher, länger festgehalten |
+
+Ohne Skill kostet eine Technik 1,5 Punkte im Duell. Stufe 1 hebt das auf, jede weitere bringt 0,7. Grundaktionen gewinnen 0,7 je Stufe. Vor dem Snap kann man in der Defense je Rusher eine Technik vorgeben.
+
+Spieler mit Skills tragen kleine Abzeichen am Helm: weiß für Techniken, gold für Spezialitäten, grau für Grundaktionen. Gezeigt wird nur, was gerade zählt: vor dem Snap die Skills, die zu Spielzugart und Position passen (spielst du Defense, hängt das bei der Offense nicht vom unbekannten Spielzug ab), und bei einer Entscheidung die der Beteiligten. Alle Skills stehen weiter im Profil des Spielers.
+
+## Statistik: Drops, YAC, Targets
+
+- **Drop:** Ein verfehlter Pass zählt als Drop statt Fehlwurf, wenn höchstens 3 Würfelpunkte fehlten, kein Verteidiger in Reichweite war und W10 + Fangwert des Receivers nicht über 17 liegt. Am Ergebnis des Spielzugs ändert das nichts.
+- **YAC:** Yards vom Fangpunkt bis zum Ende des Spielzugs.
+- **Targets und Catches allowed:** gehen an den Verteidiger am Ball, sonst an den Manndecker, sonst an den nächsten innerhalb von 3 Kästchen (7,5 Yards). Ohne jemanden in der Nähe bekommt sie niemand.
+
+## Offense-Techniken (Branch `skills-offense`)
+
+**Blocker im Passschutz** wählen bei jedem Duell einen Konter. Lesen sie die Technik des Rushers (W10 + Pass-Awareness ab 14), nehmen sie den passenden.
+
+| Konter | Gruppe | passt gegen |
+|---|---|---|
+| Anchor | Grundaktion | Rip, Bull Rush |
+| Punch | Technik | Swim, Club |
+| Mirror | Technik | Spin, Speed Rush, Inside |
+| Cut Block | Spezialität | alles oder nichts: Rusher liegt, oder er ist frei durch |
+
+**Ballträger:** Juke und Truck (Grundaktion), Stiff Arm (Technik: Kraft, aber höheres Fumble-Risiko bei hartem Tackle), Spin Move (Spezialität: am schwersten zu fassen, sonst ein halber Yard Verlust).
+
+## Druck auf den QB (Anzeige)
+
+Beim Passspielzug, solange der QB den Ball hat: rotes **!** (nötiger Wurf +1) oder **!!** (+2 oder mehr) beim QB, rote Pfeile bei den Verursachern (freier Verteidiger näher als 3 Kästchen, oder geblockter Rusher näher als 2, der die Tasche eindrückt). Die Anzeige nutzt dieselbe Rechnung wie der Wurf (`druckAuf` in `pass.js`).
+
+## Fangen und Passverteidigung
+
+**Sprungkraft** (1–15) entscheidet zusammen mit der Körpergröße, wer im Duell höher an den Ball kommt (höchstens ±1,5 auf den Wurf).
+
+**Beim Pass**, wenn ein Verteidiger dran ist, wählt die Offense *Normal* oder *Sicher fangen* (+1, keine Drops, geht sofort zu Boden) und die Defense *Auf den Ball*, *Swat*, *Knock Loose* oder *Mann sichern*.
+
+| Skill | Gruppe | Wirkung |
+|---|---|---|
+| Catch in Traffic | Technik | im Fangduell, wenn der Verteidiger ganz nah ist |
+| High Point | Technik | im Fangduell, wenn etwas Abstand ist |
+| Toe Tap | Technik | +2 je Stufe, um an der Seitenlinie die Füße im Feld zu halten |
+| Diving Catch | Spezialität | rettet knapp verfehlte Bälle, der Receiver liegt danach |
+| Einhand-Fang | Spezialität | fängt manchmal trotz knapp verlorenem Duell |
+| Swat | Technik | schlägt leichter weg, fängt nie ab |
+| Knock Loose | Technik | schlägt den gefangenen Ball wieder heraus |
+| Deflection | Technik | Rusher in der Wurfbahn fälscht ab, auch geblockt; selten Interception |
+| Ballhawk | Spezialität | höhere Interception-Chance |
+| Lockdown | Spezialität | sein Gegenspieler in Manndeckung ist schwerer anzuspielen |
+
+Ohne gelernte Technik gibt es den üblichen Abzug (`skills.ohne`). Zahlen: `B.fangen` in `js/balance.js`.
+
+### Ballqualität und Tight Spiral
+
+Beim Abwurf: W10 + Genauigkeit für die Weite, weniger für tiefe Würfe (−4), Druck und Werfen im Laufen. Bis 7 schlecht (−3 aufs Fangen), bis 10 ungenau (je zur Hälfte hoch oder niedrig), sonst gut. Hoch: Größe, Sprungkraft, High Point zählen doppelt, leichter abzufangen. Niedrig: −1, nicht abzufangen, keine Yards nach dem Fang. **Tight Spiral** (Technik, QB): schneller, +1 aufs Fangen, halb so oft abgefälscht, schwerer abzufangen. Zahlen: `B.ballart`.
+
+**Quick Release** (↯, Technik, QB): holt ab Stufe I einen Tick kürzer aus, ein Punkt Druck verzieht den Ball nicht, und je Stufe merkt der QB den Druck etwas früher. Träger: Brandt I. Am nötigen Wurf ändert der Skill nichts; das war in der Messung viel zu stark (Sacks von 5,3 auf 1 %). Zahlen: `B.wirkung.quick`, gemessen mit `tests/messung/quick.js`.
+
+### Rausrollen und On the Run
+
+Bei jeder Passfrage kann der QB nach links oder rechts aus der Pocket rollen (einmal je Spielzug, nicht beim Screen). Er läuft `B.lauf.weit` Felder zur Seite, bricht ab, wenn ihm dort ein Rusher auf `abbruch` Felder entgegenkommt, und weicht draußen weiter aus. Nach `frage` Ticks wird neu gefragt.
+
+Würfe aus der Bewegung kosten `abzug` (2) Punkte, gute Fußarbeit nimmt 1 davon. Ein Wurf quer über den Körper (mehr als `quer` Felder gegen die Laufrichtung) kostet `querAbzug` (2) dazu. **On the Run** (⇝, Technik, QB) nimmt je Stufe 1 vom Abzug und ab Stufe II je Stufe 1 vom Querwurf. Träger: Brandt I. Der Computer-QB rollt nur mit dem Skill, und nur unter Druck. Gemessen mit `tests/messung/rausrollen.js`.
+
+## Moves
+
+Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug hat 1 Abzug mehr (`B.tackle.jeWeitererMove`).
+
+Tackles, Moves und Techniken kosten Ausdauer, Spezialitäten am meisten (`B.muede`).
+
+**Hit Stick** (✺, Technik, Linebacker und Safeties): Hartes Treffen kostet keinen Abzug mehr, je Stufe kommen 1,5 Prozentpunkte Fumble-Chance dazu (mal Ballhaltung, Sichere Hände mindert sie), und der Ballträger fällt nicht mehr nach vorn. Wer ihn hat, trifft auch als Computer und beim Sack hart. Träger: Keller und Schulz I. Zahlen: `B.hitstick`, gemessen mit `tests/messung/hitstick.js`.
+
+## Positions-Skills
+
+Ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.
+
+| Skill | Gruppe | Wirkung je Stufe |
+|---|---|---|
+| YAC Attack | Technik | nach dem Fang ein Antritt, der erste Tackle wird schwerer (nicht bei Sicher fangen und niedrigem Ball) |
+| Pocket Presence | Spezialität | 25 % Chance, einmal je Spielzug dem Sack auszuweichen; merkt eher, wann ein Step-up geht |
+| Shed | Technik | löst sich beim Lauf eher vom Block |
+| Wrap Up | Technik | Bonus beim Tackle |
+
+## Laufblock-Skills
+Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung`.
+
+| Skill | Gruppe | Wirkung je Stufe |
+|---|---|---|
+| Drive Block | Technik | schiebt beim gewonnenen Laufblock deutlich weiter |
+| Pull Lead | Technik | Bonus im Block, nachdem er gepullt ist |
+| Second Level | Technik | 25 % Chance, den D-Liner stehen zu lassen und einen Linebacker zu nehmen (einmal je Spielzug) |
+| Pancake | Spezialität | der Gegner liegt schon bei knapperem Sieg flach |
+
+## Diving Tackle
+Technik: jeder, ohne Skill mit Abzug (`B.skills.ohne`). Möglich, wenn der Ballträger knapp außer Reichweite ist und davonzieht,
+einmal je Verteidiger und Spielzug. Gelingt er, liegt der Läufer; sonst liegt der Verteidiger. In der Defense entscheidest du,
+der Computer hechtet mit Skill oder als letzter Mann. Zahlen: `B.dive`.
+
+## Schwung beim Springen
+`schwung` = aktuelles Tempo im Verhältnis zum Höchsttempo (0 = steht, 1 = Sprint).
+- Diving Tackle: aus dem Sprint größere Reichweite (`B.dive.weiteSchwung`) und bessere Chance (`B.dive.schwung`).
+- Sprung zum Ball: wer mehr Schwung hat als sein Gegenspieler, ist im Vorteil (`B.fangen.schwung`).
+- Diving Catch: aus dem Lauf leichter, aus dem Stand schwerer (`B.fangen.diveSchwung`).
+
+Deflections an der Line bleiben davon unberührt.
+
+## Bewegung
+- Block-Schub verteilt sich auf mehrere Ticks (`B.schub`), niemand springt mehr.
+- Verfolger halten auf die vorausberechnete Position zu; nur der Nächste geht direkt drauf, die anderen halten Spuren daneben (`B.verfolgen`).
+- Mitspieler ohne Block halten 1,05 Kästchen Abstand.
+- Positionen ohne `rbk`, `pbk`, `prs` oder `rst` rechnen mit `B.ohneWert`.
+
+## Freier Ball (Fumble)
+`js/ball.js`, Zahlen in `B.lose`. Auslöser: hartes Tackle (deine Defense), verwackelter Toss, misslungene Reverse-Übergabe.
+- Der Ball springt und rollt, alle laufen hin; wer das Würfeln mit Run Awareness und Konzentration verliert, reagiert später.
+- Wer am Ball ist: Konzentration + Kraft + W10 entscheidet das Gerangel, dann W10 + Konzentration zum Festhalten.
+- Auslöser außerdem: jedes normale Tackle mit kleiner Chance (`B.fumble`, beim Sack deutlich höher, beim sicheren Umklammern halb) und schlechte Snaps (Shotgun 1,2 %, Pistol 0,9 %, Center 0,3 %).
+- Ohne Gegner in der Nähe (`platz`) wird der Ball aufgehoben und gelaufen, sonst wirft sich der Spieler drauf.
+- Offense sichert: nächster Versuch vom Fundort. Defense sichert oder trägt ihn zurück: Ballbesitz wechselt. Erreicht sie die Goal Line, sind es 6 Punkte.
+- Seitenaus: die Offense behält den Ball. Durch die gegnerische Endzone: Touchback.
+- Beim Punt- und Kickoff-Return wirft sich jeder drauf, es gibt keinen zweiten Rücklauf.
+
+## Ballhaltung
+Zahlen: `B.halten`. Das Spiel wählt selbst, je nach freien Gegnern in der Nähe.
+
+| Haltung | wann | Fumble-Faktor | Folge |
+|---|---|---|---|
+| locker | kein Gegner in der Nähe | 2 (von hinten 3) | volles Tempo |
+| normal | ein Gegner in der Nähe | 1 | – |
+| fest | zwei Gegner dicht dran | 0,4 | etwas langsamer, kein Stiff Arm und kein Spin Move |
+
+Lockern geht sofort, Nachfassen hängt an Disziplin und Konzentration. Der QB hält den Ball beim Ausholen offen.
+Beim Tackle kannst du „Ball sichern“ wählen: kein Move, dafür fest bis zum Ende des Spielzugs. Der Computer tut das mit Führung im letzten Viertel.
+
+## Eigene Teams
+Unter „Teams …“ lässt sich jedes Team als Tabelle anzeigen, kopieren oder speichern, ändern und wieder laden.
+Die Tabelle hat drei Kopfzeilen (Team, Niveau Offense, Niveau Defense) und eine Zeile je Spieler (43 Plätze, `K` und `P` sind Kicker und Punter).
+
+- Werte: ganze Zahlen von 1 bis 15. Größe 120–230 cm, Gewicht 60–200 kg, Nummer 0–99.
+- Skills: Namen mit Stufe 1 bis 3, durch Komma getrennt, zum Beispiel `Juke 2, Cut Block 1`.
+- Niveau (−5 bis 5): Aufschlag auf alle Werte wie bei All-Stars und Amateuren. Es wirkt gegen den Gegner abgeschwächt (`B.staerke`).
+- Leere Zellen und fehlende Zeilen kommen aus dem Grundkader.
+- Gespeichert wird im Browser (`localStorage`). Zur Sicherung die Datei aufheben.
+
+## Situations-Skills
+Sie wirken nur in ihrer Lage und zeigen dann ein leuchtendes Zeichen am Helm. In Special Teams wirken sie nicht.
+↺ Comeback Kid wirkt für die Offense bei Rückstand in der zweiten Halbzeit und im Drill.
+
+| Skill | wirkt | für |
+|---|---|---|
+| ♛ Clutch | 4. Viertel, höchstens 8 Punkte Abstand | beide Seiten |
+| ③ Third Down | 3. und 4. Down | beide Seiten |
+| ◈ Red Zone | Ball höchstens 20 Yards vor der Endzone | Offense |
+| ⊓ Goal Line Stand | Ball höchstens 5 Yards vor der Endzone | Defense |
+| ◷ Two-Minute | letzte 2 Minuten einer Halbzeit und im Drill | beide Seiten |
+
+Je Stufe +0,5 auf Technik-, Block- und Mentalitätswerte und Agilität (nicht auf Schnelligkeit), zusammen höchstens +1,5 (`B.lage`).
+Kleine Boni reichen: Ab +2 auf einen guten Receiver sprang die Quote für ein First Down bei 3. und 10 im Test von 25 % auf 40 %, weil der Computer-QB dann viel früher wirft.
+
+## Allgemeine Skills
+Zahlen in `B.allgemein`, Werte je Stufe.
+
+| Skill | Wirkung |
+|---|---|
+| ♥ Eisenlunge | 15 % weniger Ermüdung |
+| ↟ Stehaufmännchen | 20 % kürzer am Boden |
+| ◍ Sichere Hände | 25 % weniger Fumbles, schwerer herauszuschlagen |
+| Ⓒ Kapitän | Mentalität (Awareness, Konzentration, Disziplin) aller Mitspieler +0,5, solange er spielt |
+
+Vom Kapitän zählt je Seite nur der höchste. Offense, Defense und Special Teams ergeben sich daraus, wer gerade auf dem Feld steht.
+
+## Fangen: zu Boden, fallen lassen, Rückpass
+
+- Wer beim Fang zu Boden geht (sicher gefangen, tiefer Ball, Diving Catch), ist erst down, wenn ihn ein Verteidiger in Tackle-Reichweite berührt. Sonst steht er auf (`B.liegen.fang`, Agilität, Gewicht, Stehaufmännchen) und läuft weiter.
+- Fallen lassen: nur wenn er mindestens `B.fangen.lassenAbYards` hinter der Line zu Boden ginge und sofort berührt würde. Der Computer lässt dann immer fallen.
+- Rückpass (Fangpunkt mehr als `B.fangen.rueckAb` Felder hinter dem Werfer): Wird er nicht gefangen, ist der Ball ein freier Ball. Zurzeit hat kein Spielzug im Playbook einen Rückpass.
+
+## Step-up und Chip
+
+- Step-up: Kommt ein Edge Rusher von außen auf die Tiefe des QB und ist die Mitte frei, rückt der QB `B.stepUp.weit` Felder nach vorn. Ob er es merkt, hängt an Pass Awareness und Pocket Presence. Rusher, die dann hinter ihm sind, laufen vorbei.
+- Zip: Wirft er aus dem Step-up (mindestens `B.stepUp.zipAb` vorgerückt, kein Verteidiger direkt an ihm), fliegt der Ball um den Faktor `B.stepUp.zip` schneller.
+- Chip (Route `Chip`): Der RB wartet neben der Pocket, stößt den Edge Rusher auf seiner Seite an (Pass Block gegen Pass Rush) und läuft dann flach raus. Währenddessen ist er nicht anspielbar.
+- Steht ein Receiver hinter dem QB, steht „Rückpass!“ an der Wurfoption.
+- Spielzüge: „Chip und Hitches“ (kurz), „Chip Smash“ (mittel).
+
+## Quick Slant
+
+Route `Quick Slant`: 3,5 Yards Antritt, dann schräg nach innen. Der Spielzug „Quick Slants“ fragt den Wurf schon bei `first: 6` ab. Der ältere `Slant` bleibt als längere Variante (5 Yards Antritt).
+
+## Special-Teams-Skills
+
+Nur mit Skill, Werte in `B.spezial`, Angaben je Stufe. Alle Testteams haben dieselben Träger.
+
+| Skill | Träger | Wirkung |
+|---|---|---|
+| Ice in the Veins | alle Kicker | unter Druck (knappe Schlussphase) halbe Nervosität und 5 % weniger Streuung |
+| Coffin Corner | alle Punter | trifft das Aus eher; ein Ball, der in die Endzone ginge, bleibt zu 20 % kurz davor |
+| Return Ace | Petit (WR3) | erster Tackle geht zu 35 % ins Leere; +1 Run Awareness und Konzentration beim Return; wird eher Returner |
+| Gunner | Sommer (WR1), Moreau (TE2) | in der Deckung 7 % schneller, kommt leichter am Jammer vorbei |
+| Block Artist | Voigt (DL5), Santos (LB3) | kommt öfter ungeblockt durch und reicht weiter an den Kick |
+
+Messskripte: `tests/messung/special.js`, `tests/messung/pass.js`.
+
+## Fußarbeit
+
+Zahlen in `B.fuss`. Fängt ein Receiver näher als `nah` Felder an der Seitenlinie, würfelt er W10 + Fußarbeit (+`toeTap` je Stufe) gegen `noetig` (direkt auf der Linie `schwerer` mehr); sonst ist der Pass unvollständig. Gemessen mit `tests/messung/seite.js`: rund 9 % der Fänge sind an der Linie, davon misslingt etwa jeder fünfte.
+
+## Hebel und Get Low
+
+Im Block (Laufblock, Schieben, Bull Rush) bekommt der Kleinere je cm Unterschied `B.hebel.jeCm` Würfelpunkte, höchstens `hoechst`. **Get Low** (▽, Technik) legt je Stufe `getLow` dazu, und bei Kleineren noch bis `getLowDeckel` mehr. Träger: Kraus (C) und Tanaka (NT). Teams dürfen Spieler ab 120 cm haben. Gemessen mit `tests/messung/hebel.js`.
+
+## Masse im Block
+
+Gegenstück zum Hebel: Wiegt jemand mehr als das `B.masse.ab`-fache seines Gegenübers, bekommt er im Blockduell (Laufblock, Bull Rush) `(Gewichtsverhältnis − ab) × faktor` Würfelpunkte, höchstens `hoechst`. Unterhalb der Schwelle (etwa Lineman gegen Linebacker) ändert sich nichts. Leichte Zwerge verlieren dadurch einen großen Teil ihres Hebelvorteils. Gemessen mit `tests/messung/zwerge.js`.
+
+## Besoldungsgrade und Archetypen
+
+Erfahrung steht im Besoldungsgrad von K 1 bis K 10 (js/laufbahn.js).
+
+- **Anwärter (K 1):** Startwerte der Position, dazu Archetyp, Volk (höchstens 1 Punkt je Wert) und etwas Streuung. Der Schnitt liegt bei etwa 7, die Kernwerte der Position darüber. Ein Skill auf Stufe I.
+- **Beförderung:** eine Skill-Stufe und 3 Punkte, beides frei wählbar. Stärken des Archetyps kosten 1 Punkt, alle anderen Werte, Schnelligkeit und Sprungkraft 2. Übrige Punkte bleiben erhalten.
+- **Grenzen:** Talent 1 bis 5 bestimmt, wie weit ein Wert steigen kann. Schnelligkeit und Sprungkraft steigen im ganzen Leben um höchstens 2. Skill-Stufe II gibt es ab K 3, Stufe III ab K 6, den Kapitän ab K 5.
+- **Dämpfung:** Treffen Teams mit verschiedenem Durchschnittsgrad aufeinander, gleicht das Spiel einen Teil aus (`B.staerke.jeGrad`), ähnlich wie bei den All-Star-Teams.

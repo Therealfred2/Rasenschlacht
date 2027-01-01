@@ -1,0 +1,24 @@
+// Messung: Hebel und Get Low im Block, auch mit kleinen Linemen. Aufruf: node tests/messung/hebel.js [. [Versuche]]
+const {seite}=require('../helfer');
+(async()=>{const{b,p,err}=await seite();
+console.log(await p.evaluate(N=>{still();computerSpielt();const out=[];
+ const H0={...B.hebel},orig={};for(const[k,q]of Object.entries({...OFFP,...DEFP}))orig[k]=q.skills;
+ const stufe=s=>{for(const[k,q]of Object.entries({...OFFP,...DEFP})){const x={...(orig[k]||{})};delete x.getlow;if(s&&orig[k]?.getlow)x.getlow=s;q.skills=x}};
+ const alleLine=(pos,s)=>{for(const[k,q]of Object.entries({...OFFP,...DEFP}))if(k.startsWith(pos))q.skills={...q.skills,getlow:s}};
+ const body={...BODY},klein=(pos,cm)=>{for(const k in BODY)if(k.startsWith(pos))BODY[k]=[cm,body[k][1]]};
+ const zurueck=()=>{Object.assign(B.hebel,H0);Object.assign(BODY,body)};
+ const lauf=()=>{const g={run:{n:0,y:0,f:0,neg:0},pass:{n:0,y:0,f:0,s:0}};
+  PLAYS.forEach(pl=>{for(let i=0;i<N;i++){startwert(pl.form*30000+i*5+pl.concept.length);newGame();setup();choose(pl.id);lineUp();snap();if(!ablaufen(a=>a[0]))continue;const x=g[pl.type=="pass"?"pass":"run"],y=G.gain||0,a=G.ausgang;x.n++;x.y+=y;if(a.first||a.td)x.f++;if(pl.type=="pass"){if(a.sack)x.s++}else{if(y<0)x.neg++; }}});
+  const r=g.run,q=g.pass,pc=(a,b)=>(a/b*100).toFixed(2);return`Lauf ${(r.y/r.n).toFixed(2)} Yds, First ${pc(r.f,r.n)}%, Verlust ${pc(r.neg,r.n)}% | Pass ${(q.y/q.n).toFixed(2)} Yds, Sack ${pc(q.s,q.n)}%`};
+ const fall=(name,vor)=>{zurueck();stufe(1);vor&&vor();out.push(name.padEnd(34)+lauf())};
+ const aus=()=>{B.hebel.jeCm=0;stufe(0)};
+ fall("ohne Hebel und Get Low (wie bisher)",aus);
+ fall("nur Hebel",()=>stufe(0));
+ fall("Hebel + 2 Träger Get Low");
+ fall("O-Line Get Low II",()=>alleLine("OL",2));
+ fall("D-Line Get Low II",()=>alleLine("DL",2));
+ fall("O-Line 135 cm, ohne Hebel",()=>{aus();klein("OL",135)});
+ fall("O-Line 135 cm, Hebel",()=>{stufe(0);klein("OL",135)});
+ fall("O-Line 135 cm, Get Low II",()=>{klein("OL",135);alleLine("OL",2)});
+ fall("D-Line 135 cm, Get Low II",()=>{klein("DL",135);alleLine("DL",2)});
+ return out.join("\n")},+process.argv[3]||60),JSON.stringify(err.slice(0,3)));await b.close()})();
