@@ -45,19 +45,19 @@ const ARCHETYP={
   durch:{name:"Durchbrecher",plus:{prs:2,agi:1},minus:{rst:1,aus:1},stark:["prs","str","agi","tck"],skills:["club","rip","deflect","swim"]}},
  LB:{aufraeumer:{name:"Aufräumer",plus:{rst:2,tck:2,run:1,str:1},minus:{cov:2,spd:1,agi:1},stark:["tck","rst","run","str"],kg:4,skills:["wrap","shed","hitstick","goalline"]},
   blitzer:{name:"Blitzer",plus:{prs:3,spd:1,str:1},minus:{cov:2,pas:1,dis:1},stark:["prs","spd","str","agi"],skills:["rip","club","spin","hitstick"]},
-  abdecker:{name:"Abdecker",plus:{cov:3,agi:1,cat:1,pas:1},minus:{rst:2,str:2},stark:["cov","pas","agi","tck"],kg:-6,skills:["swat","third","ballhawk","hecht"]},
+  abdecker:{name:"Abdecker",plus:{cov:3,agi:1,cat:1,pas:1},minus:{rst:2,str:2},stark:["cov","pas","agi","tck"],kg:-6,skills:["swat","third","ballhawk","hecht","hechtpd"]},
   allrounder:{name:"Allrounder",plus:{},minus:{},stark:["tck","run","pas","cov","rst"],skills:["wrap","kapitaen","swat","hecht"]}},
  CB:{mann:{name:"Manndecker",plus:{cov:2,agi:1},minus:{cat:2},stark:["cov","agi","fus","spd"],skills:["lockdown","swat","third","clutch"]},
   dieb:{name:"Balldieb",plus:{cat:3,pas:2},minus:{cov:1,dis:2,tck:1},stark:["cat","pas","spr","cov"],skills:["ballhawk","swat","retace","haende"]},
   allrounder:{name:"Allrounder",plus:{tck:1},minus:{},stark:["cov","tck","pas","spd","kon"],skills:["swat","wrap","gunner","hecht"]}},
  S:{box:{name:"Box-Safety",plus:{tck:2,rst:2,str:2},minus:{cov:2,cat:2,spd:1},stark:["tck","rst","run","str"],kg:6,skills:["hitstick","wrap","goalline","loose"]},
-  libero:{name:"Libero",plus:{pas:2,cov:2,cat:1},minus:{rst:2,str:2},stark:["pas","cov","cat","spd"],kg:-3,skills:["ballhawk","hecht","third","swat"]},
+  libero:{name:"Libero",plus:{pas:2,cov:2,cat:1},minus:{rst:2,str:2},stark:["pas","cov","cat","spd"],kg:-3,skills:["ballhawk","hecht","third","swat","hechtpd"]},
   allrounder:{name:"Allrounder",plus:{},minus:{},stark:["cov","tck","pas","run","dis"],skills:["wrap","swat","hecht","kapitaen"]}},
  K:{kraft:{name:"Kraft",plus:{kst:3},minus:{kge:3},stark:["kst","str","kon"],skills:["ice"]},praezise:{name:"Präzision",plus:{kge:3},minus:{kst:2},stark:["kge","kon","dis"],skills:["ice"]}},
  P:{kraft:{name:"Kraft",plus:{pst:3},minus:{pge:2},stark:["pst","hang","str"],skills:["coffin"]},praezise:{name:"Präzision",plus:{pge:3,hang:1},minus:{pst:2},stark:["pge","hang","kon"],skills:["coffin"]}}};
 // was eine Position überhaupt lernen kann
 const JEDER=["lunge","aufsteher","clutch","third","twomin","kapitaen"],TRAEGER=["juke","truck","stiff","wirbel","haende","redzone","comeback"],FAENGT=["traffic","toetap","highpoint","diving","onehand","yac"],
- RUSH=["rip","swim","club","spin","shed","deflect"],BLOCKT=["drive","pull","second","flach","getlow"],PASSBLOCK=["anchor","punch","mirror","cut"],DECKT=["swat","loose","ballhawk","lockdown"],STOPPT=["wrap","hecht","goalline"];
+ RUSH=["rip","swim","club","spin","shed","deflect"],BLOCKT=["drive","pull","second","flach","getlow"],PASSBLOCK=["anchor","punch","mirror","cut"],DECKT=["swat","loose","hechtpd","ballhawk","lockdown"],STOPPT=["wrap","hecht","goalline"];
 const LERNBAR={QB:[...JEDER,"spiral","quick","onrun","pocket","haende","redzone","comeback","juke","wirbel"],RB:[...JEDER,...TRAEGER,...FAENGT,"retace"],FB:[...JEDER,...TRAEGER,...BLOCKT,"yac"],
  TE:[...JEDER,...TRAEGER,...FAENGT,...BLOCKT,...PASSBLOCK,"gunner"],WR:[...JEDER,...TRAEGER,...FAENGT,"retace","gunner"],OL:[...JEDER,...BLOCKT,...PASSBLOCK],
  DL:[...JEDER,...RUSH,"wrap","goalline","getlow","blockart"],LB:[...JEDER,...RUSH,...DECKT,...STOPPT,"hitstick","blockart","gunner"],
@@ -97,6 +97,22 @@ function vorschlag(s,r=rnd){
  // angefangene Skills eher ausbauen als immer neue anfangen
  return{skill:l.length?ziehe(l,k=>1+(s.skills[k]||0),r):null,werte}}
 
+// ---------- Erfahrung ----------
+// Je Spiel: jeder im Kader bekommt etwas, das meiste bringt der Einsatz (Anteil an den Spielzügen seiner Seite),
+// gute Aktionen geben einen Bonus. Die Gewichte sind so gemessen, dass alle Positionen etwa gleich schnell steigen (tests/messung/erfahrung.js).
+const ERFAHRUNG={dabei:5,einsatz:35,voll:.7,vollPos:{LB:.45,WR:.5,TE:.45,FB:.35},bonusMax:25, // voll: ab diesem Anteil zählt der Einsatz ganz; vollPos: für Positionen, die öfter draußen sind
+ line:3,basis:80,jeGrad:30, // für die nächste Beförderung: basis + jeGrad * (Grad - 1)
+ bonus:{"Pass TD":5,"Passing Yards":.04,"INT geworfen":-3,"Rushing Yards":.12,"Rush TD":5,"Receiving Yards":.15,"Rec TD":5,"Fänge":1.5,"Pancakes":1.5,"Sacks zugelassen":-3,
+  "Tackles":2,"TFL":2,"Sacks":5,"Interceptions":8,"FF":5,"FR":4,"Abgewehrt":2,"Def TD":8,"Return TD":8,"FG gut":4,"PAT gut":1,"Inside 20":3,"Punts":1,"Fumbles":-3}};
+const bedarf=grad=>ERFAHRUNG.basis+ERFAHRUNG.jeGrad*(grad-1);
+// st: Statistik des Spielers in diesem Spiel; anteil: seine Spielzüge durch die seiner Seite
+function erfahrung(pos,st={},anteil=0){
+ const E=ERFAHRUNG;let bonus=0;
+ for(const k in E.bonus)bonus+=(st[k]||0)*E.bonus[k];
+ if(pos=="OL")bonus+=anteil*E.line; // saubere Arbeit in der Line steht in keiner Statistik
+ if(pos=="K"||pos=="P")anteil=.7;       // stehen nur bei Kicks auf dem Feld
+ return Math.round(E.dabei+E.einsatz*Math.min(1,anteil/(E.vollPos[pos]||E.voll))+clamp(bonus,0,E.bonusMax))}
+
 // ---------- Generator ----------
 function anwaerter(pos,{typ,volk="Mensch",talent,r=rnd}={}){
  const typen=Object.keys(ARCHETYP[pos]);typ??=typen[r()*typen.length|0];talent??=ziehe([1,2,3,4,5],t=>[,2,4,3,1.2,.4][t],r);
@@ -127,8 +143,20 @@ function kaderErzeugen(grade,r=rnd){
   const s=spielerAufGrad(pos,grad,{typ:typen&&typen[r()*typen.length|0],r,talent:grad>=7?4+(r()<.35):undefined,volk:ziehe(Object.keys(VOLK),v=>({Mensch:5,Ork:2,Zwerg:1.3,Elf:1.7})[v],r)});
   kader[platz]={name:basis.name,nr:basis.nr,role:basis.role,a:s.a,skills:s.skills,body:s.body,art:typVon(s).name,laufbahn:s}}
  return kader}
-function teamErzeugen(key,name,grade,r=rnd){
- const k=kaderErzeugen(grade,r),teil=def=>Object.fromEntries(Object.entries(k).filter(([id])=>istDefense(id)==def));
- // Durchschnitt der Stammspieler: danach dämpft das Spiel den Unterschied zwischen zwei Teams (B.staerke.jeGrad)
+// Kader in beide Auswahllisten stellen. grad: Durchschnitt der Stammspieler, danach dämpft das Spiel den Unterschied (B.staerke.jeGrad)
+function kaderAnmelden(key,name,k){
+ const teil=def=>Object.fromEntries(Object.entries(k).filter(([id])=>istDefense(id)==def));
  const grad=def=>{const l=Object.entries(teil(def)).filter(([id])=>!ERSATZ.includes(id)&&!/^[KP]/.test(id));return l.reduce((a,[,p])=>a+p.laufbahn.grad,0)/l.length};
- TEAMS_O[key]={name,grad:grad(false),mod:{},kader:teil(false),kicker:"K1",punter:"P1"};TEAMS_D[key]={name,grad:grad(true),mod:{},kader:teil(true)};return k}
+ TEAMS_O[key]={name,grad:grad(false),mod:{},kader:teil(false),kicker:"K1",punter:"P1"};TEAMS_D[key]={name,grad:grad(true),mod:{},kader:teil(true)}}
+function teamErzeugen(key,name,grade,r=rnd){
+ const k=kaderErzeugen(grade,r),namen=new Set;for(const id in k)k[id].name=spielerName(k[id].laufbahn.volk,namen,r);
+ kaderAnmelden(key,name,k);return k}
+// Namen nach Volk (vorläufig, bis die Namen aus der Welt da sind): Zwerge nach Werkstatt und Sippe, Elfen nach verlorenen Wäldern, Orks nach Vorfahren
+const NAMEN={Mensch:"Albrecht Bachmann Conrad Dietrich Ebert Fechner Gerlach Hartwig Hübner Jahnke Kessler Krüger Lorenz Marx Naumann Otto Pohl Rademacher Reinhardt Sander Schilling Seifert Thiele Ullrich Vetter Wagner Winkler Zeidler Nowicki Kowalski Jurek Adler Moretti Costa Yildiz Kaplan Horvat Novak Petrov Lindqvist Okoye Mensah Becker Brehm Dorn Engel Falke Graf".split(" "),
+ Zwerg:["Stoll Hark Kupp Nagel Zang Gruben Hamm Kett Ess Bolz".split(" "),"brand ner inger hauer mann stein".split(" ")],
+ Elf:["Erlen Birken Linden Ulmen Eschen Farn Moos Tannen Buchen Weiden".split(" "),"au holt ruh hain grund bruch tal".split(" ")],
+ Ork:["Mur Had Tor Gor Bral Ush Kar Dur Ror Vag".split(" "),"rok da gul nak mar zag vek".split(" ")]};
+function spielerName(volk,schon,r=rnd){
+ const L=NAMEN[volk],zieh=l=>l[r()*l.length|0];let n;
+ for(let i=0;i<200;i++){n=volk=="Mensch"?zieh(L):zieh(L[0])+zieh(L[1]);if(!schon.has(n))break}
+ schon.add(n);return n}

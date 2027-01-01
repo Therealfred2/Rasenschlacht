@@ -46,6 +46,7 @@ function draw(){
  for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down){const dr=druckJetzt(),n=G.phase=="pre"?abzeichenListe(p).length:(symbol(p)?1:0)+(dr&&(p==G.pl[0]||dr.leute.includes(p))?1:0);tropfen(g,X(p.x)+(n?cell*(n*.36+.4):0),Y(p.y),aussen(p))}
  for(const p of G.pl)abzeichen(g,p,X(p.x),Y(p.y));
  drawSymbols(g);
+ drawOption(g);
  drawHaltung(g);
  drawLage(g);
  if(G.air)drawBall(g);
@@ -77,6 +78,10 @@ function drawRunPath(g){
  const gx=X(fit(pd.gaps[dirOf(pd)][1])),top=Y(losY()-3.5),pts=[[X(rb.x),Y(rb.y)],[gx,Y(losY()+1)],[gx,top]];
  g.strokeStyle=COLOR.qb;g.lineWidth=2.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));
  g.moveTo(gx-5,top+6);g.lineTo(gx,top);g.lineTo(gx+5,top+6);g.stroke()}
+// Option: weißer Ring um den Verteidiger, um den es gerade geht
+function drawOption(g){
+ const d=G.phase=="ask"&&G.option?.frage;if(!d)return;
+ g.save();g.strokeStyle="#fff";g.lineWidth=3;g.setLineDash([6,4]);g.beginPath();g.arc(X(d.x),Y(d.y),cell*.95,0,7);g.stroke();g.restore()}
 // Druck wird nur gezeigt, solange der QB beim Passspielzug den Ball hat
 function druckJetzt(){
  if(!(G.pass&&!G.playdef.draw&&!G.carrier&&!G.air&&(G.phase=="live"||G.phase=="ask")&&!G.pl[0].down))return null;

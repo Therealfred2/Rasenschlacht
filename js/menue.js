@@ -85,7 +85,8 @@ function modeSwitch(){
  const box=$("mode");box.innerHTML="";
  const knopf=(mode,klasse,ziel)=>{const[titel,info]=MODUSTEXT[mode],b=el("button",{type:"button",className:"btn "+klasse});b.append(el("b",{textContent:titel}));if(info)b.append(el("small",{textContent:info}));
   b.setAttribute("aria-pressed",begonnen&&(G.mode||"off")==mode);b.onclick=()=>waehleModus(mode);ziel.append(b)};
- knopf("game","gross spiel",box);knopf("drill","gross",box);box.append(el("h2",{textContent:"Üben"}));
+ knopf("game","gross spiel",box);knopf("drill","gross",box);const lb=el("button",{type:"button",className:"btn gross"});lb.append(el("b",{textContent:"Laufbahn (Test)"}),el("small",{textContent:laufteam?`${laufteam.name}, ${laufteam.spiele} ${laufteam.spiele==1?"Spiel":"Spiele"}`:"Ein eigenes Team von K 1 an aufbauen"}));lb.onclick=()=>laufbahnAuf();box.append(lb);
+ box.append(el("h2",{textContent:"Üben"}));
  const ueben=el("div",{className:"ueben"});for(const m of["off","def","ko","st","fg"])knopf(m,"klein",ueben);
  const t=el("button",{type:"button",className:"btn klein",textContent:"Teams …"});t.onclick=teamsUmschalten;ueben.append(t);box.append(ueben)}
 

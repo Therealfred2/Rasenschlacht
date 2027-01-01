@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),path=require('path');
 function inDerSeite(){
  // Uhr anhalten und nicht zeichnen
  // Entscheidungen im Spielzug trifft auch für deine Seite die Computerlogik
- window.computerSpielt=()=>Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move,catchWahl:CPU_OFF.catchWahl});
+ window.computerSpielt=()=>Object.assign(HUMAN_OFF,{pass:CPU_OFF.pass,move:CPU_OFF.move,catchWahl:CPU_OFF.catchWahl,option:CPU_OFF.option});
  window.still=()=>{window.setInterval=()=>1;window.clearInterval=()=>{};window.render=()=>{}};
  // Spielzug bis zum Ende rechnen. waehle: Antwort auf Zwischenfragen, je: nach jedem Schritt. false = hängt
  window.ablaufen=(waehle=l=>l[rnd()*l.length|0],je)=>{let t=0;

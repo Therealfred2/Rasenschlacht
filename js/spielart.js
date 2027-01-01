@@ -22,4 +22,4 @@ const MODI={
  st:["Punt testen",()=>startSpecial()],
  fg:["Field Goal testen",()=>startFg()],
  ko:["Kickoff testen",()=>startKo()]};
-function setMode(mode){clearInterval(timer);newGame();paint(true);coachVergessen();G.mode=mode;MODI[mode][1]()}
+function setMode(mode){clearInterval(timer);laufspielEnde();newGame();paint(true);coachVergessen();G.mode=mode;MODI[mode][1]()}

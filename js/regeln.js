@@ -36,7 +36,7 @@ const playById=id=>PLAYS.find(p=>p.id==id);
 const dirOf=pl=>G.dirs?.[pl.id]??pl.start??(pl.gaps.length>>1);
 const callName=()=>defMode()?defName({...G.dsel}):CALLS[G.call];
 const pulls=(pl,x)=>pl.pull?pl.pull(x):{};
-const back=()=>G.pl.find(p=>p.side==0&&(p.pos=="RB"))||G.pl.find(p=>p.side==0&&p.pos=="FB");
+const back=()=>G.pl.find(p=>p.side==0&&p.id==FORM[0][playById(G.pid).form][2])||G.pl.find(p=>p.side==0&&(p.pos=="RB"))||G.pl.find(p=>p.side==0&&p.pos=="FB");
 
 // ---------- Spiel und Spielzugwahl ----------
 function newGame(){
@@ -96,7 +96,7 @@ function line(side,list){
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
   const[groesse,gewicht]=data.body||BODY[wer],rolle=id=="RET"?"KR":spielerDaten(stamm,club).role;
   G.pl.push({id,pos,side,stammKey:side+(id=="RET"?wer:stamm)+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
-   skills:data.skills,lage,sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}
+   skills:data.skills,laufbahn:data.laufbahn,lage,sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}
  kapitaen(G.pl.slice(vorher))}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
@@ -155,7 +155,7 @@ function edges(){
 
 // ---------- Ende eines Spielzugs ----------
 function credit(g){const c=G.carrier;if(!c)return;
- if(c==G.pl[0]&&c.down&&c.y>G.los)return; // ein Sack ist kein Lauf
+ if(c==G.pl[0]&&c.down&&c.y>G.los&&!G.option)return; // ein Sack ist kein Lauf
  coachMerke(g);
  if(G.thrower){inc(G.thrower,"Passing Yards",g);hoch(G.thrower,"Pass Lang",g);inc(c,"Receiving Yards",g);hoch(c,"Fang Lang",g);if(c.fang!=null)inc(c,"YAC",Math.round((g-yd(G.n-c.fang))*10)/10)}
  else{inc(c,"Carries");inc(c,"Rushing Yards",g);hoch(c,"Lauf Lang",g)}}

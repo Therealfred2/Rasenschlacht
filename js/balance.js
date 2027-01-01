@@ -38,7 +38,8 @@ const B={
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
  tackle:{jeWeitererMove:1,truckSchub:.2,wirbelVerlust:.2,stiffFumble:2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
- toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
+ // Toss: pull = der wievielte Lineman von außen herauszieht; die inneren Linemen der Defense stürmen geradeaus und merken ihn bei W10 + Run Awareness unter merken erst stun Takte später
+ toss:{fumbleBis:9,tickToss:9,pull:0,merken:12,stun:10,tickHandoff:9},
  // Pass
  pass:{zustaendig:3,dropKnapp:3,dropBis:17,grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
   frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
@@ -66,6 +67,10 @@ const B={
  // Rückpass ab so vielen Feldern hinter dem Werfer; absichtlich fallen lassen ab diesem Raumverlust 
  fangen:{rueckAb:.25,lassenAbYards:1,schwung:1,diveSchwung:2,jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
   deflWeit:4,deflBreit:.8,deflBasis:.03,deflJeSprung:.006,deflJeCm:.002,deflJeStufe:.02,deflMax:.14,abprallWeit:3,deflInt:.3,cpuTechnik:.4},
+ // Diving PD: ab Reichweite der normalen Abwehr noch weite Felder (aus dem Sprint weiteSchwung mehr). Chance, den sonst
+ // gefangenen Ball wegzuschlagen: basis, mit der Entfernung bis zu fern weniger, je Wertpunkt um 6, je Würfelpunkt
+ // Skill-Bonus; ab cpuAb wirft sich der Computer hin. Wer springt, liegt in jedem Fall
+ hechtpd:{weite:.6,weiteSchwung:.35,basis:.45,fern:.2,jeCov:.04,jeSpr:.02,jeBonus:.08,schwung:.1,min:.05,max:.65,cpuAb:.45},
  // Ballqualität beim Abwurf: weite = Abzug kurz/mittel/tief; fang = Zu- oder Abschlag beim Fangen;
  // spirale = Chance auf eine enge Spirale ohne Skill, mit Stufe I, II, III
  ballart:{weite:[0,1,4],schlechtBis:7,ungenauBis:10,fang:{niedrig:-1,schlecht:-3},spirale:[.1,.3,.45,.6],spiralTempo:.75,spiralFang:1,cpuBall:.15},
@@ -132,13 +137,19 @@ const B={
  // tackle: je Versuch des Verteidigers; move: je Move des Ballträgers; technik: je Duell im Pass Rush (Rusher und Blocker);
  // einsatz: Diving Catch, Einhand-Fang, Swat, Knock Loose, Pocket Presence, YAC
  muede:{tackle:1.5,move:{grund:2.5,technik:3.5,spezial:5},technik:{grund:.2,technik:.4,spezial:.7},einsatz:3,basis:6,jeWeg:.9,jeBlock:.11,jeKilo:.004,jeSekunde:.1,bank:5,timeout:40,viertel:100,ab:25,malus:3,tempo:.6,zeigen:55,raus:60,rein:35},
- spiel:{schlussPhase:120},
+ // Timeouts des Computers: eilig = letzte Minute mit eigenem Ball, rest = so viel muss noch auf der Uhr sein, damit sich das Stoppen lohnt,
+ // tief = Abstand zur Endzone, ab dem er vor der Halbzeit nichts mehr riskiert
+ spiel:{schlussPhase:120,eilig:60,rest:40,tief:32},
  // Field Goal: Weite in Yards, Streuung in Kästchen je Yard (Tor: 1,23 Kästchen zu jeder Seite)
  fg:{weiteBasis:36,weiteJeKraft:2,streuung:.09,jeGenauigkeit:.005,winkel:.08,jeNerven:.05,kickTick:13,flugTicks:14,blockReichweite:1.8,
   frei:{block:.09,normal:.025,fake:.005},fakeChance:.06,blockTdAb:9},
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
+ // Triple Option. cpu: Anteil an den Läufen eines Teams, das sie im Buch hat; mesh: Takt der Entscheidung; lesen/jeAwareness: wie oft der QB den Verteidiger durchschaut; beisst/jeDisziplin: wie oft der Verteidiger auf den ersten geht;
+ // draussen/drinnen/lb/gebunden: so lange ist ein getäuschter Verteidiger aus dem Spiel; stellen: ab diesem Abstand fällt die Entscheidung über den Pitch
+ option:{cpu:.4,mesh:7,lesen:.45,jeAwareness:.06,beisst:.5,jeDisziplin:.06,frei:10,draussen:10,drinnen:18,lb:10,gebunden:14,weit:7,wende:4.5,biegt:1.2,offen:1.5,abstand:3,dahinter:1.4,motion:2.3,aussen:1.2,warten:.6,antritt:12,
+  fragen:2,pause:6,pitchFrueh:3,stellen:2.6,pitchWeit:5.5,pitchBis:3,pitchZiel:7.5,fumbleBis:6,druckAb:1.3,druck:1},
  reverse:{treffX:2,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
  liegen:{pancake:26,tackle:20,fang:16,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks

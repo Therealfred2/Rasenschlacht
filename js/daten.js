@@ -56,10 +56,10 @@ const DEFP={
  LB3:player("Santos",58,{spd:8,agi:6,fus:7,spr:8,str:11,aus:9, prs:10,rst:11,tck:10,cov:6,cat:5, run:11,pas:6,kon:10,dis:10},"SAM",{club:1,shed:1,goalline:1,aufsteher:1,blockart:1}),
  LB4:player("Yilmaz",56,{spd:11,agi:10,fus:9,spr:10,str:10,aus:8, prs:13,rst:8,tck:10,cov:5,cat:5, run:8,pas:8,kon:8,dis:8},"OLB",{spin:1}),
  DB1:player("Winter",21,{spd:13,agi:11,fus:13,spr:12,str:5,aus:11, cov:11,tck:8,cat:8,rst:5, run:5,pas:11,kon:11,dis:8},"CB",{lockdown:2,clutch:1}),
- DB2:player("Mbeki",24,{spd:13,agi:13,fus:12,spr:13,str:5,aus:10, cov:10,tck:6,cat:10,rst:3, run:6,pas:10,kon:8,dis:5},"CB",{swat:2}),
+ DB2:player("Mbeki",24,{spd:13,agi:13,fus:12,spr:13,str:5,aus:10, cov:10,tck:6,cat:10,rst:3, run:6,pas:10,kon:8,dis:5},"CB",{swat:2,hechtpd:1}),
  DB3:player("Schulz",31,{spd:10,agi:8,fus:8,spr:10,str:10,aus:9, cov:8,tck:11,cat:6,rst:11, run:13,pas:10,kon:10,dis:8},"SS",{loose:2,wrap:1,hitstick:1}),
- DB4:player("Lang",33,{spd:11,agi:10,fus:11,spr:11,str:6,aus:12, cov:11,tck:8,cat:11,rst:6, run:10,pas:15,kon:11,dis:13},"FS",{ballhawk:2,wrap:1,hecht:2,third:1,lunge:1}),
- DB5:player("Roth",29,{spd:11,agi:11,fus:11,spr:11,str:5,aus:9, cov:8,tck:6,cat:8,rst:5, run:5,pas:8,kon:8,dis:8},"CB",{swat:1,hecht:1}),
+ DB4:player("Lang",33,{spd:11,agi:10,fus:11,spr:11,str:6,aus:12, cov:11,tck:8,cat:11,rst:6, run:10,pas:15,kon:11,dis:13},"FS",{ballhawk:2,wrap:1,hecht:2,hechtpd:2,third:1,lunge:1}),
+ DB5:player("Roth",29,{spd:11,agi:11,fus:11,spr:11,str:5,aus:9, cov:8,tck:6,cat:8,rst:5, run:5,pas:8,kon:8,dis:8},"CB",{swat:1,hecht:1,hechtpd:1}),
  DB6:player("Ivanov",26,{spd:11,agi:10,fus:10,spr:10,str:5,aus:8, cov:6,tck:6,cat:6,rst:5, run:5,pas:6,kon:6,dis:6},"CB"),
  DB7:player("Frank",38,{spd:10,agi:8,fus:8,spr:8,str:8,aus:8, cov:6,tck:10,cat:6,rst:10, run:8,pas:6,kon:8,dis:8},"SS"),
  DL6:player("Obi",90,{cov:1,spd:9,agi:8,fus:8,spr:8,str:9,aus:10, prs:9,rst:7,tck:8, run:8,pas:8,kon:8,dis:8},"DE",{swim:1}),
@@ -119,7 +119,9 @@ const FORM=[[ // Offense, sortiert nach Anzahl Receiver
  ["Tackle Over",[["QB",2,10],["RB",4.5,10],["FB",3,12],["TE1",0,14],["TE2",0,8],["WR1",0,1],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12],["OL1",0,13]]],
  ["Wishbone",unit(["QB",2,10],["RB",4,10],["FB",4.5,8],["RB2",4.5,12],["TE1",0,13],["WR1",0,1])],
  ["Diamond",unit(["QB",3.5,10],["RB",5.5,10],["FB",3.5,8],["TE2",3.5,12],["WR1",0,1],["WR2",0,19])],
- ["Wide Split Spread",[["QB",5,10],["RB",5,12],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],["OL1",0,7],["OL2",0,8.5],["OL3",0,10],["OL4",0,11.5],["OL5",0,13]]]
+ ["Wide Split Spread",[["QB",5,10],["RB",5,12],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],["OL1",0,7],["OL2",0,8.5],["OL3",0,10],["OL4",0,11.5],["OL5",0,13]]],
+ // dritter Eintrag: wer hier in der Mitte läuft, wenn es nicht der RB ist
+ ["Flexbone",unit(["QB",2,10],["FB",4,10],["RB",1,13.4],["RB2",1,6.6],["WR1",0,1],["WR2",0,19]),"FB"]
 ],[ // Defense
  ["Goal Line 5-3 (3 DB)",[["DL1",-1,7],["DL2",-1,8],["DL3",-1,10],["DL5",-1,12],["DL4",-1,13],["LB1",-3,8],["LB2",-3,10],["LB3",-3,12],["DB1",-2,1],["DB2",-2,19],["DB3",-6,10]]],
  ["Base 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]],
@@ -129,7 +131,7 @@ const FORM=[[ // Offense, sortiert nach Anzahl Receiver
  ["Prevent 3-1 (7 DB)",[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-6,10],["DB1",-6,1],["DB2",-6,19],["DB3",-6,4],["DB4",-6,16],["DB5",-10,6],["DB6",-12,9],["DB7",-10,14]]]
 ]];
 // welche Defense der Computer meist gegen welche Offense-Formation stellt
-const DEF_ANSWER=[0,0,1,1,1,1,3,3,3,3,4,5,0,3,4,1,1,1,1,4];
+const DEF_ANSWER=[0,0,1,1,1,1,3,3,3,3,4,5,0,3,4,1,1,1,1,4,1];
 
 // ---------- Routen: Wegpunkte relativ zum Start, d zeigt nach außen ----------
 const ROUTES={
@@ -190,13 +192,15 @@ Object.assign(CONCEPTS,{
  draw:{name:"Draw",cat:"Lauf",type:"run",draw:true,tip:"Der QB geht zurück wie beim Pass und übergibt spät. Gut gegen Pass Rush, bei langem Weg.",
   gaps:[["Links innen",9],["Mitte",10.5],["Rechts innen",12]],routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go",TE1:"Go"}},
  reverse:{name:"Reverse",cat:"Lauf",type:"run",reverse:true,tip:"Der RB läuft zur einen Seite und gibt den Ball an einen entgegenkommenden Receiver. Viel Raum oder großer Verlust.",
-  gaps:[["Reverse nach links",3.5],["Reverse nach rechts",17.5]]}});
+  gaps:[["Reverse nach links",3.5],["Reverse nach rechts",17.5]]},
+ option:{name:"Triple Option",cat:"Lauf",type:"run",option:true,tip:"Drei Läufer, ein Spielzug: Fullback, QB oder Pitch nach außen. Du liest den freien Verteidiger.",
+  gaps:[["Option links",9.4],["Option rechts",11.6]],start:1}});
 // Screens: screen = wer den Ball bekommt und für wen die Line nach außen zieht; bubble = die anderen Receiver blocken vor ihm
 Object.assign(CONCEPTS,{
  tescreen:{name:"TE Screen",cat:"Kurzer Pass",type:"pass",first:11,screen:"TE1",tip:"Der Tight End blockt kurz an und löst sich dann hinter die Line. Gut gegen Zonen.",routes:{TE1:"TE Screen",WR1:"Go",WR2:"Go",WR3:"Go",RB:"Block"}},
  bubble:{name:"Bubble Screen",cat:"Kurzer Pass",type:"pass",first:4,bubble:"WR3",tip:"Sofort raus auf den inneren Receiver, die anderen blocken. Gut gegen Zonen, schlecht gegen enge Manndeckung.",routes:{WR3:"Bubble"}}});
 // in welchen Formationen (Nummern wie in FORM[0]) es sie gibt: Draw braucht den RB, der Reverse Receiver auf beiden Seiten
-const TRICKS={draw:[3,6,7,8,9,10,13,14,19],reverse:[2,3,4,6,7,8,9,10,18,19],tescreen:[0,1,2,4,5,7,12,16],bubble:[6,7,8,9,10,11,14,19]};
+const TRICKS={draw:[3,6,7,8,9,10,13,14,19],reverse:[2,3,4,6,7,8,9,10,18,19],tescreen:[0,1,2,4,5,7,12,16],bubble:[6,7,8,9,10,11,14,19],option:[20]};
 const HEAVY="zone ozone power counter toss slant qslant dig boot pa cross paover pcorner yankee",
  UNDER="zone ozone counter toss quick slant qslant dig comeback pa boot chiphitch chipsmash levels sail curlflat outs cross paover sluggo mills pcorner yankee",
  GUN="zone ozone counter slant qslant hitch mesh screen chiphitch chipsmash comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
@@ -207,10 +211,10 @@ const BOOK=[HEAVY,"zone ozone power counter toss slant qslant boot pa",HEAVY+" c
  "zone ozone counter toss slant qslant dig boot pa cross paover pcorner yankee","zone ozone slant qslant mesh screen dig flood shot levels sail curlflat outs cross wheel mills",
  "zone counter quick qslant mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel stopgo mills","zone ozone power counter slant dig boot pa cross paover pcorner yankee",
  "zone ozone power toss slant qslant dig boot pa cross paover yankee","zone ozone power counter slant qslant dig boot pa cross paover mills yankee",
- "zone ozone power counter toss slant qslant boot pa paover flood cross wheel mills yankee","zone ozone counter quick qslant mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills"];
+ "zone ozone power counter toss slant qslant boot pa paover flood cross wheel mills yankee","zone ozone counter quick qslant mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","zone counter slant qslant dig boot pa cross fade wheel paover mills yankee"];
 // der zweite Back ergänzt die Route des ersten: kurz über die Mitte oder außen tief; beim Play Action geht er in die Flat, beim Screen blockt er
 const ROUTE_RB2={Fake:"Flat",Screen:"Block",Swing:"Curl",Flat:"Wheel"};
-const mitRb2=(c,form)=>c.routes?.RB&&FORM[0][form][1].some(([id])=>id=="RB2")?{routes:{...c.routes,RB2:ROUTE_RB2[c.routes.RB]||c.routes.RB}}:{};
+const mitRb2=(c,form)=>c.routes?.RB&&FORM[0][form][1].some(([id])=>id=="RB2")?{routes:{...c.routes,...FORM[0][form][2]&&c.routes.RB=="Fake"?{RB:"Wheel"}:{},RB2:ROUTE_RB2[c.routes.RB]||c.routes.RB}}:{};
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],...mitRb2(CONCEPTS[k],form),id:form+"."+k,concept:k,form}))});

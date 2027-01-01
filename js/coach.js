@@ -68,7 +68,7 @@ function coachOffense(usable){
  const L=lage(),r=coachZufall(),w=artGewichte(L),kurz=L.togo<=2||L.ziel<=5,lang=L.togo>6&&!L.halten;
  // beim langen Weg zählt der Draw wie ein kurzer Pass: er kommt, wenn alle auf den Wurf warten
  const art=pl=>pl.draw&&L.togo>6&&!L.halten&&L.ziel>5?1:CATS.indexOf(pl.cat);
- const trick=pl=>pl.reverse?kurz||L.halten||L.ziel>=90?.1:.4:pl.draw?kurz?.15:L.befund.druck?2:1:1;
+ const trick=pl=>pl.option?4:pl.reverse?kurz||L.halten||L.ziel>=90?.1:.4:pl.draw?kurz?.15:L.befund.druck?2:1:1;
  const passt=pl=>trick(pl)*(1+erfolg(pl.concept))*(kurz||L.halten?schwereForm(pl.form)?3:1:lang?weiteForm(pl.form)?2:1:1)*(pl.concept=="toss"&&(kurz||L.halten)?.3:1)*
   (L.aufholen&&["outs","sail","flood","comeback"].includes(pl.concept)?3:1); // an die Seitenlinie
  const picks=[];
