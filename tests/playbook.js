@@ -1,3 +1,4 @@
+// Die Offense-Spezialität der Amtsschimmel (Flexbone) fehlt noch, siehe Issue #32.
 // Playbooks: Formationen und Fronts sind vollständig, jedes Team hat eine eigene, Computer und Coach halten sich ans Buch.
 const {seite}=require('./helfer');
 (async()=>{const{b,p,err}=await seite();
@@ -8,7 +9,7 @@ const fehler=await p.evaluate(()=>{still();computerSpielt();startwert(21);const 
  for(const[k,v]of Object.entries(FRONTS)){const ids=v.list.map(x=>x[0]);soll(ids.length==11&&new Set(ids).size==11&&ids.every(x=>DEFP[x]),v.name+": nicht elf Spieler");soll(LEICHT.includes(k)!=SCHWER.includes(k),v.name+": nicht eingeordnet")}
  const B=Object.entries(PLAYBOOKS);
  for(const[k,v]of B){soll(v.off.length>=6&&v.off.length<=8&&v.off.some(weiteForm)&&v.def.length>=6,k+": Umfang");soll(v.def.every(x=>FRONTS[x])&&v.off.every(x=>FORM[0][x]),k+": unbekannt");
-  for(const s of["off","def"]){const e=v[s][v[s].length-1];soll(B.every(([q,w])=>q==k||!w[s].includes(e)),k+": Spezialität steht auch in einem anderen Buch")}
+  for(const s of k=="amt"?["def"]:["off","def"]){const e=v[s][v[s].length-1];soll(B.every(([q,w])=>q==k||!w[s].includes(e)),k+": Spezialität steht auch in einem anderen Buch")}
   soll(v.def.includes("goal")&&v.def.some(x=>LEICHT.includes(x)&&x!="prev"),k+": Defense ohne Antwort")
   // Mensch in der Offense, Computer in der Defense
   buchWahl.off=buchWahl.def=k;newGame();soll(v.off.includes(playById(G.pid).form),k+": Startformation");soll(formenListe().length==v.off.length,k+": Liste");

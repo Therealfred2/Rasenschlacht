@@ -1,3 +1,4 @@
+// Gezählt werden nur die zwölf ursprünglichen Formationen, damit die Zahlen mit früheren vergleichbar bleiben (neue: messung/formationen.js).
 // Gemeinsame Messung für nfl.js und abstimmen.js: spielt jeden Spielzug der Falken gegen die Liga N-mal (1. & 10),
 // die Entscheidungen trifft die Computerlogik. Läuft in der Seite: page.evaluate(messen,{N,aenderung,geduld}).
 function messen({N,aenderung={},geduld=false}){
@@ -13,7 +14,7 @@ function messen({N,aenderung={},geduld=false}){
  const KEYS=["Passversuche","Pässe komplett","Passing Yards","Sacks kassiert","Interceptions"];
  const sum=k=>Object.values(G.st||{}).reduce((a,v)=>a+(v[k]||0),0);
  const cats={};let haenger=0;
- for(let i=0;i<N;i++)for(const pl of PLAYS){
+ for(let i=0;i<N;i++)for(const pl of PLAYS.filter(q=>q.form<12&&!q.bubble&&q.concept!="tescreen")){
   const c=cats[pl.cat]||={n:0,y:0,null:0,lang:0,att:0,comp:0,yds:0,sack:0,int:0,scramble:0};
   newGame();if(pl.gaps)G.dirs[pl.id]=i%pl.gaps.length;setup();choose(pl.id);lineUp();
   const v=KEYS.map(sum);zone=null;snap();if(!ablaufen())haenger++;

@@ -134,7 +134,7 @@ const DEF_ANSWER=[0,0,1,1,1,1,3,3,3,3,4,5,0,3,4,1,1,1,1,4];
 // ---------- Routen: Wegpunkte relativ zum Start, d zeigt nach außen ----------
 const ROUTES={
  Go:d=>[[0,-22]], Slant:d=>[[0,-2],[-d*7,-9]], "Quick Slant":d=>[[0,-1.4],[-d*5,-5]], Out:d=>[[0,-5],[d*5,-5]], Curl:d=>[[0,-7],[0,-5.5]],
- Flat:d=>[[d*5,-3]], Cross:d=>[[0,-5],[-d*14,-6]], Post:d=>[[0,-8],[-d*5,-17]], Screen:d=>[[d*6,-.5]],
+ Flat:d=>[[d*5,-3]], Cross:d=>[[0,-5],[-d*14,-6]], Post:d=>[[0,-8],[-d*5,-17]], Screen:d=>[[d*6,-.5]], "TE Screen":d=>[[-d*.6,1.4],[d*1.5,1.6]], Bubble:d=>[[d*.4,.8],[d*2.2,.7]],
  Dig:d=>[[0,-5],[-d*7,-5]], Hitch:d=>[[0,-3],[0,-2.5]], Swing:d=>[[d*4,-3],[d*5,-7]],
  Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]],
  Fade:d=>[[d*2,-7],[d*1,-13]], Wheel:d=>[[d*4,-1],[d*1.5,-14]], Over:d=>[[0,-6],[-d*6,-4],[-d*7,-2]], Drag:d=>[[-d*1,-2],[-d*13,-1]],
@@ -191,8 +191,12 @@ Object.assign(CONCEPTS,{
   gaps:[["Links innen",9],["Mitte",10.5],["Rechts innen",12]],routes:{WR1:"Go",WR2:"Go",WR3:"Go",WR4:"Go",TE1:"Go"}},
  reverse:{name:"Reverse",cat:"Lauf",type:"run",reverse:true,tip:"Der RB läuft zur einen Seite und gibt den Ball an einen entgegenkommenden Receiver. Viel Raum oder großer Verlust.",
   gaps:[["Reverse nach links",3.5],["Reverse nach rechts",17.5]]}});
+// Screens: screen = wer den Ball bekommt und für wen die Line nach außen zieht; bubble = die anderen Receiver blocken vor ihm
+Object.assign(CONCEPTS,{
+ tescreen:{name:"TE Screen",cat:"Kurzer Pass",type:"pass",first:11,screen:"TE1",tip:"Der Tight End blockt kurz an und löst sich dann hinter die Line. Gut gegen Zonen.",routes:{TE1:"TE Screen",WR1:"Go",WR2:"Go",WR3:"Go",RB:"Block"}},
+ bubble:{name:"Bubble Screen",cat:"Kurzer Pass",type:"pass",first:4,bubble:"WR3",tip:"Sofort raus auf den inneren Receiver, die anderen blocken. Gut gegen Zonen, schlecht gegen enge Manndeckung.",routes:{WR3:"Bubble"}}});
 // in welchen Formationen (Nummern wie in FORM[0]) es sie gibt: Draw braucht den RB, der Reverse Receiver auf beiden Seiten
-const TRICKS={draw:[3,6,7,8,9,10,13,14,19],reverse:[2,3,4,6,7,8,9,10,13,18,19]};
+const TRICKS={draw:[3,6,7,8,9,10,13,14,19],reverse:[2,3,4,6,7,8,9,10,18,19],tescreen:[0,1,2,4,5,7,12,16],bubble:[6,7,8,9,10,11,14,19]};
 const HEAVY="zone ozone power counter toss slant qslant dig boot pa cross paover pcorner yankee",
  UNDER="zone ozone counter toss quick slant qslant dig comeback pa boot chiphitch chipsmash levels sail curlflat outs cross paover sluggo mills pcorner yankee",
  GUN="zone ozone counter slant qslant hitch mesh screen chiphitch chipsmash comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
@@ -200,12 +204,12 @@ const HEAVY="zone ozone power counter toss slant qslant dig boot pa cross paover
 const BOOK=[HEAVY,"zone ozone power counter toss slant qslant boot pa",HEAVY+" comeback curlflat outs mills stopgo","zone ozone power toss slant qslant screen dig flood pa curlflat outs sail paover mills yankee",UNDER,UNDER,
  "zone ozone power toss slant qslant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
  "zone counter quick qslant mesh screen chiphitch chipsmash comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick qslant hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills",
- "zone ozone counter toss slant qslant dig boot pa cross paover pcorner yankee","zone ozone counter slant qslant hitch mesh screen comeback flood smash levels sail curlflat outs cross wheel mills",
+ "zone ozone counter toss slant qslant dig boot pa cross paover pcorner yankee","zone ozone slant qslant mesh screen dig flood shot levels sail curlflat outs cross wheel mills",
  "zone counter quick qslant mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel stopgo mills","zone ozone power counter slant dig boot pa cross paover pcorner yankee",
- "zone ozone power toss slant qslant dig boot pa cross paover yankee","zone ozone power counter slant boot pa paover yankee",
+ "zone ozone power toss slant qslant dig boot pa cross paover yankee","zone ozone power counter slant qslant dig boot pa cross paover mills yankee",
  "zone ozone power counter toss slant qslant boot pa paover flood cross wheel mills yankee","zone ozone counter quick qslant mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills"];
-// der zweite Back läuft beim Pass auf seiner Seite dasselbe; täuscht oder fängt der erste den Screen, geht er in die Flat oder blockt
-const ROUTE_RB2={Fake:"Flat",Screen:"Block"};
+// der zweite Back ergänzt die Route des ersten: kurz über die Mitte oder außen tief; beim Play Action geht er in die Flat, beim Screen blockt er
+const ROUTE_RB2={Fake:"Flat",Screen:"Block",Swing:"Curl",Flat:"Wheel"};
 const mitRb2=(c,form)=>c.routes?.RB&&FORM[0][form][1].some(([id])=>id=="RB2")?{routes:{...c.routes,RB2:ROUTE_RB2[c.routes.RB]||c.routes.RB}}:{};
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];

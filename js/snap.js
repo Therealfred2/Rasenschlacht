@@ -8,6 +8,7 @@ function snap(){
  Object.assign(G,{phase:"live",los});
  const qb=G.pl[0];G.ball=qb;G.qbStart={x:qb.x,y:qb.y};
  const pl=playById(G.pid);G.playdef=pl;G.n0=G.n;G.runner=back();
+ const ziel=pl.bubble||pl.screen;G.screenMann=typeof ziel=="string"?G.pl.find(p=>!p.side&&p.id==ziel):ziel?G.runner:null;
  G.gap=pl.gaps?fit(pl.gaps[dirOf(pl)][1]):null;G.pass=pl.type=="pass"||!!pl.draw; // der Draw sieht erst wie ein Pass aus
  if(pl.reverse)startReverse(los);
  startOffense(pl,los);

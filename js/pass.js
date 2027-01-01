@@ -46,7 +46,7 @@ const ausholen=()=>Math.max(1,Math.round((11-G.pl[0].a.rel)*.8)-(quick()?B.wirku
 function throwTo(p,k){G.wind={p,k,left:ausholen()};say(`${G.pl[0].name} holt aus: ${p.label}, braucht ${k}+.`);go()}
 function launch(){
  const{p,k}=G.wind,qb=G.pl[0];G.wind=null;fx(qb,"throw");
- if(G.playdef.screen&&p.pos=="RB")for(const d of team(1))if(d.rush)d.stun=14;
+ if(G.playdef.screen&&p==G.screenMann)for(const d of team(1))if(d.rush)d.stun=14;
  G.thrower=qb;inc(qb,"Passversuche");inc(p,"Ziele");
  const q=ballQualitaet(p),spiral=spirale(q),d=deflection(p,spiral);if(d){abgefaelscht(d,p);return true}
  G.air={p,k,q,spiral,x:qb.x,y:qb.y,to:p,age:0,left:Math.max(2,Math.ceil(dist(qb,p)/(.6+qb.a.arm*.11)*(spiral?B.ballart.spiralTempo:1)/(mitZip()?B.stepUp.zip:1))),zip:mitZip()};G.askBall=true}

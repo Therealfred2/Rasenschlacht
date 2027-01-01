@@ -1,7 +1,7 @@
 // Prüft, dass jedes Feld in G eingeordnet ist: je Spielzug (js/spielzug.js) oder bleibend (Liste unten).
 // Aufruf: node tests/spielzug.js
 const {seite}=require('./helfer');
-const BLEIBT=`mode pl ball phase set sel hover closed pid play routes dirs oform ofilter tipOff noEdges note
+const BLEIBT=`mode pl ball phase set sel hover closed pid play routes dirs oform ofilter tipOff noEdges front note
  n dn fd los off nextOff newDrive aim score drive st book runs teamO teamD
  pts to quarter clock running warned warnung muede ruht hand technik huddle plan poss first two try timeouts result
  dstat dsel dbluff dcall call spec look lookSpec`.split(/\s+/);

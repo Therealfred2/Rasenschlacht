@@ -32,8 +32,10 @@ function offense(p){
  if(G.reverser&&(p==G.reverser||p==G.runner))return moveTo(p,G.treff);
  if(pd.draw&&p==G.runner&&!c)return; // wartet auf den Ball
  if(pd.fake&&p==G.runner&&G.t<10)return moveTo(p,{x:qb.x,y:G.los+1});
- if(pd.screen&&p.pos=="OL"&&G.t>8&&!G.run)return moveTo(p,{x:G.runner.x+(p.x-10.5),y:G.los-.5},1.4);
+ if(pd.screen&&p.pos=="OL"&&G.t>8&&!G.run)return moveTo(p,{x:G.screenMann.x+(p.x-10.5)*(G.screenMann.pos=="TE"?.6:1),y:G.los-.5},1.4);
  if(pd.screen&&p.pos=="OL"&&G.run)return block(p);
+ // Bubble Screen: die übrigen Receiver stellen sich vor ihre Verteidiger, geblockt wird ab dem Fang
+ if(pd.bubble&&p.pos=="WR"&&p!=G.screenMann&&!G.run){const d=nearest(p,team(1).filter(d=>free(d)&&d.pos!="DL"&&!d.rush&&d.y>G.los-7&&(d.man!=p||!team(1).some(e=>e.man==G.screenMann&&free(e)&&dist(e,p)<4))));if(d&&dist(p,d)>1)moveTo(p,d,1.1);else if(d)d.stun=Math.max(d.stun,1);return}
  if(p==qb){if(G.pass&&!c&&!G.air)dropBack(p);return}
  // der Läufer greift schon vor der Übergabe die Line an
  if(!G.pass&&p==G.runner&&!c){if(G.play=="run"&&!p.pull)return moveTo(p,{x:G.gap,y:G.los+1.5});
@@ -80,7 +82,7 @@ function defense(d){
  if(d.attack){if(c&&dist(d,c)<3||dist(d,d.attack)<.4)d.attack=null;else return moveTo(d,d.attack,1.1)}
  if(d.spy&&!(c&&c!=qb)&&!G.air)return moveTo(d,c==qb?c:{x:qb.x,y:G.los-2.5},.95);
  if(d.bite>G.t&&!c&&!G.air)return moveTo(d,{x:d.x,y:G.los-.5});
- if(c&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.playdef.screen&&G.t<G.caught+28)))return pursue(d,c);
+ if(c&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.t<G.caught+(G.playdef.screen?28:G.playdef.bubble?B.screen.bubbleSpaet:0))))return pursue(d,c);
  if(d.rush){const t=G.pass&&d.move?aim(d):qb;if(G.pass)d.since++;return moveTo(d,dist(d,qb)<3?qb:t)}
  if(G.air&&G.air.age>(10-d.a.pas)/2)return moveTo(d,G.air.to,.9);
  if(d.man){const m=d.man;return moveTo(d,{x:m.x,y:m.y-1.2},.93)}

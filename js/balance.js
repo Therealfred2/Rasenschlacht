@@ -24,6 +24,8 @@ const B={
  stellung:{lb:2,kurz:1.6,kurzAb:2,lang:2.4,langAb:8,loch:4,ueberladen:2.5},
  // Blitzer ohne Gegenspieler: so weit außen (Kästchen) geht er am Tackle vorbei
  blitzweg:{neben:1.1},
+ // Screens: so viele Ticks erkennt die Defense den Bubble Screen nach dem Fang später
+ screen:{bubbleSpaet:16},
  // Edge Rusher
  // Step-up des QB (Abstände in Feldern) und Chip des RB
  stepUp:{nah:3.5,hoehe:1,weit:1.6,minTiefe:2,gasse:1.5,schwelle:0,jeStufe:2,nochmal:6,vorbei:.4,halt:8,drehen:5,zip:1.35,zipAb:.5},
