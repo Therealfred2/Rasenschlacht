@@ -18,7 +18,7 @@ function block({a,b,seed,anzahl}){
    else{knoepfe();const l=[...document.querySelectorAll('#ctl .btn')];document.getElementById("ctl").innerHTML="";if(!l.length)break;l[0].click()}}
   if(G.phase!="over"){s.ab++;continue}
   for(const seite of["h","a"])for(const def of[0,1]){const ids=Object.keys(PLATZ).filter(x=>istDefense(x)==!!def),max=Math.max(...ids.map(x=>G.st[def+x+"|"+seite]?.["Einsätze"]||0));
-   for(const x of ids){const st=G.st[def+x+"|"+seite]||{},n=(st["Einsätze"]||0)/max,pos=PLATZ[x][0],gr=ERSATZ.includes(x)?pos+" Ersatz":pos,e=sp[gr]||={n:0,ep:0,ant:0,bonus:0,st:{}};const ep=erfahrung(pos,st,n);e.n++;e.ep+=ep;e.ant+=n;e.bonus+=ep-5-35*Math.min(1,(pos=="K"||pos=="P"?.7:n)/ERFAHRUNG.voll);for(const k in ERFAHRUNG.bonus)if(st[k])e.st[k]=(e.st[k]||0)+st[k]}}
+   for(const x of ids){const st=G.st[def+x+"|"+seite]||{},n=(st["Einsätze"]||0)/max,pos=PLATZ[x][0],gr=ERSATZ.includes(x)?pos+" Ersatz":pos,e=sp[gr]||={n:0,ep:0,ant:0,bonus:0,st:{}};const ep=erfahrung(pos,st,n);e.n++;e.ep+=ep;e.ant+=n;e.bonus+=ep-5-35*Math.min(1,(pos=="K"||pos=="P"?.7:n)/(ERFAHRUNG.vollPos[pos]||ERFAHRUNG.voll));for(const k in ERFAHRUNG.bonus)if(st[k])e.st[k]=(e.st[k]||0)+st[k]}}
   const[px,py]=t?[G.pts.a,G.pts.h]:[G.pts.h,G.pts.a];s.n++;s.px+=px;s.py+=py;if(px>py)s.sieg++;else if(px==py)s.remis++}
  return s}
 (async()=>{const b=await chromium.launch(),err=[],jobs=Array.from({length:Math.ceil(N/8)},(_,i)=>({a:"k"+[1,4,7][i%3],b:"k"+[1,4,7][i%3],seed:i+1,anzahl:8})),sum={};

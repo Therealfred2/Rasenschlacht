@@ -100,7 +100,7 @@ function vorschlag(s,r=rnd){
 // ---------- Erfahrung ----------
 // Je Spiel: jeder im Kader bekommt etwas, das meiste bringt der Einsatz (Anteil an den Spielzügen seiner Seite),
 // gute Aktionen geben einen Bonus. Die Gewichte sind so gemessen, dass alle Positionen etwa gleich schnell steigen (tests/messung/erfahrung.js).
-const ERFAHRUNG={dabei:5,einsatz:35,voll:.7,bonusMax:25, // voll: ab diesem Anteil zählt der Einsatz ganz
+const ERFAHRUNG={dabei:5,einsatz:35,voll:.7,vollPos:{LB:.45,WR:.5,TE:.45,FB:.35},bonusMax:25, // voll: ab diesem Anteil zählt der Einsatz ganz; vollPos: für Positionen, die öfter draußen sind
  line:3,basis:80,jeGrad:30, // für die nächste Beförderung: basis + jeGrad * (Grad - 1)
  bonus:{"Pass TD":5,"Passing Yards":.04,"INT geworfen":-3,"Rushing Yards":.12,"Rush TD":5,"Receiving Yards":.15,"Rec TD":5,"Fänge":1.5,"Pancakes":1.5,"Sacks zugelassen":-3,
   "Tackles":2,"TFL":2,"Sacks":5,"Interceptions":8,"FF":5,"FR":4,"Abgewehrt":2,"Def TD":8,"Return TD":8,"FG gut":4,"PAT gut":1,"Inside 20":3,"Punts":1,"Fumbles":-3}};
@@ -111,7 +111,7 @@ function erfahrung(pos,st={},anteil=0){
  for(const k in E.bonus)bonus+=(st[k]||0)*E.bonus[k];
  if(pos=="OL")bonus+=anteil*E.line; // saubere Arbeit in der Line steht in keiner Statistik
  if(pos=="K"||pos=="P")anteil=.7;       // stehen nur bei Kicks auf dem Feld
- return Math.round(E.dabei+E.einsatz*Math.min(1,anteil/E.voll)+clamp(bonus,0,E.bonusMax))}
+ return Math.round(E.dabei+E.einsatz*Math.min(1,anteil/(E.vollPos[pos]||E.voll))+clamp(bonus,0,E.bonusMax))}
 
 // ---------- Generator ----------
 function anwaerter(pos,{typ,volk="Mensch",talent,r=rnd}={}){
