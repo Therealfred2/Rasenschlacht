@@ -9,7 +9,8 @@ const B={
  // Gedämpft wird der Abstand zum Mittelwert.
  werte:{mitte:7,laufblock:.4,tackle:.7},
  // Stärkeunterschied ganzer Teams (team.alle): wirkt nur relativ zum Gegner. team = Anteil, der zählt; flach = große Unterschiede zählen weniger.
- staerke:{team:.5,flach:.12,tempo:.85},
+ // jeGrad: Werte je Grad Unterschied im Durchschnitt der Stammspieler (Besoldungsgrade, js/laufbahn.js)
+ staerke:{team:.5,flach:.12,tempo:.85,jeGrad:.2},
  // Laufblock
  laufblock:{schubJePunkt:.008,schubJeKg:.0002,schubJeHebel:.008,kJeKg:.004,maxZurueck:0,maxVor:.09,
   abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,

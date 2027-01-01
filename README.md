@@ -46,6 +46,7 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 | js/zufall.js | die eine Zufallsquelle mit Startwert |
 | js/profil.js | Spielerprofil mit Werten, Kraft und Knöpfen |
 | js/abzeichen.js | Welche Skill-Zeichen am Helm gezeigt werden |
+| js/laufbahn.js | Besoldungsgrade, Archetypen, Aufstieg, Generator für Spieler und Teams |
 | js/teams.js | Eigene Teams: als Tabelle exportieren und laden |
 | js/menue.js | Startmenü und Pause, Kopfzeile, Entscheidungen nach Schwierigkeit, Einstellungen |
 | js/auswahl.js | Playbook, Formation, Defense und Teams vor dem Snap |

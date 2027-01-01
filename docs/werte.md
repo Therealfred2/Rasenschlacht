@@ -306,3 +306,12 @@ Im Block (Laufblock, Schieben, Bull Rush) bekommt der Kleinere je cm Unterschied
 ## Masse im Block
 
 Gegenstück zum Hebel: Wiegt jemand mehr als das `B.masse.ab`-fache seines Gegenübers, bekommt er im Blockduell (Laufblock, Bull Rush) `(Gewichtsverhältnis − ab) × faktor` Würfelpunkte, höchstens `hoechst`. Unterhalb der Schwelle (etwa Lineman gegen Linebacker) ändert sich nichts. Leichte Zwerge verlieren dadurch einen großen Teil ihres Hebelvorteils. Gemessen mit `tests/messung/zwerge.js`.
+
+## Besoldungsgrade und Archetypen
+
+Erfahrung steht im Besoldungsgrad von K 1 bis K 10 (js/laufbahn.js).
+
+- **Anwärter (K 1):** Startwerte der Position, dazu Archetyp, Volk (höchstens 1 Punkt je Wert) und etwas Streuung. Der Schnitt liegt bei etwa 7, die Kernwerte der Position darüber. Ein Skill auf Stufe I.
+- **Beförderung:** eine Skill-Stufe und 3 Punkte, beides frei wählbar. Stärken des Archetyps kosten 1 Punkt, alle anderen Werte, Schnelligkeit und Sprungkraft 2. Übrige Punkte bleiben erhalten.
+- **Grenzen:** Talent 1 bis 5 bestimmt, wie weit ein Wert steigen kann. Schnelligkeit und Sprungkraft steigen im ganzen Leben um höchstens 2. Skill-Stufe II gibt es ab K 3, Stufe III ab K 6, den Kapitän ab K 5.
+- **Dämpfung:** Treffen Teams mit verschiedenem Durchschnittsgrad aufeinander, gleicht das Spiel einen Teil aus (`B.staerke.jeGrad`), ähnlich wie bei den All-Star-Teams.

@@ -75,7 +75,9 @@ const sekunden40=v=>{const[langsam,mitte,schnell]=B.tempo.zeit;return v<=8?langs
 // Aufschlag, mit dem ein Team wirklich spielt: gleich starke Gegner heben sich auf
 function staerkePlus(side){
  const o=TEAMS_O[G.teamO].alle||0,d=TEAMS_D[G.teamD].alle||0,h=(side?d-o:o-d)/2,S=B.staerke;
- return h*S.team/(1+Math.abs(h)*S.flach)}
+ // Besoldungsgrade: dem erfahreneren Team wird ein Teil seines Vorsprungs abgezogen, dem anderen gutgeschrieben
+ const go=TEAMS_O[G.teamO].grad,gd=TEAMS_D[G.teamD].grad,g=go&&gd?(side?go-gd:gd-go)/2*S.jeGrad:0;
+ return h*S.team/(1+Math.abs(h)*S.flach)+g}
 function line(side,list){
  const los=losY(),vorher=G.pl.length;
  for(const[id,row,col]of list){
