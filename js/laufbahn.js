@@ -25,7 +25,7 @@ const GRUND={
 const ARCHETYP={
  QB:{stratege:{name:"Stratege",plus:{pas:2,acc:1,kon:1},minus:{arm:1,spd:2,acd:1},stark:["pas","acc","acm","kon","dis"],skills:["pocket","quick","clutch","twomin","kapitaen","third"]},
   kanone:{name:"Kanonenarm",plus:{arm:3,acd:2},minus:{acc:1,pas:1,agi:2},stark:["arm","acd","acm","str","rel"],skills:["spiral","quick","comeback","pocket"]},
-  laeufer:{name:"Läufer",plus:{spd:4,agi:2,fus:1},minus:{acm:1,acd:1,pas:2},stark:["spd","agi","fus","acc","run"],skills:["onrun","wirbel","comeback","haende"]}},
+  laeufer:{name:"Läufer",plus:{spd:4,agi:2,fus:1},minus:{acd:2,pas:1},stark:["spd","agi","acc","acm","rel"],skills:["onrun","wirbel","comeback","haende"]}},
  RB:{brecher:{name:"Brecher",plus:{str:3,kon:1},minus:{spd:2,cat:2},stark:["str","run","kon","aus"],kg:10,skills:["stiff","haende","redzone","lunge"]},
   flitzer:{name:"Flitzer",plus:{spd:2,agi:2},minus:{str:2,pbk:1,kon:1},stark:["spd","agi","fus","run"],kg:-6,skills:["wirbel","yac","retace","comeback"]},
   faenger:{name:"Fänger",plus:{cat:3,rte:3},minus:{str:2,run:2,rbk:1},stark:["cat","rte","agi","pas"],kg:-4,skills:["yac","toetap","third","haende"]}},
@@ -129,28 +129,42 @@ const PLATZ={QB:["QB"],QB2:["QB"],RB:["RB"],RB2:["RB"],FB:["FB"],TE1:["TE",["all
  LB1:["LB",["abdecker"]],LB2:["LB",["aufraeumer","allrounder"]],LB3:["LB",["aufraeumer"]],LB4:["LB",["blitzer"]],LB5:["LB",["allrounder"]],
  DB1:["CB",["mann"]],DB2:["CB",["dieb","mann"]],DB3:["S",["box"]],DB4:["S",["libero"]],DB5:["CB",["allrounder","mann"]],DB6:["CB"],DB7:["S",["allrounder"]],DB8:["CB"],K1:["K"],P1:["P"]};
 const ERSATZ=["QB2","RB2","TE3","WR5","WR6","OL6","OL7","DL5","DL6","DL7","LB5","DB6","DB7","DB8"];
+const STERN={QB:.3,RB:3,FB:1,TE1:2.5,TE2:.3,WR1:2.5,WR2:2,WR3:1.5,WR4:.2,OL1:1,OL2:.5,OL3:1,OL4:.8,OL5:1};
 // Ligateam: drei Stars je Hälfte auf K 7 bis 9, Stammspieler K 4 bis 6, Ersatz K 1 bis 3
-function ligaGrade(r=rnd){
+function ligaGrade(r=rnd,plaetze=Object.keys(PLATZ)){
  const g={},zieh=(a,b)=>a+(r()*(b-a+1)|0);
- for(const p in PLATZ)g[p]=ERSATZ.includes(p)?zieh(1,3):zieh(4,6);
- for(const def of[false,true]){const l=Object.keys(PLATZ).filter(p=>istDefense(p)==def&&!ERSATZ.includes(p)&&!/^[KP]/.test(p));for(let i=0;i<3;i++)g[l.splice(r()*l.length|0,1)[0]]=zieh(7,9)}
+ for(const p of plaetze)g[p]=ERSATZ.includes(p)||!PLATZ[p]?zieh(1,3):zieh(4,6);
+ // wo die Stars stehen: fast immer auf QB, sonst verteilt wie die Köpfe der acht Teams in docs/welt/teams
+ for(const def of[false,true]){const l=plaetze.filter(p=>PLATZ[p]&&istDefense(p)==def&&!ERSATZ.includes(p)&&!/^[KP]/.test(p));
+  for(let i=0;i<3;i++){const p=!def&&!i&&r()<.87?"QB":ziehe(l,p=>STERN[p]??1,r);g[p]=zieh(7,9);l.splice(l.indexOf(p),1)}}
  return g}
+// Plätze zu einer Aufteilung wie {QB:2,RB:3,FB:1,TE:3,WR:7,OL:7,DL:6,LB:5,DB:7}; Kicker und Punter kommen dazu
+const aufteilen=zahlen=>[...Object.entries(zahlen).flatMap(([pos,n])=>Array.from({length:n},(_,i)=>["QB","RB","FB"].includes(pos)&&!i?pos:pos+(i+1))),"K1","P1"];
 // grade: eine Zahl für alle oder je Platz; liefert einen Kader wie beim Import
-function kaderErzeugen(grade,r=rnd){
+function kaderErzeugen(grade,r=rnd,plaetze=Object.keys(PLATZ)){
  const kader={};
- for(const[platz,[pos,typen]]of Object.entries(PLATZ)){
-  const grad=typeof grade=="number"?grade:grade[platz],basis=grundSpieler(platz);
+ for(const platz of plaetze){
+  const[pos,typen]=PLATZ[platz]||[PLATZ[vorlage(platz)][0]];
+  const grad=typeof grade=="number"?grade:grade[platz],basis=grundSpieler(vorlage(platz));
   const s=spielerAufGrad(pos,grad,{typ:typen&&typen[r()*typen.length|0],r,talent:grad>=7?4+(r()<.35):undefined,volk:ziehe(Object.keys(VOLK),v=>({Mensch:5,Ork:2,Zwerg:1.3,Elf:1.7})[v],r)});
-  kader[platz]={name:basis.name,nr:basis.nr,role:basis.role,a:s.a,skills:s.skills,body:s.body,art:typVon(s).name,laufbahn:s}}
+  kader[platz]={name:basis.name,nr:basis.nr,role:PLATZ[platz]?basis.role:"",a:s.a,skills:s.skills,body:s.body,art:typVon(s).name,laufbahn:s}}
  return kader}
-// Kader in beide Auswahllisten stellen. grad: Durchschnitt der Stammspieler, danach dämpft das Spiel den Unterschied (B.staerke.jeGrad)
+// Teamgrad: Durchschnitt der Grade, gewichtet danach, was ein Star auf diesem Platz ausmacht (gemessen mit tests/messung/positionen.js).
+// Ohne Grad (Spieler aus einer alten Tabelle) bleibt es bei keinem Ausgleich.
+// Zahl = ungefähr so viele Punkte je Spiel bringen fünf Grade mehr; was im Rauschen lag (±0,8), steht klein darin.
+const GEWICHT={QB:4,RB:1,FB:.3,TE1:3,TE2:.5,WR1:1.6,WR2:.8,WR3:1.8,WR4:.3,OL1:.7,OL2:.7,OL3:.7,OL4:.7,OL5:.7,
+ DL1:.6,DL2:.9,DL3:.9,DL4:.6,LB1:.3,LB2:.3,LB3:.3,DB1:.3,DB2:.3,DB3:.4,DB4:.4,DB5:.2};
+function teamGradVon(kader,def){
+ let summe=0,g=0;
+ for(const id of Object.keys(GEWICHT))if(istDefense(id)==def){const p=kader[id];if(!p)continue;if(!p.laufbahn)return;summe+=GEWICHT[id]*p.laufbahn.grad;g+=GEWICHT[id]}
+ return g?summe/g:undefined}
+// Kader in beide Auswahllisten stellen. Der Teamgrad dämpft danach den Unterschied (B.staerke.jeGrad)
 function kaderAnmelden(key,name,k){
  const teil=def=>Object.fromEntries(Object.entries(k).filter(([id])=>istDefense(id)==def));
- const grad=def=>{const l=Object.entries(teil(def)).filter(([id])=>!ERSATZ.includes(id)&&!/^[KP]/.test(id));return l.reduce((a,[,p])=>a+p.laufbahn.grad,0)/l.length};
- TEAMS_O[key]={name,grad:grad(false),mod:{},kader:teil(false),kicker:"K1",punter:"P1"};TEAMS_D[key]={name,grad:grad(true),mod:{},kader:teil(true)}}
-function teamErzeugen(key,name,grade,r=rnd){
- const k=kaderErzeugen(grade,r),namen=new Set;for(const id in k)k[id].name=spielerName(k[id].laufbahn.volk,namen,r);
- kaderAnmelden(key,name,k);return k}
+ TEAMS_O[key]={name,grad:teamGradVon(k,false),mod:{},kader:teil(false),kicker:"K1",punter:"P1"};TEAMS_D[key]={name,grad:teamGradVon(k,true),mod:{},kader:teil(true)}}
+function teamErzeugen(key,name,grade,r=rnd,plaetze){
+ const k=kaderErzeugen(grade,r,plaetze),namen=new Set;for(const id in k)k[id].name=spielerName(k[id].laufbahn.volk,namen,r);
+ kaderAnmelden(key,name,k);if(plaetze)TEAMS_O[key].frei=TEAMS_D[key].frei=true;return k}
 // Namen nach Volk (vorläufig, bis die Namen aus der Welt da sind): Zwerge nach Werkstatt und Sippe, Elfen nach verlorenen Wäldern, Orks nach Vorfahren
 const NAMEN={Mensch:"Albrecht Bachmann Conrad Dietrich Ebert Fechner Gerlach Hartwig Hübner Jahnke Kessler Krüger Lorenz Marx Naumann Otto Pohl Rademacher Reinhardt Sander Schilling Seifert Thiele Ullrich Vetter Wagner Winkler Zeidler Nowicki Kowalski Jurek Adler Moretti Costa Yildiz Kaplan Horvat Novak Petrov Lindqvist Okoye Mensah Becker Brehm Dorn Engel Falke Graf".split(" "),
  Zwerg:["Stoll Hark Kupp Nagel Zang Gruben Hamm Kett Ess Bolz".split(" "),"brand ner inger hauer mann stein".split(" ")],
@@ -160,3 +174,5 @@ function spielerName(volk,schon,r=rnd){
  const L=NAMEN[volk],zieh=l=>l[r()*l.length|0];let n;
  for(let i=0;i<200;i++){n=volk=="Mensch"?zieh(L):zieh(L[0])+zieh(L[1]);if(!schon.has(n))break}
  schon.add(n);return n}
+// gespeicherte eigene Teams (js/teams.js), erst hier, weil sie Archetypen brauchen
+try{for(const text of JSON.parse(localStorage.getItem("rs-teams"))||[])try{teamAnmelden(text)}catch{}}catch{}

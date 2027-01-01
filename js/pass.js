@@ -65,5 +65,8 @@ function cpuPass(list,last,pressed){
  if(last&&d10()<=G.pl[0].a.pas)return throwAway();
  // unter Druck ohne gutes Ziel rollt ein wacher QB mit On the Run aus der Pocket
  if(pressed&&!G.pl[0].roll&&!G.playdef.screen&&skillStufe(G.pl[0],"onrun")&&d10()+Q.rollen<=G.pl[0].a.pas)return rollAus(rollSeite());
- if(!list.length||pressed&&rnd()<.4){G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!")}
+ const flink=beweglich(G.pl[0]),los=!pressed&&flink>0&&!G.playdef.screen&&gasse().platz>=Q.laufPlatz&&rnd()<flink*Q.laufLust;
+ if(!list.length||los||pressed&&rnd()<.4+Math.max(0,flink)*Q.laufDruck)qbLaeuft();
  return go()}
+// wie viel beweglicher als der Durchschnitt der QB ist (0 = Durchschnitt)
+const beweglich=qb=>(qb.a.spd+qb.a.agi)/2-B.skala.mitteIntern;

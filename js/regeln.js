@@ -57,13 +57,24 @@ const istDefense=id=>/^(DL|LB|DB)/.test(id);
 const einheiten=verein=>G.mode!="game"||!verein?[TEAMS_O[G.teamO],TEAMS_D[G.teamD]]:
  verein=="h"?[TEAMS_O[spielSetup.myO],TEAMS_D[spielSetup.myD]]:[TEAMS_O[spielSetup.cpuO],TEAMS_D[spielSetup.cpuD]];
 const einheit=(id,verein)=>einheiten(verein)[istDefense(id)?1:0];
-const spielerDaten=(id,verein)=>einheit(id,verein).kader?.[id]||(istDefense(id)?DEFP:OFFP)[id];
+// Ein freies Team (team.frei) teilt seine 43 Plätze selbst auf und bekommt niemanden aus dem Grundkader.
+const spielerDaten=(id,verein)=>einheit(id,verein).kader?.[id]||(istDefense(id)?DEFP:OFFP)[id]||grundSpieler(vorlage(id));
+// Plätze, die es im Kader einer Einheit gibt (def: Defense), ohne Kicker und Punter
+const kaderPlaetze=(def,verein)=>{const t=einheiten(verein)[def?1:0],g=def?DEFP:OFFP;return[...new Set([...t.frei?[]:Object.keys(g),...Object.keys(t.kader||{})])].filter(id=>!/^[KP]\d/.test(id)&&istDefense(id)==def)};
+// Wer auf einem Platz steht, den das Team nicht besetzt hat: erst dieselbe Position, dann die ähnlichste
+const AUSHILFE={QB:["QB","RB"],RB:["RB","FB","WR"],FB:["FB","TE","RB"],TE:["TE","FB","WR"],WR:["WR","TE","RB"],OL:["OL","TE"],DL:["DL","LB"],LB:["LB","DL","DB"],DB:["DB","LB"]};
+const posVonPlatz=id=>id.replace(/\d+/,"");
+function aushilfe(id,verein,belegt){
+ const def=istDefense(id),t=einheiten(verein)[def?1:0];if(!t.frei||t.kader[id]||/^[KP]\d/.test(id))return id;
+ const l=kaderPlaetze(def,verein).filter(k=>!belegt.has(k));
+ for(const pos of AUSHILFE[posVonPlatz(id)]){const k=l.filter(k=>posVonPlatz(k)==pos).sort((a,b)=>(+a.slice(2)||1)-(+b.slice(2)||1))[0];if(k)return k}
+ return l[0]||id}
 // Returns übernimmt der schnellste, wendigste und fangsicherste Receiver oder Defensive Back,
 // der nicht schon in der Aufstellung steht und nicht erschöpft ist
 function besterReturner(list,verein){
  const belegt=new Set([...list.map(e=>e[0]),...G.pl.filter(p=>p.side).map(p=>p.key.slice(1).split("|")[0])]);
- const frei=[...Object.keys(OFFP),...Object.keys(DEFP)].filter(id=>/^(WR|DB)/.test(id)&&!belegt.has(id));
- const wert=id=>{const a=spielerDaten(id,verein.slice(1)).a,m=einheit(id,verein.slice(1)).mod[id.replace(/\d/,"")]||{};
+ const club=verein.slice(1),frei=[...kaderPlaetze(false,club),...kaderPlaetze(true,club)].filter(id=>/^(WR|DB)/.test(id)&&!belegt.has(id));
+ const wert=id=>{const a=spielerDaten(id,verein.slice(1)).a,m=einheit(id,verein.slice(1)).mod[posVonPlatz(id)]||{};
   return["spd","agi","cat"].reduce((s,k)=>s+a[k]+(m[k]||0),0)+(spielerDaten(id,verein.slice(1)).skills?.retace||0)*B.spezial.retace.wahl};
  const frisch=frei.filter(id=>!draussen((istDefense(id)?1:0)+id+verein,verein));
  return(frisch.length?frisch:frei).sort((a,b)=>wert(b)-wert(a))[0]}
@@ -81,9 +92,10 @@ function staerkePlus(side){
 function line(side,list){
  const los=losY(),vorher=G.pl.length;
  for(const[id,row,col]of list){
-  const pos=id.replace(/\d/,""),stamm=id=="P1"?punterId():id,verein=G.mode=="game"?"|"+(side?other(G.poss):G.poss):"";
-  const wer=id=="RET"?besterReturner(list,verein):vertreter(side,stamm,verein,pos),club=verein.slice(1),data=spielerDaten(wer,club),a={...data.a};
-  const team=einheit(wer,club),mod=team.mod[wer.replace(/\d/,"")]||{},rel=staerkePlus(side),zeigen={...a};
+  const pos=posVonPlatz(id),platz=id=="P1"?punterId():id,verein=G.mode=="game"?"|"+(side?other(G.poss):G.poss):"";
+  const club=verein.slice(1),stamm=id=="RET"?id:aushilfe(platz,club,new Set([...list.map(e=>e[0]),...G.pl.slice(vorher).map(p=>p.key.slice(1).split("|")[0])]));
+  const wer=id=="RET"?besterReturner(list,verein):vertreter(side,stamm,verein,pos),data=spielerDaten(wer,club),a={...data.a};
+  const team=einheit(wer,club),mod=team.mod[posVonPlatz(wer)]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
   // der Schlüssel hängt an der Einheit, nicht an der Feldseite: ein Receiver bleibt auch als Returner derselbe
   const key=(istDefense(wer)?1:0)+wer+verein,muede=ermuedung(key),malus=muedeMalus(muede);
@@ -94,8 +106,8 @@ function line(side,list){
   a.fus??=a.agi;
   for(const k of["rbk","pbk","prs","rst","tck"])a[k]??=intern(B.ohneWert);
   const sp=B.tempo.k/sekunden40(extern(a.spd))+(side&&(pos=="LB"||pos=="DB")?B.tempo.bonusLbDb:0);
-  const[groesse,gewicht]=data.body||BODY[wer],rolle=id=="RET"?"KR":spielerDaten(stamm,club).role;
-  G.pl.push({id,pos,side,stammKey:side+(id=="RET"?wer:stamm)+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
+  const[groesse,gewicht]=data.body||BODY[vorlage(wer)],rolle=id=="RET"?"KR":spielerDaten(stamm,club).role;
+  G.pl.push({id,pos,side,stammKey:side+(id=="RET"?wer:stamm)+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,spitz:data.spitz,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
    skills:data.skills,laufbahn:data.laufbahn,lage,sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}
  kapitaen(G.pl.slice(vorher))}
 function pickCall(){const long=G.n-G.fd>3,r=rnd();
