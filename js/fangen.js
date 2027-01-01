@@ -30,9 +30,30 @@ function askCatch(){
 function cpuCatch(){
  const p=G.air.to;if(amBall()&&(G.air.q=="niedrig"||p.y<ENDZONE||G.dn>=3&&G.fd&&p.y-ENDZONE<=G.fd))p.sicher=true;return false}
 
+// ---------- Diving PD ----------
+// Wer bei der Ankunft knapp zu weit für eine normale Abwehr steht und sich noch hinwerfen kann
+function hechtPDKandidat(){
+ const p=G.air.to,d=nearest(p,team(1).filter(free));if(!d||stMode())return null;
+ const l=dist(d,p),R=B.ball.reichweite;return l>=R&&l<=R+B.hechtpd.weite+schwung(d)*B.hechtpd.weiteSchwung?d:null}
+// Chance, den Ball aus dem Hechtsprung wegzuschlagen, falls er sonst gefangen würde
+function hechtPDChance(d){
+ const H=B.hechtpd,weit=(dist(d,G.air.to)-B.ball.reichweite)/(H.weite+H.weiteSchwung);
+ return clamp(H.basis-weit*H.fern+(d.a.cov-6)*H.jeCov+(d.a.spr-6)*H.jeSpr+aktionsBonus(d,"hechtpd")*H.jeBonus+(schwung(d)-.5)*H.schwung,H.min,H.max)}
+// der Computer wirft sich hin, wenn die Chance reicht; in der Endzone kostet es nichts mehr
+function cpuHechtPD(){
+ const d=hechtPDKandidat();if(d&&(G.air.to.y<ENDZONE||hechtPDChance(d)>=B.hechtpd.cpuAb))d.hechtPD=hechtPDChance(d);return false}
+function askHechtPD(){
+ const d=hechtPDKandidat();if(!d)return false;const chance=hechtPDChance(d);
+ const weiter=()=>{G.phase="live";arrive();if(G.phase=="live")go()};
+ ask(`Der Ball ist gleich bei ${G.air.to.label}, #${d.nr} ${d.name} steht knapp zu weit weg.`,[
+  [`Hechten nach dem Ball${uebung(d,"hechtpd")}: weg, oder du liegst`,()=>{d.hechtPD=chance;weiter()},{chance,info:"Daneben liegst du"}],
+  ["Auf den Beinen bleiben",weiter]]);return true}
+
 // ---------- Ankunft ----------
 function arrive(){
  const{p,k,q,spiral}=G.air,P=B.pass,W=B.ball,F=B.fangen,A=B.ballart,sicher=p.sicher,vonY=G.air.y,x=d10()+(sicher?F.sicherBonus:0)+(A.fang[q]||0)+(spiral?A.spiralFang:0);G.air=null;
+ const hecht=team(1).find(d=>d.hechtPD),hechtChance=hecht?.hechtPD;
+ if(hecht){delete hecht.hechtPD;umwerfen(hecht,"tackle");fx(hecht,"hechtpd");anstrengen(hecht,B.muede.einsatz)}
  // niedrige Bälle sind kaum abzufangen, hohe und schlechte leichter, enge Spiralen schwerer
  const tief=q=="niedrig",intLeichter=(q=="hoch"||q=="schlecht"?1:0)-(spiral?1:0);
  const d=nearest(p,team(1).filter(free)),near=d&&dist(d,p)<W.reichweite,swat=near&&d.swat,loose=near&&d.loose;
@@ -43,7 +64,12 @@ function arrive(){
  if(decker)inc(decker,"Targets");
  // nicht gefangen: nach vorn ist der Pass tot, nach hinten ist der Ball frei
  const rueck=nachHinten(p,vonY),tot=text=>rueck?rueckpassFrei(p,text):finish(text,G.n),
-  faengt=(text,liegt)=>!fuesseDrin(p)?finish(`${p.label} bekommt die Füße nicht ins Feld: unvollständig.`,G.n):rueck||!liegt?gefangen(p,decker,text,liegt):fangenOderLassen(p,()=>gefangen(p,decker,text,liegt));
+  // gefangen wäre er: jetzt zählt der Hechtsprung
+  faengt=(text,liegt)=>{
+   if(!fuesseDrin(p))return finish(`${p.label} bekommt die Füße nicht ins Feld: unvollständig.`,G.n);
+   if(hecht){if(rnd()<hechtChance){G.thrower=null;inc(hecht,"Abgewehrt");return tot(`${hecht.label} hechtet dazwischen und schlägt den Ball weg.`)}
+    const vorbei=`${hecht.label} hechtet vorbei und liegt. `;text=vorbei+text;if(liegt)liegt=vorbei+liegt}
+   return rueck||!liegt?gefangen(p,decker,text,liegt):fangenOderLassen(p,()=>gefangen(p,decker,text,liegt))};
  if(swat||loose)anstrengen(d,B.muede.einsatz);
  let einhand=false;
  if(x>=k&&near){
