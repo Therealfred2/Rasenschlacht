@@ -156,6 +156,10 @@ Bei jeder Passfrage kann der QB nach links oder rechts aus der Pocket rollen (ei
 
 Würfe aus der Bewegung kosten `abzug` (2) Punkte, gute Fußarbeit nimmt 1 davon. Ein Wurf quer über den Körper (mehr als `quer` Felder gegen die Laufrichtung) kostet `querAbzug` (2) dazu. **On the Run** (⇝, Technik, QB) nimmt je Stufe 1 vom Abzug und ab Stufe II je Stufe 1 vom Querwurf. Träger: Brandt I. Der Computer-QB rollt nur mit dem Skill, und nur unter Druck. Gemessen mit `tests/messung/rausrollen.js`.
 
+### QB Slide
+
+Läuft der QB jenseits der Line of Scrimmage und will ihn jemand tackeln, kann er rutschen: Der Spielzug endet an dieser Stelle, ohne Tackle, ohne Fumble und ohne Fallen nach vorn; die Uhr läuft weiter. Der Computer-QB rutscht, wenn das First Down geschafft ist oder mehr als `B.slide.weit` Yards fehlen, aber nie `B.slide.endzone` Yards vor der Endzone oder beim 4. Versuch vor dem First Down. Gemessen mit `tests/messung/slide.js`.
+
 ## Moves
 
 Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug hat 1 Abzug mehr (`B.tackle.jeWeitererMove`).
@@ -317,3 +321,4 @@ Erfahrung steht im Besoldungsgrad von K 1 bis K 10 (js/laufbahn.js).
 - **Dämpfung:** Treffen Teams mit verschiedenem Durchschnittsgrad aufeinander, gleicht das Spiel einen Teil aus (`B.staerke.jeGrad`), ähnlich wie bei den All-Star-Teams.
 - **Erfahrung:** Jeder im Kader bekommt je Spiel 5 Punkte, bis zu 35 für den Einsatz und bis zu 25 für gute Aktionen (`ERFAHRUNG` in js/laufbahn.js). Gemessen mit `tests/messung/erfahrung.js`: Die festen Stammspieler (auch WR1 bis WR3 und LB1 bis LB3) bekommen im Schnitt 40 bis 50, Ersatzleute 7 bis 30. WR4 (17), LB4 (8) und TE2 (27) stehen selten auf dem Feld und liegen bei den Ersatzleuten. Für LB, WR, TE und FB zählt der Einsatz schon bei weniger Spielzügen voll (`vollPos`). Die erste Beförderung kostet 80, jede weitere 30 mehr.
 - **Laufbahn (Test):** eigenes Team ab K 1 mit Beförderungen zwischen den Spielen (js/aufstieg.js), gespeichert im Browser.
+- **Timeouts des Computers:** vor der Halbzeit in der letzten Minute mit eigenem Ball (nicht tief in der eigenen Hälfte und nicht vor einem Punt) und vor deinem 3. oder 4. Versuch, wenn noch mindestens 40 s bleiben und du nicht in Field-Goal-Nähe bist; am Spielende bei Rückstand (`B.spiel`). Gemessen mit `tests/messung/timeouts.js`, 200 Spiele: 2. Viertel 0 → 1,15 Timeouts je Spiel, letzte zwei Minuten vor der Halbzeit 1,5 → 2,0 Punkte für den Computer, Siegquote unverändert 70 %.

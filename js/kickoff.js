@@ -20,7 +20,7 @@ function newKo(){
  for(const p of G.pl)fillSkills(p);
  gunnerTempo();
  G.ball=koKicker();
- say(koSetup.role=="punt"?`Kickoff von der eigenen ${fmt(yd(40-G.n))}. Wähle deinen Kick.`:`Der Gegner kickt von seiner ${fmt(yd(40-G.n))}. Wähle deine Aufstellung.`);render()}
+ say(koSetup.role=="punt"?`Kickoff von der ${eigene(G.n)}. Wähle deinen Kick.`:`Der Gegner kickt von ${seite(G.n)}. Wähle deine Aufstellung.`);render()}
 function kickoff(){
  // in der Schlussphase: wer zurückliegt, kickt onside, und der Führende rechnet damit
  const spaet=G.kickingOff&&G.quarter==4&&G.clock<=B.spiel.schlussPhase;

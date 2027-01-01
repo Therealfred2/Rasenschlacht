@@ -38,8 +38,8 @@ function spike(){
 function drillControls(){
  if(G.phase=="over")return btn("Neuer Drill",()=>setMode("drill"),"go");
  if(G.running){
-  btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>drillNext("hurry"),"go");
-  btn(`Huddle (${B.uhr.huddle} s)`,()=>drillNext("huddle"));
+  btn(`Huddle (${B.uhr.huddle} s)`,()=>drillNext("huddle"),"go");
+  btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>drillNext("hurry"));
   if(G.timeouts)btn(`Timeout (${G.timeouts})`,()=>drillNext("timeout"));
   if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,spike);
  }else btn("Nächster Spielzug",()=>drillNext("huddle"),"go")}
