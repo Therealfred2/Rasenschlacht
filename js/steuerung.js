@@ -30,11 +30,12 @@ const CPU_OFF={
 const HUMAN_DEF={
  handOff:()=>askGap(),
  throwInAir:()=>askBall(),
+ hechtPD:()=>askHechtPD(),
  // then(style) führt den Tackle aus
  style(d,c,then){ask(`#${d.nr} ${d.name} stellt ${c.label}!`,[["Sicher umklammern",()=>then("wrap")],[skillStufe(d,"hitstick")?`Hit Stick ${"I".repeat(skillStufe(d,"hitstick"))}: Fumble wahrscheinlicher, kein Fallen nach vorn`:"Hart treffen: Fumble möglich, leichter zu verfehlen",()=>then("hit")]])},
  // Diving Tackle; true, wenn das Spiel wartet oder der Spielzug vorbei ist
  dive(d,c,los){d.gehechtet=true;ask(`${c.label} zieht an #${d.nr} ${d.name} vorbei!`,[[`Hechten${skillStufe(d,"hecht")?" "+"I".repeat(skillStufe(d,"hecht")):" (ungeübt)"}: letzte Chance, daneben liegst du`,()=>{if(!los())go()},{chance:tackleChance(d,c,null,null,true)}],["Dranbleiben",()=>go()]]);return true}};
-const CPU_DEF={handOff:()=>false,throwInAir:()=>cpuBall(),style(d,c,then){then(selbstStil(d))},
+const CPU_DEF={handOff:()=>false,throwInAir:()=>cpuBall(),hechtPD:()=>cpuHechtPD(),style(d,c,then){then(selbstStil(d))},
  dive(d,c,los){return(skillStufe(d,"hecht")||!team(1).some(x=>x!=d&&free(x)&&x.y<c.y-1))&&los()}};
 const offCtl=()=>defMode()?CPU_OFF:HUMAN_OFF,defCtl=()=>defMode()?HUMAN_DEF:CPU_DEF;
 // Ein Verteidiger stellt den Ballträger: beide Seiten wählen, dann wird gewürfelt

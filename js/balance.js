@@ -66,6 +66,10 @@ const B={
  // Rückpass ab so vielen Feldern hinter dem Werfer; absichtlich fallen lassen ab diesem Raumverlust 
  fangen:{rueckAb:.25,lassenAbYards:1,schwung:1,diveSchwung:2,jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
   deflWeit:4,deflBreit:.8,deflBasis:.03,deflJeSprung:.006,deflJeCm:.002,deflJeStufe:.02,deflMax:.14,abprallWeit:3,deflInt:.3,cpuTechnik:.4},
+ // Diving PD: ab Reichweite der normalen Abwehr noch weite Felder (aus dem Sprint weiteSchwung mehr). Chance, den sonst
+ // gefangenen Ball wegzuschlagen: basis, mit der Entfernung bis zu fern weniger, je Wertpunkt um 6, je Würfelpunkt
+ // Skill-Bonus; ab cpuAb wirft sich der Computer hin. Wer springt, liegt in jedem Fall
+ hechtpd:{weite:.6,weiteSchwung:.35,basis:.45,fern:.2,jeCov:.04,jeSpr:.02,jeBonus:.08,schwung:.1,min:.05,max:.65,cpuAb:.45},
  // Ballqualität beim Abwurf: weite = Abzug kurz/mittel/tief; fang = Zu- oder Abschlag beim Fangen;
  // spirale = Chance auf eine enge Spirale ohne Skill, mit Stufe I, II, III
  ballart:{weite:[0,1,4],schlechtBis:7,ungenauBis:10,fang:{niedrig:-1,schlecht:-3},spirale:[.1,.3,.45,.6],spiralTempo:.75,spiralFang:1,cpuBall:.15},

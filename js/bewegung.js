@@ -131,7 +131,7 @@ function tick(){
  for(const p of G.pl)rutschen(p);
  separate();
  messeTempo();
- if(G.air){const a=G.air;a.age++;a.x+=(a.to.x-a.x)/a.left;a.y+=(a.to.y-a.y)/a.left;if(--a.left<=0)arrive();return}
+ if(G.air){const a=G.air;a.age++;a.x+=(a.to.x-a.x)/a.left;a.y+=(a.to.y-a.y)/a.left;if(--a.left<=0&&!defCtl().hechtPD())arrive();return}
  const c=G.carrier,holder=c||qb;
  if(c)halten(c);
  if(c&&c.y<ENDZONE)return touchdown();

@@ -137,6 +137,7 @@ Beim Passspielzug, solange der QB den Ball hat: rotes **!** (nötiger Wurf +1) o
 | Diving Catch | Spezialität | rettet knapp verfehlte Bälle, der Receiver liegt danach |
 | Einhand-Fang | Spezialität | fängt manchmal trotz knapp verlorenem Duell |
 | Swat | Technik | schlägt leichter weg, fängt nie ab |
+| Diving PD | Technik | Hechtsprung nach dem Ball, wenn er knapp außer Reichweite ist; daneben liegt er |
 | Knock Loose | Technik | schlägt den gefangenen Ball wieder heraus |
 | Deflection | Technik | Rusher in der Wurfbahn fälscht ab, auch geblockt; selten Interception |
 | Ballhawk | Spezialität | höhere Interception-Chance |
@@ -188,6 +189,10 @@ Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung
 | Pull Lead | Technik | Bonus im Block, nachdem er gepullt ist |
 | Second Level | Technik | 25 % Chance, den D-Liner stehen zu lassen und einen Linebacker zu nehmen (einmal je Spielzug) |
 | Pancake | Spezialität | der Gegner liegt schon bei knapperem Sieg flach |
+
+## Diving PD
+
+Kommt der Ball an und steht kein Verteidiger in Reichweite (`B.ball.reichweite`), aber einer knapp dahinter (`B.hechtpd.weite`, aus dem Sprint etwas mehr), kann er sich nach dem Ball werfen. Das zählt nur, wenn der Pass sonst gefangen würde: Gelingt es, ist er unvollständig, eine Interception gibt es daraus nicht. Gesprungen ist gesprungen: Er liegt in jedem Fall, bei Misserfolg hat der Receiver freie Bahn. Die Chance hängt an Abstand, Coverage, Sprungkraft, Tempo und dem Skill *Diving PD* (Technik, ohne Skill mit Abzug). In der Defense fragt das Spiel bei der Ankunft, der Computer springt ab `B.hechtpd.cpuAb` und in der Endzone immer. Gemessen mit `tests/messung/hechtpd.js`.
 
 ## Diving Tackle
 Technik: jeder, ohne Skill mit Abzug (`B.skills.ohne`). Möglich, wenn der Ballträger knapp außer Reichweite ist und davonzieht,

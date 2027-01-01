@@ -37,6 +37,7 @@ const PASSD={
  swat:{sym:"✖",name:"Swat",gruppe:"technik"},
  loose:{sym:"✴\uFE0E",name:"Knock Loose",gruppe:"technik"},
  deflect:{sym:"Ψ",name:"Deflection",gruppe:"technik"},
+ hechtpd:{sym:"⇘",name:"Diving PD",gruppe:"technik"},
  ballhawk:{sym:"◎",name:"Ballhawk",gruppe:"spezial"},
  lockdown:{sym:"▣",name:"Lockdown",gruppe:"spezial"}};
 // Hit Stick (Linebacker und Safeties): wer ihn hat, trifft hart, ohne dafür schwerer zu fassen zu bekommen

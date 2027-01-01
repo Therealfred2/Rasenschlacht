@@ -45,19 +45,19 @@ const ARCHETYP={
   durch:{name:"Durchbrecher",plus:{prs:2,agi:1},minus:{rst:1,aus:1},stark:["prs","str","agi","tck"],skills:["club","rip","deflect","swim"]}},
  LB:{aufraeumer:{name:"Aufräumer",plus:{rst:2,tck:2,run:1,str:1},minus:{cov:2,spd:1,agi:1},stark:["tck","rst","run","str"],kg:4,skills:["wrap","shed","hitstick","goalline"]},
   blitzer:{name:"Blitzer",plus:{prs:3,spd:1,str:1},minus:{cov:2,pas:1,dis:1},stark:["prs","spd","str","agi"],skills:["rip","club","spin","hitstick"]},
-  abdecker:{name:"Abdecker",plus:{cov:3,agi:1,cat:1,pas:1},minus:{rst:2,str:2},stark:["cov","pas","agi","tck"],kg:-6,skills:["swat","third","ballhawk","hecht"]},
+  abdecker:{name:"Abdecker",plus:{cov:3,agi:1,cat:1,pas:1},minus:{rst:2,str:2},stark:["cov","pas","agi","tck"],kg:-6,skills:["swat","third","ballhawk","hecht","hechtpd"]},
   allrounder:{name:"Allrounder",plus:{},minus:{},stark:["tck","run","pas","cov","rst"],skills:["wrap","kapitaen","swat","hecht"]}},
  CB:{mann:{name:"Manndecker",plus:{cov:2,agi:1},minus:{cat:2},stark:["cov","agi","fus","spd"],skills:["lockdown","swat","third","clutch"]},
   dieb:{name:"Balldieb",plus:{cat:3,pas:2},minus:{cov:1,dis:2,tck:1},stark:["cat","pas","spr","cov"],skills:["ballhawk","swat","retace","haende"]},
   allrounder:{name:"Allrounder",plus:{tck:1},minus:{},stark:["cov","tck","pas","spd","kon"],skills:["swat","wrap","gunner","hecht"]}},
  S:{box:{name:"Box-Safety",plus:{tck:2,rst:2,str:2},minus:{cov:2,cat:2,spd:1},stark:["tck","rst","run","str"],kg:6,skills:["hitstick","wrap","goalline","loose"]},
-  libero:{name:"Libero",plus:{pas:2,cov:2,cat:1},minus:{rst:2,str:2},stark:["pas","cov","cat","spd"],kg:-3,skills:["ballhawk","hecht","third","swat"]},
+  libero:{name:"Libero",plus:{pas:2,cov:2,cat:1},minus:{rst:2,str:2},stark:["pas","cov","cat","spd"],kg:-3,skills:["ballhawk","hecht","third","swat","hechtpd"]},
   allrounder:{name:"Allrounder",plus:{},minus:{},stark:["cov","tck","pas","run","dis"],skills:["wrap","swat","hecht","kapitaen"]}},
  K:{kraft:{name:"Kraft",plus:{kst:3},minus:{kge:3},stark:["kst","str","kon"],skills:["ice"]},praezise:{name:"Präzision",plus:{kge:3},minus:{kst:2},stark:["kge","kon","dis"],skills:["ice"]}},
  P:{kraft:{name:"Kraft",plus:{pst:3},minus:{pge:2},stark:["pst","hang","str"],skills:["coffin"]},praezise:{name:"Präzision",plus:{pge:3,hang:1},minus:{pst:2},stark:["pge","hang","kon"],skills:["coffin"]}}};
 // was eine Position überhaupt lernen kann
 const JEDER=["lunge","aufsteher","clutch","third","twomin","kapitaen"],TRAEGER=["juke","truck","stiff","wirbel","haende","redzone","comeback"],FAENGT=["traffic","toetap","highpoint","diving","onehand","yac"],
- RUSH=["rip","swim","club","spin","shed","deflect"],BLOCKT=["drive","pull","second","flach","getlow"],PASSBLOCK=["anchor","punch","mirror","cut"],DECKT=["swat","loose","ballhawk","lockdown"],STOPPT=["wrap","hecht","goalline"];
+ RUSH=["rip","swim","club","spin","shed","deflect"],BLOCKT=["drive","pull","second","flach","getlow"],PASSBLOCK=["anchor","punch","mirror","cut"],DECKT=["swat","loose","hechtpd","ballhawk","lockdown"],STOPPT=["wrap","hecht","goalline"];
 const LERNBAR={QB:[...JEDER,"spiral","quick","onrun","pocket","haende","redzone","comeback","juke","wirbel"],RB:[...JEDER,...TRAEGER,...FAENGT,"retace"],FB:[...JEDER,...TRAEGER,...BLOCKT,"yac"],
  TE:[...JEDER,...TRAEGER,...FAENGT,...BLOCKT,...PASSBLOCK,"gunner"],WR:[...JEDER,...TRAEGER,...FAENGT,"retace","gunner"],OL:[...JEDER,...BLOCKT,...PASSBLOCK],
  DL:[...JEDER,...RUSH,"wrap","goalline","getlow","blockart"],LB:[...JEDER,...RUSH,...DECKT,...STOPPT,"hitstick","blockart","gunner"],
