@@ -315,3 +315,5 @@ Erfahrung steht im Besoldungsgrad von K 1 bis K 10 (js/laufbahn.js).
 - **Beförderung:** eine Skill-Stufe und 3 Punkte, beides frei wählbar. Stärken des Archetyps kosten 1 Punkt, alle anderen Werte, Schnelligkeit und Sprungkraft 2. Übrige Punkte bleiben erhalten.
 - **Grenzen:** Talent 1 bis 5 bestimmt, wie weit ein Wert steigen kann. Schnelligkeit und Sprungkraft steigen im ganzen Leben um höchstens 2. Skill-Stufe II gibt es ab K 3, Stufe III ab K 6, den Kapitän ab K 5.
 - **Dämpfung:** Treffen Teams mit verschiedenem Durchschnittsgrad aufeinander, gleicht das Spiel einen Teil aus (`B.staerke.jeGrad`), ähnlich wie bei den All-Star-Teams.
+- **Erfahrung:** Jeder im Kader bekommt je Spiel 5 Punkte, bis zu 35 für den Einsatz und bis zu 25 für gute Aktionen (`ERFAHRUNG` in js/laufbahn.js). Gemessen mit `tests/messung/erfahrung.js`: Stammspieler bekommen im Schnitt 29 bis 48, Ersatzleute 7 bis 30. Die erste Beförderung kostet 80, jede weitere 30 mehr.
+- **Laufbahn (Test):** eigenes Team ab K 1 mit Beförderungen zwischen den Spielen (js/aufstieg.js), gespeichert im Browser.

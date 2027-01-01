@@ -21,7 +21,7 @@ function startGame(){
  Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,muede:{},ruht:{},hand:{},warned:0,warnung:false,huddle:true,plan:null,aim:"normal",pl:[],
   dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
  G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
- say("Stell die Teams ein und starte mit dem Anstoß.");render()}
+ say(laufspiel?"Wähle die Länge der Viertel und starte mit dem Anstoß.":"Stell die Teams ein und starte mit dem Anstoß.");render()}
 function kickoffGame(){
  coachVergessen();
  G.first=rnd()<.5?"h":"a";
@@ -129,10 +129,12 @@ function gameSpike(){
 function gameControls(){
  if(G.phase=="setup"){
   chips("Viertel",Object.entries(QUARTERS).map(([k,l])=>[l,spielSetup.qlen==k,()=>{spielSetup.qlen=+k;startGame()}]));
+  if(laufspiel){hinweis(`Gegner: ${TEAMS_O[spielSetup.cpuO].name}`);return btn("Anstoß",kickoffGame,"go")}
   const waehle=(k,v)=>{spielSetup[k]=v;startGame()};
   teamwahl([["Deine Offense","myO",TEAMS_O,spielSetup.myO],["Deine Defense","myD",TEAMS_D,spielSetup.myD]],waehle,"ich");
   teamwahl([["Offense des Gegners","cpuO",TEAMS_O,spielSetup.cpuO],["Defense des Gegners","cpuD",TEAMS_D,spielSetup.cpuD]],waehle,"er");
   return btn("Anstoß",kickoffGame,"go")}
+ if(G.phase=="over"&&laufspiel)return btn("Zur Auswertung",laufspielAuswerten,"go");
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
  if(G.try=="h"){btn("Extrapunkt",extraPoint,"go");return btn("Two-Point Conversion",goForTwo)}
  if(G.try)return btn("Weiter",cpuTry,"go");
