@@ -42,7 +42,7 @@ function assignProtection(){
   if(t){o.target=t;left.splice(left.indexOf(t),1)}}}
 // gibt den Center zurück, wenn er blitzende Linebacker übersieht
 function centerReadsBlitz(){
- const center=team(0).find(o=>o.id=="OL3"),late=team(1).filter(d=>d.rush&&d.pos=="LB");
+ const center=team(0).find(o=>o.id=="OL3"),late=team(1).filter(d=>d.rush&&d.pos=="LB"&&!d.vorn);
  const missed=G.pass&&late.length&&d10()>center.a.pas-2-(G.bluff=="hidden"?B.bluff.centerMalus:0);
  for(const d of team(1))d.hidden=0;
  if(missed)for(const d of late)d.hidden=10;

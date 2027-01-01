@@ -24,8 +24,8 @@ function lbTiefe(){const S=B.stellung,weg=yd(G.n-(G.fd||0));
 function assignDefense(spec){
  const los=losY(),cover=spec.cover,pressure=PRESSURES[spec.pressure||"none"];
  const put=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-(d.pos=="LB"&&!d.rush?Math.min(depth,lbTiefe()):depth))};
- for(const d of team(1)){d.man=null;d.zone=null;d.flat=null;d.spy=false;d.aggressive=false;d.deep=d.corner=false;d.rush=d.pos=="DL"}
- let rest=team(1).filter(d=>d.pos!="DL").sort((a,b)=>(a.pos=="LB")-(b.pos=="LB"));
+ for(const d of team(1)){d.man=null;d.zone=null;d.flat=null;d.spy=false;d.aggressive=false;d.deep=d.corner=false;d.rush=d.pos=="DL"||!!G.front?.mit.includes(d.id)}
+ let rest=team(1).filter(d=>!d.rush).sort((a,b)=>(a.pos=="LB")-(b.pos=="LB"));
  const drop=d=>{rest=rest.filter(v=>v!=d)};
  for(const[d,x]of pressure.pick(rest)){d.rush=true;put(d,x,1);drop(d)}
  if(spec.pressure=="spy"){
@@ -51,9 +51,11 @@ function assignZones(alle,cover,take,put,rest){
  const dbs=rest().filter(d=>d.pos=="DB").length,tief=alle.filter(z=>z[2]);
  const zones=dbs<tief.length?[...(TIEF_ERSATZ[dbs]||[]).map(x=>[x,11,1]),...alle.filter(z=>!z[2])]:alle,eng=dbs<tief.length+2;
  const los=losY(),outer=x=>x<5||x>16;
+ // stehen fast alle Receiver auf einer Seite (Quads), rücken die Zonen dorthin
+ const fang=team(0).filter(o=>["WR","TE"].includes(o.pos)),mehr=fang.filter(o=>o.x>12).length-fang.filter(o=>o.x<9).length,zug=Math.abs(mehr)>=3?Math.sign(mehr)*B.stellung.ueberladen:0;
  const forCb=z=>outer(z[0])&&(z[2]||cover=="c2"),prio=z=>eng&&z[2]?-1:forCb(z)?0:z[2]?1:2;
  for(const zone of[...zones].sort((a,b)=>prio(a)-prio(b))){
-  const[x,depth,deep]=zone,d=take(x,forCb(zone)?deep?["CB","SS","FS"]:["CB","WILL SAM","SS"]:deep?["FS","SS","CB"]:["MIKE WILL SAM ILB","OLB","SS","CB"]);
+  const[mitte,depth,deep]=zone,x=clamp(mitte+zug*(deep?.5:1),2,19),d=take(x,forCb(zone)?deep?["CB","SS","FS"]:["CB","WILL SAM","SS"]:deep?["FS","SS","CB"]:["MIKE WILL SAM ILB","OLB","SS","CB"]);
   if(!d)break;
   d.deep=!!deep;d.zone={x:fit(x),y:setY(los-depth)};d.corner=d.deep&&outer(x);
   put(d,fit(x),d.corner?3:deep?6:depth);d.startY=d.y}

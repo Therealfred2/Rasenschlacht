@@ -18,6 +18,7 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 | Datei | Inhalt |
 |---|---|
 | js/daten.js | Spieler, Teams, Formationen, Spielzüge, Deckungen |
+| js/playbook.js | Playbooks der Teams: wer welche Formationen und Fronts hat |
 | js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
 | js/spielzug.js | Was nur für einen Spielzug gilt, zurückgesetzt an einer Stelle |
 | js/spielart.js | Modi und Spielarten: welcher Takt, welche Knöpfe, welche Statuszeile |

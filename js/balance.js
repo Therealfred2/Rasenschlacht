@@ -20,8 +20,8 @@ const B={
  skills:{ohne:1.5,jeStufe:.7,jeWert:.2,leichter:.5,
   // Blocker: passt = Bonus des richtigen Konters, lesen = W10 + Pass-Awareness ab der er die Technik erkennt, ausgleich = Zuschlag für Rusher
   passt:.7,lesen:14,cutQuote:.25,ausgleich:.6},
- // Linebacker vor dem Snap: Abstand zur Line in Kästchen (1 = 2,5 Yards). kurz bis kurzAb Yards zum First Down, lang beim 3. und 4. Versuch ab langAb; loch = Tiefe ihrer Zone, wenn bei Manndeckung keiner mehr übrig ist
- stellung:{lb:2,kurz:1.6,kurzAb:2,lang:2.4,langAb:8,loch:4},
+ // Linebacker vor dem Snap: Abstand zur Line in Kästchen (1 = 2,5 Yards). kurz bis kurzAb Yards zum First Down, lang beim 3. und 4. Versuch ab langAb; ueberladen = so weit rücken die Zonen zur Seite mit den Receivern; loch = Tiefe ihrer Zone, wenn bei Manndeckung keiner mehr übrig ist
+ stellung:{lb:2,kurz:1.6,kurzAb:2,lang:2.4,langAb:8,loch:4,ueberladen:2.5},
  // Blitzer ohne Gegenspieler: so weit außen (Kästchen) geht er am Tackle vorbei
  blitzweg:{neben:1.1},
  // Edge Rusher

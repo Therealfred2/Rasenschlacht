@@ -13,12 +13,8 @@ function disguise(spec,bluff){
  return spec}
 // stellt die Front auf und verteilt die Aufgaben
 function alignDefense(sel,spec){
- const front=FRONTS[sel.front];G.noEdges=!!front.olb;
- line(1,front.list);assignDefense(spec);edges();
- const los=losY();
- if(front.olb)for(const d of team(1))if((d.id=="LB1"||d.id=="LB4")&&!d.spy){d.x=d.id=="LB1"?5.8:15.2;d.y=setY(los-1)}
- if(front.shift)for(const d of team(1))if(d.pos=="DL"&&!d.edge)d.x=setX(d.x+front.shift);
- unstack()}
+ const front=FRONTS[sel.front];frontSetzen(front);
+ line(1,front.list);assignDefense(spec);edges();frontRuecken(front);unstack()}
 function placeDefense(){
  const s=G.dsel,spec={cover:s.cover,pressure:s.pressure},bluff=G.dbluff;
  G.pl=G.pl.filter(p=>p.side==0);
@@ -33,9 +29,9 @@ function pickBluff(b){G.dbluff=b;placeDefense();render()}
 // ---------- Skizze der Ansage gegen die aktuelle Aufstellung ----------
 // Gelb = Rush, Linie = Manndeckung, Fläche = Zone, gestrichelt = Spy oder Flat bei Bedarf
 function dsketch(sel){
- const keep=G.pl,edgesOff=G.noEdges;G.pl=keep.filter(p=>p.side==0);
+ const keep=G.pl,edgesOff=G.noEdges,frontVorher=G.front;G.pl=keep.filter(p=>p.side==0);
  alignDefense(sel,{cover:sel.cover,pressure:sel.pressure});
- const all=G.pl,qb=all[0],los=losY();G.pl=keep;G.noEdges=edgesOff;
+ const all=G.pl,qb=all[0],los=losY();G.pl=keep;G.noEdges=edgesOff;G.front=frontVorher;
  const c=el("canvas",{width:504,height:300,className:"preview"}),g=c.getContext("2d");g.scale(2,2);
  g.fillStyle="#3f7d46";g.fillRect(0,0,252,150);g.fillStyle=COLOR.line;g.fillRect(0,112,252,2);
  const px=x=>(x+G.off)*12,py=y=>Math.max(8,112+(y-los)*8.5);
@@ -54,7 +50,7 @@ function dsketch(sel){
 
 // ---------- Computer-Offense ----------
 function cpuPlay(){
- const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat);return l[rnd()*l.length|0]};
+ const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat&&cpuForm(p.form));return l[rnd()*l.length|0]};
  if(gameMode()&&lastTwo()&&lead("a")<0)return any(CATS[r<.3?1:r<.75?2:3]); // spät zurück: werfen
  if(gameMode()&&G.quarter==4&&lead("a")>0&&r<.6)return any("Lauf"); // Führung verwalten
  if(togo<=3)return any(r<.7?"Lauf":"Kurzer Pass");
@@ -63,6 +59,7 @@ function cpuPlay(){
 // vor dem Snap: die Offense stellt sich auf, du siehst nur das Personal
 function setupDefense(){
  clearInterval(timer);neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=true;G.pl=[];
+ if(!frontListe().includes(G.dsel.front))G.dsel.front=frontListe()[0];
  const pl=cpuPlay();G.pid=pl.id;G.play=pl.type;G.routes={...pl.routes};
  if(pl.gaps)G.dirs[pl.id]=rnd()*pl.gaps.length|0;
  line(0,FORM[0][pl.form][1]);G.ball=G.pl[0];placeDefense();

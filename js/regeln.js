@@ -43,7 +43,10 @@ function newGame(){
  clearInterval(timer);
  G={off:0,nextOff:0,teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=false;G.pl=[];choose(G.pid)}
+function setup(){clearInterval(timer);neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=false;G.pl=[];
+ // die alte Formation steht nicht im Playbook: mit der ersten aus dem Buch anfangen
+ if(!formErlaubt(playById(G.pid).form))G.pid=PLAYS.find(p=>p.form==buchVon("off").off[0]).id;
+ choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
  if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
 
@@ -97,9 +100,12 @@ function pickCall(){const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
- G.def=rnd()<.7?DEF_ANSWER[form]:rnd()*FORM[1].length|0;line(1,FORM[1][G.def][1]);
- planDefense();assignDefense(G.lookSpec);edges();unstack();G.read=readDefense();
- say(`Defense: ${FORM[1][G.def][0]}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
+ const buch=buchVon("def");let front,name;
+ if(buch){front=FRONTS[cpuFront(buch)];name=front.name}
+ else{const nr=rnd()<.7?DEF_ANSWER[form]:rnd()*FORM[1].length|0;front={list:FORM[1][nr][1]};name=FORM[1][nr][0]}
+ frontSetzen(front);line(1,front.list);
+ planDefense();assignDefense(G.lookSpec);edges();frontRuecken(front);unstack();G.read=readDefense();
+ say(`Defense: ${name}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
 // niemand steht verdeckt unter einem Mitspieler
 function unstack(){

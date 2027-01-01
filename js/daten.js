@@ -81,16 +81,16 @@ const BODY={
 // ---------- Teams: Zu- und Abschläge je Positionsgruppe (kg: Gewicht), alle: auf jeden Wert jedes Spielers ----------
 const TEAMS_O={
  falken:{name:"Falken (ausgeglichen)",kicker:"K1",punter:"P1",mod:{}},
- rammer:{name:"Rammböcke (Lauf)",kicker:"K2",punter:"P2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,acm:-3,acd:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
- sturm:{name:"Sturmvögel (Pass)",kicker:"K3",punter:"P3",mod:{QB:{acc:3,acm:3,acd:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
+ rammer:{name:"Rammböcke (Lauf)",buch:"rammer",kicker:"K2",punter:"P2",mod:{OL:{rbk:3,str:2,pbk:-2,kg:6},RB:{str:3,agi:-2,kg:7},FB:{rbk:3,kg:5},TE:{rbk:3,rte:-2,kg:4},QB:{acc:-3,acm:-3,acd:-3,arm:-2,pas:-3},WR:{spd:-2,cat:-2,rte:-2,rbk:3}}},
+ sturm:{name:"Sturmvögel (Pass)",buch:"sturm",kicker:"K3",punter:"P3",mod:{QB:{acc:3,acm:3,acd:3,arm:3,rel:2,pas:2},WR:{spd:2,cat:2,rte:2,rbk:-2,kg:-3},OL:{pbk:2,rbk:-3,kg:-6},RB:{cat:3,str:-3,kg:-6},TE:{rbk:-3,cat:2,kg:-6}}},
  stars_kraft:{name:"All-Stars Kraft",kicker:"K2",punter:"P2",alle:3,mod:{OL:{str:2,kg:6},RB:{str:3,kg:7},FB:{str:2,kg:5},TE:{str:2,kg:4}}},
  stars_tempo:{name:"All-Stars Tempo",kicker:"K3",punter:"P3",alle:3,mod:{OL:{agi:2,kg:-6},RB:{spd:2,agi:2,kg:-6},WR:{spd:2,agi:2,kg:-3},QB:{rel:2}}},
  amateure:{name:"Amateure (schwach)",kicker:"K1",punter:"P1",alle:-3,mod:{}}};
 const TEAMS_D={
  liga:{name:"Ausgeglichen",mod:{}},
- mauer:{name:"Die Mauer (gegen den Lauf)",mod:{DL:{rst:5,str:3,prs:-3,kg:8},LB:{rst:5,tck:3,cov:-3,kg:5},DB:{tck:3,rst:3,cov:-2,spd:-2,kg:3}}},
- jaeger:{name:"Die Jäger (Pass Rush)",mod:{DL:{prs:3,spd:2,rst:-3,dis:-3,kg:-6},LB:{prs:3,spd:2,dis:-3,kg:-4},DB:{dis:-2}}},
- schatten:{name:"Die Schatten (Coverage)",mod:{DB:{cov:3,spd:2,cat:2,tck:-3},LB:{cov:3,rst:-3},DL:{str:-2,rst:-2}}},
+ mauer:{name:"Die Mauer (gegen den Lauf)",buch:"mauer",mod:{DL:{rst:5,str:3,prs:-3,kg:8},LB:{rst:5,tck:3,cov:-3,kg:5},DB:{tck:3,rst:3,cov:-2,spd:-2,kg:3}}},
+ jaeger:{name:"Die Jäger (Pass Rush)",buch:"jaeger",mod:{DL:{prs:3,spd:2,rst:-3,dis:-3,kg:-6},LB:{prs:3,spd:2,dis:-3,kg:-4},DB:{dis:-2}}},
+ schatten:{name:"Die Schatten (Coverage)",buch:"schatten",mod:{DB:{cov:3,spd:2,cat:2,tck:-3},LB:{cov:3,rst:-3},DL:{str:-2,rst:-2}}},
  stars_kraft:{name:"All-Stars Kraft",alle:3,mod:{DL:{str:2,kg:8},LB:{tck:2,kg:5},DB:{tck:2,kg:3}}},
  stars_tempo:{name:"All-Stars Tempo",alle:3,mod:{DL:{spd:2,agi:2,kg:-6},LB:{spd:2,kg:-4},DB:{spd:2,cov:2}}},
  amateure:{name:"Amateure (schwach)",alle:-3,mod:{}}};
@@ -110,7 +110,16 @@ const FORM=[[ // Offense, sortiert nach Anzahl Receiver
  ["Trips",unit(["QB",5,10],["RB",5,8],["TE1",0,13],["WR1",0,1],["WR2",0,19],["WR3",1,16])],
  ["Bunch",unit(["QB",5,10],["RB",5,8],["TE1",1,15],["WR1",0,1],["WR2",0,16],["WR3",1,17])],
  ["Spread",unit(["QB",5,10],["RB",5,12],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16])],
- ["Empty",unit(["QB",5,10],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],["WR5",1,6])]
+ ["Empty",unit(["QB",5,10],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],["WR5",1,6])],
+ // ab hier neu dazugekommen; die Nummern bleiben, weil Favoriten sie speichern
+ ["Singleback Jumbo",unit(["QB",2,10],["RB",4.5,10],["TE1",0,13],["TE2",0,7],["TE3",0,14],["WR1",0,1])],
+ ["Split Gun",unit(["QB",5,10],["RB",5,8],["RB2",5,12],["TE1",0,13],["WR1",0,1],["WR2",0,19])],
+ ["Quads",unit(["QB",5,10],["RB",5,8],["WR1",0,19],["WR2",1,17],["WR3",1,15],["WR4",0,14])],
+ ["Wing-T",unit(["QB",2,10],["RB",4,10],["FB",4,8],["RB2",1,14],["TE1",0,13],["WR1",0,1])],
+ ["Tackle Over",[["QB",2,10],["RB",4.5,10],["FB",3,12],["TE1",0,14],["TE2",0,8],["WR1",0,1],["OL2",0,9],["OL3",0,10],["OL4",0,11],["OL5",0,12],["OL1",0,13]]],
+ ["Wishbone",unit(["QB",2,10],["RB",4,10],["FB",4.5,8],["RB2",4.5,12],["TE1",0,13],["WR1",0,1])],
+ ["Diamond",unit(["QB",3.5,10],["RB",5.5,10],["FB",3.5,8],["TE2",3.5,12],["WR1",0,1],["WR2",0,19])],
+ ["Wide Split Spread",[["QB",5,10],["RB",5,12],["WR1",0,1],["WR2",0,19],["WR3",1,4],["WR4",1,16],["OL1",0,7],["OL2",0,8.5],["OL3",0,10],["OL4",0,11.5],["OL5",0,13]]]
 ],[ // Defense
  ["Goal Line 5-3 (3 DB)",[["DL1",-1,7],["DL2",-1,8],["DL3",-1,10],["DL5",-1,12],["DL4",-1,13],["LB1",-3,8],["LB2",-3,10],["LB3",-3,12],["DB1",-2,1],["DB2",-2,19],["DB3",-6,10]]],
  ["Base 4-3 (4 DB)",[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]],
@@ -120,7 +129,7 @@ const FORM=[[ // Offense, sortiert nach Anzahl Receiver
  ["Prevent 3-1 (7 DB)",[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-6,10],["DB1",-6,1],["DB2",-6,19],["DB3",-6,4],["DB4",-6,16],["DB5",-10,6],["DB6",-12,9],["DB7",-10,14]]]
 ]];
 // welche Defense der Computer meist gegen welche Offense-Formation stellt
-const DEF_ANSWER=[0,0,1,1,1,1,3,3,3,3,4,5];
+const DEF_ANSWER=[0,0,1,1,1,1,3,3,3,3,4,5,0,3,4,1,1,1,1,4];
 
 // ---------- Routen: Wegpunkte relativ zum Start, d zeigt nach außen ----------
 const ROUTES={
@@ -183,17 +192,24 @@ Object.assign(CONCEPTS,{
  reverse:{name:"Reverse",cat:"Lauf",type:"run",reverse:true,tip:"Der RB läuft zur einen Seite und gibt den Ball an einen entgegenkommenden Receiver. Viel Raum oder großer Verlust.",
   gaps:[["Reverse nach links",3.5],["Reverse nach rechts",17.5]]}});
 // in welchen Formationen (Nummern wie in FORM[0]) es sie gibt: Draw braucht den RB, der Reverse Receiver auf beiden Seiten
-const TRICKS={draw:[3,6,7,8,9,10],reverse:[2,3,4,6,7,8,9,10]};
+const TRICKS={draw:[3,6,7,8,9,10,13,14,19],reverse:[2,3,4,6,7,8,9,10,13,18,19]};
 const HEAVY="zone ozone power counter toss slant qslant dig boot pa cross paover pcorner yankee",
  UNDER="zone ozone counter toss quick slant qslant dig comeback pa boot chiphitch chipsmash levels sail curlflat outs cross paover sluggo mills pcorner yankee",
  GUN="zone ozone counter slant qslant hitch mesh screen chiphitch chipsmash comeback smash flood verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills";
 // welche Konzepte zu welcher Formation gehören, in der Reihenfolge von FORM[0]
 const BOOK=[HEAVY,"zone ozone power counter toss slant qslant boot pa",HEAVY+" comeback curlflat outs mills stopgo","zone ozone power toss slant qslant screen dig flood pa curlflat outs sail paover mills yankee",UNDER,UNDER,
  "zone ozone power toss slant qslant screen comeback flood pa verts levels sail curlflat outs cross fade wheel sluggo mills",GUN,GUN,GUN,
- "zone counter quick qslant mesh screen chiphitch chipsmash comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick qslant hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills"];
+ "zone counter quick qslant mesh screen chiphitch chipsmash comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills","quick qslant hitch mesh smash flood verts shot levels sail curlflat outs cross fade sluggo stopgo pcorner mills",
+ "zone ozone counter toss slant qslant dig boot pa cross paover pcorner yankee","zone ozone counter slant qslant hitch mesh screen comeback flood smash levels sail curlflat outs cross wheel mills",
+ "zone counter quick qslant mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel stopgo mills","zone ozone power counter slant dig boot pa cross paover pcorner yankee",
+ "zone ozone power toss slant qslant dig boot pa cross paover yankee","zone ozone power counter slant boot pa paover yankee",
+ "zone ozone power counter toss slant qslant boot pa paover flood cross wheel mills yankee","zone ozone counter quick qslant mesh screen comeback smash verts shot levels sail curlflat outs cross fade wheel sluggo stopgo pcorner mills"];
+// der zweite Back läuft beim Pass auf seiner Seite dasselbe; täuscht oder fängt der erste den Screen, geht er in die Flat oder blockt
+const ROUTE_RB2={Fake:"Flat",Screen:"Block"};
+const mitRb2=(c,form)=>c.routes?.RB&&FORM[0][form][1].some(([id])=>id=="RB2")?{routes:{...c.routes,RB2:ROUTE_RB2[c.routes.RB]||c.routes.RB}}:{};
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];
- return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],id:form+"."+k,concept:k,form}))});
+ return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],...mitRb2(CONCEPTS[k],form),id:form+"."+k,concept:k,form}))});
 
 // ---------- Deckungen ----------
 const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz"};
@@ -218,10 +234,20 @@ const FRONTS={
  "43":{name:"4-3",list:FORM[1][1][1]},
  "43o":{name:"4-3 Over",list:FORM[1][1][1],shift:.7},
  "43u":{name:"4-3 Under",list:FORM[1][1][1],shift:-.7},
- "34":{name:"3-4",olb:true,list:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-1,6],["LB4",-1,15],["LB2",-4,9],["LB3",-4,12],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]},
+ "34":{name:"3-4",linie:{LB1:5.8,LB4:15.2},list:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-1,6],["LB4",-1,15],["LB2",-4,9],["LB3",-4,12],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]},
  "42":{name:"Nickel 4-2",list:FORM[1][3][1]},
  "33":{name:"Nickel 3-3",list:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB5",-2,4],["DB3",-8,6],["DB4",-8,14]]},
  dime:{name:"Dime",list:FORM[1][4][1]},
  goal:{name:"Goal Line",list:FORM[1][0][1]},
- prev:{name:"Prevent",list:FORM[1][5][1]}};
+ prev:{name:"Prevent",list:FORM[1][5][1]},
+ // linie = Linebacker direkt an der Line [Spalte], mit = wer von ihnen immer stürmt, weit = so weit rücken die Ends nach außen
+ "46":{name:"46",linie:{LB3:14.6,LB1:15.8},mit:["LB3"],list:[["DL1",-1,7],["DL2",-1,9],["DL3",-1,10],["DL4",-1,11],["LB1",-1,15],["LB2",-4,10],["LB3",-1,14],["DB1",-2,1],["DB2",-2,19],["DB3",-3,7],["DB4",-8,10]]},
+ tite:{name:"3-4 Tite",linie:{LB1:5.8,LB4:15.2},mit:["LB4"],list:[["DL1",-1,8.6],["DL2",-1,10],["DL3",-1,11.4],["LB1",-1,6],["LB4",-1,15],["LB2",-4,9],["LB3",-4,12],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]},
+ "335":{name:"3-3-5 Drei Safeties",list:[["DL1",-1,8],["DL2",-1,10],["DL4",-1,12],["LB1",-4,7],["LB2",-4,10],["LB3",-4,13],["DB1",-2,1],["DB2",-2,19],["DB3",-8,5],["DB4",-8,10],["DB7",-8,15]]},
+ "155":{name:"Nickel 1-5-5",linie:{LB1:6,LB3:8.5,LB5:12.5,LB4:15},mit:3,list:[["DL2",-1,10],["LB1",-1,6],["LB3",-1,8.5],["LB5",-1,12.5],["LB4",-1,15],["LB2",-4,10],["DB1",-2,1],["DB2",-2,19],["DB5",-2,4],["DB3",-8,6],["DB4",-8,14]]},
+ wide9:{name:"Wide 9",weit:1.2,list:FORM[1][1][1]},
+ "52":{name:"5-2",list:[["DL1",-1,7],["DL3",-1,8.5],["DL2",-1,10],["DL5",-1,11.5],["DL4",-1,13],["LB2",-4,9],["LB3",-4,12],["DB1",-2,1],["DB2",-2,19],["DB3",-8,6],["DB4",-8,14]]},
+ "326":{name:"Dime 3-2-6",list:[["DL1",-1,8],["DL3",-1,10],["DL4",-1,12],["LB1",-4,9],["LB2",-4,12],["DB1",-2,1],["DB2",-2,19],["DB5",-2,4],["DB8",-2,16],["DB3",-8,6],["DB4",-8,14]]},
+ "245":{name:"Nickel 2-4-5",linie:{LB1:6,LB4:15},mit:["LB1","LB4"],list:[["DL3",-1,9],["DL2",-1,11],["LB1",-1,6],["LB4",-1,15],["LB2",-4,9],["LB3",-4,12],["DB1",-2,1],["DB2",-2,19],["DB5",-2,4],["DB3",-8,6],["DB4",-8,14]]},
+ quarter:{name:"Quarter 4-0-7",list:[["DL1",-1,8],["DL2",-1,9],["DL3",-1,11],["DL4",-1,13],["DB1",-2,1],["DB2",-2,19],["DB5",-2,4],["DB8",-2,16],["DB7",-4,10],["DB3",-8,6],["DB4",-8,14]]}};
 const MOVES={speed:"Speed Rush",bull:"Bull Rush",inside:"Inside Counter"};
