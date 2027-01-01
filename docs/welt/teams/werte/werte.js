@@ -1,11 +1,12 @@
 // Erzeugt aus einem Kaderprofil (falken.tsv) mit der Laufbahn des Spiels die Werte und schreibt die Tabelle zum Laden.
-// Aufruf: node docs/welt/teams/werte/werte.js falken [Spiele je Art] [voll,ohne,offense,defense,liga]     schreibt falken_spiel.tsv, prüft und misst
+// Aufruf: node docs/welt/teams/werte/werte.js falken [Spiele je Art] [voll,ohne,offense,defense,liga] [Runden für Yards]     schreibt falken_spiel.tsv, prüft und misst
 // Jede Beförderung nimmt den nächsten erlaubten Wunsch-Skill. Punkte gehen bevorzugt in „Stark“, nie in „Schwach“.
 const fs=require('fs'),path=require('path'),os=require('os'),wurzel=path.resolve(__dirname,'../../../..');
 const {chromium,inDerSeite}=require(wurzel+'/tests/helfer');
 const team=process.argv[2]||"falken",N=+process.argv[3]||0,SAAT=119;
-const roh=fs.readFileSync(`${__dirname}/${team}.tsv`,'utf8').trim().split('\n').map(z=>z.split('\t')),name=roh[0][1],kopf=roh[1];
-const profile=roh.slice(2).map(z=>Object.fromEntries(kopf.map((k,i)=>[k,z[i]||""])));
+const laden=team=>{const roh=fs.readFileSync(`${__dirname}/${team}.tsv`,'utf8').trim().split('\n').map(z=>z.split('\t')),kopf=roh[1];
+ return{name:roh[0][1],profile:roh.slice(2).map(z=>Object.fromEntries(kopf.map((k,i)=>[k,z[i]||""])))}};
+const{name,profile}=laden(team);
 // läuft in der Seite
 function vorbereiten(){
  const liste=(t,o)=>t.split(",").map(x=>x.trim()).filter(Boolean).map(n=>{const k=Object.keys(o).find(k=>(o[k].name||o[k])==n);if(!k)throw Error("unbekannt: "+n);return k});
@@ -27,16 +28,23 @@ function vorbereiten(){
   TEAMS_O[key]={name:key,grad:grad(false),mod:{},kader:teil(false),kicker:"K1",punter:"P1"};TEAMS_D[key]={name:key,grad:grad(true),mod:{},kader:teil(true)};return[grad(false),grad(true)]}}
 // art: voll | ohne (nur Archetyp, ohne Wünsche) | offense, defense (nur diese Hälfte vom Team, der Rest erzeugt) | liga (Gegenprobe)
 // nur:QB, nur:RB+FB …: nur diese Positionen vom Team, der Rest erzeugt
+// gegen:rammer: das andere echte Team | buch:rammer: dasselbe, jedes Team mit seinem Playbook
+// tausch:rammer:QB+RB: gegen das echte Team, aber diese Positionen bekommen wir vom Gegner
+// lauf40:falken: wie buch, aber unser Team läuft in 40 % der Fälle zusätzlich auf jeden Fall
 // starqb, starqb-ohne: der Gegner hat immer einen Star als Quarterback 
 // gleich, gleich-ohne: der Gegner hat auf jedem Platz denselben Grad wie wir | qb5: unser Quarterback nur auf K 5
-function spielen({profile,seed,anzahl,art}){
+function spielen({profile,seed,anzahl,art,gegner,buecher}){
  still();computerSpielt();startwert(seed);window.draw=()=>{};
  teamErzeugen("x","x",ligaGrade());const[XO,XD]=[TEAMS_O.x,TEAMS_D.x];if(art=="qb5")profile=profile.map(p=>p.Platz=="QB"?{...p,Grad:5,Talent:3,"Wunsch-Skills":""}:p);
  if(art!="liga")anlegen("x",profile,{wuensche:!art.endsWith("ohne")});
  if(art.startsWith("nur:")){const g=art.slice(4).split("+"),hat=id=>g.some(k=>id.replace(/\d/g,"")==k);for(const[T,X]of[[TEAMS_O,XO],[TEAMS_D,XD]])for(const id in X.kader)if(hat(id)&&T.x.kader[id])X.kader[id]=T.x.kader[id];TEAMS_O.x=XO;TEAMS_D.x=XD}
  if(art=="offense")TEAMS_D.x=XD;if(art=="defense")TEAMS_O.x=XO;const g=ligaGrade();if(art.startsWith("starqb")&&g.QB<7){const stars=Object.keys(g).filter(k=>g[k]>=7&&!istDefense(k)),k=stars[rnd()*stars.length|0];[g.QB,g[k]]=[g[k],g.QB]}
  if(art.startsWith("gleich"))for(const p of profile)if(p.Platz)g[p.Platz=="K"?"K1":p.Platz=="P"?"P1":p.Platz]=+p.Grad;
- teamErzeugen("y","y",g);const s={sieg:0,remis:0,px:0,py:0,n:0,ab:0};
+ teamErzeugen("y","y",g);if(gegner)anlegen("y",gegner);
+ if(art.startsWith("tausch:"))for(const T of[TEAMS_O,TEAMS_D])for(const id in T.y.kader)if(art.split(":")[2].split("+").includes(id.replace(/\d/g,"")))T.x.kader[id]=T.y.kader[id];
+ // der Computer ruft für uns mehr Läufe auf, nur in dieser Messung
+ if(/^lauf\d/.test(art)){const alt=cpuPlay,anteil=+art.match(/\d+/)[0]/100;window.cpuPlay=()=>{const l=PLAYS.filter(p=>p.cat=="Lauf"&&cpuForm(p.form));return G.teamO=="x"&&!lastTwo()&&rnd()<anteil?l[rnd()*l.length|0]:alt()}}
+ if(/^(buch|lauf\d+):/.test(art))["x","y"].forEach((k,i)=>{TEAMS_O[k].buch=TEAMS_D[k].buch=buecher[i]});const s={sieg:0,remis:0,px:0,py:0,n:0,ab:0,lz:0,ly:0,pz:0,pyd:0};
  for(let g=0;g<anzahl;g++){const t=g%2,[H,A]=t?["y","x"]:["x","y"];
   Object.assign(spielSetup,{myO:H,myD:H,cpuO:A,cpuD:A});setMode("game");kickoffGame();let i=0;
   while(G.phase!="over"&&i++<1500){
@@ -45,11 +53,19 @@ function spielen({profile,seed,anzahl,art}){
     else{if(G.poss=="h"){if(G.dn==4&&!G.two&&yd(G.n-G.fd)>1.5){if(G.n>16&&!(G.quarter==4&&lead("h")<0)){startPunt();continue}if(G.n<=16){startKick();continue}}
       const form=playById(G.pid).form;let pl=cpuPlay();if(!G.huddle){const l=PLAYS.filter(q=>q.form==form);pl=l[rnd()*l.length|0]}choose(pl.id);lineUp()}
      else{const c=coachDefense()[0];if(c)pickDefense({front:c[0],cover:c[1],pressure:c[2]})}snap()}
-    ablaufen(l=>l[0])}
+    const zug=!G.kickingOff&&!G.kicking&&!G.punting&&G.teamO=="x"&&playById(G.pid);ablaufen(l=>l[0]);if(zug){const q=zug.type=="pass"?["pz","pyd"]:["lz","ly"];s[q[0]]++;s[q[1]]+=G.gain||0}}
    else{knoepfe();const l=[...document.querySelectorAll('#ctl .btn')];document.getElementById("ctl").innerHTML="";if(!l.length)break;l[0].click()}}
   if(G.phase!="over"){s.ab++;continue}
   const[px,py]=t?[G.pts.a,G.pts.h]:[G.pts.h,G.pts.a];s.n++;s.px+=px;s.py+=py;if(px>py)s.sieg++;else if(px==py)s.remis++}
  return s}
+// Yards je Lauf und je Passspielzug aus 1. & 10 gegen erzeugte Defenses; ohne Profil spielt eine erzeugte Offense
+function yards({profile,seed,anzahl}){
+ still();computerSpielt();startwert(seed);const e={run:[0,0,0],pass:[0,0,0]};
+ if(profile)anlegen("x",profile);
+ for(let i=0;i<anzahl;i++){if(!profile)teamErzeugen("x","x",ligaGrade());teamErzeugen("y","y",ligaGrade());
+  for(const pl of PLAYS.filter(q=>q.form<12)){newGame();G.teamO="x";G.teamD="y";if(pl.gaps)G.dirs[pl.id]=i%pl.gaps.length;setup();choose(pl.id);lineUp();snap();if(!ablaufen())continue;
+   const z=e[pl.type=="pass"?"pass":"run"],y=G.gain||0;z[0]++;z[1]+=y;z[2]+=y*y}}
+ return e}
 (async()=>{const b=await chromium.launch(),err=[];
  const neu=async()=>{const p=await b.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+wurzel+'/index.html');await p.evaluate(inDerSeite);await p.evaluate(vorbereiten);return p};
  const p=await neu();
@@ -74,7 +90,9 @@ function spielen({profile,seed,anzahl,art}){
  console.log("Unter 70 %:",e.niedrig.map(([k,v])=>`${k} ${v[0]} %`).join("; ")||"nichts");
  console.log(`Durchschnittsgrad der Stammspieler: Offense ${e.grad[0].toFixed(1)} (Liga ${e.liga[0].toFixed(1)}), Defense ${e.grad[1].toFixed(1)} (Liga ${e.liga[1].toFixed(1)})`);
  await p.close();
- if(N){const arten=(process.argv[4]||"voll,liga").split(","),jobs=arten.flatMap(art=>Array.from({length:Math.ceil(N/10)},(_,i)=>({art,profile,seed:i+1,anzahl:10}))),erg={};
+ if(N){const arten=(process.argv[4]||"voll,liga").split(","),jobs=arten.flatMap(art=>Array.from({length:Math.ceil(N/10)},(_,i)=>({art,profile,seed:i+1,anzahl:10,...(/^(gegen|buch|tausch|lauf\d+):/.test(art)?{gegner:laden(art.split(":")[1]).profile,buecher:[team,art.split(":")[1]]}:{})}))),erg={};
   await Promise.all(Array.from({length:os.cpus().length},async()=>{let j;while(j=jobs.shift()){const q=await neu(),r=await q.evaluate(spielen,j).catch(x=>(err.push(x.message.slice(0,300)),null));await q.close();const s=erg[j.art]||={};if(r)for(const k in r)s[k]=(s[k]||0)+r[k]}}));
-  for(const art of arten){const s=erg[art],q=(s.sieg+s.remis/2)/s.n;console.log(`Gegen erzeugte Ligateams, ${art}: gewinnt ${pz(q)} ±${(196*Math.sqrt(q*(1-q)/s.n)).toFixed(0)}, Punkte ${(s.px/s.n).toFixed(1)} : ${(s.py/s.n).toFixed(1)}, n=${s.n}, abgebrochen ${s.ab}`)}}
+  for(const art of arten){const s=erg[art],q=(s.sieg+s.remis/2)/s.n;console.log(`Gegner ${/:/.test(art)&&!/^nur/.test(art)?art:"erzeugt, "+art}: gewinnt ${pz(q)} ±${(196*Math.sqrt(q*(1-q)/s.n)).toFixed(0)}, Punkte ${(s.px/s.n).toFixed(1)} : ${(s.py/s.n).toFixed(1)}, n=${s.n}, abgebrochen ${s.ab}. Eigene Züge: ${pz(s.lz/(s.lz+s.pz))} Läufe (${(s.ly/s.lz).toFixed(1)} Yards), Pässe ${(s.pyd/s.pz).toFixed(1)} Yards`)}}
+ if(process.argv[5]){for(const[was,pr]of[[name,profile],["erzeugt",null]]){const l=await Promise.all(Array.from({length:os.cpus().length},async(_,i)=>{const q=await neu(),r=await q.evaluate(yards,{profile:pr,seed:i+1,anzahl:+process.argv[5]}).catch(x=>(err.push(x.message.slice(0,300)),null));await q.close();return r}));
+  const t=k=>{const[n,y,yy]=[0,1,2].map(j=>l.reduce((a,x)=>a+(x?.[k][j]||0),0)),m=y/n;return`${m.toFixed(2)} ±${(1.96*Math.sqrt((yy/n-m*m)/n)).toFixed(2)} (n=${n})`};console.log(`Yards, Offense ${was}: Lauf ${t("run")}, Pass ${t("pass")}`)}}
  if(err.length)console.log("FEHLER",err.slice(0,3));await b.close();process.exit(err.length?1:0)})().catch(e=>{console.error(e.message.slice(0,600));process.exit(1)});

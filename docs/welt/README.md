@@ -11,7 +11,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [post.md](post.md) | **Spoiler:** Post zwischen allen Spieltagen, mit Schlagzeilen und Hinweisen |
 | [ideen.md](ideen.md) | Schnapsideen, nichts davon festgelegt |
 | [aktenzeichen.md](aktenzeichen.md) | Statt Sternzeichen: acht Zeichen für den Charakter jedes Spielers |
-| [teams/werte/](teams/werte/README.md) | Kader als Profile für das Spiel: Archetyp, Talent, Grad und Wunsch-Skills. Muster: Garde-Falken |
+| [teams/werte/](teams/werte/README.md) | Kader als Profile für das Spiel: Archetyp, Talent, Grad und Wunsch-Skills. Bisher Garde-Falken und Rammböcke |
 | [namen.md](namen.md) | Wie die Völker ihre Kinder nennen, Vornamen der Stars, Spitznamen, Liste der alten und neuen Namen |
 | [laufbahn.md](laufbahn.md) | Dienstbuch, Kurierschule Nr. 4, Dienstnummern, Erfahrung, Verletzungen und Alter in der Welt, eigene Teams und Ligen |
 | [spielplan.md](spielplan.md) | Saison 119: alle 28 Spiele mit Terminen, dazu Zustellung und Rückstellung |
