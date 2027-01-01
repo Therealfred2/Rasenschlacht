@@ -18,13 +18,13 @@ const HUMAN_OFF={
   o.push(["Selbst laufen",()=>{G.carrier=G.pl[0];G.run=true;G.caught=G.t-12;say("Der QB läuft!");go()}]);
   ask(mitZip()?`${why} Der QB steht im Step-up: Der Ball kommt mit mehr Zip.`:why,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
- move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k),{chance:1-tackleChance(d,c,k),info:MOVEINFO[k]}]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern"),{chance:1-tackleChance(d,c,null),info:"Kaum Fumble, langsamer"}]]))},
+ move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k),{chance:1-tackleChance(d,c,k),info:MOVEINFO[k]}]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern"),{chance:1-tackleChance(d,c,null),info:"Kaum Fumble, langsamer"}]],kannSlide(c)?[["Slide: Spielzug endet hier, kein Tackle, kein Fumble",()=>then("slide")]]:[]))},
  catchWahl:()=>askCatch(),
  beforeSnap(){}};
 const CPU_OFF={
  pass(list,why){cpuPass(list.filter(x=>!x.p.down),G.t>=G.playdef.first+B.pass.letzteFrage,why.startsWith("Druck"))},
  // mit Führung im letzten Viertel geht der Ball vor Raumgewinn
- move(d,c,then){then(gameMode()&&G.quarter==4&&lead(G.poss)>0?"sichern":besterMove(c))},
+ move(d,c,then){then(slideLieber(c)?"slide":gameMode()&&G.quarter==4&&lead(G.poss)>0?"sichern":besterMove(c))},
  catchWahl:()=>cpuCatch(),
  beforeSnap(){cpuAudible()}};
 const HUMAN_DEF={
@@ -40,4 +40,5 @@ const offCtl=()=>defMode()?CPU_OFF:HUMAN_OFF,defCtl=()=>defMode()?HUMAN_DEF:CPU_
 // Ein Verteidiger stellt den Ballträger: beide Seiten wählen, dann wird gewürfelt
 function duel(d,c){
  const run=(move,style)=>{if(move=="sichern"){c.sichert=true;c.halt="fest";move=null}if(!tackle(d,c,move,style))go()};
- offCtl().move(d,c,move=>defCtl().style(d,c,style=>run(move,style)))}
+ // beim Slide gibt es nichts mehr zu stellen
+ offCtl().move(d,c,move=>move=="slide"?qbSlide(c):defCtl().style(d,c,style=>run(move,style)))}

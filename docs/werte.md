@@ -156,6 +156,10 @@ Bei jeder Passfrage kann der QB nach links oder rechts aus der Pocket rollen (ei
 
 Würfe aus der Bewegung kosten `abzug` (2) Punkte, gute Fußarbeit nimmt 1 davon. Ein Wurf quer über den Körper (mehr als `quer` Felder gegen die Laufrichtung) kostet `querAbzug` (2) dazu. **On the Run** (⇝, Technik, QB) nimmt je Stufe 1 vom Abzug und ab Stufe II je Stufe 1 vom Querwurf. Träger: Brandt I. Der Computer-QB rollt nur mit dem Skill, und nur unter Druck. Gemessen mit `tests/messung/rausrollen.js`.
 
+### QB Slide
+
+Läuft der QB jenseits der Line of Scrimmage und will ihn jemand tackeln, kann er rutschen: Der Spielzug endet an dieser Stelle, ohne Tackle, ohne Fumble und ohne Fallen nach vorn; die Uhr läuft weiter. Der Computer-QB rutscht, wenn das First Down geschafft ist oder mehr als `B.slide.weit` Yards fehlen, aber nie `B.slide.endzone` Yards vor der Endzone oder beim 4. Versuch vor dem First Down. Gemessen mit `tests/messung/slide.js`.
+
 ## Moves
 
 Jeder neue Tackle-Versuch erlaubt einen Move. Jeder weitere im selben Spielzug hat 1 Abzug mehr (`B.tackle.jeWeitererMove`).

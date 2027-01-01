@@ -101,6 +101,8 @@ const B={
  // Special-Teams-Skills, Werte je Stufe
  // Fußarbeit: Seitenlinie (Abstände in Feldern, Wurf W10 + Wert), Richtungswechsel, QB in der Pocket
  fuss:{nah:1.2,aufDerLinie:.6,noetig:13,schwerer:2,toeTap:2,schnitt:.5,pocket:.05,wurfImLauf:7},
+ // Slide des Computer-QB (Yards): ab so viel zum First Down gibt er es auf; so nah an der Endzone rutscht er nie
+ slide:{weit:6,endzone:5},
  // Rausrollen: weit zur Seite und tiefe hinter der Line (Felder); nach frage Ticks wird neu gefragt. abzug auf Würfe
  // aus der Bewegung (je Stufe On the Run und bei guten Füßen 1 weniger); wer mehr als quer Felder gegen die
  // Laufrichtung wirft, bekommt querAbzug dazu (ab Stufe II je Stufe 1 weniger)
