@@ -12,16 +12,17 @@ function snap(){
  G.gap=pl.gaps?fit(pl.gaps[dirOf(pl)][1]):null;G.pass=pl.type=="pass"||!!pl.draw; // der Draw sieht erst wie ein Pass aus
  if(pl.reverse)startReverse(los);
  startOffense(pl,los);
+ if(pl.option)startOption(los);
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
  for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)/2)?B.playAction.tickBiss:0;
  const cover=team(1).filter(p=>p.man);
  for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.vorbei=false;d.move=d.rush?pickMove(d):null}
  // Zuteilung der O-Line: beim Pass und beim Lauf übernehmen die Tackles die äußersten Rusher
- if(G.pass||G.play=="run")assignProtection();
- for(const o of team(0))o.keep=G.play=="run"&&o.pos=="OL"?o.target:null;
+ if(pl.type=="toss")tossBlockers(los);
+ assignProtection();
+ for(const o of team(0))o.keep=!G.pass&&o.pos=="OL"?o.target:null;
  for(const o of team(0))o.confused=!G.pass&&d10()>o.a.run+2;
  const missed=centerReadsBlitz();
- if(pl.type=="toss")tossBlockers(los);
  const notes=pressCoverage(cover);
  coachZug++;say(missed?`${missed.label} übersieht den Blitz!`:notes[0]||"Snap!");badSnap();render();go()}
 // Pulls und Routen
@@ -36,7 +37,7 @@ function startOffense(pl,los){
    else if(ROUTES[r]){const d=p.x<10.5?-1:1;p.route=r;p.wp=ROUTES[r](d).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}}}}
 // jeder Lineman bekommt einen Rusher, die Tackles die äußersten
 function assignProtection(){
- const rush=team(1).filter(d=>d.rush).sort((a,b)=>a.x-b.x),ol=team(0).filter(o=>o.pos=="OL").sort((a,b)=>a.x-b.x),left=[...rush];
+ const rush=team(1).filter(d=>d.rush&&!ungeblockt(d)).sort((a,b)=>a.x-b.x),ol=team(0).filter(o=>o.pos=="OL"&&!(G.play=="toss"&&o.pull)).sort((a,b)=>a.x-b.x),left=[...rush];
  for(const o of team(0))o.target=null;
  for(const o of[ol[0],ol[ol.length-1],...ol.slice(1,-1)]){
   const t=o==ol[0]?left[0]:o==ol[ol.length-1]?left[left.length-1]:nearest(o,left);
@@ -50,7 +51,7 @@ function centerReadsBlitz(){
  return missed?center:null}
 function tossBlockers(los){
  const x=G.gap,side=x<10.5?-1:1,line=team(0).filter(o=>o.pos=="OL").sort((a,b)=>(b.x-a.x)*side);
- line[0].pull={x,y:los-.5}}
+ const wer=B.toss.pull;if(wer!=null)line[wer].pull={x,y:los-.5}}
 // DB direkt vor dem Receiver
 function pressCoverage(cover){
  const notes=[],P=B.press;
@@ -63,7 +64,7 @@ function pressCoverage(cover){
 // Übergabe an den Läufer; true, wenn der Spielzug dabei endet
 function handOff(){
  const T=B.toss;
- if(G.carrier||G.t!=(G.playdef.draw?B.draw.tick:G.play=="toss"?T.tickToss:T.tickHandoff))return false;
+ if(G.carrier||G.option||G.t!=(G.playdef.draw?B.draw.tick:G.play=="toss"?T.tickToss:T.tickHandoff))return false;
  const r=G.runner,qb=G.pl[0];
  if(G.play=="toss"&&d10()+((qb.a.kon+r.a.kon)/2)<=T.fumbleBis){fumble(r,"Der Toss wackelt!");return true}
  if(G.playdef.draw){
@@ -71,6 +72,7 @@ function handOff(){
   G.pass=false;G.caught=G.t-B.draw.lese;
   for(const d of team(1))if(d.rush&&!d.eng&&d10()+d.a.run<B.draw.erkennen)d.stun=Math.max(d.stun,B.draw.stun);
   say("Draw!")}
+ if(G.play=="toss")for(const d of team(1))if(d.pos=="DL"&&!d.edge&&d10()+d.a.run<T.merken)d.stun=Math.max(d.stun,T.stun);
  G.carrier=G.ball=r;G.run=true;return defCtl().handOff()}
 // Reverse: zuerst geht alles zur falschen Seite; der Receiver von der Zielseite gegenüber holt den Ball ab
 function startReverse(los){

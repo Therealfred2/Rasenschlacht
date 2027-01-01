@@ -38,7 +38,8 @@ const B={
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
  tackle:{jeWeitererMove:1,truckSchub:.2,wirbelVerlust:.2,stiffFumble:2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
- toss:{fumbleBis:9,tickToss:9,tickHandoff:9},
+ // Toss: pull = der wievielte Lineman von außen herauszieht; die inneren Linemen der Defense stürmen geradeaus und merken ihn bei W10 + Run Awareness unter merken erst stun Takte später
+ toss:{fumbleBis:9,tickToss:9,pull:0,merken:12,stun:10,tickHandoff:9},
  // Pass
  pass:{zustaendig:3,dropKnapp:3,dropBis:17,grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
   frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
@@ -145,6 +146,10 @@ const B={
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
+ // Triple Option. cpu: Anteil an den Läufen eines Teams, das sie im Buch hat; mesh: Takt der Entscheidung; lesen/jeAwareness: wie oft der QB den Verteidiger durchschaut; beisst/jeDisziplin: wie oft der Verteidiger auf den ersten geht;
+ // draussen/drinnen/lb/gebunden: so lange ist ein getäuschter Verteidiger aus dem Spiel; stellen: ab diesem Abstand fällt die Entscheidung über den Pitch
+ option:{cpu:.4,mesh:7,lesen:.45,jeAwareness:.06,beisst:.5,jeDisziplin:.06,frei:10,draussen:10,drinnen:18,lb:10,gebunden:14,weit:7,wende:4.5,biegt:1.2,offen:1.5,abstand:3,dahinter:1.4,motion:2.3,aussen:1.2,warten:.6,antritt:12,
+  fragen:2,pause:6,pitchFrueh:3,stellen:2.6,pitchWeit:5.5,pitchBis:3,pitchZiel:7.5,fumbleBis:6,druckAb:1.3,druck:1},
  reverse:{treffX:2,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
  liegen:{pancake:26,tackle:20,fang:16,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
