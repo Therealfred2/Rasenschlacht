@@ -50,7 +50,10 @@ function dsketch(sel){
 
 // ---------- Computer-Offense ----------
 function cpuPlay(){
- const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{const l=PLAYS.filter(p=>p.cat==cat&&cpuForm(p.form));return l[rnd()*l.length|0]};
+ const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{
+  // wer die Triple Option im Buch hat, baut sein Laufspiel darauf auf
+  const option=cat=="Lauf"&&buchVon("off")&&PLAYS.find(p=>p.option&&cpuForm(p.form));if(option&&rnd()<B.option.cpu)return option;
+  const l=PLAYS.filter(p=>p.cat==cat&&cpuForm(p.form));return l[rnd()*l.length|0]};
  if(gameMode()&&lastTwo()&&lead("a")<0)return any(CATS[r<.3?1:r<.75?2:3]); // spät zurück: werfen
  if(gameMode()&&G.quarter==4&&lead("a")>0&&r<.6)return any("Lauf"); // Führung verwalten
  if(togo<=3)return any(r<.7?"Lauf":"Kurzer Pass");

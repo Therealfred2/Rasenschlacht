@@ -24,6 +24,7 @@ function steer(p){
  return best}
 function offense(p){
  const qb=G.pl[0],c=G.carrier,pd=G.playdef;
+ if(G.option&&!p.eng&&optionWeg(p))return;
  if(p==c&&!(G.reverser&&p==G.runner)){const gx=G.gap,aussen=G.playdef.reverse&&gx!=null&&Math.abs(p.x-gx)>2&&p.y>G.los;
   const t=aussen?{x:gx,y:Math.max(G.los+1.5,p.y-1)}:gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,(.95+(p.antritt>0&&p.antritt--?B.wirkung.yacTempo:0))*(p.halt=="fest"?B.halten.tempo:1));
   if(clocked()&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
@@ -64,7 +65,7 @@ function block(p){
  const c=G.carrier,qb=G.pl[0],protect=protecting();
  // beim Lauf bleibt der Lineman an seinem Gegenspieler
  if(!G.pass&&p.keep&&free(p.keep)&&p.keep.cool<=G.t){p.target=p.keep;moveTo(p,p.keep);if(dist(p,p.keep)<1)engage(p,p.keep);return}
- let list=team(1).filter(d=>free(d)&&d.cool<=G.t&&(!protect||d.rush&&!(d.hidden>G.t)));
+ let list=team(1).filter(d=>free(d)&&!ungeblockt(d)&&d.cool<=G.t&&(!protect||d.rush&&!(d.hidden>G.t)));
  if(c&&c.pos!="QB"&&!G.pass)list=list.filter(d=>d.y<c.y+1.5);
  const taken=new Set(team(0).filter(o=>o!=p&&o.target&&!o.eng).map(o=>o.target));
  const mine=protect&&p.target&&list.includes(p.target)?p.target:null;
@@ -76,7 +77,7 @@ function block(p){
  if(dist(p,t)<1)engage(p,t)}
 // ---------- Defense ----------
 function defense(d){
- if(d.eng)return;
+ if(d.eng||optionWartet(d))return;
  const c=G.carrier,qb=G.pl[0],R=B.reaktion;
  const react=(d.pos=="DL"?0:(d.pos=="LB"?R.lb:R.db)+(7-d.a.run)*R.jeRunAwareness)*(d.aggressive?.4:1);
  if(d.attack){if(c&&dist(d,c)<3||dist(d,d.attack)<.4)d.attack=null;else return moveTo(d,d.attack,1.1)}
@@ -124,6 +125,7 @@ function tick(){
  if(G.playdef.screen&&G.t==9)for(const o of team(0))if(o.pos=="OL"&&o.eng){o.eng.cool=0;release(o,o.eng)}
  if((!G.pass||G.playdef.draw&&!G.carrier)&&handOff())return;
  if(G.reverser&&reverseHandOff())return;
+ if(G.option&&optionTakt())return;
  if(G.askBall){G.askBall=false;const o=offCtl().catchWahl(),d=defCtl().throwInAir();if(o||d)return}
  jederZug(p=>(p.side?defense:offense)(p),3);
  for(const o of team(0))if(o.eng)drive(o);

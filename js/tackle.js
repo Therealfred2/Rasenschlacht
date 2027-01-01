@@ -23,13 +23,13 @@ function tackleAttempts(c,holder){
   if(G.lose)return true;
   if(d.down||d.stun||d.eng||d.cool>G.t)continue;
   if(dist(d,holder)>B.tackle.reichweite){if(c&&kannHechten(d,c)&&hechten(d,c))return true;continue}
-  if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode())){duel(d,c);return true}
+  if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode()&&!G.option)){duel(d,c);return true}
   if(holder==G.pl[0]&&holder.y>=G.los&&entwischt(holder,d))continue;
   if(tackle(d,holder,null,selbstStil(d))||G.lose)return true}
  return false}
 // Diving Tackle: der Läufer ist knapp außer Reichweite und zieht davon. Einmal je Verteidiger und Spielzug
 function kannHechten(d,c){
- if(d.gehechtet||c==G.pl[0]&&c.y>=G.los&&!stMode())return false;
+ if(d.gehechtet||c==G.pl[0]&&c.y>=G.los&&!stMode()&&!G.option)return false;
  const l=dist(d,c);
  return l<=B.dive.weite+schwung(d)*B.dive.weiteSchwung+skillStufe(d,"hecht")*B.dive.jeStufe&&l>Math.hypot(c.px-d.px,c.py-d.py)+.05}
 // true, wenn eine Frage offen ist oder der Spielzug vorbei ist
@@ -87,7 +87,7 @@ function tackle(d,c,move,style,hecht){
  umwerfen(d,"tackle");say(hecht?`${d.label} hechtet ins Leere (${roll(x)}:${roll(y)}).`:`${c.label} bricht das Tackle (${roll(y)}:${roll(x)}).`);if(move){go()}return false}
 // der Ballträger geht zu Boden: Touchdown, Sack, Fumble oder einfach das Ende des Spielzugs
 function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
- const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode(),T=B.tackle;
+ const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode()&&!G.option,T=B.tackle;
  const stick=style=="hit"?skillStufe(d,"hitstick"):0;
  fx(d,hecht?"hecht":stick?"hitstick":"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
  // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)

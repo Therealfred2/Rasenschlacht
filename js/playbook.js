@@ -3,7 +3,7 @@
 // off = Nummern aus FORM[0], def = Schlüssel aus FRONTS; die letzte steht jeweils nur in diesem einen Buch
 const PLAYBOOKS={
  falken:{name:"Garde-Falken",off:[7,3,4,5,6,8,13],def:["43","43o","42","33","goal","prev","tite"]},
- amt:{name:"Amtsschimmel",off:[4,7,2,3,5,8],def:["43","43u","42","33","goal","quarter","335"]},
+ amt:{name:"Amtsschimmel",off:[4,7,2,3,5,8,20],def:["43","43u","42","33","goal","quarter","335"]},
  gold:{name:"Goldmacher",off:[11,10,9,8,7,14],def:["42","43","dime","goal","quarter","155"]},
  jaeger:{name:"Jäger",off:[6,5,7,2,4,15],def:["43","43o","42","goal","dime","wide9"]},
  mauer:{name:"Die Mauer",off:[1,4,0,12,2,7,16],def:["43","43o","43u","goal","42","34","52"]},

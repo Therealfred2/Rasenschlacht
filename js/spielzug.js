@@ -17,5 +17,7 @@ const SPIELZUG=()=>({
  // Kickoff; kickingOff: im Spiel der Abstand des Kicks zur Goal Line (26 = eigene 35), sonst false
  ko:null,kickingOff:false,
  // Reverse: der Receiver, der übernimmt, Treffpunkt und Zielseite
- reverser:null,treff:null,zielGap:null});
+ reverser:null,treff:null,zielGap:null,
+ // Triple Option (js/option.js)
+ option:null});
 const neuerSpielzug=()=>Object.assign(G,SPIELZUG());
