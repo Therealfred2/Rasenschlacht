@@ -11,7 +11,7 @@ Die **Kesselmark** war einmal ein schönes Land. Heute gehört sie ihren Kesseln
 | [post.md](post.md) | **Spoiler:** Post zwischen allen Spieltagen, mit Schlagzeilen und Hinweisen |
 | [ideen.md](ideen.md) | Schnapsideen, nichts davon festgelegt |
 | [aktenzeichen.md](aktenzeichen.md) | Statt Sternzeichen: acht Zeichen für den Charakter jedes Spielers |
-| [namen.md](namen.md) | Wie die Völker ihre Kinder nennen, Vornamen der Stars, Spitznamen. Zum Teil noch Vorschlag |
+| [namen.md](namen.md) | Wie die Völker ihre Kinder nennen, Vornamen der Stars, Spitznamen, Liste der alten und neuen Namen |
 | [laufbahn.md](laufbahn.md) | Dienstbuch, Kurierschule Nr. 4, Dienstnummern, Erfahrung, Verletzungen und Alter in der Welt, eigene Teams und Ligen |
 | [spielplan.md](spielplan.md) | Saison 119: alle 28 Spiele mit Terminen, dazu Zustellung und Rückstellung |
 | [fraktionen.md](fraktionen.md) | Acht Kessel und ihre Teams, mit Wertevorschlägen |
@@ -63,3 +63,4 @@ Diese größeren Festlegungen sind bestätigt (30.12.2026):
 12. **Erfahrung und Verletzungen kommen ins Spiel,** vielleicht auch Alter. Der Rahmen dafür steht in `laufbahn.md`, die Regeln sind Vorschläge.
 13. **Das Königsrätsel löst der Spieler selbst** (Spoiler), indem er „eigenhändig“ auf die Tasche schreibt. Wer es verpasst, bekommt im Februar eine zweite Chance. Danach droht ein ernstes schlechtes Ende: „Wie am Vortag“.
 14. **Jeder Spieler hat ein Aktenzeichen.** Es beschreibt den Charakter, unabhängig von Position und Volk, und wird ausgelost. Andere Länder können später eigene Entsprechungen bekommen. Die Wirkung im Spiel ist noch offen.
+15. **Jedes Volk hat eigene Namen** (`namen.md`): Zwerge nach Werkstatt und Sippe, Elfen nach verschwundenen Waldorten, Orks nach Vorfahren, Menschen wie im Melderegister. Die Stars behalten ihre Nachnamen. Die besten Witznamen bleiben als Spitznamen. Der Landsturm behält seine ländlichen Namen.

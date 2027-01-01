@@ -20,16 +20,16 @@ Kurze und mittlere Pässe mit festem Timing, sehr oft auf die Running Backs. Der
 |---|---|---|---|---|---|---|
 | 12 | QB | **Brandt ●** | Mensch | Hauptmann und Field General. [Starspieler](../stars.md) | Übersicht, kurze Pässe | tiefe Pässe |
 | 19 | RB | **Costa ●** | Mensch | Siehe unten. | Agilität, Fangen | Blocken |
-| 33 | RB | Quendel | Elf | Putzt seine Schuhe vor jedem Drive und weicht seitdem auch Pfützen sehr elegant aus. | Ausweichen | scheut Kontakt |
+| 33 | RB | Moosbrunn | Elf | Putzt seine Schuhe vor jedem Drive und weicht seitdem auch Pfützen sehr elegant aus. | Ausweichen | scheut Kontakt |
 | 87 | TE | **Lindner ●** | Elfe | Bewacht die Lindenallee. [Starspieler](../stars.md) | Fangen und Blocken | Tempo |
 | 80 | WR | Kaya ● | Mensch | Hat in der Kaserne noch nie einen Teller fallen lassen, auch keinen fremden. | fangsicher, Routen | kein Sprinter |
-| 16 | WR | Ehrenpreis | Elf | Fahnenträger. Läuft jede Route so, dass man ein Lineal daranlegen könnte. | exakte Routen | leicht auszurechnen |
+| 16 | WR | Buchhorst | Elf | Fahnenträger. Läuft jede Route so, dass man ein Lineal daranlegen könnte. | exakte Routen | leicht auszurechnen |
 | 88 | WR | von Dohlen | Mensch | Neffe von jemandem. Von wem, erwähnt er in jedem Huddle. | groß, sicher im Stand | Eifer |
 | 70 | LT | Haas ● | Mensch | Hielt im Winterdienst einmal neun Stunden eine Tür zu. Es war die falsche. | Ausdauer | Schnelligkeit |
-| 61 | LG | Brockhage | Ork | Kann alle Wachbefehle seit Gründung der Garde aufsagen und tut es beim Blocken. | Spielverständnis | Agilität |
-| 53 | C | Zirbel | Zwerg | Stimmt vor jedem Snap die Taschenuhr nach. Brandt wartet darauf. | sauberer Snap, Ruhe | leicht für einen Center |
+| 61 | LG | Semmok | Ork | Kann alle Wachbefehle seit Gründung der Garde aufsagen und tut es beim Blocken. | Spielverständnis | Agilität |
+| 53 | C | Feilner | Zwerg | Stimmt vor jedem Snap die Taschenuhr nach. Brandt wartet darauf. | sauberer Snap, Ruhe | leicht für einen Center |
 | 64 | RG | Lohmann | Mensch | Bügelt seine Hose zwischen den Vierteln. | Technik | Kraft |
-| 75 | RT | Ottokar Pfahl | Ork | Wurde als Torpfosten eingestellt und dann befördert. | steht fest | steht fest |
+| 75 | RT | Dorrek „Pfahl“ | Ork | Wurde als Torpfosten eingestellt und dann befördert. | steht fest | steht fest |
 
 **Costa, RB.** Der frühere Kammerdiener der leeren Königsgemächer trug sieben Jahre lang volle Tabletts durch enge Flure, ohne je einen Tropfen zu verschütten. Im Lauf nach innen verschwindet er zwischen den Riesen. Fängt er einen kurzen Pass, sieht man ihn erst zehn Yards später wieder. Er entschuldigt sich bei jedem, den er stehen lässt. *Bisher im Spiel nur Returner, hier Running Back.*
 
@@ -44,17 +44,17 @@ Keine große Stärke und keine Lücke. Arslan stellt alle auf, liest den Spielzu
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
 |---|---|---|---|---|---|---|
 | 91 | DE | **Falk ●** | Mensch | Siehe unten. | Pass Rush, Ausgewogenheit | Lauf nach innen |
-| 76 | DT | Dornbusch | Zwerg | Wachhabender im Weinkeller. Der Keller ist leer, die Wache bleibt. | kaum zu verschieben | Reichweite |
-| 92 | DT | Mackensen | Orkfrau | Grüßt den Gegner vor jedem Snap und trifft ihn danach. | Kraft | vorhersehbar |
+| 76 | DT | Spundinger | Zwerg | Wachhabender im Weinkeller. Der Keller ist leer, die Wache bleibt. | kaum zu verschieben | Reichweite |
+| 92 | DT | Ruschka | Orkfrau | Grüßt den Gegner vor jedem Snap und trifft ihn danach. | Kraft | vorhersehbar |
 | 96 | DE | Trautwein | Mensch | Der Einzige, der beim Marschieren pfeift. Man lässt ihn, weil er es gut kann. | Tempo | Run Stuffing |
 | 55 | WILL | Feldmann | Mensch | Zählt beim Wachestehen Tauben. Es waren einmal mehr. | Coverage | Kraft |
 | 52 | MIKE | **Arslan ●** | Mensch | Siehe unten. | Tempo, Übersicht | Gewicht im Lauf |
-| 57 | SAM | Holzapfel | Ork | Poliert die Rüstung im Treppenhaus und unterhält sich dabei mit ihr. | Tackling | Coverage |
-| 23 | CB | Seidelbast | Elf | Tanzmeister der Garde. Führt den Receiver, ohne dass der es merkt. | enge Deckung | Tackling |
+| 57 | SAM | Bortusch | Ork | Poliert die Rüstung im Treppenhaus und unterhält sich dabei mit ihr. | Tackling | Coverage |
+| 23 | CB | Farnhain | Elf | Tanzmeister der Garde. Führt den Receiver, ohne dass der es merkt. | enge Deckung | Tackling |
 | 25 | CB | Knesebeck | Mensch | Trägt vier Orden, davon drei für Pünktlichkeit. | Disziplin | Antritt |
-| 31 | SS | Rohrbach | Zwergin | Küchenfeldwebel. Wer bei ihr nachnimmt, wird gemerkt. | Tackling | tiefe Bälle |
+| 31 | SS | Essner | Zwergin | Küchenfeldwebel. Wer bei ihr nachnimmt, wird gemerkt. | Tackling | tiefe Bälle |
 | 35 | FS | **Weiss ●** | Mensch | Siehe unten. | Stellungsspiel, Disziplin | Höchsttempo |
-| 27 | Nickel | Wacholder | Elf | Jüngster der Garde, erst einundneunzig. | Agilität | Erfahrung |
+| 27 | Nickel | Haselau | Elf | Jüngster der Garde, erst einundneunzig. | Agilität | Erfahrung |
 
 **Falk, DE.** Er steht Wache am Haupttor und hat gelernt, sich stundenlang nicht zu rühren und dann schneller zu sein als alle anderen. Außerhalb des Dienstes züchtet er Kanarienvögel. Auf die Frage, wie man an ihm vorbeikommt, antwortet er ehrlich: mit einem Passierschein.
 
@@ -72,20 +72,20 @@ Viele Receiver und vier Leute im Rückfeld, damit Brandt immer jemanden findet. 
 |---|---|---|---|---|---|---|
 | 8 | QB | Leutnant Habermann | Mensch | Hält seit sechs Jahren Brandts Helm und hat ihn noch nie aufgesetzt. Er übt den Blick. | Disziplin | Erfahrung |
 | 26 | RB | Paradeis | Mensch | Fängt alles aus dem Rückfeld, auch den Blumenstrauß, der nicht für ihn war. | Fangen | Kraft |
-| 41 | FB | Schilderhaus | Ork | So breit, dass bei Regen zwei Rekruten hinter ihm Platz finden. | Blocken | Fangen |
-| 84 | TE | Siebenlist | Elf | War Kartenzeichner. Weiß, wo die Lücke sein müsste, und stellt sich dorthin. | Route Running | Blocken |
-| 89 | TE | Marschall | Zwerg | Heißt nur so. Salutiert wird trotzdem, und er hat aufgehört, es zu erklären. | Blocken | Tempo |
-| 11 | WR | Federbusch | Mensch | Trägt als Einziger einen. Man sieht ihn schon, bevor er frei ist. | Tempo | Täuschung |
+| 41 | FB | Wolmut „Schilderhaus“ | Ork | So breit, dass bei Regen zwei Rekruten hinter ihm Platz finden. | Blocken | Fangen |
+| 84 | TE | Quellhorst | Elf | War Kartenzeichner. Weiß, wo die Lücke sein müsste, und stellt sich dorthin. | Route Running | Blocken |
+| 89 | TE | Stollbrand „Marschall“ | Zwerg | Wird nur so genannt. Salutiert wird trotzdem, und er hat aufgehört, es zu erklären. | Blocken | Tempo |
+| 11 | WR | Ferreira „Federbusch“ | Mensch | Trägt als Einziger einen. Man sieht ihn schon, bevor er frei ist. | Tempo | Täuschung |
 | 14 | WR | Sattler | Mensch | Ritt früher Depeschen. Das Pferd fehlt ihm nur auf den ersten zwei Yards. | Höchsttempo | Antritt |
-| 82 | WR | Kammerton | Elfe | Spielt im Musikzug die Flöte und läuft im Takt. Brandt wirft auf die Drei. | Timing | Kraft |
-| 85 | WR | Treppner | Zwerg | Putzt die Schlosstreppe, dreihundertelf Stufen, jeden Morgen zweimal. | Ausdauer | hohe Bälle |
-| 72 | OT | Hofmauer | Ork | Stand beim letzten Festzug im Weg. Der Zug ging außen herum. | Kraft | Agilität |
+| 82 | WR | Espenloh | Elfe | Spielt im Musikzug die Flöte und läuft im Takt. Brandt wirft auf die Drei. | Timing | Kraft |
+| 85 | WR | Stufinger | Zwerg | Putzt die Schlosstreppe, dreihundertelf Stufen, jeden Morgen zweimal. | Ausdauer | hohe Bälle |
+| 72 | OT | Tulgar „Hofmauer“ | Ork | Stand beim letzten Festzug im Weg. Der Zug ging außen herum. | Kraft | Agilität |
 | 67 | C | Gurtner | Mensch | Zieht allen die Riemen fest. Wer noch Luft bekommt, war noch nicht dran. | Technik | Kraft |
 | 94 | DE | Reitmeier | Mensch | Übt den Angriff nur bergauf, seit er gelesen hat, bergab sei es zu leicht. | Ausdauer | Technik |
-| 98 | DT | Böller | Ork | Lädt die Salutkanone. Hört schlecht, kommt aber auf den Punkt genau an. | Kraft | Absprachen |
+| 98 | DT | Rumosch „Böller“ | Ork | Lädt die Salutkanone. Hört schlecht, kommt aber auf den Punkt genau an. | Kraft | Absprachen |
 | 54 | LB | Plessow | Mensch | Arslans Stellvertreter. Widerspricht ihr nie und notiert, wann er es getan hätte. | Übersicht | Härte |
-| 59 | LB | Knopfloch | Zwerg | Näht der Garde die Knöpfe an. Kein Gegner verlässt ihn mit vollständiger Weste. | Tackling | Coverage |
-| 22 | CB | Windspiel | Elf | Geht so leise, dass er sich beim Wachwechsel einmal selbst abgelöst hat. | Coverage | Tackling |
+| 59 | LB | Zwingner „Knopfloch“ | Zwerg | Näht der Garde die Knöpfe an. Kein Gegner verlässt ihn mit vollständiger Weste. | Tackling | Coverage |
+| 22 | CB | Tannwiek | Elf | Geht so leise, dass er sich beim Wachwechsel einmal selbst abgelöst hat. | Coverage | Tackling |
 | 38 | S | Laternser | Mensch | Löscht nach jedem Spieltag im leeren Schloss die Lichter. Eines bleibt immer an. | Stellungsspiel | Tempo |
 
 ## Special Teams
