@@ -19,17 +19,17 @@ Das Feld lang und breit ziehen und dann über alle hinweg werfen. Ein Drive daue
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
 |---|---|---|---|---|---|---|
 | 10 | QB | **Falkenhayn** | Mensch | Siehe unten. | tiefe Pässe, Wurfkraft | Geduld bei kurzen Bällen |
-| 30 | RB | Birk | Elf | Leichtmatrose. Wird bei Gegenwind festgebunden. | Fangen, Agilität | Kraft |
+| 30 | RB | Birkenstieg | Elf | Leichtmatrose. Wird bei Gegenwind festgebunden. | Fangen, Agilität | Kraft |
 | 40 | RB | Lüttich | Mensch | Ballastmeister. Weiß bei jedem Mitspieler, was er heute gegessen hat. | Gleichgewicht | Tempo |
 | 83 | TE | Segebrecht | Mensch | Näht die Ballonhüllen und flickt in der Halbzeit die Hosen. | weiche Hände | Run Blocking |
 | 11 | WR | **Sommer ●** | Elf | Schaut zum Himmel. [Starspieler](../stars.md) | Tempo | Konzentration |
 | 85 | WR | **Okeke ●** | Mensch | Siehe unten. | Tempo, Ausdauer | Fangen im Getümmel |
-| 13 | WR | Windeck | Elfe | Springt als Erste ab, wenn das Schiff anlegt, und vor dem Snap leider auch. | Antritt | Disziplin |
-| 71 | LT | Reling | Ork | Schiffstischler. Fragt jeden Rusher, ob er sich auch gut festhält. | Pass Blocking | Run Blocking |
-| 60 | LG | Tauber | Zwerg | Der einzige Zwerg des Bezirks ohne Höhenangst. Sagt er, mit geschlossenen Augen. | Balance | Mut |
-| 57 | C | Kompass | Mensch | Zeigt nach jedem Snap nach Norden, ohne es zu merken. | Orientierung | Kraft |
-| 65 | RG | Lademann | Orkfrau | Verlädt Kisten. Auch solche, die sich wehren. | Kraft | Gewicht fehlt trotzdem |
-| 73 | RT | Böe | Elf | Steht nie ganz still. | leichte Füße | steht nie ganz still |
+| 13 | WR | Windholt | Elfe | Springt als Erste ab, wenn das Schiff anlegt, und vor dem Snap leider auch. | Antritt | Disziplin |
+| 71 | LT | Bordosch | Ork | Schiffstischler. Fragt jeden Rusher, ob er sich auch gut festhält. | Pass Blocking | Run Blocking |
+| 60 | LG | Schwindinger | Zwerg | Der einzige Zwerg des Bezirks ohne Höhenangst. Sagt er, mit geschlossenen Augen. | Balance | Mut |
+| 57 | C | Nordmann | Mensch | Zeigt nach jedem Snap nach Norden, ohne es zu merken. | Orientierung | Kraft |
+| 65 | RG | Runka | Orkfrau | Verlädt Kisten. Auch solche, die sich wehren. | Kraft | Gewicht fehlt trotzdem |
+| 73 | RT | Espengrund | Elf | Steht nie ganz still. | leichte Füße | steht nie ganz still |
 
 **Falkenhayn, QB.** Luftschiffkapitänin mit dem ruhigsten Puls des Bezirks. Sie wirft ungern unter zwanzig Yards, weil es sich für sie nicht wie Werfen anfühlt. Interceptions kommentiert sie mit „Seegang“. Nach jedem langen Touchdown läutet sie die Schiffsglocke, die ein Betreuer eigens dafür mitträgt.
 
@@ -46,17 +46,17 @@ Leicht, schnell und immer zu mehreren am Ball. Vorn gibt man nach, dahinter komm
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
 |---|---|---|---|---|---|---|
 | 90 | DE | **Obi ●** | Mensch | Siehe unten. | Tempo, Ausdauer | Gewicht |
-| 94 | DT | Schott | Zwerg | Dichtet Lecks ab, notfalls mit sich selbst. | Einsatz | Masse |
+| 94 | DT | Dichtner | Zwerg | Dichtet Lecks ab, notfalls mit sich selbst. | Einsatz | Masse |
 | 97 | DT | Quast | Mensch | Malt die Namen auf die Schiffe. Verschrieb sich einmal, seitdem fährt die „Libelle“ als „Liebelei“. | Beweglichkeit | Kraft |
-| 99 | DE | Hagel | Elfe | Kommt plötzlich, trifft hart und ist gleich wieder weg. | Explosivität | Ausdauer |
+| 99 | DE | Hagelhorst | Elfe | Kommt plötzlich, trifft hart und ist gleich wieder weg. | Explosivität | Ausdauer |
 | 51 | WILL | Ankermann | Mensch | Der einzige schwere Mann an Bord. Man braucht ihn zum Landen. | Tackling | Tempo |
-| 54 | MIKE | Lotse | Ork | Hat jede Route im Kopf, auch die der Gegner von vor sechs Jahren. | Pass Awareness | Agilität |
+| 54 | MIKE | Kurrok | Ork | Hat jede Route im Kopf, auch die der Gegner von vor sechs Jahren. | Pass Awareness | Agilität |
 | 56 | SAM | Drachenfeld | Mensch | Baut in der Freizeit Drachen und fängt sie auch bei Sturm wieder ein. | Coverage | Run Stuffing |
 | 21 | CB | **Winter ●** | Mensch | Siehe unten. | Tempo, Coverage | Lauf |
 | 27 | CB | **Diop ●** | Mensch | Siehe unten. | Antritt, Agilität | Erfahrung |
-| 32 | SS | Kranich | Elf | Steht zwischen den Spielzügen auf einem Bein. | Reichweite | Kraft |
+| 32 | SS | Kranichsmoor | Elf | Steht zwischen den Spielzügen auf einem Bein. | Reichweite | Kraft |
 | 37 | FS | Himmelreich | Mensch | Ausguck. Sieht alles zuerst und ruft es allen zu. | Übersicht | Tackling |
-| 26 | Nickel | Mücke | Zwerg | Klein, laut und kaum loszuwerden. | lästig | Größe |
+| 26 | Nickel | Summinger „Mücke“ | Zwerg | Klein, laut und kaum loszuwerden. | lästig | Größe |
 
 **Obi, DE.** Er läuft täglich die Ankertaue hinauf, weil ihm die Treppe zu lange dauert. Gegen schwere Tackles hat er keine Chance und versucht es deshalb gar nicht erst: Er läuft außen herum, notfalls dreimal. Nach dem Spiel ist er der Einzige, der noch tanzen will.
 
@@ -68,27 +68,27 @@ Leicht, schnell und immer zu mehreren am Ball. Vorn gibt man nach, dahinter komm
 
 **Kader:** 43 · 2 QB · 3 RB/FB · 2 TE · 8 WR · 7 OL · 6 DL · 5 LB · 8 DB · K · P
 
-Acht Receiver. Kapitänin Wolkenstein wollte neun, aber dann hätte das Schiff nicht mehr abgehoben. **Returns** übernimmt Schwalbe.
+Acht Receiver. Kapitänin Wolkenstein wollte neun, aber dann hätte das Schiff nicht mehr abgehoben. **Returns** übernimmt Schwalbenau.
 
 | Nr. | Pos. | Name | Volk | Wer das ist | Stark | Schwach |
 |---|---|---|---|---|---|---|
-| 14 | QB | Fernweh | Mensch | Wirft weiter als Falkenhayn, nur nie dorthin, wo jemand ist. | Wurfkraft | Genauigkeit |
-| 44 | FB | Sandsack | Zwerg | Wird bei Auftrieb als Erster an Bord gebeten. | Blocken | Tempo |
-| 88 | TE | Takelmeyer | Orkfrau | Knotet alles fest. Auch Linebacker. | Blocken | Tempo |
-| 15 | WR | Schwalbe | Elfe | Sagt mit ihrer Flughöhe das Wetter an. Läuft sie tief, regnet es Pässe. | Tempo | Kraft |
-| 17 | WR | Pusteblum | Mensch | Wiegt so wenig, dass er bei Druckwind Blei in den Schuhen trägt. | Tempo | Zweikampf |
-| 80 | WR | Regenpfeiffer | Elf | Pfeift, sobald er frei ist. Darüber freuen sich auch die Verteidiger. | Route Running | Heimlichkeit |
+| 14 | QB | Weitling | Mensch | Wirft weiter als Falkenhayn, nur nie dorthin, wo jemand ist. | Wurfkraft | Genauigkeit |
+| 44 | FB | Bleiner „Sandsack“ | Zwerg | Wird bei Auftrieb als Erster an Bord gebeten. | Blocken | Tempo |
+| 88 | TE | Tauka | Orkfrau | Knotet alles fest. Auch Linebacker. | Blocken | Tempo |
+| 15 | WR | Schwalbenau | Elfe | Sagt mit ihrer Flughöhe das Wetter an. Läuft sie tief, regnet es Pässe. | Tempo | Kraft |
+| 17 | WR | Flaum „Pusteblume“ | Mensch | Wiegt so wenig, dass er bei Druckwind Blei in den Schuhen trägt. | Tempo | Zweikampf |
+| 80 | WR | Regenholt | Elf | Pfeift, sobald er frei ist. Darüber freuen sich auch die Verteidiger. | Route Running | Heimlichkeit |
 | 82 | WR | Abendroth | Mensch | Wird erst im letzten Viertel richtig gut, weil dann das Licht schöner ist. | Ausdauer | früher Beginn |
 | 84 | WR | Adebayo | Mensch | Kellnert im Speisesaal des Luftschiffs. Hat in neun Jahren Seegang nichts verschüttet. | fangsicher | Blocken |
-| 62 | OG | Poller | Ork | War am Boden verschraubt. Man hat ihn mitsamt dem Boden verpflichtet. | standfest | Agilität |
-| 75 | OT | Planke | Mensch | Gibt nach, federt zurück und steht wieder da. | Pass Blocking | Kraft |
-| 91 | DE | Sausewind | Mensch | Überholt manchmal den Quarterback und muss umdrehen. | Tempo | Bremsen |
-| 96 | DT | Gasmann | Zwerg | Füllt die Ballonhüllen und atmet dabei mit. Seine Drohungen klingen sehr hoch. | Kraft | Einschüchterung |
-| 50 | LB | Leitwerk | Mensch | Dreht sich als Erster in die richtige Richtung, die anderen folgen. | Lesen des Spielzugs | Kraft |
-| 58 | LB | Windsack | Zwerg | Zeigt immer, woher es kommt. Verhindern kann er es nicht. | Übersicht | Tackling |
-| 20 | CB | Mauersegler | Elf | Schläft im Laufen, sagt er. Man hat ihn jedenfalls noch nie sitzen sehen. | Ausdauer | Tackling |
+| 62 | OG | Ankrosch „Poller“ | Ork | War am Boden verschraubt. Man hat ihn mitsamt dem Boden verpflichtet. | standfest | Agilität |
+| 75 | OT | Biegler | Mensch | Gibt nach, federt zurück und steht wieder da. | Pass Blocking | Kraft |
+| 91 | DE | Windisch | Mensch | Überholt manchmal den Quarterback und muss umdrehen. | Tempo | Bremsen |
+| 96 | DT | Füllner | Zwerg | Füllt die Ballonhüllen und atmet dabei mit. Seine Drohungen klingen sehr hoch. | Kraft | Einschüchterung |
+| 50 | LB | Wendt | Mensch | Dreht sich als Erster in die richtige Richtung, die anderen folgen. | Lesen des Spielzugs | Kraft |
+| 58 | LB | Zeigner „Windsack“ | Zwerg | Zeigt immer, woher es kommt. Verhindern kann er es nicht. | Übersicht | Tackling |
+| 20 | CB | Seglerhorst | Elf | Schläft im Laufen, sagt er. Man hat ihn jedenfalls noch nie sitzen sehen. | Ausdauer | Tackling |
 | 24 | CB | Spatz | Mensch | Klein, frech und beim Frühstück immer zuerst da. | Agilität | Kraft |
-| 34 | S | Okular | Mensch | Sieht alles sehr groß und deshalb immer nur ein Stück davon. | Coverage | Überblick |
+| 34 | S | Scharff | Mensch | Sieht alles sehr groß und deshalb immer nur ein Stück davon. | Coverage | Überblick |
 
 ## Special Teams
 
