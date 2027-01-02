@@ -5,7 +5,7 @@ const fs=require('fs'),path=require('path'),os=require('os'),wurzel=path.resolve
 const {chromium,inDerSeite}=require(wurzel+'/tests/helfer');
 const team=process.argv[2]||"falken",N=+process.argv[3]||0,SAAT=119;
 const{laden,vorbereiten}=require('./profil');
-const{name,profile}=laden(team);
+const{name,profile,wurf}=laden(team);
 // art: voll | ohne (nur Archetyp, ohne Wünsche) | offense, defense (nur diese Hälfte vom Team, der Rest erzeugt) | liga (Gegenprobe)
 // nur:QB, nur:RB+FB …: nur diese Positionen vom Team, der Rest erzeugt
 // gegen:rammer: das andere echte Team | buch:rammer: dasselbe, jedes Team mit seinem Playbook
@@ -49,7 +49,7 @@ function yards({profile,seed,anzahl}){
 (async()=>{const b=await chromium.launch(),err=[];
  const neu=async()=>{const p=await b.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+wurzel+'/index.html');await p.evaluate(inDerSeite);await p.evaluate(vorbereiten);return p};
  const p=await neu();
- const e=await p.evaluate(({profile,name,SAAT})=>{still();startwert(SAAT);const grad=anlegen("welt",profile);const text=teamText("welt","welt",name),t=teamLesen(text);if(!t.frei)throw Error("kein voller Kader");
+ const e=await p.evaluate(({profile,name,SAAT,wurf})=>{still();startwert(SAAT);const grad=anlegen("welt",profile,{typisch:true,wurf});const text=teamText("welt","welt",name),t=teamLesen(text);if(!t.frei)throw Error("kein voller Kader");
   const uebrig=[],treffer={};
   // Vergleich: derselbe Grad und dieselbe Position, Archetyp zufällig
   const schnitt={},mittel=(pos,g,k)=>{const q=pos+g;if(!schnitt[q]){const l=Array.from({length:300},()=>spielerAufGrad(pos,g));schnitt[q]=Object.fromEntries(Object.keys(l[0].a).map(k=>[k,l.reduce((a,s)=>a+s.a[k],0)/300]))}return schnitt[q][k]};
@@ -59,7 +59,7 @@ function yards({profile,seed,anzahl}){
     for(const k of s.schwach){const ok=s.a[k]<mittel(s.pos,s.grad,k);wn++;wj+=ok;if(wuensche)(einzel[p.Name+" schwach "+ATTR[k]]||=[0])[0]+=ok}}
    treffer[wuensche?"mit Wünschen":"nur Archetyp"]=[sj/sn,wj/wn]}
   const liga=[0,0];for(let i=0;i<300;i++){teamErzeugen("l","l",ligaGrade());liga[0]+=TEAMS_O.l.grad/300;liga[1]+=TEAMS_D.l.grad/300}
-  return{text,uebrig,treffer,grad,liga,niedrig:Object.entries(einzel).filter(([,v])=>v[0]<70)}},{profile,name,SAAT});
+  return{text,uebrig,treffer,grad,liga,niedrig:Object.entries(einzel).filter(([,v])=>v[0]<70)}},{profile,name,SAAT,wurf});
  fs.writeFileSync(`${__dirname}/${team}_spiel.tsv`,e.text+"\n");
  const pz=x=>(x*100).toFixed(0)+" %";
  console.log(`${name}: ${profile.length} Spieler, geladen ohne Fehler, alle mit eigenem Platz`);

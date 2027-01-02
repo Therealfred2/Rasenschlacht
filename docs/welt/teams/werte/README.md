@@ -92,6 +92,27 @@ Einzelheiten auf `0104a1e` (mit dem neuen Bewegungsmodell, #41 Schritt 1), je Pa
 - **Jäger:** Pfennig und Lorenz K 9 und Talent 5. Receiver und Deckung K 5 bis 6. Line und Front K 4, aber Talent 4.
 - **Rammböcke, Amtsschimmel, Die Schatten:** unverändert.
 
+## Die fertigen Werte fürs Spiel
+
+Ins Spiel kommt **eine** feste Fassung jedes Kaders, während `liga.js` sonst alle zehn Spiele neu würfelt. Das macht viel aus (je Team 840 Spiele, ±3, `main` `cdf993f`):
+
+| Team | erster Wurf | typischster Wurf | so im Spiel |
+|---|---|---|---|
+| Rammböcke | 37 % | 53 % | **56 %** |
+| Die Mauer | 33 % | 38 % | **53 %** |
+| Garde-Falken | 62 % | 51 % | **52 %** |
+| Goldmacher | 49 % | 49 % | **51 %** |
+| Die Schatten | 64 % | 58 % | **48 %** |
+| Jäger | 52 % | 39 % | **47 %** |
+| Amtsschimmel | 49 % | 50 % | **47 %** |
+| Sturmvögel | 54 % | 63 % | **46 %** |
+
+- **Typischster Wurf:** Von 300 Würfen je Spieler gilt der, der dem Durchschnitt am nächsten liegt.
+- **Wurf in der ersten Zeile des Profils:** verschiebt dieses Ziel zum Abstimmen, in Punkten je Wert. Die Mauer hat +1, die Jäger +0,7, Die Schatten −0,4 und die Sturmvögel −0,7. Grade, Talente und Skills bleiben gleich.
+- **Anders als beim Teamgrad gleicht das Spiel diese Verschiebung nicht aus.** Zum Nachstellen ist das die beste Schraube.
+
+Wie die Teams eingebaut werden, steht in [uebernahme.md](uebernahme.md).
+
 ## Kommt die Beschreibung heraus?
 
 Verglichen mit Spielern derselben Position und desselben Grades, je 100 Durchgänge. „Stark“ liegt je nach Team in 92 bis 99 % der Fälle über dem Schnitt, „Schwach“ in 86 bis 95 % darunter. Einzelne Schwächen zeigen sich kaum, weil der Archetyp oder das Volk dagegenarbeitet: Ausdauer bei Zwergen, Disziplin bei einigen auf niedrigem Grad.

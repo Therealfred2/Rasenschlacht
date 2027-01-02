@@ -1,7 +1,7 @@
 // Gemeinsames für werte.js und liga.js: Profil lesen und daraus mit der Laufbahn des Spiels einen Kader bauen
 const fs=require('fs');
 const laden=(team,ort=__dirname)=>{const roh=fs.readFileSync(`${ort}/${team}.tsv`,'utf8').trim().split('\n').map(z=>z.split('\t')),kopf=roh[1];
- return{name:roh[0][1],profile:roh.slice(2).map(z=>Object.fromEntries(kopf.map((k,i)=>[k,z[i]||""])))}};
+ return{name:roh[0][1],wurf:+(roh[0][3]||0),profile:roh.slice(2).map(z=>Object.fromEntries(kopf.map((k,i)=>[k,z[i]||""])))}};
 // läuft in der Seite
 function vorbereiten(){
  const liste=(t,o)=>t.split(",").map(x=>x.trim()).filter(Boolean).map(n=>{const k=Object.keys(o).find(k=>(o[k].name||o[k])==n);if(!k)throw Error("unbekannt: "+n);return k});
@@ -18,7 +18,11 @@ function vorbereiten(){
     const k=ziehe(l,k=>stark.includes(k)?10:typVon(s).stark.includes(k)?5:1,r);werte[k]=(werte[k]||0)+1;da-=preis(s,k)}
    befoerdern(s,{skill,werte})}
   s.uebrig=offen.map(k=>SKILL[k].name);s.stark=stark;s.schwach=schwach;return s};
+ // der typischste von vielen Würfen: am nächsten am Durchschnitt aller Werte. So bekommt kein Team im fertigen Spiel Würfelpech
+ // wurf: so viele Punkte je Wert über (+) oder unter (−) dem Durchschnitt liegt das Ziel, zum Abstimmen der Teams
+ window.typisch=(p,wurf=0,n=300)=>{const l=Array.from({length:n},()=>bauen(p)),k=Object.keys(l[0].a),m=Object.fromEntries(k.map(k=>[k,l.reduce((a,s)=>a+s.a[k],0)/n+wurf])),kg=l.reduce((a,s)=>a+s.body[1],0)/n;
+  const weit=s=>k.reduce((a,k)=>a+(s.a[k]-m[k])**2,0)+((s.body[1]-kg)/4)**2;return l.reduce((a,s)=>weit(s)<weit(a)?s:a)};
  // mit allen 43 Spielern gilt der Kader als frei: niemand kommt aus dem Grundkader
- window.anlegen=(key,profile,opt)=>{const k={};for(const p of profile){const id=p.Platz=="K"?"K1":p.Platz=="P"?"P1":p.Platz,s=bauen(p,opt);k[id]={name:p.Name,spitz:p.Spitzname,nr:+p.Nr,role:p.Rolle,a:s.a,skills:s.skills,body:s.body,art:p.Archetyp,laufbahn:s}}
+ window.anlegen=(key,profile,opt)=>{const k={};for(const p of profile){const id=p.Platz=="K"?"K1":p.Platz=="P"?"P1":p.Platz,s=opt?.typisch?typisch(p,opt.wurf):bauen(p,opt);k[id]={name:p.Name,spitz:p.Spitzname,nr:+p.Nr,role:p.Rolle,a:s.a,skills:s.skills,body:s.body,art:p.Archetyp,laufbahn:s}}
   kaderAnmelden(key,key,k);TEAMS_O[key].frei=TEAMS_D[key].frei=true;return[TEAMS_O[key].grad,TEAMS_D[key].grad]}}
 module.exports={laden,vorbereiten};
