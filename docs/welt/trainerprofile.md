@@ -110,11 +110,10 @@ Quill und Wolkenstein werfen beide tief, sollen sich aber verschieden anfühlen:
 
 **Mutter Grobe: ja.** Immer derselbe Lauf, keine Umstellung, A-Gap Blitz und Run Fit entsprechen der Teamseite. Dass Play Action stark gewichtet ist, passt zu Seite vier in ihrem Spielbuch.
 
-**Oberst von Trott: ja, mit drei Anregungen.**
+**Oberst von Trott: ja, mit zwei Anregungen.**
 
 - **Screens:** Die Falken werfen sehr oft auf die Running Backs. `screen` fehlt bei ihren Lieblingsspielzügen.
 - **Täuschung:** Arslan ändert die Deckung notfalls in letzter Sekunde. Dazu passt etwas mehr als 15 %, etwa 25 %.
-- **Anrede:** Beim Spielstart passt „Oberst von Trott“ gut. Bei Grobe bitte immer „Mutter Grobe“, so nennt sie jeder.
 
 ## Was der Code dafür noch nicht kann
 
