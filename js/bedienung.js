@@ -15,11 +15,13 @@ function gameControls(){
  if(G.phase=="setup"){
   chips("Viertel",Object.entries(QUARTERS).map(([k,l])=>[l,spielSetup.qlen==k,()=>{spielSetup.qlen=+k;startGame()}]));
   if(laufspiel){hinweis(`Gegner: ${TEAMS_O[spielSetup.cpuO].name}`);return btn("Anstoß",kickoffGame,"go")}
-  const waehle=(k,v)=>{spielSetup[k]=v;startGame()};
-  teamwahl([["Deine Offense","myO",TEAMS_O,spielSetup.myO],["Deine Defense","myD",TEAMS_D,spielSetup.myD]],waehle,"ich");
-  teamwahl([["Offense des Gegners","cpuO",TEAMS_O,spielSetup.cpuO],["Defense des Gegners","cpuD",TEAMS_D,spielSetup.cpuD]],waehle,"er");
-  const tr=spielSetup.trainer.a;chips("Trainer des Gegners",[[null,"Wie das Team"],...Object.entries(TRAINER).map(([k,t])=>[k,t.name])].map(([k,l])=>[l,tr==k,()=>{spielSetup.trainer.a=k;startGame()}]));
-  if(tr)hinweis(`${trainerText(tr)} ${TRAINER[tr].stil}`);
+  const waehle=(k,v)=>{spielSetup[k]=v;startGame()},tr=spielSetup.trainer.a,wer=tr||TEAMS_O[spielSetup.cpuO].buch;
+  vereinswahl([["Dein Team","myO","myD","ich"],["Gegner","cpuO","cpuD","er"]],neu=>{Object.assign(spielSetup,neu);startGame()});
+  if(wer)hinweis(`${trainerText(wer)} ${TRAINER[wer].stil}`);
+  klappe("Anderer Trainer für den Gegner",()=>chips("",[[null,"Wie das Team"],...Object.entries(TRAINER).map(([k,t])=>[k,t.name])].map(([k,l])=>[l,tr==k,()=>{spielSetup.trainer.a=k;startGame()}])));
+  klappe("Offense und Defense mischen",()=>{
+   teamwahl([["Deine Offense","myO",TEAMS_O,spielSetup.myO],["Deine Defense","myD",TEAMS_D,spielSetup.myD]],waehle,"ich");
+   teamwahl([["Offense des Gegners","cpuO",TEAMS_O,spielSetup.cpuO],["Defense des Gegners","cpuD",TEAMS_D,spielSetup.cpuD]],waehle,"er")});
   return btn("Anstoß",kickoffGame,"go")}
  if(G.phase=="over"&&laufspiel)return btn("Zur Auswertung",laufspielAuswerten,"go");
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");

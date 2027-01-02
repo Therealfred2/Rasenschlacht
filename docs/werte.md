@@ -369,6 +369,12 @@ Toss: Ein Tackle zieht heraus, die übrigen Linemen haben wie bei anderen Läufe
 
 Zahlen in `B.scramble` und `B.cpuQb`. Der QB sucht sich die beste Lücke an der Line, darf auch hinter der Line ausweichen, und die Passdeckung merkt es erst nach `merken` Takten. Der Computer läuft umso eher, je beweglicher sein QB ist, und slidet mit einem beweglichen QB nicht mehr nur wegen eines weiten Wegs. Ein Läufer auf K 9 kommt damit auf rund 3 bis 4 Yards je Lauf (vorher 1,0).
 
+## Die acht Teams der Liga
+
+Kader in `js/kader.js`, erzeugt auf dem Branch `welt` aus den Profilen der Welt (Anleitung: `docs/welt/teams/werte/uebernahme.md` dort). Playbook und Trainer kommen über `buch` mit. Ganze Spiele beginnen mit Garde-Falken gegen Rammböcke. Die alten Testteams stehen weiter unter „Offense und Defense mischen“ und in den Übungen.
+
+Siegquoten jeder gegen jeden (`tests/messung/trainer.js` mit `liga_…`, 350 Spiele je Team, ±5): Goldmacher 55, Amtsschimmel 55, Die Mauer 53, Rammböcke 52, Garde-Falken 50, Die Schatten 48, Sturmvögel 46, Jäger 42 %.
+
 ## Trainer
 
 Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Alle acht Teams haben eines, die Liga spielt neutral. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.

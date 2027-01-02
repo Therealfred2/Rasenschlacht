@@ -9,7 +9,7 @@ const dateien=(ordner=wurzel)=>[...fs.readFileSync(path.join(ordner,'index.html'
 // Ersatz für die Bedienung: Knöpfe werden nur gesammelt
 const ERSATZ=`globalThis.window=globalThis;let KNOEPFE=[];
 function btn(text,fn){KNOEPFE.push([text,fn])}
-function chips(){}function hinweis(){}function teamwahl(){}function entscheidungen(){}function preSnapControls(){}function defenseControls(){}function leisteNachUnten(){}function menueZu(){}function menueAuf(){}`;
+function chips(){}function klappe(){}function vereinswahl(){}function hinweis(){}function teamwahl(){}function entscheidungen(){}function preSnapControls(){}function defenseControls(){}function leisteNachUnten(){}function menueZu(){}function menueAuf(){}`;
 // läuft im Kern und (aus helfer.js) in der Seite: den nr-ten Knopf drücken, den es gerade gibt; false = keiner da
 const WEITER=`window.weiter=(nr=0)=>{KNOEPFE=[];knoepfe();const k=KNOEPFE[nr];if(!k)return false;k[1]();return true}`;
 function laden(ordner=wurzel){

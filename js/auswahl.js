@@ -54,12 +54,21 @@ const offen={};
 function klappe(titel,fuellen){
  const d=el("details",{className:"klappe",open:!!offen[titel]}),vorher=$("ctl").children.length;d.append(el("summary",{textContent:titel}));
  d.ontoggle=()=>{offen[titel]=d.open};fuellen();d.append(...[...$("ctl").children].slice(vorher));$("ctl").append(d)}
+// die acht Teams der Liga (js/kader.js); für ganze Spiele wählt man ein Team mit Offense und Defense, dazu die eigenen
+const istLiga=k=>k.startsWith("liga_");
+function vereinswahl(ganz,setzen){
+ const teams=Object.fromEntries(Object.keys(TEAMS_O).filter(k=>TEAMS_D[k]&&(istLiga(k)||TEAMS_O[k].eigen)).map(k=>[k,TEAMS_O[k]]));
+ for(const[titel,o,d,klasse]of ganz){
+  const eins=spielSetup[o]==spielSetup[d]&&teams[spielSetup[o]];
+  teamwahl([[titel,o,eins?teams:{"":{name:"gemischt (siehe unten)"},...teams},eins?spielSetup[o]:""]],(k,v)=>{if(v)setzen({[o]:v,[d]:v})},klasse)}}
 // Teamauswahl; list: [Beschriftung, id, Teams, gewählt], setzen(id, Wert)
 function teamwahl(liste,setzen,klasse=""){
  const box=el("div",{className:"teamwahl "+klasse});
  for(const[label,id,teams,wert]of liste){
   const l=el("label",{className:"pick"}),sel=el("select",{id});l.append(el("span",{textContent:label}),sel);
-  for(const k in teams)sel.add(new Option(teams[k].name,k,false,k==wert));
+  const neu=k=>new Option(teams[k].name,k,false,k==wert),gruppen=teams==TEAMS_O||teams==TEAMS_D?[["Liga",istLiga],["Eigene Teams",k=>teams[k].eigen],["Testteams",k=>!istLiga(k)&&!teams[k].eigen]]:null;
+  if(gruppen)for(const[titel,passt]of gruppen){const l=Object.keys(teams).filter(passt);if(l.length){const g=el("optgroup",{label:titel});g.append(...l.map(neu));sel.append(g)}}
+  else for(const k in teams)sel.add(neu(k));
   sel.onchange=()=>setzen(id,sel.value);box.append(l)}
  $("ctl").append(box);return box}
 // fester Balken am unteren Rand mit dem gewählten Call

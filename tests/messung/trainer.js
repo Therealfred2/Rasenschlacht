@@ -1,11 +1,14 @@
 // Messung: Trainer gegeneinander mit gleichen Spielern (Falken gegen Liga), ganze Spiele. "neutral" ist der Coach ohne Profil.
+// Echte Teams gegeneinander: liga_falken:liga_rammer
 // Aufruf: node tests/messung/trainer.js [Spiele je Paarung] [Paarungen wie rammer:neutral,rammer:falken] [Code vorher]
 const {verteilt}=require('../kern');
 const N=+process.argv[2]||200,P=(process.argv[3]||"rammer:neutral,falken:neutral,rammer:falken").split(","),VOR=process.argv[4]||"";
 function block({paar,seed,anzahl}){
  still();computerSpielt();startwert(seed);window.draw=()=>{};const huddle=B.uhr.huddle;const[x,y]=paar.split(":").map(k=>k=="neutral"?null:k);
  const s={sieg:0,n:0,ab:0,px:0,py:0,play:0,lauf:0,k:0,m:0,t:0,yd:0,yl:0,yp:0,blitz:0,bluff:0,def:0,vier:0,dlauf:0,d3:0,d3l:0};
- for(let g=0;g<anzahl;g++){const t=g%2;Object.assign(spielSetup,{myO:"falken",myD:"liga",cpuO:"falken",cpuD:"liga",trainer:t?{h:y,a:x}:{h:x,a:y}});const X=t?"a":"h";
+ for(let g=0;g<anzahl;g++){const t=g%2;Object.assign(spielSetup,{myO:"falken",myD:"liga",cpuO:"falken",cpuD:"liga",trainer:t?{h:y,a:x}:{h:x,a:y}});
+  // echte Teams der Liga bringen Kader, Playbook und Trainer selbst mit
+  if(x?.startsWith("liga_")){const[H,A]=t?[y,x]:[x,y];Object.assign(spielSetup,{myO:H,myD:H,cpuO:A,cpuD:A,trainer:{h:null,a:null}})}const X=t?"a":"h";
   setMode("game");kickoffGame();let i=0;
   while(G.phase!="over"&&i++<1500){
    if(G.phase=="pre"){let pl=null;

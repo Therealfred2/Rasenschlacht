@@ -9,7 +9,7 @@ const out=await p.evaluate(()=>{still();const f=[],soll=(ok,was)=>{if(!ok)f.push
  teamAnmelden(teamText("falken","liga","Kopie"));
  const n=gleich(spiele("falken","liga"),spiele("eigen:Kopie","eigen:Kopie"));soll(n==150,`Rundlauf falken/liga ${n}/150`);
  // jedes Grundteam lässt sich exportieren und wieder lesen
- for(const o in TEAMS_O)for(const d in TEAMS_D)if(!TEAMS_O[o].eigen&&!TEAMS_D[d].eigen)try{const t=teamLesen(teamText(o,d,"x"));soll(!t.fehlen.length&&Object.keys(t.kader).length==43,"unvollständig "+o+d)}catch(e){f.push(o+d+": "+e.message)}
+ for(const o in TEAMS_O)for(const d in TEAMS_D)if(!TEAMS_O[o].eigen&&!TEAMS_D[d].eigen&&(o==d||!TEAMS_O[o].frei&&!TEAMS_D[d].frei))try{const t=teamLesen(teamText(o,d,"x"));soll(!t.fehlen.length&&Object.keys(t.kader).length==43,"unvollständig "+o+d)}catch(e){f.push(o+d+": "+e.message)}
  const namen=Object.values(SKILL).map(s=>s.name);soll(new Set(namen).size==namen.length,"Skillnamen doppelt");
  // Änderungen wirken: Name, Wert, Skill, Gewicht; als CSV mit Semikolon und mit Komma
  const zeilen=teamText("falken","liga","Test").split("\n").map(z=>z.split("\t")),kopf=zeilen[3],rb=zeilen.find(z=>z[0]=="RB"),sp=n=>kopf.indexOf(n);

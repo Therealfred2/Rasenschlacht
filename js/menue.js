@@ -71,9 +71,14 @@ function menueAuf(){
 function menueZu(){
  begonnen=true;$("menue").hidden=true;$("spiel").inert=false;$("teams").hidden=true;
  if(angehalten&&G.phase=="live")go();angehalten=false;render();scrollTo(0,0)}
+// das erste ganze Spiel beginnt mit zwei Teams der Liga, außer es ist schon etwas anderes eingestellt
+let ligaGewaehlt=false;
+function ligaStart(){
+ const S=spielSetup;if(ligaGewaehlt)return;ligaGewaehlt=true;
+ if(S.myO=="falken"&&S.myD=="liga"&&S.cpuO=="falken"&&S.cpuD=="liga")Object.assign(S,{myO:"liga_falken",myD:"liga_falken",cpuO:"liga_rammer",cpuD:"liga_rammer"})}
 function waehleModus(mode){
  if(begonnen&&(G.mode||"off")==mode&&!(gameMode()&&G.phase=="over"))return menueZu();
- const los=()=>{angehalten=false;if((G.mode||"off")!=mode||begonnen)setMode(mode);menueZu()};
+ const los=()=>{angehalten=false;if(mode=="game")ligaStart();if((G.mode||"off")!=mode||begonnen)setMode(mode);menueZu()};
  if(!imGang())return los();
  // laufendes Spiel: erst fragen
  $("wechselText").textContent=gameMode()?`Dein Spiel steht ${G.pts.h} : ${G.pts.a} im ${G.quarter}. Viertel. Beim Wechsel zu „${MODI[mode][0]}“ geht es verloren.`:`Dein Two-Minute Drill läuft noch. Beim Wechsel zu „${MODI[mode][0]}“ geht er verloren.`;
