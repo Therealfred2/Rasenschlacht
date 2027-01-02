@@ -78,7 +78,7 @@ function drawKegel(g){
 function drawReads(g){
  const vor=G.phase=="pre"&&!defMode()&&!stMode()&&G.play=="pass",jetzt=kegelZiel();
  if(!vor&&!jetzt)return;
- const l=vor?lesefolge(playById(G.pid).concept,team(0).filter(p=>!["QB","OL"].includes(p.pos)&&ROUTES[G.routes[p.id]]),p=>p.id):G.reads,r=cell*.34;
+ const l=vor?lesefolge(playById(G.pid).concept,team(0).filter(p=>!["QB","OL"].includes(p.pos)&&ROUTES[G.routes[p.id]]),p=>p.id,p=>p.x,G.pl[0].x):G.reads,r=cell*.34;
  l.forEach((p,i)=>{const x=X(p.x)-cell*.62,y=Y(p.y)-cell*.55,hell=vor?!i:p==jetzt;
   g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=hell?"#fff":COLOR.ink;g.fill();g.strokeStyle=hell?COLOR.ink:"#fff";g.lineWidth=1.2;g.stroke();
   g.fillStyle=hell?COLOR.ink:"#fff";g.font=`bold ${Math.round(r*1.6)}px system-ui`;g.fillText(i+1,x,y+.5)});

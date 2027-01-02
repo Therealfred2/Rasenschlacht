@@ -20,7 +20,7 @@ function sketch(pl){
   g.beginPath();g.arc(x,y,2.8,0,7);g.fillStyle=pos=="QB"?COLOR.qb:COLOR.offense;g.fill()}
  // Reihenfolge der Reads unter den Receivern
  g.setTransform(2,0,0,2,0,0);g.font="bold 9px system-ui";g.textAlign="center";g.textBaseline="middle";g.lineWidth=2.5;g.strokeStyle=COLOR.ink;g.fillStyle="#fff";
- lesefolge(pl.concept,ziele,z=>z[0]).forEach(([,x,y],i)=>{const px=um?126-x:x,py=Math.min(78,y+8.5);g.strokeText(i+1,px,py);g.fillText(i+1,px,py)});
+ lesefolge(pl.concept,ziele,z=>z[0],z=>z[1],3+FORM[0][pl.form][1].find(([id])=>id=="QB")[2]*6).forEach(([,x,y],i)=>{const px=um?126-x:x,py=Math.min(78,y+8.5);g.strokeText(i+1,px,py);g.fillText(i+1,px,py)});
  return c}
 // eine Karte je Spielzug; mit "breit" steht das Bild links und die Formation im Namen
 function card(pl,breit){

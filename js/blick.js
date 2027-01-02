@@ -1,12 +1,15 @@
 // BLICKKEGEL: der QB geht beim Pass seine Reads der Reihe nach durch. Wohin er schaut, sieht er gut;
-// ein Wurf aus dem Blick heraus ist schwerer. Die Reihenfolge je Spielzug steht in daten.js (READS).
-// Reihenfolge nach READS; wer dort nicht steht, behält seinen Platz am Ende. id(x) = sein Platz in der Formation
-function lesefolge(concept,liste,id){
- const r=READS[concept]||[],rang=x=>{const k=r.indexOf(id(x));return k<0?r.length:k};return[...liste].sort((a,b)=>rang(a)-rang(b))}
-// beim Snap: die Receiver in der Reihenfolge, in der er sie ansieht; p.read = Nummer. Wer nicht in READS steht, kommt zuletzt
+// ein Wurf aus dem Blick heraus ist schwerer. Wo er je Spielzug anfängt, steht in daten.js (LESE_START).
+// Reihenfolge: von der Startseite in einem Zug zur anderen, Backs zuletzt; beim Screen steht sein Mann vorn.
+// id(e) = Platz in der Formation, x(e) = seine Spalte, mitte = Spalte des QB
+function lesefolge(concept,liste,id,x,mitte){
+ const back=e=>/^(RB|FB)/.test(id(e)),mann=CONCEPTS[concept]?.screen||CONCEPTS[concept]?.bubble,fest=e=>mann===true?id(e)=="RB":id(e)==mann;
+ const start=[...LESE_START[concept]||[],"WR1"].map(s=>liste.find(e=>id(e)==s)).find(Boolean),richtung=start&&x(start)>mitte?-1:1;
+ return[...liste].sort((a,b)=>!!fest(b)-!!fest(a)||back(a)-back(b)||(x(a)-x(b))*richtung)}
+// beim Snap: p.read = Nummer
 function leseReihenfolge(pl){
  for(const p of team(0))p.read=0;
- const l=G.pass&&!pl.draw?lesefolge(pl.concept,team(0).filter(p=>p.route),p=>p.id):[];
+ const l=G.pass&&!pl.draw?lesefolge(pl.concept,team(0).filter(p=>p.route),p=>p.id,p=>p.x,G.pl[0].x):[];
  l.forEach((p,i)=>p.read=i+1);G.reads=l}
 // so viele Takte bleibt er bei einem Read: mit höherer Pass Awareness geht er schneller weiter
 const leseDauer=qb=>{const K=B.blick;return clamp(Math.round(K.dauer-(qb.a.pas-B.skala.mitteIntern)*K.jePas),K.min,K.max)};

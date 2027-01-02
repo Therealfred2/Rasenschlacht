@@ -200,7 +200,7 @@ Der Manndecker eines Backs wartet `B.reaktion.manWartet` Felder vor der Line. We
 
 ## Blickkegel und Progression
 
-Jeder Passspielzug hat eine Reihenfolge der Reads (`READS` in `js/daten.js`). Der QB schaut auf Read 1 und geht nach der ersten Frage alle paar Takte weiter, mit höherer Pass Awareness schneller (`B.blick.dauer`, `jePas`). Beim Screen bleibt er auf seinem Mann. Der Kegel ist je nach Pass Awareness 50° bis 110° breit. Der Wurf zum aktuellen Read ist um 1 leichter, am Rand daneben um 1 schwerer, weit daneben um 2. Ein Receiver an der Line oder dahinter (die Notlösung) kostet höchstens 1. Wer in den Kegel gerät, den bemerkt er auch auf der blinden Seite. Gemessen mit `tests/messung/blick.js`.
+Der Blick wandert in einem Zug von einer Seite des Felds zur anderen, Backs kommen zuletzt. Auf welcher Seite er anfängt, steht je Konzept in `LESE_START` (`js/daten.js`). Der QB schaut auf Read 1 und geht nach der ersten Frage alle paar Takte weiter, mit höherer Pass Awareness schneller (`B.blick.dauer`, `jePas`). Beim Screen bleibt er auf seinem Mann. Der Kegel ist je nach Pass Awareness 50° bis 110° breit. Der Wurf zum aktuellen Read ist um 1 leichter, am Rand daneben um 1 schwerer, weit daneben um 2. Ein Receiver an der Line oder dahinter (die Notlösung) kostet höchstens 1. Wer in den Kegel gerät, den bemerkt er auch auf der blinden Seite. Gemessen mit `tests/messung/blick.js`.
 
 ## Blinde Seite
 
