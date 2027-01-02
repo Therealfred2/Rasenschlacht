@@ -19,6 +19,8 @@ function laufe(p,t,gang,tempo=1){
  p.gang=gang;moveTo(p,t,Math.min(W[gang]*tempo,rest<1&&alt>.3?alt*rest:alt*rest+W.antritt+p.a.spr*W.jeSpr))}
 // Wohin ein Spieler schaut (Bogenmaß, 0 = nach rechts, negativ = zur gegnerischen Endzone): wer läuft, in seine Richtung, sonst zum Ball
 function blick(p){
+ // der QB schaut beim Pass zu seinem Read
+ const z=p==G.pl[0]&&!G.carrier&&aktuellerRead();if(z)return Math.atan2(z.y-p.y,z.x-p.x);
  if(p.gang!="seit"&&p.rx!=null&&(p.v||0)>p.sp*.2)return Math.atan2(p.ry,p.rx);
  const b=G.carrier||G.ball;return b&&b!=p?Math.atan2(b.y-p.y,b.x-p.x):p.side?Math.PI/2:-Math.PI/2}
 // Deckung: Blick zum QB, also nur seitwärts, rückwärts oder nach vorn. Muss er weiter oder schneller mit (voll), dreht er erst die Hüfte

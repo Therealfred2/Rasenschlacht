@@ -215,6 +215,15 @@ const BOOK=[HEAVY,"zone ozone power counter toss slant qslant boot pa",HEAVY+" c
 // der zweite Back ergänzt die Route des ersten: kurz über die Mitte oder außen tief; beim Play Action geht er in die Flat, beim Screen blockt er
 const ROUTE_RB2={Fake:"Flat",Screen:"Block",Swing:"Curl",Flat:"Wheel"};
 const mitRb2=(c,form)=>c.routes?.RB&&FORM[0][form][1].some(([id])=>id=="RB2")?{routes:{...c.routes,...FORM[0][form][2]&&c.routes.RB=="Fake"?{RB:"Wheel"}:{},RB2:ROUTE_RB2[c.routes.RB]||c.routes.RB}}:{};
+// Progression: in dieser Reihenfolge sieht der QB seine Receiver an (js/blick.js). Wer in der Formation fehlt, fällt weg
+const READS=Object.fromEntries(Object.entries({
+ quick:"WR1 WR3 TE1 WR2 WR5 WR4",slant:"WR1 WR2 TE1 WR3 FB",qslant:"WR1 WR3 WR2 TE1 WR4 RB",hitch:"WR3 WR1 TE1 WR2 WR4 WR5 RB",
+ mesh:"WR3 WR4 TE1 WR1 WR2 RB",screen:"RB",dig:"WR1 WR2 WR3 TE1",comeback:"WR1 WR3 WR2 TE1",smash:"WR3 WR1 TE1 WR4 WR2 WR5",
+ flood:"WR3 WR1 TE1 WR2 FB RB",boot:"WR1 TE1 WR2 TE2",verts:"WR3 TE1 WR1 WR2 WR4",shot:"WR1 WR2 WR3 WR4 TE1 WR5",pa:"WR1 WR2 TE1",
+ levels:"WR3 WR1 TE1 WR4 WR2 RB",sail:"WR3 WR2 WR4 WR1 TE1 RB",curlflat:"WR1 TE1 WR3 WR2 WR4 WR5 RB",outs:"WR1 WR2 WR3 WR4 TE1 RB",
+ cross:"WR1 WR4 TE1 WR2 WR3 TE2 RB FB",paover:"WR1 TE2 WR2 WR3 TE1",fade:"WR1 WR2 WR3 WR4 TE1 WR5 RB",wheel:"WR1 WR3 RB WR4 WR2 TE1",
+ sluggo:"WR1 WR2 WR3 WR4 TE1 RB",stopgo:"WR1 WR2 WR3 WR4 TE1 RB",pcorner:"WR1 WR3 WR2 WR4 TE1 RB TE2 FB",mills:"WR1 WR3 WR4 TE1 WR2 TE2 RB",
+ yankee:"WR1 WR2 TE1 TE2",chiphitch:"WR3 WR1 TE1 WR2 WR4 RB",chipsmash:"WR3 WR1 TE1 WR4 WR2 RB",tescreen:"TE1",bubble:"WR3"}).map(([k,v])=>[k,v.split(" ")]));
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],...mitRb2(CONCEPTS[k],form),id:form+"."+k,concept:k,form}))});

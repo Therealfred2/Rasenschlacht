@@ -7,16 +7,20 @@ function sketch(pl){
  // gespiegelt: dieselbe Zeichnung, umgedreht
  const um=gespiegelt(),richtung=um&&pl.gaps?pl.gaps.length-1-dirOf(pl):pl.gaps&&dirOf(pl);if(um){g.translate(126,0);g.scale(-1,1)}
  const X=c=>3+c*6,Y=r=>46+r*5,path=(pts,col)=>{g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));g.stroke()};
+ const ziele=[];
  for(const[id,row,col]of FORM[0][pl.form][1]){
   const pos=id.replace(/\d/,""),x=X(col),y=Y(row);
   const r=pl.routes?.[id]||pl.routes?.[pos];
-  if(r&&ROUTES[r]){const d=col<10?-1:1;path([[x,y],...ROUTES[r](d).map(([a,b])=>[x+a*6,y+b*2])],"#fff")}
+  if(r&&ROUTES[r]){const d=col<10?-1:1;if(pl.type=="pass")ziele.push([id,x,y]);path([[x,y],...ROUTES[r](d).map(([a,b])=>[x+a*6,y+b*2])],"#fff")}
   const gx=pl.gaps&&pl.gaps[richtung][1],pu=gx&&(pulls(pl,gx)[id]??pulls(pl,gx)[pos]);
   if(pu)path([[x,y],[X(pu),48],[X(pu),36]],COLOR.qb);
   if(pl.reverse){const s=gx<10.5?1:-1;if(pos=="RB")path([[x,y],[X(10.5+s*3),66],[X(10.5+s*6),56]],"#ddd");if(id==(s>0?"WR2":"WR1"))path([[x,y],[X(10.5+s*3),66],[X(gx),52],[X(gx),24]],COLOR.qb)}
   else if(pl.option){const s=gx<10.5?-1:1;if(id=="QB")path([[x,y],[X(10.5+s*5),52],[X(10.5+s*6),26]],"#fff");if(id==(s>0?"RB2":"RB"))path([[x,y],[X(10.5),64],[X(10.5+s*7.5),58],[X(10.5+s*8.3),28]],"#ddd");if(id=="FB")path([[x,y],[X(gx),48],[X(gx),22]],COLOR.qb)}
   else if(gx&&id==(FORM[0][pl.form][2]||"RB"))path([[x,y],[X(gx),48],[X(gx),22]],COLOR.qb);
   g.beginPath();g.arc(x,y,2.8,0,7);g.fillStyle=pos=="QB"?COLOR.qb:COLOR.offense;g.fill()}
+ // Reihenfolge der Reads unter den Receivern
+ g.setTransform(2,0,0,2,0,0);g.font="bold 9px system-ui";g.textAlign="center";g.textBaseline="middle";g.lineWidth=2.5;g.strokeStyle=COLOR.ink;g.fillStyle="#fff";
+ lesefolge(pl.concept,ziele,z=>z[0]).forEach(([,x,y],i)=>{const px=um?126-x:x,py=Math.min(78,y+8.5);g.strokeText(i+1,px,py);g.fillText(i+1,px,py)});
  return c}
 // eine Karte je Spielzug; mit "breit" steht das Bild links und die Formation im Namen
 function card(pl,breit){

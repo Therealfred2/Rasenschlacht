@@ -6,17 +6,20 @@ const defMode=()=>spielart()=="fg"?fgSetup.role=="block":stMode()?stSetup.role==
 // ein Ziel zur Auswahl: als Text und mit den Angaben für die Knöpfe
 function passKnopf(p,k){
  const yards=Math.round(wurfweite(p)),linie=anDerLinie(p)||clocked()&&(p.x+G.off<4||p.x+G.off>17),quer=querWurf(p),rueck=nachHinten(p,G.pl[0].y);
- const text=`${p.label} ${p.route}, ${yards} Yards: ${k}+${linie?" · an der Linie":""}${quer?" · quer":""}${rueck?" · Rückpass!":""}`;
- const info=`${p.route}, ${yards} Yards${linie?", an der Linie":""}${quer?", gegen die Laufrichtung":""}${rueck?". Rückpass!":""}`;
- return[text,()=>throwTo(p,k),{chance:(11-k)/10,wurf:k+"+",titel:p.label,info}]}
+ const w=nebenBlick(p),blickt=!p.read?"":p==aktuellerRead()?"im Blick":w<=0?"":w<=B.blick.rand?"am Rand des Blicks":"weit aus dem Blick";
+ const text=`${p.label} ${p.route}, ${yards} Yards: ${k}+${blickt?" · "+blickt:""}${linie?" · an der Linie":""}${quer?" · quer":""}${rueck?" · Rückpass!":""}`;
+ const info=`${p.route}, ${yards} Yards${blickt?", "+blickt:""}${linie?", an der Linie":""}${quer?", gegen die Laufrichtung":""}${rueck?". Rückpass!":""}`;
+ return[text,()=>throwTo(p,k),{chance:(11-k)/10,wurf:k+"+",titel:p.read?`${p.read}. ${p.label}`:p.label,info}]}
 const HUMAN_OFF={
  pass(list,why){
-  const o=list.map(({p,k})=>passKnopf(p,k));
+  // der aktuelle Read steht oben, der Rest nach Schwierigkeit
+  const z=aktuellerRead(),o=[...list].sort((a,b)=>(b.p==z)-(a.p==z)).map(({p,k})=>passKnopf(p,k));
   if(!G.pl[0].roll&&!G.playdef.screen)for(const[seite,wohin]of[[-1,"links"],[1,"rechts"]])o.push([`Nach ${wohin} rausrollen`,()=>rollAus(seite)]);
-  if(G.t<G.playdef.first+B.pass.letzteFrage)o.push(["Warten",()=>go()]);
+  if(G.t<G.playdef.first+B.pass.letzteFrage)o.push([z&&z.read<G.reads.length&&!G.playdef.screen&&!G.playdef.bubble?"Warten: Blick geht weiter":"Warten",()=>go()]);
   if(G.hurried||G.t>=G.playdef.first+B.pass.letzteFrage)o.push(["Ball wegwerfen",()=>throwAway()]);
   o.push(["Selbst laufen",()=>{qbLaeuft();go()}]);
-  ask(mitZip()?`${why} Der QB steht im Step-up: Der Ball kommt mit mehr Zip.`:why,o)},
+  const frage=z?`${why} Blick auf Read ${z.read}.`:why;
+  ask(mitZip()?`${frage} Der QB steht im Step-up: Der Ball kommt mit mehr Zip.`:frage,o)},
  // fragt nach dem Move des Ballträgers und meldet die Wahl an den Verteidiger weiter
  move(d,c,then){ask(`${d.label} will ${c.label} tackeln! Ball: ${HALTUNG[haltungVon(c)]}.${G.moves?` ${G.moves==1?"Zweiter":"Weiterer"} Move: schwerer als der vorige.`:""}`,Object.entries(LAUFMOVES).filter(([k])=>kannAktion(c,k)).map(([k,m])=>[`${m.name}${skillStufe(c,k)?" "+"I".repeat(skillStufe(c,k)):m.gruppe=="technik"?" (ungeübt)":""}: ${m.info}`,()=>then(k),{chance:1-tackleChance(d,c,k),info:MOVEINFO[k]}]).concat([["Ball sichern: kein Move, kaum Fumble, etwas langsamer",()=>then("sichern"),{chance:1-tackleChance(d,c,null),info:"Kaum Fumble, langsamer"}]],kannSlide(c)?[["Slide: Spielzug endet hier, kein Tackle, kein Fumble",()=>then("slide")]]:[]))},
  catchWahl:()=>askCatch(),

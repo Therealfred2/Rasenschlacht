@@ -24,13 +24,13 @@ let farbreihe="gruen";try{const f=localStorage.getItem("rs-farben");if(FARBREIHE
 function farbenSetzen(f){farbreihe=f;document.documentElement.dataset.farben=f;try{localStorage.setItem("rs-farben",f)}catch{}farbwahl()}
 // Tempo ändert nur, wie schnell der Spielzug gezeigt wird (Millisekunden je Takt), nicht was passiert
 const TEMPO={langsam:["Langsam",180],normal:["Normal",110],schnell:["Schnell",60]},ANSICHT={auto:"Wie am Gerät",light:"Hell",dark:"Dunkel"};
-const einstellung={tempo:"normal",ansicht:"auto"},ansichtVorher=document.documentElement.dataset.theme;
-try{const e=JSON.parse(localStorage.getItem("rs-einstellung"))||{};if(TEMPO[e.tempo])einstellung.tempo=e.tempo;if(ANSICHT[e.ansicht])einstellung.ansicht=e.ansicht}catch{}
+const KEGEL={an:"An",aus:"Aus"},einstellung={tempo:"normal",ansicht:"auto",kegel:"an"},ansichtVorher=document.documentElement.dataset.theme;
+try{const e=JSON.parse(localStorage.getItem("rs-einstellung"))||{};if(TEMPO[e.tempo])einstellung.tempo=e.tempo;if(ANSICHT[e.ansicht])einstellung.ansicht=e.ansicht;if(KEGEL[e.kegel])einstellung.kegel=e.kegel}catch{}
 function ansichtSetzen(){const d=document.documentElement.dataset,a=einstellung.ansicht;if(a!="auto")d.theme=a;else if(ansichtVorher)d.theme=ansichtVorher;else delete d.theme}
 function einstellen(k,v){einstellung[k]=v;try{localStorage.setItem("rs-einstellung",JSON.stringify(einstellung))}catch{}ansichtSetzen();einstellungen()}
 function einstellungen(){
  const box=$("wahlen");box.innerHTML="";
- for(const[k,titel,werte]of[["tempo","Tempo des Spielzugs",Object.entries(TEMPO).map(([w,t])=>[w,t[0]])],["ansicht","Ansicht",Object.entries(ANSICHT)]]){
+ for(const[k,titel,werte]of[["tempo","Tempo des Spielzugs",Object.entries(TEMPO).map(([w,t])=>[w,t[0]])],["ansicht","Ansicht",Object.entries(ANSICHT)],["kegel","Blickkegel des QB auf dem Feld",Object.entries(KEGEL)]]){
   const reihe=el("div",{className:"reiter"});reihe.setAttribute("role","group");reihe.setAttribute("aria-label",titel);
   for(const[w,text]of werte){const b=el("button",{type:"button",textContent:text});b.setAttribute("aria-pressed",w==einstellung[k]);b.onclick=()=>einstellen(k,w);reihe.append(b)}
   box.append(el("h3",{textContent:titel}),reihe)}}

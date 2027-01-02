@@ -6,6 +6,8 @@ const SPIELZUG=()=>({
  // während des Spielzugs
  t:0,caught:0,carrier:null,air:null,wind:null,run:false,pass:false,gap:null,moves:0,thrower:null,hurried:false,askBall:false,
  qbStart:null,playdef:{},runner:null,screenMann:null,options:null,
+ // Progression: die Receiver in der Reihenfolge, in der der QB sie ansieht (js/blick.js)
+ reads:null,
  // Ausgang: was passiert ist. Punkte, Ballbesitz, Uhr und Zähler richten sich nur hiernach, nie nach dem angezeigten Text.
  // td: Touchdown des Ballträgers, defTd: der Defense, first: First Down, downs: Turnover on Downs, fumble: verlorener Fumble
  ausgang:{td:false,defTd:false,safety:false,first:false,downs:false,interception:false,fumble:false,insAus:false,kniet:false,sack:false,slide:false},

@@ -3,7 +3,8 @@ const {seite}=require('./helfer');
 (async()=>{const {b,p,err}=await seite();
 const out=await p.evaluate(()=>{still();const f=[],soll=(ok,was)=>{if(!ok)f.push(was)};
  const neu=()=>{startwert(3);newGame();setup();choose(PLAYS.find(x=>x.type=="pass").id);lineUp();snap();
-  const qb=G.pl[0];team(1).forEach((o,i)=>{o.x=1+i*.2;o.y=qb.y-12});return{qb,d:team(1)[0]}};
+  // ohne Blickkegel: hier geht es um den toten Winkel allein
+  const qb=G.pl[0];G.reads=null;team(1).forEach((o,i)=>{o.x=1+i*.2;o.y=qb.y-12});return{qb,d:team(1)[0]}};
  const an=(s,dx,dy)=>{s.d.x=s.qb.x+dx;s.d.y=s.qb.y+dy};
  let s=neu();an(s,-1.5,0);soll(imTotenWinkel(s.qb,s.d),"links neben ihm nicht tot");an(s,1.5,0);soll(!imTotenWinkel(s.qb,s.d),"rechts tot");
  an(s,-.4,-3);soll(!imTotenWinkel(s.qb,s.d),"klar vor ihm tot");s.qb.hand="l";an(s,1.5,0);soll(imTotenWinkel(s.qb,s.d),"Linkshänder nicht gespiegelt");delete s.qb.hand;
@@ -13,6 +14,9 @@ const out=await p.evaluate(()=>{still();const f=[],soll=(ok,was)=>{if(!ok)f.push
  soll(dauer(6)>8,"links sofort bemerkt");soll(dauer(10)<dauer(4),"Awareness hilft nicht");
  s=neu();an(s,-1,0);soll(!qbMerktDruck(),"toter Winkel sofort bemerkt");soll(blindTreffer(s.d,s.qb),"kein Blindside-Treffer");
  s.d.bemerkt=true;soll(!blindTreffer(s.d,s.qb),"bemerkt und trotzdem blind");s.d.bemerkt=false;G.carrier=s.qb;soll(!blindTreffer(s.d,s.qb),"Läufer-QB blind");
+ // Schaut er zur blinden Seite, sieht er den Rusher dort sofort
+ s=neu();an(s,-1,0);const r=team(0).find(o=>o.pos=="WR");r.x=s.qb.x-6;r.y=s.qb.y-2;G.reads=[r];r.read=1;G.t=0;
+ soll(qbSieht(s.qb,s.d),"Blick zur blinden Seite sieht ihn nicht");
  // Sack aus dem toten Winkel: Meldung, Fumble-Zuschlag; Hit Stick kommt nicht obendrauf
  const quote=(blind,stick)=>{let n=0;const N=1500,merk=window.fumble,fi=window.finish,sa=window.say;window.fumble=()=>n++;window.finish=()=>{};window.say=()=>{};
   const s=neu();startwert(5);for(let i=0;i<N;i++){s.qb.down=false;s.qb.y=G.los+4;s.qb.halt="normal";s.qb.px=s.qb.x;s.qb.py=s.qb.y;an(s,blind?-.8:.8,0);s.d.bemerkt=false;s.d.skills=stick?{hitstick:1}:{};s.d.a.str=1;

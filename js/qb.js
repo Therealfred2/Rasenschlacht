@@ -15,7 +15,7 @@ const blindeSeite=qb=>qb.hand=="l"?1:-1;
 const imTotenWinkel=(qb,d)=>{const s=(d.x-qb.x)*blindeSeite(qb),S=B.blind;return s>S.seit&&qb.y-d.y<s*S.kegel+S.vorn};
 // Hat der QB diesen Gegner bemerkt? Was er sieht, sofort. Aus dem toten Winkel erst nach ein paar Ticks, je nach Pass Awareness
 function qbSieht(qb,d){
- if(d.bemerkt||!imTotenWinkel(qb,d))return d.bemerkt=true;
+ if(d.bemerkt||!imTotenWinkel(qb,d)||imKegel(d))return d.bemerkt=true;
  const S=B.blind;d.blindAb??=G.t+Math.max(0,Math.round(S.verzug-(qb.a.pas-B.skala.mitteIntern)*S.jePas-skillStufe(qb,"pocket")*S.jePocket+rnd()*S.streu));
  return d.bemerkt=G.t>=d.blindAb}
 // je Tick: wer in Druckweite ist, wird wahrgenommen. true, wenn der QB einen davon bemerkt hat
