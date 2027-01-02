@@ -24,14 +24,15 @@ function drillOver(){
  say(`${G.msg} ${ende?drillResult():G.running?"Die Uhr läuft.":"Die Uhr steht."}`);render()}
 // Wie es weitergeht, solange die Uhr läuft
 function drillNext(choice){
+ const pause=choice=="hurry"?noHuddleZeit():B.uhr.huddle;
  if(choice=="timeout"){G.timeouts--;G.running=false}
- else if(G.running)G.clock=Math.max(0,G.clock-(choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle));
+ else if(G.running)G.clock=Math.max(0,G.clock-pause);
  G.huddle=choice!="hurry";
  if(G.clock<=0){drillResult();say(`Die Zeit ist abgelaufen. ${G.result}`);return render()}
- erholen((choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle)+(choice=="timeout"?B.muede.timeout:0));
+ erholen(pause+(choice=="timeout"?B.muede.timeout:0));
  const stopped=!G.running;setup();
  say(`${choice=="timeout"?"Timeout. ":""}${G.huddle?"Wähle einen Spielzug.":"No Huddle: gleiche Formation."}${stopped?" Die Uhr steht.":""}`);render()}
 function spike(){
- G.clock=Math.max(0,G.clock-B.uhr.spike);G.dn++;G.running=false;
+ G.clock=Math.max(0,G.clock-spikeZeit());G.dn++;G.running=false;
  if(G.clock<=0){drillResult();say(`Die Zeit ist abgelaufen. ${G.result}`);return render()}
  setup();G.huddle=false;say("Spike. Die Uhr steht.");render()}

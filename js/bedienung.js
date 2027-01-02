@@ -28,8 +28,8 @@ function gameControls(){
  if(G.plan)return btn("Weiter",()=>gameNext(),"go");
  const to=()=>{if(G.to.h)btn(`Timeout (${G.to.h})`,()=>gameNext("timeout"))};
  if(G.poss=="h"&&G.running){
-  btn(`Huddle (${B.uhr.huddle} s)`,()=>gameNext("huddle"),"go");btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>gameNext("hurry"));to();
-  if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,gameSpike)}
+  btn(`Huddle (${B.uhr.huddle} s)`,()=>gameNext("huddle"),"go");btn(`No Huddle (${noHuddleZeit()} s)`,()=>gameNext("hurry"));to();
+  if(G.dn<4)btn(`Spike (${spikeZeit()} s, kostet 1 Down)`,gameSpike)}
  else if(G.running){btn("Weiter",()=>gameNext("huddle"),"go");to()}
  else btn("Nächster Spielzug",()=>gameNext("huddle"),"go")}
 
@@ -38,9 +38,9 @@ function drillControls(){
  if(G.phase=="over")return btn("Neuer Drill",()=>setMode("drill"),"go");
  if(G.running){
   btn(`Huddle (${B.uhr.huddle} s)`,()=>drillNext("huddle"),"go");
-  btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>drillNext("hurry"));
+  btn(`No Huddle (${noHuddleZeit()} s)`,()=>drillNext("hurry"));
   if(G.timeouts)btn(`Timeout (${G.timeouts})`,()=>drillNext("timeout"));
-  if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,spike);
+  if(G.dn<4)btn(`Spike (${spikeZeit()} s, kostet 1 Down)`,spike);
  }else btn("Nächster Spielzug",()=>drillNext("huddle"),"go")}
 
 // ---------- Punt ----------

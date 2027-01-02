@@ -105,10 +105,11 @@ const ERFAHRUNG={dabei:5,einsatz:35,voll:.7,vollPos:{LB:.45,WR:.5,TE:.45,FB:.35}
  bonus:{"Pass TD":5,"Passing Yards":.04,"INT geworfen":-3,"Rushing Yards":.12,"Rush TD":5,"Receiving Yards":.15,"Rec TD":5,"Fänge":1.5,"Pancakes":1.5,"Sacks zugelassen":-3,
   "Tackles":2,"TFL":2,"Sacks":5,"Interceptions":8,"FF":5,"FR":4,"Abgewehrt":2,"Def TD":8,"Return TD":8,"FG gut":4,"PAT gut":1,"Inside 20":3,"Punts":1,"Fumbles":-3}};
 const bedarf=grad=>ERFAHRUNG.basis+ERFAHRUNG.jeGrad*(grad-1);
-// st: Statistik des Spielers in diesem Spiel; anteil: seine Spielzüge durch die seiner Seite
-function erfahrung(pos,st={},anteil=0){
+// st: Statistik des Spielers in diesem Spiel; anteil: seine Spielzüge durch die seiner Seite; viertel: Sekunden je Viertel.
+// Der Bonus wird auf Viertel von 5 Minuten umgerechnet: Die Spieldauer ändert nicht, wie schnell man aufsteigt.
+function erfahrung(pos,st={},anteil=0,viertel=300){
  const E=ERFAHRUNG;let bonus=0;
- for(const k in E.bonus)bonus+=(st[k]||0)*E.bonus[k];
+ for(const k in E.bonus)bonus+=(st[k]||0)*E.bonus[k]*300/viertel;
  if(pos=="OL")bonus+=anteil*E.line; // saubere Arbeit in der Line steht in keiner Statistik
  if(pos=="K"||pos=="P")anteil=.7;       // stehen nur bei Kicks auf dem Feld
  return Math.round(E.dabei+E.einsatz*Math.min(1,anteil/(E.vollPos[pos]||E.voll))+clamp(bonus,0,E.bonusMax))}

@@ -62,7 +62,7 @@ function drawRoutes(g){
  g.strokeStyle="#ffffffaa";g.setLineDash([4,3]);g.lineWidth=1.5;
  for(const p of team(0)){
   const f=ROUTES[G.routes[p.id]];if(!f||["QB","OL"].includes(p.pos))continue;
-  g.beginPath();g.moveTo(X(p.x),Y(p.y));for(const[a,b]of f(p.x<10.5?-1:1))g.lineTo(X(setX(p.x+a)),Y(p.y+b));g.stroke()}
+  g.beginPath();g.moveTo(X(p.x),Y(p.y));for(const[a,b]of f(aussenVon(p.x)))g.lineTo(X(setX(p.x+a)),Y(p.y+b));g.stroke()}
  g.setLineDash([])}
 // Pfeil für die gewählte Laufrichtung
 function drawRunPath(g){

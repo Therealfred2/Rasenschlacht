@@ -34,7 +34,7 @@ function startOffense(pl,los){
   if(G.pass&&!["QB","OL"].includes(p.pos)){
    const r=G.routes[p.id]||"Block";
    if(r=="Chip"){p.route=r;p.chip=true}
-   else if(ROUTES[r]){const d=p.x<10.5?-1:1;p.route=r;p.wp=ROUTES[r](d).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}}}}
+   else if(ROUTES[r]){const d=aussenVon(p.x);p.route=r;p.wp=ROUTES[r](d).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}}}}
 // jeder Lineman bekommt einen Rusher, die Tackles die äußersten. Kommen mehr Rusher, als die Line blocken kann,
 // wird von innen nach außen geblockt: frei bleibt, wer am weitesten vom Laufweg (beim Pass vom QB) weg ist
 function assignProtection(){

@@ -14,7 +14,7 @@ function disguise(spec,bluff){
 // stellt die Front auf und verteilt die Aufgaben
 function alignDefense(sel,spec){
  const front=FRONTS[sel.front];frontSetzen(front);
- line(1,front.list);assignDefense(spec);edges();frontRuecken(front);unstack()}
+ imSpiegel(sel.spiegel,()=>{line(1,front.list);assignDefense(spec);edges();frontRuecken(front);unstack()})}
 function placeDefense(){
  const s=G.dsel,spec={cover:s.cover,pressure:s.pressure},bluff=G.dbluff;
  G.pl=G.pl.filter(p=>p.side==0);

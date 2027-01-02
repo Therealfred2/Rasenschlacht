@@ -21,7 +21,7 @@ canvas{width:100%;display:block;margin:0;touch-action:manipulation}
 .aktionen .btn.go,.bar .btn.go{order:-1;background:var(--gelb);color:#15261b;font:20px/1.1 var(--titel)}
 .aktionen .go{flex-basis:100%}
 .bar .btn{flex:1 1 auto}.bar .go{flex:3 1 160px}.bar .go small{display:block;font:600 13px/1.3 system-ui,sans-serif}
-.bar .stern{order:-2;flex:0 0 54px;padding:0;color:var(--gelb);font-size:24px}
+.bar .stern{order:-2;flex:0 0 54px;padding:0;color:var(--gelb);font-size:24px}.bar .spiegel[aria-pressed=true]{background:var(--gelb);color:#15261b}
 /* Entscheidungen im Spielzug, nach Schwierigkeit gefärbt */
 .frage .aktionen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .wahl{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;text-align:left}

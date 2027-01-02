@@ -4,9 +4,9 @@ const {seite}=require('./helfer');
 const out=await p.evaluate(()=>{window.setInterval=()=>1;window.clearInterval=()=>{};startwert(3);const fehler=[],soll=(ok,was)=>{if(!ok)fehler.push(was)};
  // Ballbesitz, Viertel, Uhr, Versuch, Ort, Punkte des Computers minus deine
  const lage=(poss,quarter,clock,dn,n,vorn=0)=>{setMode("game");kickoffGame();startPossession({poss,n},"");Object.assign(G,{quarter,clock,dn,n,fd:Math.max(0,n-2),running:true,warned:quarter,phase:"post",pts:vorn<0?{h:-vorn,a:0}:{h:0,a:vorn}});render()};
- const probe=(text,nimmt,choice,...l)=>{lage(...l);const vor=G.clock;gameNext(choice);soll((G.to.a==2)==nimmt,text);soll(G.to.h==3,text+": dein Timeout verbraucht");if(nimmt){soll(G.clock==vor&&!G.running,text+": Uhr läuft weiter");soll($("msg").textContent.includes("noch 2"),text+": Meldung")}return vor-G.clock};
+ let ohne=0;const probe=(text,nimmt,choice,...l)=>{lage(...l);const vor=G.clock;ohne=noHuddleZeit();gameNext(choice);soll((G.to.a==2)==nimmt,text);soll(G.to.h==3,text+": dein Timeout verbraucht");if(nimmt){soll(G.clock==vor&&!G.running,text+": Uhr läuft weiter");soll($("msg").textContent.includes("noch 2"),text+": Meldung")}return vor-G.clock};
  probe("Halbzeit, sein Ball, 50 s",true,"huddle","a",2,50,2,18);
- soll(probe("Halbzeit, sein Ball, 100 s",false,"huddle","a",2,100,2,18)==B.uhr.noHuddle,"kein No Huddle vor der Halbzeit");
+ soll(probe("Halbzeit, sein Ball, 100 s",false,"huddle","a",2,100,2,18)==ohne,"kein No Huddle vor der Halbzeit");
  soll(probe("Halbzeit, tief in seiner Hälfte",false,"huddle","a",2,100,2,37)==B.uhr.huddle,"riskiert tief in der eigenen Hälfte zu viel");
  probe("Halbzeit, tief, 50 s",false,"huddle","a",2,50,2,37);
  probe("Halbzeit, vor dem Punt",false,"huddle","a",2,50,4,30);

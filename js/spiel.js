@@ -1,7 +1,7 @@
 // GANZES SPIEL: du spielst abwechselnd Offense und Defense gegen den Computer, mit vier Vierteln.
 // G.poss: "h" = du hast den Ball, "a" = der Gegner. Das Feld zeigt immer die Angriffsrichtung nach oben.
 
-const QUARTERS={180:"3 Minuten",300:"5 Minuten",480:"8 Minuten"};
+const QUARTERS={180:"3 Minuten",300:"5 Minuten",480:"8 Minuten",900:"15 Minuten"};
 let spielSetup={qlen:300,myO:"falken",myD:"liga",cpuO:"falken",cpuD:"liga",trainer:{h:null,a:null}}; // trainer: eigener Stil samt Playbook, statt dem des Teams
 const gameMode=()=>G.mode=="game";
 const clocked=()=>G.mode=="drill"||gameMode(); // Modi mit Spieluhr
@@ -106,17 +106,24 @@ function cpuTimeout(mine){
  if(mine)return G.quarter==4?lead("a")<0:G.dn>=3&&G.clock>=S.rest&&G.n>18; // vor der Halbzeit: nur wenn er den Ball wohl zurückbekommt
  if(G.clock>S.eilig||G.dn==4&&cpuFourth()=="punt")return false;
  return G.quarter==4?lead("a")<0||lead("a")==0&&G.n<=S.tief:G.n<=S.tief}
+// Sekunden bis zum Snap ohne Huddle: der Letzte muss erst zur neuen Line of Scrimmage zurück
+function noHuddleZeit(){
+ const U=B.uhr.ohneHuddle,los=losY();
+ const weg=aufstellung(G.pid).map(([id,row,col])=>{const p=G.pl.find(p=>!p.side&&p.id==id);
+  return p?Math.hypot(p.x+G.off-(col+.5+G.nextOff),p.y-(los+row+.5))/(p.sp*10*U.trab)+(p.down?U.liegt:0):0});
+ return Math.round(clamp(U.basis+Math.max(0,...weg),U.min,U.max))}
+const spikeZeit=()=>noHuddleZeit()-B.uhr.ohneHuddle.spike;
 // weiter zum nächsten Spielzug; choice: hurry, huddle, timeout
 function gameNext(choice){
  let text="",auszeit=choice=="timeout";
  G.warnung=false;
  if(G.plan)return G.plan.kickoff?startKickoff(G.plan.kickoff,"",G.plan.n):startPossession(G.plan,"");
- const mine=G.poss=="h",pause=choice=="hurry"?B.uhr.noHuddle:mine?B.uhr.huddle:huddleZeit();
+ const mine=G.poss=="h",pause=choice=="hurry"?noHuddleZeit():mine?B.uhr.huddle:huddleZeit();
  if(choice=="timeout"){G.to.h--;G.running=false;text="Timeout."}
  else if(G.running){
   if(choice!="hurry"&&cpuTimeout(mine)){G.to.a--;G.running=false;auszeit=true;text=`Der Gegner nimmt ein Timeout (noch ${G.to.a}).`}
   else{
-   const s=!mine&&cpuEilt()?B.uhr.noHuddle:pause;
+   const s=!mine&&cpuEilt()?noHuddleZeit():pause;
    const vorher=G.clock;G.clock-=s;
    if(twoMinute(vorher)){G.clock=B.spiel.schlussPhase;text="Two-Minute Warning! Die Uhr steht."}
    else if(G.clock<=0)return clockOut()}}
@@ -130,7 +137,7 @@ function clockOut(){
  if(G.quarter==3){G.to={h:3,a:3};return startKickoff(G.first,"Halbzeit.")}
  G.huddle=true;nextDown("Viertelende.")}
 function gameSpike(){
- const vorher=G.clock;G.clock-=B.uhr.spike;G.dn++;G.running=false;G.warnung=false;
+ const vorher=G.clock;G.clock-=spikeZeit();G.dn++;G.running=false;G.warnung=false;
  const warnung=twoMinute(vorher);
  if(G.clock<=0)return clockOut();
  G.huddle=false;nextDown(`${warnung?"Two-Minute Warning! ":""}Spike. Die Uhr steht.`)}

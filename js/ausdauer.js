@@ -35,10 +35,10 @@ function bankStand(){
  for(const k in G.muede){if(G.muede[k]>=M.raus)ruht[k]=true;else if(G.muede[k]<=M.rein)delete ruht[k]}}
 const mitAutomatik=verein=>verein=="|a"||autoWechsel;
 const draussen=(key,verein)=>clocked()&&(G.hand?.[key]??!!(mitAutomatik(verein)&&G.ruht?.[key]));
-// wer anstelle von stamm aufläuft
-function vertreter(side,stamm,verein,pos){
+// wer anstelle von stamm aufläuft; aufstellung: wer in dieser Formation schon einen eigenen Platz hat, kann niemanden vertreten
+function vertreter(side,stamm,verein,pos,aufstellung=[]){
  if(!draussen(side+stamm+verein,verein))return stamm;
- const frei=bankVon(side,pos,verein.slice(1)).filter(b=>!G.pl.some(p=>p.key==side+b+verein)&&!draussen(side+b+verein,verein));
+ const frei=bankVon(side,pos,verein.slice(1)).filter(b=>!aufstellung.includes(b)&&!G.pl.some(p=>p.key==side+b+verein)&&!draussen(side+b+verein,verein));
  return frei.sort((a,b)=>ermuedung(side+a+verein)-ermuedung(side+b+verein))[0]||stamm}
 // Wechsel von Hand aus dem Spielerprofil; die neue Aufstellung erscheint sofort
 function wechsleHand(p){
@@ -46,4 +46,4 @@ function wechsleHand(p){
  G.sel=G.hover=null;
  if(defMode())pickDefense(G.dsel);else choose(G.pid);render()}
 // darf dieser Spieler jetzt gewechselt werden? (dein Team, vor dem Aufstellen, Ersatz vorhanden)
-const wechselbar=p=>clocked()&&G.phase=="pre"&&!G.set&&p.side==(defMode()?1:0)&&!!bankVon(p.side,p.pos,p.stammKey.split("|")[1]).length
+const wechselbar=p=>clocked()&&G.phase=="pre"&&!G.set&&p.side==(defMode()?1:0)&&(p.key!=p.stammKey||bankVon(p.side,p.pos,p.stammKey.split("|")[1]).some(b=>!G.pl.some(q=>q.key==p.side+b+"|"+p.stammKey.split("|")[1])))

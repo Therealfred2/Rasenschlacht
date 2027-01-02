@@ -53,7 +53,7 @@ function erfahrungGeben(st,seite="h"){
  const gewinn={};
  for(const def of[false,true]){
   const ids=Object.keys(PLATZ).filter(id=>istDefense(id)==def),s=id=>st[(def?1:0)+id+"|"+seite]||{},alle=Math.max(1,...ids.map(id=>s(id)["Einsätze"]||0));
-  for(const id of ids){const p=laufteam.kader[id],n=erfahrung(p.s.pos,s(id),(s(id)["Einsätze"]||0)/alle);gewinn[id]=n;if(p.s.grad<MAX_GRAD)p.s.ep+=n}}
+  for(const id of ids){const p=laufteam.kader[id],n=erfahrung(p.s.pos,s(id),(s(id)["Einsätze"]||0)/alle,spielSetup.qlen);gewinn[id]=n;if(p.s.grad<MAX_GRAD)p.s.ep+=n}}
  return gewinn}
 function laufspielAuswerten(){
  const{h,a}=G.pts;laufteam.spiele++;if(h>a)laufteam.siege++;else if(h==a)laufteam.remis++;

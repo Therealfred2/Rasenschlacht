@@ -32,7 +32,16 @@ const team=side=>G.pl.filter(p=>p.side==side);
 const free=p=>!p.down&&!p.eng;
 const nearest=(a,list)=>list.reduce((b,p)=>!b||dist(a,p)<dist(a,b)?p:b,null);
 const playById=id=>PLAYS.find(p=>p.id==id);
-const dirOf=pl=>G.dirs?.[pl.id]??pl.start??(pl.gaps.length>>1);
+// Spiegeln: links und rechts getauscht. Die Offense behält die Wahl, bis du sie zurücknimmst; der Computer spiegelt nicht
+const gespiegelt=()=>!!G.spiegel&&!defMode();
+const dirOf=pl=>G.dirs?.[pl.id]??(d=>gespiegelt()?pl.gaps.length-1-d:d)(pl.start??(pl.gaps.length>>1));
+// die Aufstellung der Offense: gespiegelt tauschen alle die Seite, nur die Linemen behalten ihre (Tackle Over: der andere Tackle wechselt)
+const aufstellung=id=>{const l=FORM[0][playById(id).form][1];return gespiegelt()?l.map(([id,row,col])=>[id.replace(/^OL(\d)$/,(_,n)=>"OL"+(6-n)),row,20-col]):l};
+// wohin eine Route nach außen läuft; wer genau in der Mitte steht, läuft nach rechts, gespiegelt nach links
+const aussenVon=x=>x<10.5||x<10.51&&gespiegelt()?-1:1;
+function spiegeln(){
+ G.spiegel=!G.spiegel;for(const id in G.dirs){const pl=playById(id);if(pl?.gaps)G.dirs[id]=pl.gaps.length-1-G.dirs[id]}
+ choose(G.pid)}
 const callName=()=>defMode()?defName({...G.dsel}):CALLS[G.call];
 const pulls=(pl,x)=>pl.pull?pl.pull(x):{};
 const back=()=>G.pl.find(p=>p.side==0&&p.id==FORM[0][playById(G.pid).form][2])||G.pl.find(p=>p.side==0&&(p.pos=="RB"))||G.pl.find(p=>p.side==0&&p.pos=="FB");
@@ -47,7 +56,7 @@ function setup(){BILD.halte();neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.se
  if(!formErlaubt(playById(G.pid).form))G.pid=PLAYS.find(p=>p.form==buchVon("off").off[0]).id;
  choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
- if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
+ if(!G.set){G.pl=[];line(0,aufstellung(id));G.ball=G.pl[0]}render()}
 
 // ---------- Aufstellung ----------
 // Ein Verein hat eine Offense- und eine Defense-Einheit. Jede darf eigene Spieler mitbringen
@@ -93,7 +102,7 @@ function line(side,list){
  for(const[id,row,col]of list){
   const pos=posVonPlatz(id),platz=id=="P1"?punterId():id,verein=G.mode=="game"?"|"+(side?other(G.poss):G.poss):"";
   const club=verein.slice(1),stamm=id=="RET"?id:aushilfe(platz,club,new Set([...list.map(e=>e[0]),...G.pl.slice(vorher).map(p=>p.key.slice(1).split("|")[0])]));
-  const wer=id=="RET"?besterReturner(list,verein):vertreter(side,stamm,verein,pos),data=spielerDaten(wer,club),a={...data.a};
+  const wer=id=="RET"?besterReturner(list,verein):vertreter(side,stamm,verein,pos,list.map(e=>e[0])),data=spielerDaten(wer,club),a={...data.a};
   const team=einheit(wer,club),mod=team.mod[posVonPlatz(wer)]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
   // der Schlüssel hängt an der Einheit, nicht an der Feldseite: ein Receiver bleibt auch als Returner derselbe
@@ -117,8 +126,8 @@ function lineUp(){
  const buch=buchVon("def");let front,name;
  if(buch){front=FRONTS[cpuFront(buch)];name=front.name}
  else{const nr=rnd()<.7?DEF_ANSWER[form]:rnd()*FORM[1].length|0;front={list:FORM[1][nr][1]};name=FORM[1][nr][0]}
- frontSetzen(front);line(1,front.list);
- planDefense();assignDefense(G.lookSpec);edges();frontRuecken(front);unstack();G.read=readDefense();
+ frontSetzen(front);planDefense();
+ imSpiegel(defSpiegel(),()=>{line(1,front.list);assignDefense(G.lookSpec);edges();frontRuecken(front);unstack()});G.read=readDefense();
  say(`Defense: ${name}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
 // niemand steht verdeckt unter einem Mitspieler
@@ -156,7 +165,7 @@ function planDefense(){
 function dropDisguise(){
  if(!G.bluff)return;
  const spots=team(1).map(d=>[d.x,d.y]);
- assignDefense(G.spec);edges();
+ imSpiegel(defSpiegel(),()=>{assignDefense(G.spec);edges()});
  team(1).forEach((d,i)=>{[d.x,d.y]=spots[i]})}
 
 // die äußeren Linemen stehen als Defensive Ends neben den Tackles

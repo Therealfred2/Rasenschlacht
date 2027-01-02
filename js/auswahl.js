@@ -4,12 +4,14 @@
 function sketch(pl){
  const c=el("canvas",{width:252,height:168}),g=c.getContext("2d");g.scale(2,2);
  g.fillStyle="#3f7d46";g.fillRect(0,0,126,84);g.fillStyle=COLOR.line;g.fillRect(0,42,126,1.5);
+ // gespiegelt: dieselbe Zeichnung, umgedreht
+ const um=gespiegelt(),richtung=um&&pl.gaps?pl.gaps.length-1-dirOf(pl):pl.gaps&&dirOf(pl);if(um){g.translate(126,0);g.scale(-1,1)}
  const X=c=>3+c*6,Y=r=>46+r*5,path=(pts,col)=>{g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();pts.forEach(([x,y],i)=>g[i?"lineTo":"moveTo"](x,y));g.stroke()};
  for(const[id,row,col]of FORM[0][pl.form][1]){
   const pos=id.replace(/\d/,""),x=X(col),y=Y(row);
   const r=pl.routes?.[id]||pl.routes?.[pos];
   if(r&&ROUTES[r]){const d=col<10?-1:1;path([[x,y],...ROUTES[r](d).map(([a,b])=>[x+a*6,y+b*2])],"#fff")}
-  const gx=pl.gaps&&pl.gaps[dirOf(pl)][1],pu=gx&&(pulls(pl,gx)[id]??pulls(pl,gx)[pos]);
+  const gx=pl.gaps&&pl.gaps[richtung][1],pu=gx&&(pulls(pl,gx)[id]??pulls(pl,gx)[pos]);
   if(pu)path([[x,y],[X(pu),48],[X(pu),36]],COLOR.qb);
   if(pl.reverse){const s=gx<10.5?1:-1;if(pos=="RB")path([[x,y],[X(10.5+s*3),66],[X(10.5+s*6),56]],"#ddd");if(id==(s>0?"WR2":"WR1"))path([[x,y],[X(10.5+s*3),66],[X(gx),52],[X(gx),24]],COLOR.qb)}
   else if(pl.option){const s=gx<10.5?-1:1;if(id=="QB")path([[x,y],[X(10.5+s*5),52],[X(10.5+s*6),26]],"#fff");if(id==(s>0?"RB2":"RB"))path([[x,y],[X(10.5),64],[X(10.5+s*7.5),58],[X(10.5+s*8.3),28]],"#ddd");if(id=="FB")path([[x,y],[X(gx),48],[X(gx),22]],COLOR.qb)}
@@ -57,11 +59,12 @@ function teamwahl(liste,setzen,klasse=""){
   sel.onchange=()=>setzen(id,sel.value);box.append(l)}
  $("ctl").append(box);return box}
 // fester Balken am unteren Rand mit dem gewählten Call
-function snapBar(name,kind,key,buttons){
+function snapBar(name,kind,key,buttons,spiegel){
  const bar=el("div",{className:"bar"});
  for(const[text,fn,go]of buttons){const b=el("button",{className:"btn"+(go?" go":""),textContent:text});if(go)b.append(el("small",{textContent:name}));b.onclick=fn;bar.append(b)}
  const star=el("button",{className:"btn stern",textContent:favs[kind].includes(key)?"★":"☆",title:"Favorit"});
  star.setAttribute("aria-label","Als Favorit merken");star.onclick=()=>toggleFav(kind,key);bar.append(star);
+ if(spiegel){const[an,fn]=spiegel,b=el("button",{className:"btn stern spiegel",textContent:"⇄",title:"Spiegeln"});b.setAttribute("aria-label","Links und rechts tauschen");b.setAttribute("aria-pressed",an);b.onclick=fn;bar.append(b)}
  $("ctl").append(bar)}
 
 // fremde Playbooks ausprobieren, nur in den Übungen
@@ -107,7 +110,7 @@ function preSnapControls(){
  if(G.dn==4&&!drillMode()&&!G.two)buttons.push(["Punt",()=>{if(gameMode())return startPunt();G.kicked=true;G.t=0;endDrive("Punt.")}]);
  if(gameMode()&&!G.two&&!G.set&&G.quarter%2==0&&lead("h")>0&&G.dn<4)buttons.push(["Abknien",kneel]);
  if(G.n<=18&&!G.two)buttons.push(["Field Goal",()=>gameMode()?startKick():kick()]);
- snapBar(playName(pl),"off",pl.id,buttons);
+ snapBar(playName(pl)+(G.spiegel?", gespiegelt":""),"off",pl.id,buttons,!G.set&&!(clocked()&&!G.huddle)&&[!!G.spiegel,spiegeln]);
  if(pl.gaps)chips("",pl.gaps.map(([l],i)=>[l,i==dirOf(pl),()=>{G.dirs[pl.id]=i;render()}]));
  offenseBook();
  if(clocked())klappe("Läufer und Auswechseln",()=>{
@@ -124,7 +127,7 @@ function preSnapControls(){
 // ---------- Defense ----------
 function defenseControls(){
  const s=G.dsel,key=[s.front,s.cover,s.pressure].join("|"),toSel=([front,cover,pressure])=>({front,cover,pressure});
- snapBar(defName(s),"def",key,[["Snap!",snap,true]]);
+ snapBar(defName(s)+(s.spiegel?", gespiegelt":""),"def",key,[["Snap!",snap,true]],[!!s.spiegel,()=>pickDefense({spiegel:!s.spiegel})]);
  const ansagen=list=>chips("",list.map(v=>[defName(toSel(v)),v.join("|")==key,()=>pickDefense(toSel(v))]),"spalte");
  const r=reiter("def",["Coach","Front","Deckung","Druck","Bluff"]);
  if(r=="Coach"){
