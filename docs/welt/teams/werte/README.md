@@ -94,21 +94,21 @@ Einzelheiten auf `0104a1e` (mit dem neuen Bewegungsmodell, #41 Schritt 1), je Pa
 
 ## Die fertigen Werte fürs Spiel
 
-Ins Spiel kommt **eine** feste Fassung jedes Kaders, während `liga.js` sonst alle zehn Spiele neu würfelt. Das macht viel aus (je Team 840 Spiele, ±3, `main` `cdf993f`, die letzte Spalte 770 Spiele mit Schritt 3 des Bewegungsmodells):
+Ins Spiel kommt **eine** feste Fassung jedes Kaders, während `liga.js` sonst alle zehn Spiele neu würfelt. Das macht viel aus (je Team 840 Spiele, ±3, `main` `cdf993f`, die letzten beiden Spalten 770 Spiele mit Schritt 3 des Bewegungsmodells):
 
-| Team | erster Wurf | typischster Wurf | so im Spiel | so im Spiel, `main` `6addac5` |
-|---|---|---|---|---|
-| Rammböcke | 37 % | 53 % | 56 % | **44 %** |
-| Die Mauer | 33 % | 38 % | 53 % | **55 %** |
-| Garde-Falken | 62 % | 51 % | 52 % | **58 %** |
-| Goldmacher | 49 % | 49 % | 51 % | **41 %** |
-| Die Schatten | 64 % | 58 % | 48 % | **50 %** |
-| Jäger | 52 % | 39 % | 47 % | **58 %** |
-| Amtsschimmel | 49 % | 50 % | 47 % | **48 %** |
-| Sturmvögel | 54 % | 63 % | 46 % | **46 %** |
+| Team | erster Wurf | typischster Wurf | mit Ziel, `cdf993f` | dasselbe, `6addac5` | so im Spiel, `6addac5` |
+|---|---|---|---|---|---|
+| Rammböcke | 37 % | 53 % | 56 % | 44 % | **46 %** |
+| Die Mauer | 33 % | 38 % | 53 % | 55 % | **55 %** |
+| Garde-Falken | 62 % | 51 % | 52 % | 58 % | **54 %** |
+| Goldmacher | 49 % | 49 % | 51 % | 41 % | **55 %** |
+| Die Schatten | 64 % | 58 % | 48 % | 50 % | **52 %** |
+| Jäger | 52 % | 39 % | 47 % | 58 % | **45 %** |
+| Amtsschimmel | 49 % | 50 % | 47 % | 48 % | **47 %** |
+| Sturmvögel | 54 % | 63 % | 46 % | 46 % | **47 %** |
 
 - **Typischster Wurf:** Von 300 Würfen je Spieler gilt der, der dem Durchschnitt am nächsten liegt.
-- **Wurf in der ersten Zeile des Profils:** verschiebt dieses Ziel zum Abstimmen, in Punkten je Wert. Die Mauer hat +1, die Jäger +0,7, Die Schatten −0,4 und die Sturmvögel −0,7. Grade, Talente und Skills bleiben gleich.
+- **Wurf in der ersten Zeile des Profils:** verschiebt dieses Ziel zum Abstimmen, in Punkten je Wert. Die Mauer hat +1, die Jäger +0,4, die Goldmacher +0,2, die Garde-Falken −0,3, Die Schatten −0,4 und die Sturmvögel −0,55. Schon 0,3 Punkte können rund zehn Prozentpunkte ausmachen. Grade, Talente und Skills bleiben gleich.
 - **Anders als beim Teamgrad gleicht das Spiel diese Verschiebung nicht aus.** Zum Nachstellen ist das die beste Schraube.
 
 Wie die Teams eingebaut werden, steht in [uebernahme.md](uebernahme.md).
