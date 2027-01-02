@@ -26,7 +26,7 @@ function profile(){
  const stand=[p.key,G.phase,profilReiter,inhalt,zusatz,G.routes?.[p.id],G.technik?.[p.key],wechselbar(p)].join("|");
  if(stand!=profilStand){
   const gleich=profilStand.startsWith(p.key+"|"+G.phase+"|"+profilReiter+"|"),oben=gleich?box.querySelector(".inhalt")?.scrollTop||0:0;profilStand=stand;
-  box.innerHTML=`<div class="wer ${p.side!=(defMode()?1:0)?"er":""}"><b>${p.nr}</b><span><strong>${p.name}</strong><small>${koerperText(p)}${zusatz?`, ${zusatz}`:""}</small></span><button type="button" class="zu" aria-label="Profil schließen"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  box.innerHTML=`<div class="wer ${p.side!=(defMode()?1:0)?"er":""}"><b>${p.nr}</b><span><strong>${p.name}${p.spitz?` „${p.spitz}“`:""}</strong><small>${koerperText(p)}${zusatz?`, ${zusatz}`:""}</small></span><button type="button" class="zu" aria-label="Profil schließen"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
   box.querySelector(".zu").onclick=()=>{G.sel=G.hover=null;render(G.phase=="live")};
   const leiste=el("div",{className:"reiter"});
   for(const n of["Werte","Skills","Statistik"]){const b=el("button",{type:"button",textContent:n});b.setAttribute("aria-pressed",n==profilReiter);b.onclick=()=>{profilReiter=n;profile()};leiste.append(b)}

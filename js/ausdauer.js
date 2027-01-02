@@ -23,6 +23,11 @@ function erholen(sek){for(const k in G.muede)G.muede[k]=Math.max(0,G.muede[k]-se
 // ---------- Auswechslungen ----------
 // Ersatzleute je Position (Offense, Defense); Fullback, Kicker und Punter haben keine
 const BANK=[{QB:["QB2"],RB:["RB2"],TE:["TE3"],WR:["WR6"],OL:["OL6","OL7"]},{DL:["DL6","DL7"],LB:["LB5"],DB:["DB8"]}];
+// die Bank eines Teams: die übliche, dazu alle weiteren Plätze dieser Position; ein freies Team nur mit eigenen Leuten
+function bankVon(side,pos,verein){
+ const t=einheiten(verein)[side],basis=BANK[side][pos]||[];if(!t.kader)return basis;
+ const mehr=Object.keys(t.kader).filter(id=>posVonPlatz(id)==pos&&!PLAETZE.includes(id)&&!/^[KP]/.test(id));
+ return[...basis,...mehr].filter(id=>!t.frei||t.kader[id])}
 let autoWechsel=true; // für dein Team; der Computer wechselt immer selbst
 // wer erschöpft ist, geht raus und kommt erst erholt zurück (G.ruht); G.hand: von Hand entschieden
 function bankStand(){
@@ -33,7 +38,7 @@ const draussen=(key,verein)=>clocked()&&(G.hand?.[key]??!!(mitAutomatik(verein)&
 // wer anstelle von stamm aufläuft
 function vertreter(side,stamm,verein,pos){
  if(!draussen(side+stamm+verein,verein))return stamm;
- const frei=(BANK[side][pos]||[]).filter(b=>!G.pl.some(p=>p.key==side+b+verein)&&!draussen(side+b+verein,verein));
+ const frei=bankVon(side,pos,verein.slice(1)).filter(b=>!G.pl.some(p=>p.key==side+b+verein)&&!draussen(side+b+verein,verein));
  return frei.sort((a,b)=>ermuedung(side+a+verein)-ermuedung(side+b+verein))[0]||stamm}
 // Wechsel von Hand aus dem Spielerprofil; die neue Aufstellung erscheint sofort
 function wechsleHand(p){
@@ -41,4 +46,4 @@ function wechsleHand(p){
  G.sel=G.hover=null;
  if(defMode())pickDefense(G.dsel);else choose(G.pid);render()}
 // darf dieser Spieler jetzt gewechselt werden? (dein Team, vor dem Aufstellen, Ersatz vorhanden)
-const wechselbar=p=>clocked()&&G.phase=="pre"&&!G.set&&p.side==(defMode()?1:0)&&!!BANK[p.side][p.pos]
+const wechselbar=p=>clocked()&&G.phase=="pre"&&!G.set&&p.side==(defMode()?1:0)&&!!bankVon(p.side,p.pos,p.stammKey.split("|")[1]).length

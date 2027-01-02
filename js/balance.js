@@ -46,7 +46,8 @@ const B={
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
- cpuQb:{rollen:2,rueckScheu:.6,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
+ cpuQb:{laufLust:.3,laufDruck:.05,laufPlatz:2,// beweglicher QB: wie gern er ohne Druck und unter Druck läuft, wo und wie groß die Lücke sein muss
+  rollen:2,rueckScheu:.6,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
  // Reaktion der Defense auf Läufe und Fänge
@@ -151,6 +152,8 @@ const B={
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
+ // QB läuft selbst: merken = so viele Takte später reagiert, wer in der Passdeckung ist; Suche nach der Lücke (breit Felder zu jeder Seite), geblockte Verteidiger zählen geblockt Felder weiter weg, umweg kostet je Feld
+ scramble:{merken:9,breit:7,geblockt:1,genug:3.5,umweg:.18},
  // Triple Option. cpu: Anteil an den Läufen eines Teams, das sie im Buch hat; mesh: Takt der Entscheidung; lesen/jeAwareness: wie oft der QB den Verteidiger durchschaut; beisst/jeDisziplin: wie oft der Verteidiger auf den ersten geht;
  // draussen/drinnen/lb/gebunden: so lange ist ein getäuschter Verteidiger aus dem Spiel; stellen: ab diesem Abstand fällt die Entscheidung über den Pitch
  option:{cpu:.4,mesh:7,lesen:.45,jeAwareness:.06,beisst:.5,jeDisziplin:.06,frei:10,draussen:10,drinnen:18,lb:10,gebunden:14,weit:7,wende:4.5,biegt:1.2,offen:1.5,abstand:3,dahinter:1.4,motion:2.3,aussen:1.2,warten:.6,antritt:12,
