@@ -190,6 +190,10 @@ Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung
 | Second Level | Technik | 25 % Chance, den D-Liner stehen zu lassen und einen Linebacker zu nehmen (einmal je Spielzug) |
 | Pancake | Spezialität | der Gegner liegt schon bei knapperem Sieg flach |
 
+## Blinde Seite
+
+Die blinde Seite liegt gegenüber der Wurfhand. Bisher werfen alle rechts, also links vom QB; das Feld `hand` ist vorgesehen. Im toten Winkel ist, wer mehr als `B.blind.seit` Felder zu dieser Seite steht und nicht klar vor ihm. Rechts und vorn bemerkt der QB Druck sofort, von dort erst nach `B.blind.verzug` Ticks: je Punkt Pass Awareness weniger (`jePas`), Pocket Presence hilft auch. Trifft ihn ein Verteidiger von dort, bevor er ihn bemerkt hat, steigt die Fumble-Chance um `B.blind.fumble`. Hit Stick und Blindside addieren sich nicht, es zählt der größere Zuschlag. Die Meldung beginnt dann mit „Blindside!“. Gemessen mit `tests/messung/blind.js`.
+
 ## Diving PD
 
 Kommt der Ball an und steht kein Verteidiger in Reichweite (`B.ball.reichweite`), aber einer knapp dahinter (`B.hechtpd.weite`, aus dem Sprint etwas mehr), kann er sich nach dem Ball werfen. Das zählt nur, wenn der Pass sonst gefangen würde: Gelingt es, ist er unvollständig, eine Interception gibt es daraus nicht. Gesprungen ist gesprungen: Er liegt in jedem Fall, bei Misserfolg hat der Receiver freie Bahn. Die Chance hängt an Abstand, Coverage, Sprungkraft, Tempo und dem Skill *Diving PD* (Technik, ohne Skill mit Abzug). In der Defense fragt das Spiel bei der Ankunft, der Computer springt ab `B.hechtpd.cpuAb` und in der Endzone immer. Gemessen mit `tests/messung/hechtpd.js`.
@@ -349,3 +353,18 @@ Toss: Ein Tackle zieht heraus, die übrigen Linemen haben wie bei anderen Läufe
 ## Der QB läuft selbst
 
 Zahlen in `B.scramble` und `B.cpuQb`. Der QB sucht sich die beste Lücke an der Line, darf auch hinter der Line ausweichen, und die Passdeckung merkt es erst nach `merken` Takten. Der Computer läuft umso eher, je beweglicher sein QB ist, und slidet mit einem beweglichen QB nicht mehr nur wegen eines weiten Wegs. Ein Läufer auf K 9 kommt damit auf rund 3 bis 4 Yards je Lauf (vorher 1,0).
+
+## Trainer
+
+Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Teams ohne Profil spielen neutral wie bisher. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.
+
+- **Sturheit:** 0 = stellt um, 1 = bleibt beim Plan. Ein lernender Trainer ruft gegen ein Laufteam öfter Run Fit und schwere Fronts, auch gegen dich.
+- Gemessen mit `tests/messung/trainer.js`, gleiche Spieler: Grobe gegen neutral 56 % ±5 (400 Spiele), Trott gegen neutral 51 % ±6 (300), Grobe gegen Trott 58 % ±6 (300).
+
+## Blitz, schwere Formationen, Reverse
+
+- **Blockzuteilung** (`B.blockZuteilung`): Kommen mehr Rusher als Linemen, bleibt der frei, der am weitesten vom Laufweg oder QB entfernt ist. Vorher blieb der Linebacker mitten in der Lücke frei.
+- **Manndeckung auf einen Back** (`B.reaktion.manWartet`): Der Verteidiger wartet vor der Line, statt ins Backfield zu rennen.
+- Läufe aus weiten Formationen gegen den A-Gap Blitz: −3,9 → 0,5 Yards (`tests/messung/druck.js`). Blitze mit Cover 1 sind gegen den Pass weiter sehr stark (1 bis 3 Yards), Zone Blitz sehr schwach (8 bis 10).
+- **Schwere Formationen** (höchstens ein Receiver): Die Defense erwartet den Lauf, blockt besser dagegen (`B.laufblock.erwartet`) und reagiert früher (`B.reaktion.schwer`). Ø 6,2 → 4,8 Yards.
+- **Reverse:** Der Receiver ist nach der Übergabe schneller (`antritt`), die Täuschung wirkt auch auf geblockte Verteidiger (`imBlock`). Ø 1,6 → 4,4 Yards, gut ein Drittel der Versuche ohne Raumgewinn.

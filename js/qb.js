@@ -9,6 +9,22 @@ function slideLieber(c){
  if(zurEndzone<=S.endzone)return false;
  // ein beweglicher QB sucht auch bei weitem Weg erst noch Raumgewinn
  return zumFirst<=0||G.dn<4&&zumFirst>S.weit&&beweglich(c)<=0}
+// BLINDE SEITE: gegenüber der Wurfhand. Bisher werfen alle rechts, das Feld hand ("l" oder "r") ist vorgesehen
+const blindeSeite=qb=>qb.hand=="l"?1:-1;
+// Steht d für den QB im toten Winkel? Also auf der blinden Seite und nicht klar vor ihm (ein Kegel nach vorn). Erster Schritt zum Vision Cone (#12)
+const imTotenWinkel=(qb,d)=>{const s=(d.x-qb.x)*blindeSeite(qb),S=B.blind;return s>S.seit&&qb.y-d.y<s*S.kegel+S.vorn};
+// Hat der QB diesen Gegner bemerkt? Was er sieht, sofort. Aus dem toten Winkel erst nach ein paar Ticks, je nach Pass Awareness
+function qbSieht(qb,d){
+ if(d.bemerkt||!imTotenWinkel(qb,d))return d.bemerkt=true;
+ const S=B.blind;d.blindAb??=G.t+Math.max(0,Math.round(S.verzug-(qb.a.pas-B.skala.mitteIntern)*S.jePas-skillStufe(qb,"pocket")*S.jePocket+rnd()*S.streu));
+ return d.bemerkt=G.t>=d.blindAb}
+// je Tick: wer in Druckweite ist, wird wahrgenommen. true, wenn der QB einen davon bemerkt hat
+function qbMerktDruck(){
+ const qb=G.pl[0],P=B.pass,weit=P.druckAbstand+qb.a.pas*P.druckJeAwareness+quick()*B.wirkung.quick.frueh;
+ let merkt=false;for(const d of team(1))if(free(d)&&dist(d,qb)<weit&&qbSieht(qb,d))merkt=true;
+ return merkt}
+// trifft d den werfenden QB, ohne dass er ihn kommen sah?
+const blindTreffer=(d,c)=>c==G.pl[0]&&G.pass&&!G.carrier&&!stMode()&&!d.bemerkt&&imTotenWinkel(c,d);
 // QB weicht in der Pocket aus
 function dropBack(p){
  const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));

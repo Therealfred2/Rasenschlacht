@@ -67,7 +67,7 @@ function passContest(o){
  else if(m>=P.anker){d.boost=-A.halt;schieben(d,0,-.35)}}
 function runContest(o){
  const d=o.eng,L=B.laufblock,help=blockHelp(o,d,1.4,"rbk");
- const x=d10()+blockValue(o.a.rbk)+help+(o.pulled?skillStufe(o,"pull")*B.wirkung.pull:0)+koerperBonus(o,d),y=d10()+blockValue(d.a.rst)+skillStufe(d,"shed")*B.wirkung.shed+koerperBonus(d,o),m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
+ const x=d10()+blockValue(o.a.rbk)+help+(o.pulled?skillStufe(o,"pull")*B.wirkung.pull:0)+koerperBonus(o,d),y=d10()+blockValue(d.a.rst)+skillStufe(d,"shed")*B.wirkung.shed+koerperBonus(d,o)+(G.schwer?L.erwartet:0),m=Math.abs(x-y),win=x>y?o:d,lose=x>y?d:o;
  o.next=G.t+L.abstandWurf;
  if(m<L.patt)return;
  if(m>=L.pancake-(win==o?skillStufe(o,"flach")*B.wirkung.flach:0)){release(o,d);umwerfen(lose,"pancake");inc(win,"Pancakes");fx(win,"pancake");say(`Pancake! ${win.label} legt ${lose.label} flach (${roll(x)}:${roll(y)}).`);return}

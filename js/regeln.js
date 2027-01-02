@@ -110,7 +110,8 @@ function line(side,list){
   G.pl.push({id,pos,side,stammKey:side+(id=="RET"?wer:stamm)+verein,groesse,gewicht:gewicht+(mod.kg||0),key,muede,arbeit:0,a,zeigen,name:data.name,spitz:data.spitz,nr:data.nr,label:`${rolle||pos} ${data.name}`,tag:rolle,
    skills:data.skills,laufbahn:data.laufbahn,lage,sp,x:fit(col+.5),y:setY(los+row+.5),down:false,stun:0,eng:null,wp:null,cool:0})}
  kapitaen(G.pl.slice(vorher))}
-function pickCall(){const long=G.n-G.fd>3,r=rnd();
+function pickCall(){const T=trainerVon("def");if(T)return trainerCall(T);
+ const long=G.n-G.fd>3,r=rnd();
  const pool=long?CALL_POOL.long:CALL_POOL.short;return pool[r*pool.length|0]}
 function lineUp(){
  G.set=true;const form=playById(G.pid).form;
@@ -144,11 +145,12 @@ function planDefense(){
  let bluff=BLUFFS[G.dcall]?G.dcall:null,call=G.dcall;
  if(G.dcall=="auto"){
   call=pickCall();
-  if(rnd()<P.chance)bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
+  if(rnd()<(trainerVon("def")?.bluff??P.chance))bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
  else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
  G.bluff=bluff;G.call=call;
  G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call;
- G.spec=CALL_SPEC[G.call];G.lookSpec=CALL_SPEC[G.look]}
+ const T=G.dcall=="auto"&&trainerVon("def");
+ G.spec=T?trainerSpec(T,G.call):CALL_SPEC[G.call];G.lookSpec=bluff?CALL_SPEC[G.look]:G.spec}
 // Beim Snap: echte Aufgaben verteilen, aber jeder startet dort, wo er sich gezeigt hat
 function dropDisguise(){
  if(!G.bluff)return;

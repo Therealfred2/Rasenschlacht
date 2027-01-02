@@ -19,5 +19,7 @@ const SPIELZUG=()=>({
  // Reverse: der Receiver, der übernimmt, Treffpunkt und Zielseite
  reverser:null,treff:null,zielGap:null,
  // Triple Option (js/option.js)
- option:null});
+ option:null,
+ // schwere Formation (höchstens ein Receiver): die Defense erwartet den Lauf
+ schwer:false});
 const neuerSpielzug=()=>Object.assign(G,SPIELZUG());

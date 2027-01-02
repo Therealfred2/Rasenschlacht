@@ -2,7 +2,7 @@
 // Jeder Verteidiger bekommt genau eine Aufgabe als Daten: rush, man, zone oder spy.
 
 // die Ansagen der Computer-Defense im Offense-Modus
-const CALL_SPEC={c2:{cover:"c2"},c3:{cover:"c3"},c4:{cover:"c4"},man:{cover:"man"},blitz:{cover:"man",pressure:"lb"}};
+const CALL_SPEC={c2:{cover:"c2"},c3:{cover:"c3"},c4:{cover:"c4"},man:{cover:"man"},blitz:{cover:"man",pressure:"lb"},runfit:{cover:"runfit"}};
 
 const lbList=list=>list.filter(d=>d.pos=="LB");
 const mikeLast=list=>[...list].sort((a,b)=>(a.tag=="MIKE")-(b.tag=="MIKE"));

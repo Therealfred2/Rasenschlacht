@@ -50,6 +50,7 @@ function dsketch(sel){
 
 // ---------- Computer-Offense ----------
 function cpuPlay(){
+ const trainer=trainerVon("off");if(trainer)return trainerPlay(trainer);
  const togo=yd(G.n-G.fd),r=rnd(),any=cat=>{
   // wer die Triple Option im Buch hat, baut sein Laufspiel darauf auf
   const option=cat=="Lauf"&&buchVon("off")&&PLAYS.find(p=>p.option&&cpuForm(p.form));if(option&&rnd()<B.option.cpu)return option;
@@ -69,7 +70,7 @@ function setupDefense(){
  say(`Gegner: ${FORM[0][pl.form][0]}. Wähle deine Defense und starte mit „Snap!“.`);render()}
 // Gegen einen vermeintlichen Blitz wechselt der QB manchmal auf einen schnellen Pass
 function cpuAudible(){
- if(!blitzing(G.lookSpec)||rnd()>.5)return;
+ if(!blitzing(G.lookSpec)||rnd()>(trainerVon("off")?.audible??.5))return;
  const form=playById(G.pid).form,quick=PLAYS.find(p=>p.form==form&&p.cat=="Kurzer Pass");
  if(quick){G.pid=quick.id;G.play=quick.type;G.routes={...quick.routes}}}
 

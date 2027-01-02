@@ -88,7 +88,7 @@ function tackle(d,c,move,style,hecht){
 // der Ballträger geht zu Boden: Touchdown, Sack, Fumble oder einfach das Ende des Spielzugs
 function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
  const qbHinten=()=>c==G.pl[0]&&c.y>G.los&&!stMode()&&!G.option,T=B.tackle;
- const stick=style=="hit"?skillStufe(d,"hitstick"):0;
+ const stick=style=="hit"?skillStufe(d,"hitstick"):0,blind=blindTreffer(d,c);
  fx(d,hecht?"hecht":stick?"hitstick":"tackle");inc(d,"Tackles");c.down=true;if(move=="truck")c.y-=B.tackle.truckSchub;if(move=="wirbel")c.y+=B.tackle.wirbelVerlust;
  // mit mehr Wucht fällt der Ballträger noch nach vorn (nicht beim Sack)
  // wer mit Hit Stick getroffen wird, kippt nicht mehr nach vorn
@@ -98,6 +98,7 @@ function zuBoden(d,c,{move,style,hecht,mehr,wurf}){
  else if(c.y>G.los)inc(d,"TFL");
  // Ball heraus: beim harten Treffen kann der Würfel allein reichen, sonst die Fumble-Chance (mit Hit Stick höher)
  const wuchtig=()=>d10()+d.a.str-c.a.kon+(move=="stiff"?B.tackle.stiffFumble:0)+B.halten.hart[haltungVon(c)]-skillStufe(c,"haende")>=B.hit.fumbleAb;
- const chance=()=>(fumbleChance(c,style,qbHinten())+stick*B.hitstick.fumble*handschutz(c))*haltFaktor(c,d);
- if(style=="hit"&&wuchtig()||rnd()<chance()){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
- finish(`${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}
+ // aus dem toten Winkel zählt der größere Zuschlag, Hit Stick und Blindside addieren sich nicht
+ const chance=()=>(fumbleChance(c,style,qbHinten())+Math.max(stick*B.hitstick.fumble,blind?B.blind.fumble:0)*handschutz(c))*haltFaktor(c,d);
+ if(style=="hit"&&wuchtig()||rnd()<chance()){inc(d,"FF");umwerfen(c,"tackle");fumble(c,`${blind?"Blindside! ":""}${d.label} schlägt ${c.label} den Ball heraus!`);d.cool=G.t+2;return false}
+ finish(`${blind?"Blindside! ":""}${d.label} ${qbHinten()?"sackt":hecht?"holt mit einem Hechtsprung":"tackelt"} ${c.label}${hecht&&!qbHinten()?" von den Beinen":""} (${wurf}).`,c.y-ENDZONE);return true}

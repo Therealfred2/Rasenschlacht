@@ -79,14 +79,15 @@ function block(p){
 function defense(d){
  if(d.eng||optionWartet(d))return;
  const c=G.carrier,qb=G.pl[0],R=B.reaktion;
- const react=(d.pos=="DL"?0:(d.pos=="LB"?R.lb:R.db)+(7-d.a.run)*R.jeRunAwareness)*(d.aggressive?.4:1);
+ const react=(d.pos=="DL"?0:Math.max(0,(d.pos=="LB"?R.lb:R.db)+(7-d.a.run)*R.jeRunAwareness-(G.schwer?R.schwer:0)))*(d.aggressive?.4:1);
  if(d.attack){if(c&&dist(d,c)<3||dist(d,d.attack)<.4)d.attack=null;else return moveTo(d,d.attack,1.1)}
  if(d.spy&&!(c&&c!=qb)&&!G.air)return moveTo(d,c==qb?c:{x:qb.x,y:G.los-2.5},.95);
  if(d.bite>G.t&&!c&&!G.air)return moveTo(d,{x:d.x,y:G.los-.5});
  if(c&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.t<G.caught+(G.playdef.screen?28:c==qb?B.scramble.merken:G.playdef.bubble?B.screen.bubbleSpaet:0))))return pursue(d,c);
  if(d.rush){const t=G.pass&&d.move?aim(d):qb;if(G.pass)d.since++;return moveTo(d,dist(d,qb)<3?qb:t)}
  if(G.air&&G.air.age>(10-d.a.pas)/2)return moveTo(d,G.air.to,.9);
- if(d.man){const m=d.man;return moveTo(d,{x:m.x,y:m.y-1.2},.93)}
+ // wer einen Mann im Backfield deckt, läuft nicht durch die Line, sondern wartet davor, bis er herauskommt
+ if(d.man){const m=d.man;return moveTo(d,{x:m.x,y:Math.min(m.y-1.2,G.los-R.manWartet)},.93)}
  if(d.zone)playZone(d)}
 // nur der Nächste geht direkt drauf, die anderen halten auf ihrer Seite eine Spur daneben, je näher, desto enger
 function spurNeben(d,c){
@@ -140,10 +141,12 @@ function tick(){
  if(c&&!inBounds(c.x)){G.ausgang.insAus=true;return finish(`${c.label} geht ins Aus.`,c.y-ENDZONE)}
  // wer beim Fang zu Boden ging und nicht berührt wird, steht wieder auf
  if(c?.liegend){if(c.down){if(beruehrt(c,`${c.label} liegt noch.`))return}else{c.liegend=false;say(`${c.label} steht auf und läuft weiter!`)}}
+ // vor dem Tackle: was der QB bis jetzt wahrgenommen hat
+ const druck=G.pass&&!c&&qbMerktDruck();
  if(!c?.liegend&&tackleAttempts(c,holder))return;
  if(G.pass&&!c&&!G.wind&&!G.playdef.draw){
-  const P=B.pass,h=cover(qb),first=G.playdef.first;
-  if(h<P.druckAbstand+qb.a.pas*P.druckJeAwareness+quick()*B.wirkung.quick.frueh&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
+  const P=B.pass,first=G.playdef.first;
+  if(druck&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
   if(qb.roll&&!qb.roll.gefragt&&G.t>=qb.roll.ab+B.lauf.frage){qb.roll.gefragt=true;return askPass("Der QB ist rausgerollt.")}
   if(G.t>=first&&(G.t-first)%P.frageAlle==0)return askPass(G.t<first+P.letzteFrage?"Wohin mit dem Ball?":"Jetzt oder nie!")}
  // die Zeit läuft nur, solange noch niemand mit dem Ball unterwegs ist; notTicks fängt Endlosläufe ab

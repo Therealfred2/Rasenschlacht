@@ -42,7 +42,7 @@ function laufspielStarten(art){
  const grad=clamp(Math.round(teamGrad()),1,MAX_GRAD);
  setMode("game");laufVorher={...spielSetup};
  teamErzeugen("laufgegner",art=="liga"?"Ligateam":`Nachbarn, K ${grad}`,art=="liga"?ligaGrade():grad);
- Object.assign(spielSetup,{myO:"laufbahn",myD:"laufbahn",cpuO:"laufgegner",cpuD:"laufgegner"});laufspiel=true;
+ Object.assign(spielSetup,{myO:"laufbahn",myD:"laufbahn",cpuO:"laufgegner",cpuD:"laufgegner",trainer:{h:null,a:null}});laufspiel=true;
  laufbahnZu();startGame()}
 // zurück zu den Teams, die vorher eingestellt waren
 function laufspielEnde(){
