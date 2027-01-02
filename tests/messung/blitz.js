@@ -1,8 +1,8 @@
 // Messung: Welchen Weg nimmt ein Blitzer zum QB? Seiten: Weg nach außen über den Startpunkt hinaus, Umweg gegenüber der Luftlinie.
 // Der QB wirft hier nie, damit man den ganzen Weg sieht; Sacks und Yards gelten deshalb nur im Vergleich zweier Seiten.
 // Aufruf: node tests/messung/blitz.js [Seite] [Versuche je Druck]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite(process.argv[2]||'index.html');
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel(process.argv[2]);
 console.log((await p.evaluate(N=>{still();computerSpielt();CPU_OFF.pass=()=>go();B.maxTicks=60;B.pass.letzteFrage=99;setMode("def");const out=[];
  for(const pressure of["none","cb","safety","edge","lb","agap"]){const s={n:0,aus:0,weg:0,wegN:0,da:0,zeit:0,auf:0,sack:0,y:0,nah:0,nahN:0};startwert(77);
   for(let i=0;i<N;i++){G.n=30;G.fd=26;G.dn=1;G.nextOff=0;do setupDefense();while(G.play!="pass"||playById(G.pid).draw||playById(G.pid).screen);G.dbluff=null;pickDefense({front:"43",cover:"c1",pressure});

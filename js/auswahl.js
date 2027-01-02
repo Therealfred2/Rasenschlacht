@@ -138,3 +138,25 @@ function defenseControls(){
  if(gameMode())return;
  klappe("Übung einrichten",()=>{teamwahl([["Deine Defense","teamD",TEAMS_D,G.teamD],["Gegner","teamO",TEAMS_O,G.teamO]],(k,v)=>{G[k]=v;setupDefense()});
   buecher([["Dein Playbook","def"],["Playbook des Gegners","off"]],setupDefense)})}
+
+// ---------- Skizze der Ansage gegen die aktuelle Aufstellung ----------
+// Gelb = Rush, Linie = Manndeckung, Fläche = Zone, gestrichelt = Spy oder Flat bei Bedarf
+function dsketch(sel){
+ const keep=G.pl,edgesOff=G.noEdges,frontVorher=G.front;G.pl=keep.filter(p=>p.side==0);
+ alignDefense(sel,{cover:sel.cover,pressure:sel.pressure});
+ const all=G.pl,qb=all[0],los=losY();G.pl=keep;G.noEdges=edgesOff;G.front=frontVorher;
+ const c=el("canvas",{width:504,height:300,className:"preview"}),g=c.getContext("2d");g.scale(2,2);
+ g.fillStyle="#3f7d46";g.fillRect(0,0,252,150);g.fillStyle=COLOR.line;g.fillRect(0,112,252,2);
+ const px=x=>(x+G.off)*12,py=y=>Math.max(8,112+(y-los)*8.5);
+ const path=(a,b,col,dash)=>{g.strokeStyle=col;g.lineWidth=1.8;g.setLineDash(dash||[]);g.beginPath();g.moveTo(px(a.x),py(a.y));g.lineTo(px(b.x),py(b.y));g.stroke();g.setLineDash([])};
+ const dot=(p,col,r)=>{g.beginPath();g.arc(px(p.x),py(p.y),r,0,7);g.fillStyle=col;g.fill()};
+ const defense=all.filter(p=>p.side==1);
+ for(const d of defense)if(d.zone&&Math.hypot(d.zone.x-d.x,d.zone.y-d.y)>.5){g.beginPath();g.ellipse(px(d.zone.x),py(d.zone.y),d.deep?28:20,d.deep?13:10,0,0,7);g.fillStyle=d.deep?"#62b6ff66":"#ffffff33";g.fill();path(d,d.zone,"#ffffff99")}
+ for(const d of defense){
+  if(d.man)path(d,d.man,"#fff");
+  if(d.flat!=null)path(d,{x:d.flat,y:los-2},"#fff",[5,3]);
+  if(d.spy)path(d,qb,COLOR.qb,[5,3]);
+  if(d.rush){const end={x:d.x+(qb.x-d.x)*.4,y:los+.8};path(d,end,COLOR.qb);dot(end,COLOR.qb,2.5)}}
+ for(const p of all.filter(p=>p.side==0))dot(p,COLOR.offense,4);
+ for(const d of defense){dot(d,COLOR.defense,5.5);g.strokeStyle="#fff";g.lineWidth=1;g.stroke()}
+ return c}

@@ -1,7 +1,7 @@
 // Messung: Wie gut laufen die Formationen (gegen die neutrale Defense) und wie gut halten die Fronts (gegen die neutrale Offense)?
 // Aufruf: node tests/messung/formationen.js [Seite] [Versuche je Spielzug]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite(process.argv[2]||'index.html');
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel(process.argv[2]);
 console.log(await p.evaluate(N=>{still();computerSpielt();const KEYS=["Passversuche","Pässe komplett","Passing Yards","Sacks kassiert"],sum=k=>Object.values(G.st||{}).reduce((a,v)=>a+(v[k]||0),0);
  const neu=()=>({r:0,ry:0,rn:0,p:0,py:0,a:0,c:0,s:0}),zeile=(n,g)=>`${n.padEnd(20)} Lauf ${(g.ry/(g.r||1)).toFixed(1)} (<=0 ${(g.rn/(g.r||1)*100).toFixed(0)} %)   Pass komplett ${(g.c/(g.a||1)*100).toFixed(0)} %, ${(g.py/(g.p||1)).toFixed(1)} je Spielzug, Sack ${(g.s/(g.p||1)*100).toFixed(1)} %   n=${g.r+g.p}`;
  const spiele=(g,pl)=>{const v=KEYS.map(sum);snap();ablaufen();const[a,c,,s]=KEYS.map((k,i)=>sum(k)-v[i]),y=G.gain||0;if(pl.type=="pass"){g.p++;g.py+=y;g.a+=a;g.c+=c;g.s+=s}else{g.r++;g.ry+=y;if(y<=0)g.rn++}};

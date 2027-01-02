@@ -1,10 +1,10 @@
 // BEWEGUNG: wohin jeder nach dem Snap läuft, und der Takt des Spielzugs.
 
 // ---------- Spieluhr ----------
-function go(){G.phase="live";clearInterval(timer);timer=setInterval(()=>{takt()();render(true)},TEMPO[einstellung.tempo][1])}
+function go(){G.phase="live";BILD.starte()}
 // wie go(), zeigt vorher aber die Aufstellung beim Start
 function anpfiff(){G.phase="live";render();go()}
-function ask(text,options){G.phase="ask";clearInterval(timer);say(text);G.options=options;render()}
+function ask(text,options){G.phase="ask";BILD.halte();say(text);G.options=options;render()}
 // ---------- Laufen ----------
 function moveTo(p,t,f=1){const dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy),s=Math.min(l,p.sp*f);
  if(l>.01){p.x=runX(p.x+dx/l*s);p.y=runY(p.y+dy/l*s)}}

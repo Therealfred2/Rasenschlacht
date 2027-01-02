@@ -1,5 +1,5 @@
 // Messung: jeder Druck gegen Läufe und Pässe aus schweren und weiten Formationen, 1. und 10. Aufruf: node tests/messung/druck.js [Spielzüge je Zeile] [Code vorher]
-const {seite}=require('../helfer');(async()=>{const{b,p,err}=await seite();if(process.argv[3])await p.evaluate(process.argv[3]);console.log(await p.evaluate(N=>{still();computerSpielt();const out=[];setMode("def");
+const {spiel}=require('../kern');(async()=>{const{b,p,err}=await spiel();if(process.argv[3])await p.evaluate(process.argv[3]);console.log(await p.evaluate(N=>{still();computerSpielt();const out=[];setMode("def");
 const GR={schwer:[0,1,2],weit:[7,8,10]};
 for(const[pressure,cover]of[["none","c3"],["none","c1"],["lb","c1"],["agap","c1"],["edge","c1"],["cb","c1"],["safety","c1"],["zblitz","c3"]]){const r=[];
  for(const[gr,formen]of Object.entries(GR))for(const art of["run","pass"]){const pool=PLAYS.filter(q=>formen.includes(q.form)&&q.type==art&&q.cat!="Tiefer Pass"&&!q.reverse||formen.includes(q.form)&&art=="run"&&q.type=="toss");startwert(5);let n=0,y=0,neg=0,zehn=0;

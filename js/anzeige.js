@@ -8,14 +8,7 @@ function btn(label,fn,on){const b=document.createElement("button");b.className="
  if(typeof on=="boolean")b.setAttribute("aria-pressed",on);b.onclick=fn;$("ctl").append(b);return b}
 const el=(tag,props)=>Object.assign(document.createElement(tag),props);
 function controls(){$("ctl").innerHTML="";knoepfe();aktionsleiste()}
-function knoepfe(){
- if(G.phase=="ask")entscheidungen(G.options);
- if(gameMode()&&["setup","post","over"].includes(G.phase))return gameControls();
- if(stMode()&&G.phase!="ask")return ART[spielart()].knoepfe();
- if(G.phase=="pre"){if(defMode())defenseControls();else preSnapControls();const bar=$("ctl").querySelector(".bar");$("ctl").append(bar)}
- if(drillMode()&&(G.phase=="post"||G.phase=="over"))return drillControls();
- if(G.phase=="post")btn(G.newDrive&&G.drive==4?"Ergebnis":G.newDrive?"Nächster Drive":"Nächster Spielzug",next,"go");
- if(G.phase=="over")btn("Neues Spiel",newGame,"go")}
+const leisteNachUnten=()=>$("ctl").append($("ctl").querySelector(".bar"));
 
 // ---------- Spielfeld ----------
 const cv=$("cv");let cam=0,cell=20,ROWS=28;
@@ -149,7 +142,6 @@ function helmet(g,p,x,y){
 // Symbole: kurz nach einer Aktion, bei Rushern solange sie ihren Move ausführen
 // Zeichen am Helm und am Ball; die der Skills stehen bei den Skills (skills.js)
 const SYM={hoch:"▲",niedrig:"▼",schlecht:"✕",speed:"»",bull:"▲",inside:"↩",shed:"!",pancake:"✸",broke:"✱",tackle:"✕",throw:"➶",catch:"✓",pull:"⇢",...Object.fromEntries(Object.entries(SKILL).map(([k,s])=>[k,s.sym]))};
-const fx=(p,k)=>p.fx={k,until:(G.t||0)+9};
 function symbol(p){if(G.phase=="pre")return;if(p.fx&&p.fx.until>G.t)return SYM[p.fx.k];if(p.down)return;
  if(p.pull)return SYM.pull;if(p.side&&G.pass&&p.move&&!G.air&&!G.carrier)return SYM[p.move]}
 
@@ -160,7 +152,7 @@ function schlussAnzeige(){
  $("s").classList.toggle("schluss",drillMode()||gameMode()&&G.phase!="over"&&lastTwo());
  b.hidden=!(gameMode()&&G.warnung);
  if(!b.hidden){b.lastElementChild.textContent=`${G.quarter}. Viertel · ${clockText(G.clock)} · Die Uhr steht`;b.onclick=()=>{G.warnung=false;b.hidden=true}}}
-function render(ticking){
+function bildZeichnen(ticking){
  kopfzeile();schlussAnzeige();nachOben();
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
@@ -175,5 +167,12 @@ cv.onpointermove=e=>{if(e.pointerType!="mouse")return;const q=fieldPoint(e),p=ne
  if(k!=G.hover){G.hover=k;profile()}};
 cv.onpointerleave=()=>{G.hover=null;profile()};
 addEventListener("resize",()=>draw());
+// ---------- Anschluss an die Spiellogik (js/schnittstelle.js) ----------
+let timer;
+function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
+Object.assign(BILD,{zeichne:bildZeichnen,farben:paint,
+ meldung(text){$("msg").textContent=text},
+ starte(){clearInterval(timer);timer=setInterval(()=>{takt()();render(true)},TEMPO[einstellung.tempo][1])},
+ halte(){clearInterval(timer)}});
 farbenSetzen(farbreihe);ansichtSetzen();einstellungen();newGame();
 menueAuf();

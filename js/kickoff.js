@@ -11,10 +11,10 @@ const koKicker=()=>stPlayer(koSetup.kicker);
 
 function startKo(){Object.assign(G,{st:{},note:""});newKo()}
 function newKo(){
- clearInterval(timer);const kickingOff=G.kickingOff;neuerSpielzug();
+ BILD.halte();const kickingOff=G.kickingOff;neuerSpielzug();
  stSetup.role=koSetup.role;
  Object.assign(G,{kickingOff,phase:"pre",set:true,play:"ko",n:kickingOff||26,fd:0,dn:1,off:0,nextOff:0,pl:[],sel:null,aim:"normal",two:false,newDrive:false});
- paint(koSetup.role=="punt");
+ BILD.farben(koSetup.role=="punt");
  G.cpuFront=rnd()<.9?"return":"hands";
  line(0,[...KO_COVER,[koSetup.kicker,1.2,10]]);line(1,KO_RETURN[koSetup.role=="return"?koSetup.front:G.cpuFront]);
  for(const p of G.pl)fillSkills(p);
@@ -87,7 +87,7 @@ function onsideBall(){
  koDead(`${p.label} sichert den Onside Kick.`,40-ort,{x:land.x})}
 // Ball tot: n = Abstand der Mannschaft, die jetzt den Ball hat, zu ihrer Ziel-Endzone, x = Spalte (ohne Angabe Feldmitte)
 function koDead(text,n,{behalten,x}={}){
- clearInterval(timer);G.phase="post";G.air=null;
+ BILD.halte();G.phase="post";G.air=null;
  G.puntResult={n,behalten:!!behalten,off:x==null?0:behalten?seitlich(x):-seitlich(x)};
  say(`${text} ${behalten?"Das Kickoff-Team":"Das Return-Team"} beginnt an der ${eigene(n)}.`);
  if(G.kickingOff)return koDone(0);
@@ -108,22 +108,12 @@ function startKickoff(k,text="",n=26){
  Object.assign(G,{poss:k,kickingOff:n,punting:false,kicking:false,plan:null,try:null,two:false,running:false,huddle:true,newDrive:false});
  G.teamO=mine?spielSetup.myO:spielSetup.cpuO;G.teamD=mine?spielSetup.cpuD:spielSetup.myD;
  koSetup.role=mine?"punt":"return";koSetup.kicker=teamKicker();newKo();
- say(`${text} ${$("msg").textContent}`.trim());render()}
+ say(`${text} ${G.msg}`.trim());render()}
 // Uhr, Punkte und Ballbesitz nach dem Kickoff; ohne Return läuft keine Zeit ab
 function koDone(secs){
  const o=G.poss,d=other(o),x=G.puntResult,ball=(poss,n)=>({poss,n,off:x.off||0});
  G.clock=Math.max(0,G.clock-secs);G.running=false;G.kicked=false;G.plan=null;
- if(x.td&&!x.behalten){G.pts[d]+=6;G.try=d;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+ if(x.td&&!x.behalten){G.pts[d]+=6;G.try=d;say(`${G.msg} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
  G.plan=x.behalten?ball(o,x.n):x.fumble?x.n<=.5?{poss:o,n:32,off:0}:ball(o,40-x.n):ball(d,x.n);
  endOfPlay("")}
-function koControls(){
- if(G.phase=="post"&&!G.kickingOff)return btn("Nächster Kickoff",newKo,"go");
- if(G.phase!="pre")return;
- const set=(k,v)=>()=>{koSetup[k]=v;newKo()};
- if(!G.kickingOff)chips("Rolle",[["Du kickst",koSetup.role=="punt",set("role","punt")],["Du returnst",koSetup.role=="return",set("role","return")]]);
- if(koSetup.role=="punt"){
-  chips("Kick",Object.entries(KO_KICKS).map(([k,l])=>[l,koSetup.kick==k,()=>{koSetup.kick=k;render()}]));
-  if(!G.kickingOff)chips("Kicker",["K1","K2","K3"].map(id=>[`${spielerDaten(id).name} (${spielerDaten(id).art})`,koSetup.kicker==id,set("kicker",id)]));
-  btn("Kickoff!",kickoff,"go")}
- else{chips("Aufstellung",Object.entries(KO_FRONTS).map(([k,l])=>[l,koSetup.front==k,set("front",k)]));btn("Bereit!",kickoff,"go")}}
 const koStatus=()=>`Special Teams: ${koSetup.role=="punt"?"Du kickst":"Du returnst"}, Kickoff.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;

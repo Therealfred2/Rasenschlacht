@@ -19,12 +19,12 @@ const eigene=n=>ort(n,"eigenen","gegnerischen")||"Mittellinie";
 
 function startSpecial(){Object.assign(G,{st:{},note:""});newPunt()}
 function newPunt(){
- clearInterval(timer);
+ BILD.halte();
  // im Spiel gelten der echte Ort und die echte Distanz
  const spot=G.punting?G.n:stSetup.spot,fd=G.punting?G.fd:Math.max(0,spot-2);
  const punting=G.punting;neuerSpielzug();
  Object.assign(G,{punting,newDrive:false,phase:"pre",set:true,play:"punt",n:spot,fd,aim:"normal",two:false,dn:4,off:0,nextOff:0,pl:[],sel:null,t:0,playdef:{}});
- paint(stSetup.role=="punt");
+ BILD.farben(stSetup.role=="punt");
  line(0,PUNT_TEAM);G.cpuFront=pickFront();line(1,RETURN_TEAMS[stSetup.role=="return"?stSetup.front:G.cpuFront]);
  for(const p of G.pl)fillSkills(p);
  gunnerTempo();
@@ -54,10 +54,10 @@ function pickFront(){const r=rnd();return r<.25?"block":r<.85?"return":"sicher"}
 // ---------- Im ganzen Spiel ----------
 function startPunt(text=""){
  G.punting=true;stSetup.role=G.poss=="h"?"punt":"return";newPunt();
- if(text){say(`${text} ${$("msg").textContent}`);render()}}
+ if(text){say(`${text} ${G.msg}`);render()}}
 // wertet den Punt aus: Punkte, Uhr und wer als Nächstes wo den Ball hat
 function puntDone(){
- const o=G.poss,d=other(o),r=G.puntResult,m=$("msg").textContent,ball=(poss,n,off=0)=>({poss,n,off});
+ const o=G.poss,d=other(o),r=G.puntResult,m=G.msg,ball=(poss,n,off=0)=>({poss,n,off});
  const secs=B.uhr.kick+(G.flipped||G.play=="fake"?Math.max(0,Math.round((G.t-(G.flipped?30:0))/10)):0);
  G.clock=Math.max(0,G.clock-secs);G.running=false;G.newDrive=false;G.plan=null;G.kicked=false;
  const touchdown=wer=>{G.pts[wer]+=6;G.try=wer;say(`${m} ${wer=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);render()};
@@ -179,7 +179,7 @@ function recordPunt(n,{returned,touchback}={}){
 // Ball tot: n = Abstand des neuen Offense-Teams zur Endzone, x = Spalte, in der er liegt (ohne Angabe Feldmitte).
 // off im Ergebnis ist immer aus Sicht der Mannschaft, die jetzt den Ball hat
 function deadPunt(text,n,{behalten,touchback,x}={}){
- clearInterval(timer);G.phase="post";G.air=null;
+ BILD.halte();G.phase="post";G.air=null;
  recordPunt(n,{touchback});
  const wer=behalten?"Das Punt-Team":"Das Return-Team";
  say(`${text} Punt ${fmt(Math.max(0,G.punt.yards))} Yards. ${wer} beginnt an der ${eigene(behalten?40-n:n)}.`);
@@ -187,7 +187,7 @@ function deadPunt(text,n,{behalten,touchback,x}={}){
  if(G.punting)return puntDone();
  render()}
 function blockedPunt(r){
- inc(r,"Geblockte Punts");fx(r,"shed");clearInterval(timer);G.phase="post";
+ inc(r,"Geblockte Punts");fx(r,"shed");BILD.halte();G.phase="post";
  const spot=stPlayer("P1").y-ENDZONE,td=d10()>=B.st.blockTdAb,p=stPlayer("P1");
  inc(p,"Punts");inc(p,"Geblockt");inc(p,"Netto Yards",yd(G.n+(td?0:clamp(40-spot,1,39))-40));
  say(`${r.label} blockt den Punt! ${td?"TOUCHDOWN für das Return-Team!":`Das Return-Team übernimmt an der ${eigene(clamp(40-spot,1,39))}.`}`);
@@ -199,7 +199,7 @@ function blockedPunt(r){
 // Feld um 180 Grad drehen und die Seiten tauschen
 function flipField(){
  for(const p of G.pl){p.x=21-p.x;p.y=48-p.y;p.side=1-p.side;p.eng=null;p.target=null;p.man=null;p.zone=null;p.rush=false;p.flat=null;p.spy=false;p.aggressive=false;p.deep=false;p.attack=null;p.pull=null;p.route=null;p.wp=null;p.confused=false;p.playBall=false}
- G.flipped=true;paint(stSetup.role=="return")}
+ G.flipped=true;BILD.farben(stSetup.role=="return")}
 function startReturn(){
  const ret=ret1();flipField();
  for(const p of G.pl){p.cool=0;p.next=0;p.stun=Math.min(p.stun,4);p.sp*=p==ret?B.st.returnerTempo:p.side?B.st.deckungTempo:1} // die Uhr des Spielzugs beginnt neu
@@ -208,7 +208,7 @@ function startReturn(){
  returnAss(ret);say(`${ret.label} fängt und läuft los!`);render();go()}
 // Ende eines Returns oder Fakes (ersetzt die normale Down-Auswertung)
 function stOver(text){
- clearInterval(timer);G.phase="post";
+ BILD.halte();G.phase="post";
  const msg=text.replace(/ \+\d+ Punkte\./,"").replace(/ [+-]?[\d,]+ Yards(, First Down!|\.)/,"").replace(" Turnover on Downs.","");
  if(G.play=="fake"){
   const{td,first,safety}=G.ausgang,erreicht=td||first;
@@ -223,18 +223,4 @@ function stOver(text){
   say(`${msg} Punt ${fmt(G.punt.yards)} Yards, Return ${fmt(y)} Yards.`)}
  if(G.punting||G.kicking)return puntDone();
  render()}
-function puntControls(){
- if(G.phase=="post"&&!G.punting)return btn("Nächster Punt",newPunt,"go");
- if(G.phase!="pre")return;
- const set=(k,v)=>()=>{stSetup[k]=v;newPunt()};
- if(!G.punting){chips("Rolle",[["Du puntest",stSetup.role=="punt",set("role","punt")],["Du returnst",stSetup.role=="return",set("role","return")]]);
- chips("Ball",[[32,"eigene 20"],[26,"eigene 35"],[20,"Mittellinie"]].map(([n,l])=>[l,stSetup.spot==n,set("spot",n)]))}
- if(stSetup.role=="punt"){
-  if(!G.punting)chips("Punter",["P1","P2","P3"].map(id=>[`${spielerDaten(id).name} (${spielerDaten(id).art})`,stSetup.punter==id,set("punter",id)]));
-  chips("Punt",Object.entries(KICKS).map(([k,l])=>[l,stSetup.kick==k,()=>{stSetup.kick=k;render()}]));
-  btn("Punt!",()=>snapPunt(false),"go");btn("Fake: laufen",()=>snapPunt(true));
-  if(G.punting)btn("Zurück zum Playbook",()=>{G.punting=false;nextDown()})}
- else{
-  chips("Aufstellung",Object.entries(FRONTS_ST).map(([k,l])=>[l,stSetup.front==k,set("front",k)]));
-  btn("Snap!",()=>snapPunt(false),"go")}}
 const stStatus=()=>`Special Teams: ${stSetup.role=="punt"?"Du puntest":"Du returnst"}, Punt von der ${eigene(stSetup.spot)}.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;

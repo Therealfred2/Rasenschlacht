@@ -1,7 +1,7 @@
 // Messung: Triple Option gegen verschiedene Defenses, wer den Ball trägt und was es bringt, neben Inside Zone und Toss.
 // Aufruf: node tests/messung/option.js [Versuche je Defense] [Code, der vorher in der Seite läuft]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite();if(process.argv[3])await p.evaluate(process.argv[3]);
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel();if(process.argv[3])await p.evaluate(process.argv[3]);
 console.log(await p.evaluate(N=>{still();computerSpielt();const out=[],LAUF=[["option",20],["zone",20],["zone",0],["ozone",0],["toss",0]];
  const zeile=(n,g)=>{const pc=(a,b=g.n)=>Math.round(100*a/(b||1))+" %";return`${n.padEnd(26)} n=${g.n}  Ø ${(g.y/g.n).toFixed(1)}  <=0 ${pc(g.neg)}  4+ ${pc(g.vier)}  10+ ${pc(g.zehn)}  20+ ${pc(g.zw)}  Fumble ${pc(g.fum)}`};
  const neu=()=>({n:0,y:0,neg:0,vier:0,zehn:0,zw:0,fum:0}),dazu=(g,y)=>{g.n++;g.y+=y;if(y<=0)g.neg++;if(y>=4)g.vier++;if(y>=10)g.zehn++;if(y>=20)g.zw++;if(G.ausgang.fumble||/Fumble|misslingt|wackelt/.test(G.letzter||""))g.fum++};

@@ -1,6 +1,6 @@
 // Messung: Hebel und Get Low im Block, auch mit kleinen Linemen. Aufruf: node tests/messung/hebel.js [. [Versuche]]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite();
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel();
 console.log(await p.evaluate(N=>{still();computerSpielt();const out=[];
  const H0={...B.hebel},orig={};for(const[k,q]of Object.entries({...OFFP,...DEFP}))orig[k]=q.skills;
  const stufe=s=>{for(const[k,q]of Object.entries({...OFFP,...DEFP})){const x={...(orig[k]||{})};delete x.getlow;if(s&&orig[k]?.getlow)x.getlow=s;q.skills=x}};

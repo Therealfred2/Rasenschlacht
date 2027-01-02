@@ -1,6 +1,6 @@
 // Messung: Trainer gegeneinander mit gleichen Spielern (Falken gegen Liga), ganze Spiele. "neutral" ist der Coach ohne Profil.
 // Aufruf: node tests/messung/trainer.js [Spiele je Paarung] [Paarungen wie rammer:neutral,rammer:falken] [Code vorher]
-const {chromium,path,inDerSeite}=require('../helfer'),os=require('os');
+const {verteilt}=require('../kern');
 const N=+process.argv[2]||200,P=(process.argv[3]||"rammer:neutral,falken:neutral,rammer:falken").split(","),VOR=process.argv[4]||"";
 function block({paar,seed,anzahl}){
  still();computerSpielt();startwert(seed);window.draw=()=>{};const[x,y]=paar.split(":").map(k=>k=="neutral"?null:k);
@@ -19,13 +19,12 @@ function block({paar,seed,anzahl}){
      else{s.def++;if(blitzing(G.spec))s.blitz++}
      const eigen=G.poss==X;snap();ablaufen(l=>l[0]);if(eigen){const y=G.gain||0;s.yd+=y;if(pl.cat=="Lauf")s.yl+=y;else s.yp+=y}continue}
     ablaufen(l=>l[0])}
-   else{$("ctl").innerHTML="";knoepfe();const l=document.querySelectorAll('#ctl .btn');if(!l.length)break;l[0].click()}}
+   else if(!weiter())break}
   if(G.phase!="over"){s.ab++;continue}
   s.n++;const d=(t?-1:1)*(G.pts.h-G.pts.a);s.px+=t?G.pts.a:G.pts.h;s.py+=t?G.pts.h:G.pts.a;s.sieg+=d>0?1:d?0:.5}
  return s}
-(async()=>{const b=await chromium.launch(),err=[],jobs=P.flatMap((paar,k)=>Array.from({length:Math.ceil(N/10)},(_,i)=>({paar,seed:k*1000+i+1,anzahl:10}))),erg={};
- await Promise.all(Array.from({length:os.cpus().length},async()=>{let j;while(j=jobs.shift()){const p=await b.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+path.resolve(__dirname,'../../index.html'));await p.evaluate(inDerSeite);if(VOR)await p.evaluate(VOR);
-  const s=await p.evaluate(block,j).catch(e=>(err.push(e.message.slice(0,300)),null));await p.close();const e=erg[j.paar]||={};for(const k in s||{})e[k]=(e[k]||0)+s[k]}}));
+(async()=>{const jobs=P.flatMap((paar,k)=>Array.from({length:Math.ceil(N/10)},(_,i)=>({paar,seed:k*1000+i+1,anzahl:10}))),erg={};
+ const{err}=await verteilt(jobs,block,{vor:VOR,fertig(s,j){const e=erg[j.paar]||={};for(const k in s)e[k]=(e[k]||0)+s[k]}});
  for(const k of P){const e=erg[k];if(!e?.n){console.log(k,"nichts");continue}const q=e.sieg/e.n,pc=(a,b)=>Math.round(100*a/b)+" %",sp=e.play;
   console.log(`${k.padEnd(18)} gewinnt ${pc(e.sieg,e.n)} ±${(196*Math.sqrt(q*(1-q)/e.n)).toFixed(0)}  ${(e.px/e.n).toFixed(1)} : ${(e.py/e.n).toFixed(1)}  n=${e.n} ab ${e.ab} | Lauf ${pc(e.lauf,sp)} kurz ${pc(e.k,sp)} mittel ${pc(e.m,sp)} tief ${pc(e.t,sp)} | je Spielzug ${(e.yd/sp).toFixed(1)}, Lauf ${(e.yl/e.lauf).toFixed(1)}, Pass ${(e.yp/(sp-e.lauf)).toFixed(1)} | 3. und lang Lauf ${pc(e.d3l,e.d3)} | 4. Versuch ${(e.vier/e.n).toFixed(1)} je Spiel | Blitz ${pc(e.blitz,e.def)}`)}
- console.log(JSON.stringify(err.slice(0,3)));await b.close()})();
+ console.log(JSON.stringify(err.slice(0,3)));})();

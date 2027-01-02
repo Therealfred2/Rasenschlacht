@@ -15,12 +15,11 @@ function twoMinute(vorher){
  const s=B.spiel.schlussPhase;
  if(!gameMode()||!lastTwo()||G.warned==G.quarter||vorher<=s)return false;
  G.warned=G.quarter;G.warnung=true;G.running=false;return true}
-function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
 
 function startGame(){
  Object.assign(G,{phase:"setup",pts:{h:0,a:0},to:{h:3,a:3},quarter:1,clock:spielSetup.qlen,running:false,muede:{},ruht:{},hand:{},warned:0,warnung:false,huddle:true,plan:null,aim:"normal",pl:[],
   dstat:{plays:0,yards:0,sacks:0,turnovers:0,td:0},dsel:{front:"43",cover:"c3",pressure:"none"},dbluff:null,poss:"h",n:30,fd:26});
- G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;paint(true);setup();G.phase="setup";
+ G.teamO=spielSetup.myO;G.teamD=spielSetup.cpuD;BILD.farben(true);setup();G.phase="setup";
  say(laufspiel?"Wähle die Länge der Viertel und starte mit dem Anstoß.":"Stell die Teams ein und starte mit dem Anstoß.");render()}
 function kickoffGame(){
  coachVergessen();
@@ -30,7 +29,7 @@ function kickoffGame(){
 function startPossession(plan,text){
  G.poss=plan.poss;G.n=clamp(plan.n,.8,39.96);G.dn=1;G.fd=Math.max(0,G.n-4);G.nextOff=plan.off||0;
  G.running=false;G.huddle=true;G.newDrive=false;G.plan=null;G.two=!!plan.two;G.try=null;G.sel=null;G.aim="normal";
- const mine=G.poss=="h";G.teamO=mine?spielSetup.myO:spielSetup.cpuO;G.teamD=mine?spielSetup.cpuD:spielSetup.myD;paint(mine);
+ const mine=G.poss=="h";G.teamO=mine?spielSetup.myO:spielSetup.cpuO;G.teamD=mine?spielSetup.cpuD:spielSetup.myD;BILD.farben(mine);
  nextDown(text)}
 // der nächste Versuch desselben Drives
 function nextDown(text=""){
@@ -43,8 +42,8 @@ function nextDown(text=""){
   setupDefense();
   const d=G.dn==4?cpuFourth():"go";
   if(d=="punt")return startPunt(text.trim());
-  if(d=="fg"){startKick();say(`${text} ${$("msg").textContent}`.trim())}
-  else say(`${text} ${$("msg").textContent}`.trim())}
+  if(d=="fg"){startKick();say(`${text} ${G.msg}`.trim())}
+  else say(`${text} ${G.msg}`.trim())}
  render()}
 // 4th Down des Computers
 function cpuFourth(){
@@ -67,9 +66,9 @@ function gameOver(){
   G.running=false;
   const wechsel=(n,poss=d,off=0)=>({poss,n,off});
   // nach dem Touchdown kommt erst der Zusatzversuch, auch wenn die Uhr abgelaufen ist
-  if(a.td){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${$("msg").textContent} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+  if(a.td){G.pts[o]+=6;G.try=o;G.turnSpot=null;say(`${G.msg} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
   if(a.safety){G.pts[d]+=2;G.plan={kickoff:o,n:32}}
-  else if(a.defTd){G.pts[d]+=6;G.try=d;G.turnSpot=null;say(`${$("msg").textContent} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+  else if(a.defTd){G.pts[d]+=6;G.try=d;G.turnSpot=null;say(`${G.msg} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
   else if(a.interception||a.fumble){const spot=G.turnSpot;G.plan=spot<=.5?wechsel(32):wechsel(40-spot,d,-G.turnOff)}
   else G.plan=wechsel(40-G.n,d,G.nextOff?-G.nextOff:0); // Fumble, Downs
   G.turnSpot=null}
@@ -80,13 +79,13 @@ function gameOver(){
 function endOfPlay(extra){
  if(G.clock<=0){
   G.running=false;
-  if(G.quarter==4){G.phase="over";const r=lead("h");say(`${$("msg").textContent}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
+  if(G.quarter==4){G.phase="over";const r=lead("h");say(`${G.msg}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
   G.quarter++;G.clock=spielSetup.qlen;if(G.quarter==3){G.muede={};G.ruht={};G.hand={}}else erholen(B.muede.viertel);
   if(G.quarter==3){G.to={h:3,a:3};G.plan={kickoff:G.first};extra+=" Halbzeit."}
   else extra+=" Viertelende."}
  else if(G.plan)extra+=G.plan.kickoff?G.plan.kickoff=="h"?" Du kickst an.":" Der Gegner kickt an.":G.plan.poss=="h"?" Du bekommst den Ball.":" Der Gegner bekommt den Ball.";
  else extra+=G.running?" Die Uhr läuft.":" Die Uhr steht.";
- say($("msg").textContent+extra);render()}
+ say(G.msg+extra);render()}
 // Zusatzversuch: Extrapunkt als Kick (js/fieldgoal.js), die Two-Point Conversion von der 2 gespielt
 function extraPoint(){startKick(true)}
 function goForTwo(){startPossession({poss:G.try,n:.8,two:true},"Two-Point Conversion von der 2.")}
@@ -135,24 +134,3 @@ function gameSpike(){
  const warnung=twoMinute(vorher);
  if(G.clock<=0)return clockOut();
  G.huddle=false;nextDown(`${warnung?"Two-Minute Warning! ":""}Spike. Die Uhr steht.`)}
-function gameControls(){
- if(G.phase=="setup"){
-  chips("Viertel",Object.entries(QUARTERS).map(([k,l])=>[l,spielSetup.qlen==k,()=>{spielSetup.qlen=+k;startGame()}]));
-  if(laufspiel){hinweis(`Gegner: ${TEAMS_O[spielSetup.cpuO].name}`);return btn("Anstoß",kickoffGame,"go")}
-  const waehle=(k,v)=>{spielSetup[k]=v;startGame()};
-  teamwahl([["Deine Offense","myO",TEAMS_O,spielSetup.myO],["Deine Defense","myD",TEAMS_D,spielSetup.myD]],waehle,"ich");
-  teamwahl([["Offense des Gegners","cpuO",TEAMS_O,spielSetup.cpuO],["Defense des Gegners","cpuD",TEAMS_D,spielSetup.cpuD]],waehle,"er");
-  const tr=spielSetup.trainer.a;chips("Trainer des Gegners",[[null,"Wie das Team"],...Object.entries(TRAINER).map(([k,t])=>[k,t.name])].map(([k,l])=>[l,tr==k,()=>{spielSetup.trainer.a=k;startGame()}]));
-  if(tr)hinweis(`${trainerText(tr)} ${TRAINER[tr].stil}`);
-  return btn("Anstoß",kickoffGame,"go")}
- if(G.phase=="over"&&laufspiel)return btn("Zur Auswertung",laufspielAuswerten,"go");
- if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");
- if(G.try=="h"){btn("Extrapunkt",extraPoint,"go");return btn("Two-Point Conversion",goForTwo)}
- if(G.try)return btn("Weiter",cpuTry,"go");
- if(G.plan)return btn("Weiter",()=>gameNext(),"go");
- const to=()=>{if(G.to.h)btn(`Timeout (${G.to.h})`,()=>gameNext("timeout"))};
- if(G.poss=="h"&&G.running){
-  btn(`Huddle (${B.uhr.huddle} s)`,()=>gameNext("huddle"),"go");btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>gameNext("hurry"));to();
-  if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,gameSpike)}
- else if(G.running){btn("Weiter",()=>gameNext("huddle"),"go");to()}
- else btn("Nächster Spielzug",()=>gameNext("huddle"),"go")}

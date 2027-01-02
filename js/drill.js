@@ -21,7 +21,7 @@ function drillOver(){
  G.clock=Math.max(0,G.clock-secs);G.kicked=false;
  G.running=!!holder&&!G.ausgang.insAus&&!G.ausgang.td;
  const ende=G.newDrive||G.clock<=0;
- say(`${$("msg").textContent} ${ende?drillResult():G.running?"Die Uhr läuft.":"Die Uhr steht."}`);render()}
+ say(`${G.msg} ${ende?drillResult():G.running?"Die Uhr läuft.":"Die Uhr steht."}`);render()}
 // Wie es weitergeht, solange die Uhr läuft
 function drillNext(choice){
  if(choice=="timeout"){G.timeouts--;G.running=false}
@@ -35,11 +35,3 @@ function spike(){
  G.clock=Math.max(0,G.clock-B.uhr.spike);G.dn++;G.running=false;
  if(G.clock<=0){drillResult();say(`Die Zeit ist abgelaufen. ${G.result}`);return render()}
  setup();G.huddle=false;say("Spike. Die Uhr steht.");render()}
-function drillControls(){
- if(G.phase=="over")return btn("Neuer Drill",()=>setMode("drill"),"go");
- if(G.running){
-  btn(`Huddle (${B.uhr.huddle} s)`,()=>drillNext("huddle"),"go");
-  btn(`No Huddle (${B.uhr.noHuddle} s)`,()=>drillNext("hurry"));
-  if(G.timeouts)btn(`Timeout (${G.timeouts})`,()=>drillNext("timeout"));
-  if(G.dn<4)btn(`Spike (${B.uhr.spike} s, kostet 1 Down)`,spike);
- }else btn("Nächster Spielzug",()=>drillNext("huddle"),"go")}

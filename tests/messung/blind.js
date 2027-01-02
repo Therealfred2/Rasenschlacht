@@ -1,7 +1,7 @@
 // Messung: Sacks und Fumbles beim Pass, getrennt nach der Seite, von der der Rusher kommt; dazu schwacher und starker Left Tackle.
 // Aufruf: node tests/messung/blind.js [. [Versuche je Spielzug]]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite();
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel();
 console.log(await p.evaluate(N=>{still();computerSpielt();const out=[];let c,lt;
  const zb=window.zuBoden;window.zuBoden=function(d,q){const hinten=q==G.pl[0]&&q.y>G.los&&!G.carrier;
   if(hinten){c.seite=d.x<q.x?"links":"rechts";c.blind=typeof blindTreffer!="undefined"&&blindTreffer(d,q)}return zb.apply(this,arguments)};

@@ -1,7 +1,7 @@
 // Messung: Jedes Playbook gegen jedes andere, mit gleich starken Spielern. Ganze Drives, beide Seiten spielt der Computer.
 // Aufruf: node tests/messung/playbooks.js [Seite] [Spielzüge je Paarung]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite(process.argv[2]||'index.html');
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel(process.argv[2]);
 console.log(await p.evaluate(N=>{still();computerSpielt();const K=Object.keys(PLAYBOOKS),neu=()=>({n:0,y:0,fd:0,dr:0}),off={},def={},eigen={},eigenD={};let wer,gegen;startwert(5);setMode("def");
  for(const o of K)for(const d of K){buchWahl.off=o;buchWahl.def=d;let dn=1,rest=10,n=30;for(let i=0;i<N;i++){
    G.dn=dn;G.n=n;G.fd=Math.max(0,n-rest/2.5);G.nextOff=0;setupDefense();const pl=playById(G.pid),front=cpuFront(PLAYBOOKS[d]);

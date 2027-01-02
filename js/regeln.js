@@ -26,9 +26,8 @@ function downText(){
  const weg=yd(G.n-G.fd),ganz=Math.round(weg);
  return`${G.dn}. & ${weg<.5?"Inches":G.dn>=3&&ganz>=7?`Long (${ganz})`:ganz}`}
 
-let G,timer;
-const say=m=>document.getElementById("msg").textContent=m;
 const inc=(p,k,v=1)=>{const s=G.st[p.key]||={};s[k]=(s[k]||0)+v};
+const hoch=(p,k,v)=>{const s=G.st[p.key]||={};s[k]=Math.max(s[k]??v,v)};
 const team=side=>G.pl.filter(p=>p.side==side);
 const free=p=>!p.down&&!p.eng;
 const nearest=(a,list)=>list.reduce((b,p)=>!b||dist(a,p)<dist(a,b)?p:b,null);
@@ -40,10 +39,10 @@ const back=()=>G.pl.find(p=>p.side==0&&p.id==FORM[0][playById(G.pid).form][2])||
 
 // ---------- Spiel und Spielzugwahl ----------
 function newGame(){
- clearInterval(timer);
- G={off:0,nextOff:0,teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
+ BILD.halte();
+ G={msg:G?.msg??"",off:0,nextOff:0,teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=false;G.pl=[];
+function setup(){BILD.halte();neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=false;G.pl=[];
  // die alte Formation steht nicht im Playbook: mit der ersten aus dem Buch anfangen
  if(!formErlaubt(playById(G.pid).form))G.pid=PLAYS.find(p=>p.form==buchVon("off").off[0]).id;
  choose(G.pid)}
@@ -173,7 +172,7 @@ function credit(g){const c=G.carrier;if(!c)return;
  coachMerke(g);
  if(G.thrower){inc(G.thrower,"Passing Yards",g);hoch(G.thrower,"Pass Lang",g);inc(c,"Receiving Yards",g);hoch(c,"Fang Lang",g);if(c.fang!=null)inc(c,"YAC",Math.round((g-yd(G.n-c.fang))*10)/10)}
  else{inc(c,"Carries");inc(c,"Rushing Yards",g);hoch(c,"Lauf Lang",g)}}
-function over(text){G.lose=G.zurueck=null;clearInterval(timer);G.phase="post";
+function over(text){G.lose=G.zurueck=null;BILD.halte();G.phase="post";
  ermueden();
  if(stMode())return stOver(text);
  if(defMode())countDefense();

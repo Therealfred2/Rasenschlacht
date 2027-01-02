@@ -65,7 +65,7 @@ function kopfzeile(){
 const imGang=()=>gameMode()?!["setup","over"].includes(G.phase):drillMode()?G.phase!="over"&&(G.set||G.phase!="pre"||G.clock<B.uhr.start):false;
 let angehalten=false,begonnen=false;
 function menueAuf(){
- angehalten=G.phase=="live";if(angehalten)clearInterval(timer);
+ angehalten=G.phase=="live";if(angehalten)BILD.halte();
  $("wechsel").hidden=true;modeSwitch();statsPanel();$("weiter").hidden=!begonnen;$("weiterInfo").textContent=imGang()?(gameMode()?`${G.pts.h} : ${G.pts.a}, ${G.quarter}. Viertel, ${clockText(G.clock)}`:`Two-Minute Drill, ${clockText(G.clock)}`):MODI[G.mode||"off"][0];
  $("menue").hidden=false;$("spiel").inert=true;$("menue").scrollTop=0}
 function menueZu(){
