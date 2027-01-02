@@ -139,9 +139,9 @@ const ROUTES={
  Flat:d=>[[d*5,-3]], Cross:d=>[[0,-5],[-d*14,-6]], Post:d=>[[0,-8],[-d*5,-17]], Screen:d=>[[d*6,-.5]], "TE Screen":d=>[[-d*.6,1.4],[d*1.5,1.6]], Bubble:d=>[[d*.4,.8],[d*2.2,.7]],
  Dig:d=>[[0,-5],[-d*7,-5]], Hitch:d=>[[0,-3],[0,-2.5]], Swing:d=>[[d*4,-3],[d*5,-7]],
  Comeback:d=>[[0,-7],[d*1.5,-5]], Corner:d=>[[0,-5],[d*4,-9]],
- Fade:d=>[[d*2,-7],[d*1,-13]], Wheel:d=>[[d*4,-1],[d*1.5,-14]], Over:d=>[[0,-6],[-d*6,-4],[-d*7,-2]], Drag:d=>[[-d*1,-2],[-d*13,-1]],
- "Deep Out":d=>[[0,-8],[d*5,0]], "Post-Corner":d=>[[0,-7],[-d*2,-3],[d*5,-8]], "Slant-and-Go":d=>[[-d*2,-4],[0,-14]],
- "Stop-and-Go":d=>[[0,-4],[0,1],[0,-16]], Chip:d=>[[d*4,0],[d*5,-3]], Block:null};
+ Fade:d=>[[d*2,-7],[d*1,-13]], Wheel:d=>[[d*4,-1],[d*1.5,-14]], Over:d=>[[0,-6],[-d*6,-9],[-d*13,-11]], Drag:d=>[[-d*1,-2],[-d*13,-1]],
+ "Deep Out":d=>[[0,-8],[d*5,-8]], "Post-Corner":d=>[[0,-7],[-d*2,-10],[d*5,-15]], "Slant-and-Go":d=>[[-d*2,-4],[0,-14]],
+ "Stop-and-Go":d=>[[0,-4],[0,-3.6],[0,-16]], Chip:d=>[[d*4,0],[d*5,-3]], Block:null};
 
 // ---------- Playbook: Konzepte, die zu Formationen kombiniert werden ----------
 // form = Index in FORM[0]; first = frühester Zeitpunkt für die Passfrage
