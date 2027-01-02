@@ -203,8 +203,8 @@ function flipField(){
  for(const p of G.pl){p.x=21-p.x;p.y=48-p.y;p.side=1-p.side;p.eng=null;p.target=null;p.man=null;p.zone=null;p.rush=false;p.flat=null;p.spy=false;p.aggressive=false;p.deep=false;p.attack=null;p.pull=null;p.route=null;p.wp=null;p.confused=false;p.playBall=false}
  G.flipped=true;BILD.farben(stSetup.role=="return")}
 function startReturn(){
- const ret=ret1();flipField();
- for(const p of G.pl){p.cool=0;p.next=0;p.stun=Math.min(p.stun,4);p.sp*=p==ret?B.st.returnerTempo:p.side?B.st.deckungTempo:1} // die Uhr des Spielzugs beginnt neu
+ const ret=ret1(),W=G.ko?B.ko:B.st;flipField();
+ for(const p of G.pl){p.cool=0;p.next=0;p.stun=Math.min(p.stun,4);p.sp*=p==ret?W.returnerTempo:p.side?W.deckungTempo:1} // die Uhr des Spielzugs beginnt neu
  G.pl=[ret,...G.pl.filter(p=>p!=ret)];
  Object.assign(G,{carrier:ret,ball:ret,run:true,moves:0,gap:null,pass:false,t:30,caught:0,los:ret.y,n:ret.y-ENDZONE,fd:0,dn:1,n0:null,returnStart:ret.y});
  returnAss(ret);say(`${ret.label} fängt und läuft los!`);render();go()}

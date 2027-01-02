@@ -394,12 +394,27 @@ Die Anteile der Schatten stammen aus Spielen gegen den neutralen Coach. Ändert 
 - **Schwere Formationen** (höchstens ein Receiver): Die Defense erwartet den Lauf, blockt besser dagegen (`B.laufblock.erwartet`) und reagiert früher (`B.reaktion.schwer`). Ø 6,2 → 4,8 Yards.
 - **Reverse:** Der Receiver ist nach der Übergabe schneller (`antritt`), die Täuschung wirkt auch auf geblockte Verteidiger (`imBlock`). Ø 1,6 → 4,4 Yards, gut ein Drittel der Versuche ohne Raumgewinn.
 
+## Gangarten (Schritt 1: Ballträger und Pursuit)
+
+Werte in `B.gang`, Code in `laufe()` (js/bewegung.js). Wer den Ball trägt oder ihm nachläuft, hat Schwung:
+
+- **Sprint** 100 %, **Lauf** 78 % des Höchsttempos. Der Ballträger sprintet, sobald im Umkreis und voraus niemand frei ist. Verfolger sprinten und bremsen kurz vor dem Tackle ab.
+- **Antritt:** Aus dem Stand dauert es einige Takte bis zum vollen Tempo, mit viel Sprungkraft weniger.
+- **Cuts:** Bis 35° + 5° je Punkt Agility kosten sie nichts, im Sprint nur bis zu 60 % davon. Schärfere Wechsel kosten Tempo, eine Kehrtwende alles.
+- **Blickrichtung:** `blick(p)` in Bogenmaß. Wer läuft, schaut in seine Richtung, sonst zum Ball. Gedacht als Grundlage für den Vision Cone (#12).
+- **Blocker** stellen sich beim Lauf zwischen ihren Gegner und den Läufer (`blockWinkel`).
+- **Offenes Feld:** Ist ab 7,5 Yards hinter der Line kein zweiter Verteidiger nah, sitzt ein Tackle deutlich seltener (`B.tackle.offen`).
+- **Winkel:** Jeder Verteidiger schätzt den Abfangpunkt je Spielzug etwas falsch ein (`B.verfolgen.irrtum`).
+- **Kickoff Returns** haben eigene Tempowerte in `B.ko`, Punt Returns behalten die in `B.st`.
+
+Vorher → jetzt: Läufe über 20 Yards 0,8 → 2,3 %, Fänge über 20 Yards rund 10 → 11,5 %, Pässe 6,0 → 6,6 Yards je Versuch, Läufe im Ligamix 4,4 Yards (NFL 4,3), Kickoff Returns 20 → 27 Yards. Messungen: `tests/messung/lauf.js`, `returns.js`, `pursuit.js`, `tests/nfl.js`.
+
 ## Pursuit
 
 Zahlen in `B.verfolgen`, Code in js/bewegung.js. Die Verteidiger laufen nicht mehr dorthin, wo der Ballträger ist, sondern dorthin, wo er hinwill.
 
 - **Abfangpunkt:** Aus seinem Weg (erst die Lücke, dann nach vorn und in Laufrichtung) rechnet jeder den frühesten Punkt aus, den er rechtzeitig erreicht. Wie genau er ihn trifft, hängt an der Run Awareness. Unter `nah` Feldern geht jeder direkt drauf.
-- **Rollen:** Die drei Schnellsten greifen an, der Tiefste bleibt als Absicherung `polster` Felder vor dem Läufer, alle anderen halten eine eigene Bahn innen oder außen.
+- **Rollen:** Die vier Schnellsten greifen an, der Tiefste bleibt als Absicherung `polster` Felder vor dem Läufer, alle anderen halten eine eigene Bahn innen oder außen.
 - Gemessen mit `tests/messung/pursuit.js`, rund 4.500 Spielzüge, vorher → jetzt: freie Verteidiger im Umkreis von 5 Yards am Ende eines Laufs 3,4 → 2,8; vier oder mehr 43 → 25 %; niemand mehr vor dem Läufer 9 → 0 %. Läufe Ø 5,1 → 5,1 Yards, mittlere und tiefe Fänge 10,9 → 10,0.
 - Kickoff Return 20,7 → 20,0 Yards, Punt Return 11,4 → 10,8.
 
