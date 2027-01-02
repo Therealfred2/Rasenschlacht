@@ -1,0 +1,18 @@
+// Gangarten: Sprint ist schneller, Lauf wendiger; Antritt und Richtungswechsel kosten Tempo; Tackles im offenen Feld sind schwerer.
+const {seite}=require('./helfer');
+(async()=>{const{b,p,err}=await seite();
+const f=await p.evaluate(()=>{still();computerSpielt();startwert(3);const f=[],soll=(ok,t)=>{if(!ok)f.push(t)};
+ setMode("off");choose("4.zone");lineUp();snap();const c=team(0).find(q=>q.pos=="RB"),d=team(1)[0];
+ // n Takte in eine Richtung, danach Winkel grad; zurück: Tempo als Anteil am Höchsttempo
+ const weg=(gang,n,grad=0,agi=5,nach=0)=>{Object.assign(c,{x:10.5,y:40,v:0,rx:null,ry:null});c.a.agi=agi;const t=(w,k)=>{for(let i=0;i<k;i++){c.px=c.x;c.py=c.y;laufe(c,{x:c.x+Math.sin(w)*5,y:c.y-Math.cos(w)*5},gang);messeTempo()}};t(0,n);if(grad)t(grad*Math.PI/180,1+nach);return c.v/c.sp};
+ soll(weg("sprint",20)>weg("lauf",20)+.1,"Sprint nicht schneller");soll(weg("sprint",1)<.5,"kein Antritt");
+ soll(weg("sprint",20,60)<.9*weg("sprint",20),"Cut im Sprint kostet nichts");soll(weg("lauf",20,50)>.97*weg("lauf",20),"Cut im Lauf kostet Tempo");
+ soll(weg("lauf",20,120,9)>weg("lauf",20,120,2)+.05,"Agility hilft nicht");soll(weg("sprint",20,180)<.4&&weg("sprint",20,180,5,12)>.9,"Kehrtwende");
+ // Blick: wer läuft, schaut in Laufrichtung, wer steht, zum Ball
+ weg("sprint",5);soll(Math.abs(blick(c)+Math.PI/2)<.01,"Blick in Laufrichtung");d.gang=null;G.carrier=c;Object.assign(d,{x:c.x+3,y:c.y,v:0});soll(Math.abs(Math.abs(blick(d))-Math.PI)<.01,"Blick zum Ball");
+ // offenes Feld: allein schwerer als mit Hilfe, an der Line zählt es nicht
+ const e=team(1)[1];for(const q of team(1)){q.eng=null;q.x=1;q.y=45;q.down=false}G.los=40;c.y=20;d.x=c.x;d.y=19.5;const allein=tackleChance(d,c);e.x=c.x+1;e.y=19.5;const zuzweit=tackleChance(d,c);soll(allein<zuzweit-.2,"offenes Feld "+allein+" "+zuzweit);e.x=1;c.y=39.5;d.y=39;soll(tackleChance(d,c)==zuzweit,"an der Line");
+ // Verkehr und Platz
+ c.y=20;d.y=19.5;soll(ballGang(c)=="lauf","Verkehr");d.y=5;soll(ballGang(c)=="sprint","Platz");
+ return f});
+console.log("Fehler",JSON.stringify(f),JSON.stringify(err.slice(0,3)));await b.close();process.exit(f.length||err.length?1:0)})();

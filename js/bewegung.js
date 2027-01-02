@@ -8,6 +8,20 @@ function ask(text,options){G.phase="ask";BILD.halte();say(text);G.options=option
 // ---------- Laufen ----------
 function moveTo(p,t,f=1){const dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy),s=Math.min(l,p.sp*f);
  if(l>.01){p.x=runX(p.x+dx/l*s);p.y=runY(p.y+dy/l*s)}}
+// ---------- Gangarten ----------
+// Wer den Ball trägt oder ihm nachläuft, hat Schwung: Er muss antreten, und scharfe Richtungswechsel kosten Tempo.
+// p.gang: "lauf" (wendig) oder "sprint"; rx, ry: Richtung des letzten Takts (messeTempo). tempo: weiterer Faktor
+function laufe(p,t,gang,tempo=1){
+ const W=B.gang,dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy);if(l<.01)return;
+ const alt=clamp((p.v||0)/p.sp,0,1.2),grad=alt>.05&&p.rx!=null?Math.acos(clamp((dx*p.rx+dy*p.ry)/l,-1,1))*180/Math.PI:0;
+ const frei=(W.wendig+p.a.agi*W.jeAgi)*(alt>W.lauf+.02?W.sprintWendig:1),rest=grad<=frei?1:Math.max(0,1-(grad-frei)/(180-frei));
+ p.gang=gang;moveTo(p,t,Math.min(W[gang]*tempo,rest<1&&alt>.3?alt*rest:alt*rest+W.antritt+p.a.spr*W.jeSpr))}
+// Wohin ein Spieler schaut (Bogenmaß, 0 = nach rechts, negativ = zur gegnerischen Endzone): wer läuft, in seine Richtung, sonst zum Ball
+function blick(p){
+ if(p.gang&&p.rx!=null&&(p.v||0)>p.sp*.2)return Math.atan2(p.ry,p.rx);
+ const b=G.carrier||G.ball;return b&&b!=p?Math.atan2(b.y-p.y,b.x-p.x):p.side?Math.PI/2:-Math.PI/2}
+// Im Verkehr läuft der Ballträger, mit Platz sprintet er
+const ballGang=c=>!team(1).some(d=>free(d)&&(dist(d,c)<B.gang.platz||d.y<c.y&&c.y-d.y<B.gang.voraus&&Math.abs(d.x-c.x)<B.gang.platz))?"sprint":"lauf";
 // ---------- Offense ----------
 // beste Laufrichtung: nach vorn, weg von freien Verteidigern
 function steer(p){
@@ -26,7 +40,7 @@ function offense(p){
  const qb=G.pl[0],c=G.carrier,pd=G.playdef;
  if(G.option&&!p.eng&&optionWeg(p))return;
  if(p==c&&!(G.reverser&&p==G.runner)){const gx=G.gap,aussen=G.playdef.reverse&&gx!=null&&Math.abs(p.x-gx)>2&&p.y>G.los;
-  const t=aussen?{x:gx,y:Math.max(G.los+1.5,p.y-1)}:gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);moveTo(p,t,(.95+(p.antritt>0&&p.antritt--?B.wirkung.yacTempo:0))*(p.halt=="fest"?B.halten.tempo:1));
+  const t=aussen?{x:gx,y:Math.max(G.los+1.5,p.y-1)}:gx!=null&&p.y>G.los-1?{x:gx,y:G.los-2}:steer(p);laufe(p,t,ballGang(p),(1+(p.antritt>0&&p.antritt--?B.wirkung.yacTempo:0))*(p.halt=="fest"?B.halten.tempo:1));
   if(clocked()&&G.aim=="innen")p.x=clamp(p.x,.8-G.off,20.2-G.off);return}
  if(p.eng)return;
  if(p.pull){p.pulled=true;moveTo(p,p.pull,p.pos=="OL"?1.8:1.2);if(dist(p,p.pull)<.5)p.pull=null;return}
@@ -61,6 +75,10 @@ function runRoute(p){
  if(dist(p,t)<.3){p.wp.shift();
   // scharfer Haken: ein weniger wendiger Manndecker verliert Zeit
   if(p.wp.length)for(const d of team(1))if(d.man==p)d.stun=Math.max(d.stun,Math.round((p.a.rte-d.a.cov+(p.a.fus-d.a.fus)*B.fuss.schnitt)*1.2))}}
+// Beim Lauf stellt sich ein Blocker zwischen seinen Gegner und den Läufer, statt dem Gegner hinterherzulaufen
+function blockWinkel(p,t){
+ const c=G.carrier||!G.pass&&G.runner,W=B.gang.blockWinkel;if(!c||!W||dist(p,t)<1.2)return t;
+ const l=dist(c,t)||1,k=Math.min(l*.5,dist(p,t)*W);return{x:t.x+(c.x-t.x)/l*k,y:t.y+(c.y-t.y)/l*k}}
 function block(p){
  const c=G.carrier,qb=G.pl[0],protect=protecting();
  // beim Lauf bleibt der Lineman an seinem Gegenspieler
@@ -73,7 +91,7 @@ function block(p){
  if(!t){
   if(!protect)return moveTo(p,{x:p.x,y:p.y-1},.7);
   const h=nearest(p,team(1).filter(d=>d.rush&&d.eng));if(h&&dist(p,h)<6)moveTo(p,{x:(h.x+p.x)/2,y:Math.max(h.y,p.y)},.6);return}
- moveTo(p,protect?{x:(t.x*2+qb.x)/3,y:Math.max(G.los+.5,(t.y*2+qb.y)/3)}:t);
+ moveTo(p,protect?{x:(t.x*2+qb.x)/3,y:Math.max(G.los+.5,(t.y*2+qb.y)/3)}:blockWinkel(p,t));
  if(dist(p,t)<1)engage(p,t)}
 // ---------- Defense ----------
 function defense(d){
@@ -112,13 +130,13 @@ function verfolgerRollen(c){
  l.forEach((e,i)=>{const s=e.d.x<e.q.x?-1:1;rollen.set(e.d,{q:e.q,bahn:i<V.angreifer||e==tief?0:s*V.bahn*Math.min(++n[s],V.bahnen),tief:e==tief})});
  G.verfolger={t:G.t,c,rollen};return rollen}
 function pursue(d,c){
- const V=B.verfolgen,o=verfolgerRollen(c).get(d);if(!o)return moveTo(d,c);
+ const V=B.verfolgen,o=verfolgerRollen(c).get(d);if(!o)return laufe(d,c,"sprint");
  // wer wenig Disziplin hat, schießt in Laufrichtung über die Lücke hinaus
  const over=!G.pass&&d.pos!="DL"&&c.y>G.los-1&&G.gap!=null?Math.sign(G.gap-c.x)*Math.max(0,8-d.a.dis)*B.reaktion.overpursuit:0;
- if(o.tief)return moveTo(d,{x:o.q.x,y:Math.min(d.y,c.y-V.polster)},.95);
+ if(o.tief)return laufe(d,{x:o.q.x,y:Math.min(d.y,c.y-V.polster)},"lauf");
  // wie gut er den Winkel nimmt, hängt an der Run Awareness; aus der Nähe geht jeder direkt drauf
- const w=dist(d,c)<V.nah?0:clamp(V.winkel+(d.a.run-B.skala.mitteIntern)*V.jeAwareness,0,1);
- moveTo(d,{x:c.x+(o.q.x-c.x)*w+over+o.bahn,y:c.y+(o.q.y-c.y)*w})}
+ const w=dist(d,c)<V.nah?0:clamp(V.winkel+(d.a.run-B.skala.mitteIntern)*V.jeAwareness+(d.irrt??=(rnd()*2-1)*V.irrtum),0,1.3);
+ laufe(d,{x:c.x+(o.q.x-c.x)*w+over+o.bahn,y:c.y+(o.q.y-c.y)*w},dist(d,c)<B.gang.zugriff&&d.y<c.y?"lauf":"sprint")}
 function playZone(d){
  const rec=team(0).filter(o=>o.route);
  // Flat bei Bedarf: erst wenn eine kurze Route nach außen erkannt ist
@@ -137,7 +155,7 @@ function jederZug(zug,pause){
  for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+pause}
   if(p.stun>0){p.stun--;continue}if(!p.down)zug(p)}}
 // nach dem Zug: wie schnell war jeder, und was hat es gekostet
-function messeTempo(){for(const p of G.pl){p.v=Math.hypot(p.x-p.px,p.y-p.py);p.arbeit+=p.v*B.muede.jeWeg+(p.eng?B.muede.jeBlock:0)}}
+function messeTempo(){for(const p of G.pl){const dx=p.x-p.px,dy=p.y-p.py;p.v=Math.hypot(dx,dy);if(p.v>.01){p.rx=dx/p.v;p.ry=dy/p.v}p.arbeit+=p.v*B.muede.jeWeg+(p.eng?B.muede.jeBlock:0)}}
 function tick(){
  G.t++;const qb=G.pl[0];
  if(G.lose)return loseTick();

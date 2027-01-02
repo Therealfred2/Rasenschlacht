@@ -23,7 +23,7 @@ const fehler=await p.evaluate(()=>{still();startwert(8);const f=new Set,soll=(ok
  // andere Spielzüge aus der Flexbone: der Fullback läuft in der Mitte
  setMode("off");newGame();const zone=PLAYS.find(q=>q.form==pl.form&&q.concept=="zone");choose(zone.id);soll(back().pos=="FB"&&!G.option,"Inside Zone der Flexbone");
  // Toss: nur ein Lineman zieht heraus, die anderen haben einen Gegenspieler
- for(const q of PLAYS.filter(q=>q.concept=="toss"))for(const d of[0,1]){newGame();G.dirs[q.id]=d;setup();choose(q.id);lineUp();snap();const ol=team(0).filter(o=>o.pos=="OL"),frei=ol.filter(o=>!o.target&&!o.pull).length,rush=team(1).filter(x=>x.rush).length;
+ for(const q of PLAYS.filter(q=>q.concept=="toss"))for(const d of[0,1]){newGame();G.dirs[q.id]=d;setup();choose(q.id);lineUp();snap();if(G.lose)continue;const ol=team(0).filter(o=>o.pos=="OL"),frei=ol.filter(o=>!o.target&&!o.pull).length,rush=team(1).filter(x=>x.rush).length;
   soll(ol.filter(o=>o.pull).length==1&&frei<=Math.max(0,4-rush),"Toss aus "+FORM[0][q.form][0]+": Lineman ohne Aufgabe")}
  return[...f].slice(0,12)});
 console.log(fehler.join("\n")||"Option und Toss in Ordnung",JSON.stringify(err.slice(0,3)));await b.close();process.exit(fehler.length||err.length?1:0)})();

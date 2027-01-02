@@ -36,7 +36,9 @@ const B={
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
- tackle:{jeWeitererMove:1,truckSchub:.2,wirbelVerlust:.2,stiffFumble:2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95},
+ tackle:{jeWeitererMove:1,truckSchub:.2,wirbelVerlust:.2,stiffFumble:2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95,
+  // im offenen Feld (ab so vielen Feldern hinter der Line, im Umkreis kein zweiter freier Verteidiger) ist ein Tackle schwerer
+  offenAb:3,umkreis:1.6,offen:5},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  // Toss: pull = der wievielte Lineman von außen herauszieht; die inneren Linemen der Defense stürmen geradeaus und merken ihn bei W10 + Run Awareness unter merken erst stun Takte später
  toss:{fumbleBis:9,tickToss:9,pull:0,merken:12,stun:10,tickHandoff:9},
@@ -116,7 +118,13 @@ const B={
  // schwung: wie viel vom jetzigen Weg des Läufers zählt (Rest: nach vorn); voraus: so viele Takte wird gerechnet; arm: Reichweite;
  // winkel/jeAwareness: wie genau der Abfangpunkt getroffen wird; nah: ab hier direkt drauf; polster: Abstand des Letzten vor dem Läufer
  // spur, ab: nur beim Rücklauf nach einem Fumble; abstand: so viel Platz halten Mitspieler
- verfolgen:{angreifer:3,bahn:2.4,bahnen:2,schwung:.55,voraus:30,arm:.5,winkel:.8,jeAwareness:.06,nah:1.5,polster:4,spur:.9,ab:1.5,abstand:1.05},
+ // Gangarten: Anteil am Höchsttempo. Cuts bis wendig + Agility * jeAgi Grad kosten nichts, im Sprint sind es nur sprintWendig mal so viel;
+ // darüber verliert man Tempo, bei einer Kehrtwende alles. Danach kommt je Takt antritt + Sprungkraft * jeSpr zurück
+ gang:{sprint:1,lauf:.78,wendig:35,jeAgi:5,sprintWendig:.6,antritt:.14,jeSpr:.012,
+  platz:1.3,voraus:3, // der Ballträger sprintet, wenn in diesem Umkreis niemand frei ist und voraus Platz ist
+  blockWinkel:.65,     // so weit vor seinen Gegner zielt ein Blocker, je Feld Abstand
+  zugriff:1.3},       // ab hier bremst der Verfolger in den Lauf ab, um beim Tackle nicht vorbeizuschießen
+ verfolgen:{irrtum:.9,angreifer:4,bahn:2.4,bahnen:2,schwung:.55,voraus:30,arm:.5,winkel:.8,jeAwareness:.06,nah:1.5,polster:4,spur:.9,ab:1.5,abstand:1.05},
  // Blockwerte, die eine Position nicht hat (Skala 1-15)
  ohneWert:3,
  // Situations-Skills: Bonus je Stufe in Punkten (Skala 1-15), Grenzen in Yards und Punkten
@@ -176,7 +184,7 @@ const B={
  reverse:{antritt:20,imBlock:13,treffX:2,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
  liegen:{pancake:26,tackle:20,fang:16,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
- ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
+ ko:{returnerTempo:.97,deckungTempo:1.24,anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
   onside:{return:.26,hands:.09}},
  // Punt: Zeiten in Ticks, Würfe mit W10
  st:{kickTick:19,blockReichweite:1.1,blockBonus:2,duellAlle:7,shankUnter:7,ausAb:10,hangWeit:32,hangHoch:44,hangAus:30,jeHang:2,
