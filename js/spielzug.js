@@ -21,5 +21,7 @@ const SPIELZUG=()=>({
  // Triple Option (js/option.js)
  option:null,
  // schwere Formation (höchstens ein Receiver): die Defense erwartet den Lauf
- schwer:false});
+ schwer:false,
+ // Rollen der Verfolger im laufenden Takt (js/bewegung.js)
+ verfolger:null});
 const neuerSpielzug=()=>Object.assign(G,SPIELZUG());

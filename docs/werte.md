@@ -368,3 +368,14 @@ Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.j
 - Läufe aus weiten Formationen gegen den A-Gap Blitz: −3,9 → 0,5 Yards (`tests/messung/druck.js`). Blitze mit Cover 1 sind gegen den Pass weiter sehr stark (1 bis 3 Yards), Zone Blitz sehr schwach (8 bis 10).
 - **Schwere Formationen** (höchstens ein Receiver): Die Defense erwartet den Lauf, blockt besser dagegen (`B.laufblock.erwartet`) und reagiert früher (`B.reaktion.schwer`). Ø 6,2 → 4,8 Yards.
 - **Reverse:** Der Receiver ist nach der Übergabe schneller (`antritt`), die Täuschung wirkt auch auf geblockte Verteidiger (`imBlock`). Ø 1,6 → 4,4 Yards, gut ein Drittel der Versuche ohne Raumgewinn.
+
+## Pursuit
+
+Zahlen in `B.verfolgen`, Code in js/bewegung.js. Die Verteidiger laufen nicht mehr dorthin, wo der Ballträger ist, sondern dorthin, wo er hinwill.
+
+- **Abfangpunkt:** Aus seinem Weg (erst die Lücke, dann nach vorn und in Laufrichtung) rechnet jeder den frühesten Punkt aus, den er rechtzeitig erreicht. Wie genau er ihn trifft, hängt an der Run Awareness. Unter `nah` Feldern geht jeder direkt drauf.
+- **Rollen:** Die drei Schnellsten greifen an, der Tiefste bleibt als Absicherung `polster` Felder vor dem Läufer, alle anderen halten eine eigene Bahn innen oder außen.
+- Gemessen mit `tests/messung/pursuit.js`, rund 4.500 Spielzüge, vorher → jetzt: freie Verteidiger im Umkreis von 5 Yards am Ende eines Laufs 3,4 → 2,8; vier oder mehr 43 → 25 %; niemand mehr vor dem Läufer 9 → 0 %. Läufe Ø 5,1 → 5,1 Yards, mittlere und tiefe Fänge 10,9 → 10,0.
+- Kickoff Return 20,7 → 20,0 Yards, Punt Return 11,4 → 10,8.
+
+Ein Ballgewinn der Defense in der Endzone, die die Offense verteidigt, ist ein Touchdown, auch wenn sich der Verteidiger nur darauf wirft, bei einer Interception und bei einem Fumble des Returners (`defTouchdown` in js/ball.js).

@@ -105,7 +105,11 @@ const B={
  // Block-Schub: höchstens so weit je Tick, mehr als max staut sich nicht auf
  schub:{jeTick:.25,max:1.4},
  // Verfolgen: vorhalt = Anteil der vorausberechneten Strecke (bis vorhaltTicks), spur = seitlicher Abstand ab Entfernung "ab"
- verfolgen:{vorhalt:.3,vorhaltTicks:8,spur:.9,ab:1.5,tiefe:1.2,abstand:1.05},
+ // Pursuit: angreifer gehen direkt zum Abfangpunkt, die anderen in Bahnen (bahn Felder Abstand, höchstens bahnen je Seite);
+ // schwung: wie viel vom jetzigen Weg des Läufers zählt (Rest: nach vorn); voraus: so viele Takte wird gerechnet; arm: Reichweite;
+ // winkel/jeAwareness: wie genau der Abfangpunkt getroffen wird; nah: ab hier direkt drauf; polster: Abstand des Letzten vor dem Läufer
+ // spur, ab: nur beim Rücklauf nach einem Fumble; abstand: so viel Platz halten Mitspieler
+ verfolgen:{angreifer:3,bahn:2.4,bahnen:2,schwung:.55,voraus:30,arm:.5,winkel:.8,jeAwareness:.06,nah:1.5,polster:4,spur:.9,ab:1.5,abstand:1.05},
  // Blockwerte, die eine Position nicht hat (Skala 1-15)
  ohneWert:3,
  // Situations-Skills: Bonus je Stufe in Punkten (Skala 1-15), Grenzen in Yards und Punkten

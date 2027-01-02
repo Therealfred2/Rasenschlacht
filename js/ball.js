@@ -79,6 +79,10 @@ function ruecklaufRollen(c){
  const hinten=jaeger.filter(q=>q.y>c.y+R.absichernAb).sort((a,b)=>b.y-a.y).slice(0,R.absichern),bahn=new Map(),n={"-1":0,1:0};
  for(const q of jaeger.filter(q=>!hinten.includes(q)).slice(R.angreifer)){const s=q.x<c.x?-1:1;bahn.set(q,s*R.bahn*++n[s])}
  return{blockt,hinten,bahn}}
+// nur der Nächste geht direkt drauf, die anderen halten auf ihrer Seite eine Spur daneben, je näher, desto enger
+function spurNeben(d,c){
+ const V=B.verfolgen,l=dist(d,c),seite=d.x<c.x?-1:1,davor=team(d.side).filter(e=>e!=d&&free(e)&&dist(e,c)<l);
+ return davor.length?seite*Math.min(1+davor.filter(e=>(e.x<c.x?-1:1)==seite).length,3)*V.spur*clamp((l-V.ab)/3,0,1):0}
 function zurueckTick(){
  const c=G.carrier,L=B.lose,R=B.ruecklauf,ziel=eigeneLinie(),{blockt,hinten,bahn}=ruecklaufRollen(c);
  jederZug(p=>{

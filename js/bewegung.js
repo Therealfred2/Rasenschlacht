@@ -89,16 +89,34 @@ function defense(d){
  // wer einen Mann im Backfield deckt, läuft nicht durch die Line, sondern wartet davor, bis er herauskommt
  if(d.man){const m=d.man;return moveTo(d,{x:m.x,y:Math.min(m.y-1.2,G.los-R.manWartet)},.93)}
  if(d.zone)playZone(d)}
-// nur der Nächste geht direkt drauf, die anderen halten auf ihrer Seite eine Spur daneben, je näher, desto enger
-function spurNeben(d,c){
- const V=B.verfolgen,l=dist(d,c),seite=d.x<c.x?-1:1,davor=team(d.side).filter(e=>e!=d&&free(e)&&dist(e,c)<l);
- return davor.length?seite*Math.min(1+davor.filter(e=>(e.x<c.x?-1:1)==seite).length,3)*V.spur*clamp((l-V.ab)/3,0,1):0}
+// ---------- Pursuit ----------
+// Wohin will der Ballträger? Erst durch seine Lücke, danach nach vorn, je nachdem, wohin er gerade läuft
+function laufRichtung(c){
+ const V=B.verfolgen,gx=!G.pass&&G.gap!=null&&c.y>G.los-1?G.gap:null;let x,y;
+ if(gx!=null){x=gx-c.x;y=G.los-2-c.y}
+ else{const vx=c.x-(c.px??c.x),vy=c.y-(c.py??c.y),l=Math.hypot(vx,vy)||1;x=vx/l*V.schwung;y=vy/l*V.schwung-(1-V.schwung)}
+ const l=Math.hypot(x,y)||1;return{x:x/l,y:y/l}}
+// Der früheste Punkt auf diesem Weg, den d rechtzeitig erreicht; holt er ihn nicht ein, ein Punkt weit voraus
+function abfangen(d,c,u){
+ const V=B.verfolgen;let q=c;
+ for(let t=1;t<=V.voraus;t++){q={x:runX(c.x+u.x*c.sp*t),y:c.y+u.y*c.sp*t,t};if(dist(d,q)<=d.sp*t+V.arm)break}
+ return q}
+// Rollen aller freien Verteidiger, einmal je Takt: die Schnellsten am Abfangpunkt greifen an, der Tiefste sichert ab,
+// alle anderen halten eine eigene Bahn innen oder außen daneben, damit ein verpasster Tackle nicht alle schlägt
+function verfolgerRollen(c){
+ const r=G.verfolger;if(r&&r.t==G.t&&r.c==c)return r.rollen;
+ const V=B.verfolgen,u=laufRichtung(c),l=team(1).filter(free).map(d=>({d,q:abfangen(d,c,u)})).sort((a,b)=>a.q.t-b.q.t||dist(a.d,c)-dist(b.d,c)),rollen=new Map(),n={"-1":0,1:0};
+ const tief=l.slice(V.angreifer).filter(e=>e.d.y<c.y-V.polster).sort((a,b)=>a.d.y-b.d.y)[0];
+ l.forEach((e,i)=>{const s=e.d.x<e.q.x?-1:1;rollen.set(e.d,{q:e.q,bahn:i<V.angreifer||e==tief?0:s*V.bahn*Math.min(++n[s],V.bahnen),tief:e==tief})});
+ G.verfolger={t:G.t,c,rollen};return rollen}
 function pursue(d,c){
+ const V=B.verfolgen,o=verfolgerRollen(c).get(d);if(!o)return moveTo(d,c);
  // wer wenig Disziplin hat, schießt in Laufrichtung über die Lücke hinaus
  const over=!G.pass&&d.pos!="DL"&&c.y>G.los-1&&G.gap!=null?Math.sign(G.gap-c.x)*Math.max(0,8-d.a.dis)*B.reaktion.overpursuit:0;
- // Vorhalten: dorthin, wo der Läufer gleich ist
- const V=B.verfolgen,l=dist(d,c),t=Math.min(l/d.sp,V.vorhaltTicks)*V.vorhalt,vx=clamp(c.x-(c.px??c.x),-c.sp,c.sp),vy=clamp(c.y-(c.py??c.y),-c.sp,c.sp);
- moveTo(d,{x:c.x+vx*t+over+spurNeben(d,c),y:c.y+vy*t-(d.y<c.y-2?V.tiefe:0)})}
+ if(o.tief)return moveTo(d,{x:o.q.x,y:Math.min(d.y,c.y-V.polster)},.95);
+ // wie gut er den Winkel nimmt, hängt an der Run Awareness; aus der Nähe geht jeder direkt drauf
+ const w=dist(d,c)<V.nah?0:clamp(V.winkel+(d.a.run-B.skala.mitteIntern)*V.jeAwareness,0,1);
+ moveTo(d,{x:c.x+(o.q.x-c.x)*w+over+o.bahn,y:c.y+(o.q.y-c.y)*w})}
 function playZone(d){
  const rec=team(0).filter(o=>o.route);
  // Flat bei Bedarf: erst wenn eine kurze Route nach außen erkannt ist
