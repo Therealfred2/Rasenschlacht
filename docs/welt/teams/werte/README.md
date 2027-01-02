@@ -15,7 +15,7 @@ Jedes Team der Liga hat hier ein **Profil**: eine Zeile je Spieler, ohne fertige
 
 Die Profile werden von Hand gepflegt. `werte.js` erzeugt daraus die Tabelle zum Laden, prüft und misst: `node docs/welt/teams/werte/werte.js falken 200 voll,buch:rammer`. Alle Messarten stehen im Skript. `liga.js` lässt alle acht mit ihren Trainern gegeneinander spielen: `node docs/welt/teams/werte/liga.js 120`. Gemeinsames steht in `profil.js`.
 
-**Stand:** Alle acht Teams sind aufeinander abgestimmt, Computer gegen Computer. Es fehlt noch der Eindruck beim Selberspielen.
+**Stand:** Alle acht Teams sind aufeinander abgestimmt und vom Nutzer fürs Erste bestätigt (02.01.2027). Nachgemessen wird, wenn sich das Spiel spürbar ändert.
 
 ## Ziel der Abstimmung
 
