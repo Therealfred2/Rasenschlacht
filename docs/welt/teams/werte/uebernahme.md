@@ -2,7 +2,7 @@
 
 Anleitung für die Koordination (#19, #29). Am Spielcode ist dafür noch nichts geändert, alles wurde nur in einer Kopie ausprobiert.
 
-**Stand:** 02.01.2027, `main` `cdf993f`. Die Kader hat der Nutzer fürs Erste bestätigt.
+**Stand:** 02.01.2027, `main` `6addac5`. Die Kader hat der Nutzer fürs Erste bestätigt.
 
 ## Einbauen
 
