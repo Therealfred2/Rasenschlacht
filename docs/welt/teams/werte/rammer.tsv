@@ -5,11 +5,11 @@ QB2	12	Kesselbrand		QB	Zwerg	Kanonenarm	1	1			Kraft	Genauigkeit kurz
 RB	22	Okafor		RB	Mensch	Flitzer	5	9	ja	Juke, Sichere Hände, Spin Move, Stehaufmännchen, Sichere Hände, Spin Move, Clutch, Juke	Schnelligkeit, Agilität	Pass Blocking
 RB2	33	Brugga	Walze	RB	Ork	Brecher	3	3		Truck, Stiff Arm	Kraft	Schnelligkeit
 FB	44	Huber		FB	Ork	Vorblocker	4	8	ja	Drive Block, Pancake, Pull Lead, Drive Block, Get Low, Drive Block, Pancake	Run Blocking	Schnelligkeit
-	46	Dombrowski	Prellbock	FB	Mensch	Vorblocker	2	2		Drive Block	Run Blocking	Pass Awareness
+FB2	46	Dombrowski	Prellbock	FB	Mensch	Vorblocker	2	2		Drive Block	Run Blocking	Pass Awareness
 TE1	82	Schmitz		TE	Mensch	Blocker	3	5		Punch, Drive Block, Pancake, Second Level	Run Blocking, Pass Blocking	Fangen
 TE2	88	Lothammer	Zange	TE	Zwerg	Blocker	3	4		Get Low, Drive Block, Anchor	Run Blocking	Route Running
 TE3	85	Eisenbart		TE	Mensch	Blocker	2	3		Pancake, Drive Block	Run Blocking	Fangen
-	80	Steiger		TE	Mensch	Blocker	2	2		Get Low	Run Blocking	Sprungkraft
+TE4	80	Steiger		TE	Mensch	Blocker	2	2		Get Low	Run Blocking	Sprungkraft
 WR1	18	Hartung		WR	Mensch	Luftkämpfer	2	4		Catch in Traffic, High Point, Stehaufmännchen	Run Blocking	Fangen
 WR2	81	Eschenloh		WR	Elf	Routenläufer	3	5		Third Down, Toe Tap, Sichere Hände, Third Down	Pass Awareness	Kraft
 WR3	86	Oduya		WR	Mensch	Sprinter	3	4		Eisenlunge, YAC Attack, Diving Catch	Ausdauer	Route Running
@@ -22,7 +22,7 @@ OL4	63	Rossi		RG	Ork	Räumer	5	9	ja	Anchor, Drive Block, Anchor, Drive Block, Ge
 OL5	74	Kowalke		RT	Mensch	Räumer	2	4		Anchor, Pancake, Anchor	Kraft	Ausdauer
 OL6	70	Harruk	Hochofen	OT	Ork	Räumer	2	3		Anchor, Drive Block	Kraft	Schnelligkeit
 OL7	76	Kettenberg		OT	Mensch	Räumer	2	3		Second Level, Drive Block	Run Blocking	Disziplin
-	61	Stauchhammer	Nietnagel	C	Zwerg	Räumer	2	2		Anchor	Kraft	Agilität
+OL8	61	Stauchhammer	Nietnagel	C	Zwerg	Räumer	2	2		Anchor	Kraft	Agilität
 DL1	78	Glimmbrand		DE	Zwerg	Edge Rusher	3	5		Spin, Swim, Eisenlunge, Third Down	Schnelligkeit, Pass Rush	Sprungkraft
 DL2	93	Tanaka		NT	Ork	Bollwerk	5	8	ja	Get Low, Shed, Goal Line Stand, Shed, Get Low, Rip, Goal Line Stand	Kraft, Run Stuffing	Schnelligkeit
 DL3	95	Bohrner		DT	Zwerg	Durchbrecher	3	4		Rip, Club, Rip	Tackling	Disziplin

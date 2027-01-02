@@ -23,9 +23,9 @@ function vorbereiten(){
     const k=ziehe(l,k=>stark.includes(k)?10:typVon(s).stark.includes(k)?5:1,r);werte[k]=(werte[k]||0)+1;da-=preis(s,k)}
    befoerdern(s,{skill,werte})}
   s.uebrig=offen.map(k=>SKILL[k].name);s.stark=stark;s.schwach=schwach;return s};
- window.anlegen=(key,profile,opt)=>{const k={};for(const p of profile)if(p.Platz){const id=p.Platz=="K"?"K1":p.Platz=="P"?"P1":p.Platz,s=bauen(p,opt);k[id]={name:p.Name,nr:+p.Nr,role:grundSpieler(id).role,a:s.a,skills:s.skills,body:s.body,art:p.Archetyp,laufbahn:s}}
-  const teil=d=>Object.fromEntries(Object.entries(k).filter(([id])=>istDefense(id)==d)),grad=d=>{const l=Object.entries(teil(d)).filter(([id])=>!ERSATZ.includes(id)&&!/^[KP]/.test(id));return l.reduce((a,[,p])=>a+p.laufbahn.grad,0)/l.length};
-  TEAMS_O[key]={name:key,grad:grad(false),mod:{},kader:teil(false),kicker:"K1",punter:"P1"};TEAMS_D[key]={name:key,grad:grad(true),mod:{},kader:teil(true)};return[grad(false),grad(true)]}}
+ // mit allen 43 Spielern gilt der Kader als frei: niemand kommt aus dem Grundkader
+ window.anlegen=(key,profile,opt)=>{const k={};for(const p of profile){const id=p.Platz=="K"?"K1":p.Platz=="P"?"P1":p.Platz,s=bauen(p,opt);k[id]={name:p.Name,spitz:p.Spitzname,nr:+p.Nr,role:p.Rolle,a:s.a,skills:s.skills,body:s.body,art:p.Archetyp,laufbahn:s}}
+  kaderAnmelden(key,key,k);TEAMS_O[key].frei=TEAMS_D[key].frei=true;return[TEAMS_O[key].grad,TEAMS_D[key].grad]}}
 // art: voll | ohne (nur Archetyp, ohne Wünsche) | offense, defense (nur diese Hälfte vom Team, der Rest erzeugt) | liga (Gegenprobe)
 // nur:QB, nur:RB+FB …: nur diese Positionen vom Team, der Rest erzeugt
 // gegen:rammer: das andere echte Team | buch:rammer: dasselbe, jedes Team mit seinem Playbook
@@ -69,10 +69,8 @@ function yards({profile,seed,anzahl}){
 (async()=>{const b=await chromium.launch(),err=[];
  const neu=async()=>{const p=await b.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('file://'+wurzel+'/index.html');await p.evaluate(inDerSeite);await p.evaluate(vorbereiten);return p};
  const p=await neu();
- const e=await p.evaluate(({profile,name,SAAT})=>{still();startwert(SAAT);const grad=anlegen("welt",profile);let text=teamText("welt","welt",name).split("\n");
-  // Plätze, die das Team nicht besetzt, füllt das Spiel selbst aus dem Grundkader
-  const da=new Set(profile.map(p=>p.Platz));text=text.filter((z,i)=>i<4||da.has(z.split("\t")[0])).join("\n");
-  const t=teamLesen(text),uebrig=[],treffer={};
+ const e=await p.evaluate(({profile,name,SAAT})=>{still();startwert(SAAT);const grad=anlegen("welt",profile);const text=teamText("welt","welt",name),t=teamLesen(text);if(!t.frei)throw Error("kein voller Kader");
+  const uebrig=[],treffer={};
   // Vergleich: derselbe Grad und dieselbe Position, Archetyp zufällig
   const schnitt={},mittel=(pos,g,k)=>{const q=pos+g;if(!schnitt[q]){const l=Array.from({length:300},()=>spielerAufGrad(pos,g));schnitt[q]=Object.fromEntries(Object.keys(l[0].a).map(k=>[k,l.reduce((a,s)=>a+s.a[k],0)/300]))}return schnitt[q][k]};
   const einzel={};
@@ -81,14 +79,14 @@ function yards({profile,seed,anzahl}){
     for(const k of s.schwach){const ok=s.a[k]<mittel(s.pos,s.grad,k);wn++;wj+=ok;if(wuensche)(einzel[p.Name+" schwach "+ATTR[k]]||=[0])[0]+=ok}}
    treffer[wuensche?"mit Wünschen":"nur Archetyp"]=[sj/sn,wj/wn]}
   const liga=[0,0];for(let i=0;i<300;i++){teamErzeugen("l","l",ligaGrade());liga[0]+=TEAMS_O.l.grad/300;liga[1]+=TEAMS_D.l.grad/300}
-  return{text,fehlen:t.fehlen,uebrig,treffer,grad,liga,niedrig:Object.entries(einzel).filter(([,v])=>v[0]<70)}},{profile,name,SAAT});
+  return{text,uebrig,treffer,grad,liga,niedrig:Object.entries(einzel).filter(([,v])=>v[0]<70)}},{profile,name,SAAT});
  fs.writeFileSync(`${__dirname}/${team}_spiel.tsv`,e.text+"\n");
- const pz=x=>(x*100).toFixed(0)+" %",ohne=profile.filter(q=>!q.Platz).map(q=>q.Name);
- console.log(`${name}: ${profile.length} Spieler, geladen ohne Fehler. Unbesetzt: ${e.fehlen.join(", ")||"nichts"}. Ohne Platz: ${ohne.join(", ")||"niemand"}`);
+ const pz=x=>(x*100).toFixed(0)+" %";
+ console.log(`${name}: ${profile.length} Spieler, geladen ohne Fehler, alle mit eigenem Platz`);
  console.log("Nicht erfüllte Skill-Wünsche:",e.uebrig.join("; ")||"keine");
  for(const[k,[s,w]]of Object.entries(e.treffer))console.log(`${k}: „Stark“ über dem Schnitt ${pz(s)}, „Schwach“ darunter ${pz(w)}`);
  console.log("Unter 70 %:",e.niedrig.map(([k,v])=>`${k} ${v[0]} %`).join("; ")||"nichts");
- console.log(`Durchschnittsgrad der Stammspieler: Offense ${e.grad[0].toFixed(1)} (Liga ${e.liga[0].toFixed(1)}), Defense ${e.grad[1].toFixed(1)} (Liga ${e.liga[1].toFixed(1)})`);
+ console.log(`Teamgrad (nach Wirkung des Platzes gewichtet): Offense ${e.grad[0].toFixed(1)} (Liga ${e.liga[0].toFixed(1)}), Defense ${e.grad[1].toFixed(1)} (Liga ${e.liga[1].toFixed(1)})`);
  await p.close();
  if(N){const arten=(process.argv[4]||"voll,liga").split(","),jobs=arten.flatMap(art=>Array.from({length:Math.ceil(N/10)},(_,i)=>({art,profile,seed:i+1,anzahl:10,...(/^(gegen|buch|tausch|lauf\d+):/.test(art)?{gegner:laden(art.split(":")[1]).profile,buecher:[team,art.split(":")[1]]}:{})}))),erg={};
   await Promise.all(Array.from({length:os.cpus().length},async()=>{let j;while(j=jobs.shift()){const q=await neu(),r=await q.evaluate(spielen,j).catch(x=>(err.push(x.message.slice(0,300)),null));await q.close();const s=erg[j.art]||={};if(r)for(const k in r)s[k]=(s[k]||0)+r[k]}}));

@@ -4,7 +4,7 @@ QB	12	Brandt		QB	Mensch	Stratege	5	9	ja	Kapitän, Kapitän, Quick Release, Clutc
 QB2	8	Habermann		QB	Mensch	Stratege	2	2		Quick Release	Disziplin	
 RB	19	Costa		RB	Mensch	Fänger	4	7	ja	Sichere Hände, Juke, Sichere Hände, YAC Attack, Third Down, YAC Attack	Agilität, Fangen	Run Blocking, Pass Blocking
 RB2	33	Moosbrunn		RB	Elf	Flitzer	3	3		Juke, Spin Move	Agilität	Kraft
-	26	Paradeis		RB	Mensch	Fänger	2	2		Toe Tap	Fangen	Kraft
+RB3	26	Paradeis		RB	Mensch	Fänger	2	2		Toe Tap	Fangen	Kraft
 FB	41	Wolmut	Schilderhaus	FB	Ork	Vorblocker	3	4		Pancake, Drive Block, Drive Block	Run Blocking, Pass Blocking	Fangen
 TE1	87	Lindner		TE	Elf	Allrounder	4	8	ja	Catch in Traffic, Drive Block, Catch in Traffic, Sichere Hände, Drive Block, Second Level, Catch in Traffic	Fangen, Run Blocking	Schnelligkeit
 TE2	89	Stollbrand	Marschall	TE	Zwerg	Blocker	3	4		Pancake, Drive Block, Punch	Run Blocking	Schnelligkeit
@@ -15,7 +15,7 @@ WR3	16	Buchhorst		WR	Elf	Routenläufer	3	5		Third Down, Toe Tap, YAC Attack, Thi
 WR4	11	Ferreira	Federbusch	WR	Mensch	Sprinter	3	4		Diving Catch, YAC Attack, Return Ace	Schnelligkeit	Disziplin
 WR5	14	Sattler		WR	Mensch	Sprinter	4	3		Return Ace, Spin Move	Schnelligkeit	Agilität
 WR6	82	Espenloh		WR	Elf	Routenläufer	3	3		Third Down, Toe Tap	Route Running, Konzentration	Kraft
-	85	Stufinger		WR	Zwerg	Routenläufer	2	2		Eisenlunge	Ausdauer	Sprungkraft
+WR7	85	Stufinger		WR	Zwerg	Routenläufer	2	2		Eisenlunge	Ausdauer	Sprungkraft
 OL1	70	Haas		LT	Mensch	Beschützer	3	6		Eisenlunge, Anchor, Anchor, Eisenlunge, Anchor	Ausdauer, Pass Blocking	Schnelligkeit
 OL2	61	Semmok		LG	Ork	Techniker	3	5		Second Level, Pull Lead, Second Level, Punch	Run Awareness, Pass Awareness	Agilität
 OL3	53	Feilner		C	Zwerg	Techniker	3	5		Anchor, Punch, Clutch, Get Low	Konzentration, Pass Awareness	Kraft

@@ -1,45 +1,47 @@
 Team	Garde-Falken
 Niveau Offense	0
 Niveau Defense	0
-Platz	Nr	Name	Größe	Gewicht	Schnelligkeit	Agilität	Fußarbeit	Sprungkraft	Kraft	Ausdauer	Run Awareness	Pass Awareness	Konzentration	Disziplin	Run Blocking	Pass Blocking	Pass Rush	Run Stuffing	Tackling	Fangen	Route Running	Coverage	Genauigkeit kurz	Genauigkeit mittel	Genauigkeit tief	Wurfgeschwindigkeit	Wurftempo	Kickweite	Kickgenauigkeit	Puntweite	Puntplatzierung	Hangtime	Skills
-QB	12	Brandt	192	98	5	6	8	7	5	9	5	15	15	10									15	13	7	8	9						Pocket Presence 3, Quick Release 2, Clutch 1, Kapitän 2, Two-Minute 1
-QB2	8	Habermann	192	98	4	6	7	5	6	8	6	12	12	10									11	11	6	8	10						Pocket Presence 1, Quick Release 1
-RB	19	Costa	179	90	10	14	7	6	7	9	5	8	7	6	4	6				11	13												YAC Attack 3, Sichere Hände 2, Juke 1, Third Down 1
-RB2	33	Moosbrunn	186	86	12	12	10	6	5	8	10	4	7	6	5	4				7	7												Spin Move 2, Juke 1
-FB	41	Wolmut	192	124	6	5	6	6	12	9	10	6	7	8	12	8				4	2												Pull Lead 1, Pancake 1, Drive Block 2
-TE1	87	Lindner	197	106	7	7	8	8	7	7	11	7	9	9	11	8				14	9												Stiff Arm 1, Catch in Traffic 3, Drive Block 2, Sichere Hände 1, Second Level 1
-TE2	89	Stollbrand	157	114	3	5	8	7	12	9	9	10	7	8	11	10				7	6												Drive Block 2, Pancake 1, Punch 1
-TE3	84	Quellhorst	201	102	9	6	8	9	7	7	8	10	11	8	6	4				10	9												Catch in Traffic 1, Toe Tap 1, Red Zone 1
-WR1	88	von Dohlen	193	97	9	7	10	12	10	9	4	8	10	8	6					13	8												High Point 2, Catch in Traffic 1, Red Zone 1
-WR2	80	Kaya	185	90	8	12	12	8	5	10	5	11	12	6	5					9	12												Toe Tap 2, Sichere Hände 2, Third Down 1, Catch in Traffic 1
-WR3	16	Buchhorst	190	78	10	12	12	9	3	8	6	7	12	6	5					8	12												Toe Tap 2, Third Down 2, YAC Attack 1
-WR4	11	Ferreira	184	87	12	11	8	9	4	12	6	8	8	8	4					11	8												YAC Attack 2, Diving Catch 1, Return Ace 1
-WR5	14	Sattler	184	84	14	9	7	9	4	10	4	7	8	8	6					9	6												YAC Attack 1, Return Ace 1, Spin Move 1
-WR6	82	Espenloh	192	80	9	12	12	7	4	8	4	9	9	7	5					8	12												Toe Tap 2, Third Down 1
-OL1	70	Haas	195	135	3	7	11	3	10	10	9	12	8	8	8	12																	Mirror 1, Eisenlunge 2, Anchor 3
-OL2	61	Semmok	200	149	4	4	7	4	10	8	12	12	10	7	12	10																	Punch 2, Second Level 2, Pull Lead 1
-OL3	53	Feilner	159	136	3	5	7	3	10	10	10	12	11	9	11	10																	Punch 2, Anchor 1, Clutch 1, Get Low 1
-OL4	64	Lohmann	196	143	4	4	7	7	8	9	11	11	10	8	11	11																	Punch 2, Pull Lead 1, Mirror 1
-OL5	75	Dorrek	194	145	5	4	11	4	11	8	11	10	8	8	8	11																	Mirror 1, Anchor 2, Punch 1
-OL6	72	Tulgar	199	158	5	4	5	5	12	7	11	8	8	8	11	7																	Drive Block 2, Pancake 1
-OL7	67	Gurtner	193	144	5	4	8	3	9	8	12	11	11	7	10	10																	Punch 1, Second Level 1
-DL1	91	Falk	189	116	11	14	11	6	7	6	7	6	6	8			13	5	7			1											Swim 3, Spin 1, Third Down 2, Eisenlunge 1, Club 1
-DL2	76	Spundinger	155	137	4	4	6	5	12	9	9	6	8	6			5	12	11			1											Shed 2, Get Low 2, Goal Line Stand 1
-DL3	92	Ruschka	200	141	5	7	6	6	12	6	9	6	7	6			11	8	9			1											Club 2, Rip 2, Deflection 1
-DL4	96	Trautwein	191	118	12	10	11	7	7	6	7	6	9	6			8	5	7			1											Swim 2, Spin 1, Eisenlunge 1
-DL5	98	Rumosch	197	157	4	3	6	5	12	7	8	7	8	5			6	11	9			1											Shed 2, Get Low 1
-DL6	94	Reitmeier	197	120	8	10	8	7	8	7	7	6	7	6			9	5	6			1											Swim 1, Eisenlunge 1
-LB1	55	Feldmann	188	105	8	10	8	8	6	10	8	9	6	7			6	5	9	7		10											Swat 2, Third Down 1, Ballhawk 1, Diving Tackle 1
-LB2	52	Arslan	188	116	8	6	7	7	8	9	14	14	8	8			6	8	10	5		8											Wrap Up 2, Swat 1, Third Down 1, Kapitän 3, Diving Tackle 1, Shed 1
-LB3	57	Bortusch	193	121	7	5	8	7	12	9	12	8	7	6			6	11	11	5		3											Wrap Up 2, Shed 1, Goal Line Stand 1
-LB4	59	Zwingner	152	108	6	8	6	6	11	9	11	7	7	7			5	11	11	5		4											Wrap Up 2, Knock Loose 2
-LB5	54	Plessow	188	105	8	8	8	8	6	10	8	11	7	8			7	4	8	5		8											Swat 2, Third Down 1
-DB1	23	Farnhain	186	81	12	12	12	10	5	9	5	8	6	5				4	5	4		12											Lockdown 3, Swat 2, Third Down 1
-DB2	25	Knesebeck	181	83	10	9	9	9	4	9	5	8	7	7				4	10	6		7											Swat 2, Diving Tackle 1, Wrap Up 1
-DB3	31	Essner	144	94	8	9	7	8	12	11	12	7	8	7				11	12	4		4											Hit Stick 2, Wrap Up 2, Goal Line Stand 1
-DB4	35	Weiss	180	92	8	8	8	11	7	10	8	12	6	7				6	11	7		9											Wrap Up 2, Swat 2, Diving Tackle 2, Third Down 1
-DB5	27	Haselau	186	83	10	14	12	10	5	9	5	7	7	7				3	4	4		14											Lockdown 2, Swat 1, Gunner 1
-DB6	22	Tannwiek	188	84	10	12	12	8	5	8	4	7	7	6				4	6	4		10											Lockdown 2, Gunner 1
-DB7	38	Laternser	184	90	9	8	9	8	6	8	7	9	7	9				3	6	7		10											Ballhawk 1, Third Down 1
-K	3	Reyes	181	92	7	6	6	6	6	9			10	10														7	12				Ice in the Veins 2, Clutch 2, Two-Minute 1
-P	4	Frost	190	96	5	4	7	6	4	9	4	5	9	10	2	2				6										5	12	10	Coffin Corner 2, Stehaufmännchen 1, Clutch 1
+Platz	Nr	Name	Spitzname	Rolle	Größe	Gewicht	Volk	Archetyp	Talent	Grad	Schnelligkeit	Agilität	Fußarbeit	Sprungkraft	Kraft	Ausdauer	Run Awareness	Pass Awareness	Konzentration	Disziplin	Run Blocking	Pass Blocking	Pass Rush	Run Stuffing	Tackling	Fangen	Route Running	Coverage	Genauigkeit kurz	Genauigkeit mittel	Genauigkeit tief	Wurfgeschwindigkeit	Wurftempo	Kickweite	Kickgenauigkeit	Puntweite	Puntplatzierung	Hangtime	Skills
+QB	12	Brandt		QB	192	98	Mensch	Stratege	5	9	5	6	8	7	5	9	5	15	15	10									15	13	7	8	9						Pocket Presence 3, Quick Release 2, Clutch 1, Kapitän 2, Two-Minute 1
+QB2	8	Habermann		QB	192	98	Mensch	Stratege	2	2	4	6	7	5	6	8	6	12	12	10									11	11	6	8	10						Pocket Presence 1, Quick Release 1
+RB	19	Costa		RB	179	90	Mensch	Fänger	4	7	10	14	7	6	7	9	5	8	7	6	4	6				11	13												YAC Attack 3, Sichere Hände 2, Juke 1, Third Down 1
+RB2	33	Moosbrunn		RB	186	86	Elf	Flitzer	3	3	12	12	10	6	5	8	10	4	7	6	5	4				7	7												Spin Move 2, Juke 1
+RB3	26	Paradeis		RB	183	94	Mensch	Fänger	2	2	10	11	8	7	6	7	6	5	7	8	4	4				11	9												YAC Attack 1, Toe Tap 1
+FB	41	Wolmut	Schilderhaus	FB	189	121	Ork	Vorblocker	3	4	6	3	7	6	12	8	12	7	8	6	12	10				2	3												Pull Lead 1, Pancake 1, Drive Block 2
+TE1	87	Lindner		TE	195	107	Elf	Allrounder	4	8	7	8	10	8	7	7	13	8	7	8	11	9				13	7												Stiff Arm 1, Catch in Traffic 3, Drive Block 2, Sichere Hände 1, Second Level 1
+TE2	89	Stollbrand	Marschall	TE	159	117	Zwerg	Blocker	3	4	5	7	6	7	12	9	10	8	10	9	11	9				8	4												Drive Block 2, Pancake 1, Punch 1
+TE3	84	Quellhorst		TE	194	102	Elf	Fänger	3	3	8	7	10	8	8	7	8	10	9	9	7	5				11	10												Catch in Traffic 1, Toe Tap 1, Red Zone 1
+WR1	88	von Dohlen		WR	192	98	Mensch	Luftkämpfer	4	4	9	6	10	12	10	10	5	8	7	7	4					12	9												High Point 2, Catch in Traffic 1, Red Zone 1
+WR2	80	Kaya		WR	183	91	Mensch	Routenläufer	3	6	9	12	12	10	3	8	5	11	12	7	6					9	12												Toe Tap 2, Sichere Hände 2, Third Down 1, Catch in Traffic 1
+WR3	16	Buchhorst		WR	189	84	Elf	Routenläufer	3	5	10	12	12	8	4	8	5	8	10	7	5					10	12												Toe Tap 2, Third Down 2, YAC Attack 1
+WR4	11	Ferreira	Federbusch	WR	184	85	Mensch	Sprinter	3	4	12	12	9	9	4	10	5	9	7	6	6					11	6												YAC Attack 2, Diving Catch 1, Return Ace 1
+WR5	14	Sattler		WR	186	84	Mensch	Sprinter	4	3	13	9	8	10	4	9	6	8	8	8	6					10	6												YAC Attack 1, Return Ace 1, Spin Move 1
+WR6	82	Espenloh		WR	188	84	Elf	Routenläufer	3	3	8	12	12	6	3	8	5	8	12	7	4					10	12												Toe Tap 2, Third Down 1
+WR7	85	Stufinger		WR	146	83	Zwerg	Routenläufer	2	2	7	11	11	6	6	9	5	9	8	7	5					9	12												Toe Tap 1, Eisenlunge 1
+OL1	70	Haas		LT	196	135	Mensch	Beschützer	3	6	4	6	11	4	10	9	9	9	8	8	8	12																	Mirror 1, Eisenlunge 2, Anchor 3
+OL2	61	Semmok		LG	199	151	Ork	Techniker	3	5	5	4	8	4	10	8	12	12	12	7	12	11																	Punch 2, Second Level 2, Pull Lead 1
+OL3	53	Feilner		C	157	133	Zwerg	Techniker	3	5	3	5	7	4	10	10	12	11	10	9	9	12																	Punch 2, Anchor 1, Clutch 1, Get Low 1
+OL4	64	Lohmann		RG	194	143	Mensch	Techniker	2	4	5	6	7	4	9	8	11	11	11	8	11	10																	Punch 2, Pull Lead 1, Mirror 1
+OL5	75	Dorrek	Pfahl	RT	201	146	Ork	Beschützer	2	4	6	3	10	5	12	7	11	9	7	8	8	12																	Mirror 1, Anchor 2, Punch 1
+OL6	72	Tulgar	Hofmauer	OT	199	161	Ork	Räumer	2	3	4	4	5	5	12	8	10	8	8	7	11	7																	Drive Block 2, Pancake 1
+OL7	67	Gurtner		C	192	142	Mensch	Techniker	2	2	3	4	8	3	8	8	11	10	10	8	9	10																	Punch 1, Second Level 1
+DL1	91	Falk		DE	190	115	Mensch	Edge Rusher	5	8	11	13	10	7	8	6	7	6	7	7			15	5	8			1											Swim 3, Spin 1, Third Down 2, Eisenlunge 1, Club 1
+DL2	76	Spundinger		DT	152	134	Zwerg	Bollwerk	3	5	3	4	6	4	12	8	11	6	8	8			6	12	12			1											Shed 2, Get Low 2, Goal Line Stand 1
+DL3	92	Ruschka		DT	195	141	Ork	Durchbrecher	3	5	5	5	6	6	12	7	8	7	8	6			12	6	9			1											Club 2, Rip 2, Deflection 1
+DL4	96	Trautwein		DE	197	120	Mensch	Edge Rusher	3	4	9	12	10	8	7	7	7	6	7	6			9	5	6			1											Swim 2, Spin 1, Eisenlunge 1
+DL5	98	Rumosch	Böller	DT	195	153	Ork	Bollwerk	2	3	4	3	6	7	12	8	9	7	6	5			6	11	8			1											Shed 2, Get Low 1
+DL6	94	Reitmeier		DE	192	115	Mensch	Edge Rusher	2	2	9	8	7	6	8	7	6	7	7	6			10	5	8			1											Swim 1, Eisenlunge 1
+LB1	55	Feldmann		WILL	190	107	Mensch	Abdecker	3	5	9	12	7	7	6	10	8	10	8	8			6	6	9	6		12											Swat 2, Third Down 1, Ballhawk 1, Diving Tackle 1
+LB2	52	Arslan		MIKE	193	109	Mensch	Allrounder	5	9	11	7	6	7	9	9	12	13	7	6			7	7	11	5		9											Wrap Up 2, Swat 1, Third Down 1, Kapitän 3, Diving Tackle 1, Shed 1
+LB3	57	Bortusch		SAM	189	126	Ork	Aufräumer	3	4	7	5	7	7	10	10	11	8	6	6			6	12	12	5		5											Wrap Up 2, Shed 1, Goal Line Stand 1
+LB4	59	Zwingner	Knopfloch	LB	150	107	Zwerg	Aufräumer	2	4	7	6	8	6	10	10	10	7	8	6			7	11	11	5		4											Wrap Up 2, Knock Loose 2
+LB5	54	Plessow		LB	189	102	Mensch	Abdecker	3	3	9	10	7	7	5	10	6	9	7	7			6	5	9	6		9											Swat 2, Third Down 1
+DB1	23	Farnhain		CB	184	81	Elf	Manndecker	3	6	12	12	12	9	4	9	5	8	8	6				3	6	5		12											Lockdown 3, Swat 2, Third Down 1
+DB2	25	Knesebeck		CB	182	88	Mensch	Allrounder	2	4	10	9	8	8	5	10	4	8	7	8				4	8	6		11											Swat 2, Diving Tackle 1, Wrap Up 1
+DB3	31	Essner		SS	144	92	Zwerg	Box-Safety	3	5	7	8	8	9	11	10	10	7	7	7				8	12	4		5											Hit Stick 2, Wrap Up 2, Goal Line Stand 1
+DB4	35	Weiss		FS	187	90	Mensch	Allrounder	4	7	9	9	8	10	7	11	8	14	7	11				6	10	6		8											Wrap Up 2, Swat 2, Diving Tackle 2, Third Down 1
+DB5	27	Haselau		Nickel	187	81	Elf	Manndecker	4	4	11	14	10	9	5	9	4	7	6	6				5	6	3		10											Lockdown 2, Swat 1, Gunner 1
+DB6	22	Tannwiek		CB	183	76	Elf	Manndecker	3	3	10	12	11	10	5	9	6	7	6	6				4	6	5		9											Lockdown 2, Gunner 1
+DB7	38	Laternser		S	186	89	Mensch	Libero	2	2	10	9	7	10	5	10	7	9	7	8				3	6	8		10											Ballhawk 1, Third Down 1
+K	3	Reyes		K	186	91	Mensch	Präzision	3	5	5	6	6	6	6	8			9	12														6	12				Ice in the Veins 2, Clutch 2, Two-Minute 1
+P	4	Frost		P	190	97	Mensch	Präzision	3	4	5	7	5	5	6	9	5	6	12	8	3	1				6										6	10	9	Coffin Corner 2, Stehaufmännchen 1, Clutch 1
