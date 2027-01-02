@@ -41,6 +41,7 @@ function draw(){
  drawSymbols(g);
  drawOption(g);
  drawHaltung(g);
+ drawBlick(g);
  drawLage(g);
  if(G.air)drawBall(g);
  if(G.lose)drawLose(g);
@@ -122,6 +123,13 @@ function drawLose(g){
  const b=G.lose,x=X(b.x),y=Y(b.y),h=Math.abs(Math.sin(b.t*1.3))*cell*.25*(Math.hypot(b.vx,b.vy)>.05?1:0);
  g.beginPath();g.arc(x,y,cell*.6,0,7);g.strokeStyle="#ffd23f";g.lineWidth=2.5;g.stroke();
  g.beginPath();g.ellipse(x,y-h,cell*.38,cell*.24,b.t*.9,0,7);g.fillStyle="#7a3f17";g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke()}
+// wohin ein Verteidiger in der Deckung schaut: Spitze am Helm. Zeigt sie vom QB weg, hat er sich umgedreht und sieht den Ball nicht
+function drawBlick(g){
+ if(G.phase=="pre"||stMode()||!G.pass)return;
+ for(const p of team(1)){if(p.pos=="DL"||p.rush||p.down||p.eng)continue;
+  const w=blick(p)+(G.flipped?Math.PI:0),r=cell*.78;g.save();g.translate(X(p.x),Y(p.y));g.rotate(w);
+  g.beginPath();g.moveTo(r+cell*.3,0);g.lineTo(r,-cell*.24);g.lineTo(r,cell*.24);g.closePath();
+  g.fillStyle=p.gedreht?"#fff":COLOR.qb;g.fill();g.strokeStyle=COLOR.ink;g.lineWidth=1;g.stroke();g.restore()}}
 // Seitenansicht: Offense blickt nach rechts, Defense nach links
 function helmet(g,p,x,y){
  const r=cell*.56,dir=(p.side?-1:1)*(G.flipped?-1:1),ring=p==G.sel?"#fff":p==G.carrier||p==G.ball&&!G.air&&!G.carrier?COLOR.qb:null;

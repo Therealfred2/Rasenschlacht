@@ -13,13 +13,27 @@ function moveTo(p,t,f=1){const dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy),s=Math.
 // p.gang: "lauf" (wendig) oder "sprint"; rx, ry: Richtung des letzten Takts (messeTempo). tempo: weiterer Faktor
 function laufe(p,t,gang,tempo=1){
  const W=B.gang,dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy);if(l<.01)return;
- const alt=clamp((p.v||0)/p.sp,0,1.2),grad=alt>.05&&p.rx!=null?Math.acos(clamp((dx*p.rx+dy*p.ry)/l,-1,1))*180/Math.PI:0;
+ // wer den Spielzug vor sich hatte, stößt sich ab und läuft los, ohne sich zu drehen
+ const frontal=p.gang=="seit",alt=clamp((p.v||0)/p.sp,0,frontal?B.deckgang.abstoss:1.2),grad=!frontal&&alt>.05&&p.rx!=null?Math.acos(clamp((dx*p.rx+dy*p.ry)/l,-1,1))*180/Math.PI:0;
  const frei=(W.wendig+p.a.agi*W.jeAgi)*(alt>W.lauf+.02?W.sprintWendig:1),rest=grad<=frei?1:Math.max(0,1-(grad-frei)/(180-frei));
  p.gang=gang;moveTo(p,t,Math.min(W[gang]*tempo,rest<1&&alt>.3?alt*rest:alt*rest+W.antritt+p.a.spr*W.jeSpr))}
 // Wohin ein Spieler schaut (Bogenmaß, 0 = nach rechts, negativ = zur gegnerischen Endzone): wer läuft, in seine Richtung, sonst zum Ball
 function blick(p){
- if(p.gang&&p.rx!=null&&(p.v||0)>p.sp*.2)return Math.atan2(p.ry,p.rx);
+ if(p.gang!="seit"&&p.rx!=null&&(p.v||0)>p.sp*.2)return Math.atan2(p.ry,p.rx);
  const b=G.carrier||G.ball;return b&&b!=p?Math.atan2(b.y-p.y,b.x-p.x):p.side?Math.PI/2:-Math.PI/2}
+// Deckung: Blick zum QB, also nur seitwärts, rückwärts oder nach vorn. Muss er weiter oder schneller mit (voll), dreht er erst die Hüfte
+// und rennt dann wie jeder andere; d.gedreht: Rücken zum QB, d.dreht: so viele Takte dauert die Drehung noch
+const drehDauer=d=>{const K=B.deckgang;return clamp(Math.round(K.dauer-((d.a.agi+d.a.fus)/2-B.skala.mitteIntern)*K.jeWert),1,10)};
+function decke(d,t,voll){
+ const K=B.deckgang,dx=t.x-d.x,dy=t.y-d.y,l=Math.hypot(dx,dy);
+ if(!d.dreht&&!!voll!=!!d.gedreht&&(voll||l<K.zurueck)){d.dreht=drehDauer(d);if(!voll)d.gedreht=false}
+ if(d.dreht){d.gang="seit";if(!--d.dreht&&voll)d.gedreht=true;if(l>.05)moveTo(d,t,K.drehTempo);return}
+ if(l<.05)return;
+ if(d.gedreht)return laufe(d,t,"sprint");
+ const c=dy/l;d.gang="seit";moveTo(d,t,K.seit+(c>0?K.vor-K.seit:K.seit-K.rueck)*c)}
+// Muss er mit? Der Receiver zieht tief an ihm vorbei, oder er ist schon zu weit weg. Gute Deckung ahnt es früher
+const mussMit=(d,m,polster,weit)=>{const K=B.deckgang,p=polster+(d.a.cov-B.skala.mitteIntern)*K.jeCov;
+ return m.ry<-.5&&(m.v||0)>m.sp*.5&&m.y-d.y<p||dist(d,m)>weit};
 // Im Verkehr läuft der Ballträger, mit Platz sprintet er
 const ballGang=c=>!team(1).some(d=>free(d)&&(dist(d,c)<B.gang.platz||d.y<c.y&&c.y-d.y<B.gang.voraus&&Math.abs(d.x-c.x)<B.gang.platz))?"sprint":"lauf";
 // ---------- Offense ----------
@@ -66,6 +80,7 @@ function chip(p){
   moveTo(p,dist(p,d)<C.entgegen?d:{x:clamp(G.qbStart.x+seite*C.seite,1-G.off,20-G.off),y:G.qbStart.y-C.tiefe});if(dist(p,d)>C.reichweite)return;
   if(d10()+p.a.pbk+C.bonus>d10()+d.a.prs){if(d.eng)d.boost=-C.halt;else d.stun=Math.max(d.stun,C.halt);say(`${p.label} chippt ${d.label}.`)}}
  p.chip=false;p.wp=ROUTES.Chip(seite).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}
+const DOPPEL=["Slant-and-Go","Stop-and-Go","Post-Corner"];
 function runRoute(p){
  const t=p.wp[0];
  // gute Receiver suchen nach der Route freien Raum
@@ -74,7 +89,9 @@ function runRoute(p){
  moveTo(p,t);
  if(dist(p,t)<.3){p.wp.shift();
   // scharfer Haken: ein weniger wendiger Manndecker verliert Zeit
-  if(p.wp.length)for(const d of team(1))if(d.man==p)d.stun=Math.max(d.stun,Math.round((p.a.rte-d.a.cov+(p.a.fus-d.a.fus)*B.fuss.schnitt)*1.2))}}
+  // beim zweiten Haken einer Doppelbewegung ist der Verteidiger schon auf dem Weg zum ersten, je weniger Disziplin, desto länger
+  if(p.wp.length){const finte=DOPPEL.includes(p.route)?B.deckgang.finte+(B.skala.mitteIntern-(nearest(p,team(1).filter(d=>d.man==p))?.a.dis??0))*B.deckgang.jeDis:0;
+   for(const d of team(1))if(d.man==p)d.stun=Math.max(d.stun,Math.round((p.a.rte-d.a.cov+(p.a.fus-d.a.fus)*B.fuss.schnitt)*1.2+finte))}}}
 // Beim Lauf stellt sich ein Blocker zwischen seinen Gegner und den Läufer, statt dem Gegner hinterherzulaufen
 function blockWinkel(p,t){
  const c=G.carrier||!G.pass&&G.runner,W=B.gang.blockWinkel;if(!c||!W||dist(p,t)<1.2)return t;
@@ -105,9 +122,10 @@ function defense(d){
  const abgewandt=d.man&&c&&c!=qb&&c!=d.man&&G.pass&&G.t<G.caught+10+R.manRuecken;
  if(c&&!abgewandt&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.t<G.caught+(G.playdef.screen?28:c==qb?B.scramble.merken:G.playdef.bubble?B.screen.bubbleSpaet:0))))return pursue(d,c);
  if(d.rush){const t=G.pass&&d.move?aim(d):qb;if(G.pass)d.since++;return moveTo(d,dist(d,qb)<3?qb:t)}
- if(G.air&&G.air.age>(10-d.a.pas)/2)return moveTo(d,G.air.to,.9);
+ // wer dem QB den Rücken zudreht, merkt den Wurf später, außer er geht zu seinem Mann
+ if(G.air&&G.air.age>(10-d.a.pas)/2+(d.gedreht&&d.man!=G.air.to?B.deckgang.blind:0))return laufe(d,G.air.to,"sprint");
  // wer einen Mann im Backfield deckt, läuft nicht durch die Line, sondern wartet davor, bis er herauskommt
- if(d.man){const m=d.man;return moveTo(d,{x:m.x,y:Math.min(m.y-1.2,G.los-R.manWartet)},.93)}
+ if(d.man){const m=d.man,K=B.deckgang;return decke(d,{x:m.x,y:Math.min(m.y-1.2,G.los-R.manWartet)},m.y<G.los+1&&mussMit(d,m,K.polster,K.weit))}
  if(d.zone)playZone(d)}
 // ---------- Pursuit ----------
 // Wohin will der Ballträger? Erst durch seine Lücke, danach nach vorn, je nachdem, wohin er gerade läuft
@@ -144,8 +162,9 @@ function playZone(d){
   const out=G.t>13-d.a.pas&&rec.find(o=>["Flat","Swing","Screen","Out","Chip"].includes(o.route)&&(d.flat<10.5?o.x<8:o.x>13)&&o.y>G.los-7);
   return moveTo(d,out?{x:out.x,y:out.y-.8}:d.zone,.93)}
  const deepest=()=>rec.filter(o=>Math.abs(o.x-d.zone.x)<4.5).sort((a,b)=>a.y-b.y)[0];
- if(d.corner){const t=deepest();return moveTo(d,{x:t?(t.x+d.zone.x)/2:d.zone.x,y:t?Math.min(d.startY,t.y-2):d.startY},.95)}
- if(d.deep){const t=deepest();return moveTo(d,t?{x:(t.x+d.zone.x)/2,y:Math.min(d.zone.y,t.y-2.5)}:d.zone,.95)}
+ const K=B.deckgang;
+ if(d.corner){const t=deepest();return decke(d,{x:t?(t.x+d.zone.x)/2:d.zone.x,y:t?Math.min(d.startY,t.y-2):d.startY},t&&mussMit(d,t,K.polsterTief,K.weitTief))}
+ if(d.deep){const t=deepest();return decke(d,t?{x:(t.x+d.zone.x)/2,y:Math.min(d.zone.y,t.y-2.5)}:d.zone,t&&t.y-d.y<K.polsterTief+1&&mussMit(d,t,K.polsterTief,99))}
  const loose=(7-d.a.dis)*.05,t=nearest(d.zone,rec.filter(o=>dist(o,d.zone)<(G.spec?.pressure=="zblitz"?B.deckung.zonenWeit:4.5)+loose*8));
  moveTo(d,t?{x:t.x*(.8+loose)+d.zone.x*(.2-loose),y:t.y*(.8+loose)+d.zone.y*(.2-loose)-.6}:d.zone,G.spec?.pressure=="zblitz"?B.deckung.zonenTempo:.85)}
 // ---------- Takt ----------

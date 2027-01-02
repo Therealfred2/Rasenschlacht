@@ -10,6 +10,14 @@ const f=await p.evaluate(()=>{still();computerSpielt();startwert(3);const f=[],s
  soll(weg("lauf",20,120,9)>weg("lauf",20,120,2)+.05,"Agility hilft nicht");soll(weg("sprint",20,180)<.4&&weg("sprint",20,180,5,12)>.9,"Kehrtwende");
  // Blick: wer läuft, schaut in Laufrichtung, wer steht, zum Ball
  weg("sprint",5);soll(Math.abs(blick(c)+Math.PI/2)<.01,"Blick in Laufrichtung");d.gang=null;G.carrier=c;Object.assign(d,{x:c.x+3,y:c.y,v:0});soll(Math.abs(Math.abs(blick(d))-Math.PI)<.01,"Blick zum Ball");
+ // Hüfte: der Steife braucht länger, bis er mitrennt; vorher schaut er zum QB, danach in Laufrichtung
+ const go=w=>{const v=team(1)[2];Object.assign(d,{x:10,y:30,v:0,rx:null,gedreht:false,dreht:0,gang:null});d.a.agi=d.a.fus=w;G.carrier=null;G.ball=G.pl[0];G.pl[0].x=10;G.pl[0].y=42;let n=0;
+  const schritt=voll=>{d.px=d.x;d.py=d.y;decke(d,{x:10,y:d.y-3},voll);messeTempo()};schritt(false);const rueck=d.v/d.sp;soll(Math.sin(blick(d))>.9,"schaut beim Rückwärtslaufen nicht zum QB");
+  while(!d.gedreht&&n++<20)schritt(true);schritt(true);schritt(true);schritt(true);soll(Math.sin(blick(d))<-.9,"schaut nach der Drehung nicht in Laufrichtung");return{n,rueck,sprint:d.v/d.sp}};
+ const st=go(2),we=go(9);soll(st.n>we.n+2,"Hüftdrehung "+st.n+" und "+we.n);soll(we.rueck<we.sprint-.15,"rückwärts zu schnell");
+ G.carrier=c;d.gedreht=false;d.dreht=0;d.gang=null;
+ // überlaufen: enge Deckung zählt nicht, wenn der Receiver vorbei ist
+ const r={x:5,y:20,v:.3,sp:.3,rx:0,ry:-1};soll(ueberlaufen(r,{gedreht:true,y:20.6})==2&&ueberlaufen(r,{gedreht:true,y:19})==0&&ueberlaufen(r,{gedreht:false,y:20.6})==0,"überlaufen");
  // offenes Feld: allein schwerer als mit Hilfe, an der Line zählt es nicht
  const e=team(1)[1];for(const q of team(1)){q.eng=null;q.x=1;q.y=45;q.down=false}G.los=40;c.y=20;d.x=c.x;d.y=19.5;const allein=tackleChance(d,c);e.x=c.x+1;e.y=19.5;const zuzweit=tackleChance(d,c);soll(allein<zuzweit-.2,"offenes Feld "+allein+" "+zuzweit);e.x=1;c.y=39.5;d.y=39;soll(tackleChance(d,c)==zuzweit,"an der Line");
  // Verkehr und Platz

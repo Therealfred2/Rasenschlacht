@@ -413,6 +413,19 @@ Werte in `B.gang`, Code in `laufe()` (js/bewegung.js). Wer den Ball trägt oder 
 
 Vorher → jetzt: Läufe über 20 Yards 0,8 → 2,3 %, Fänge über 20 Yards rund 10 → 11,5 %, Pässe 6,0 → 6,6 Yards je Versuch, Läufe im Ligamix 4,4 Yards (NFL 4,3), Kickoff Returns 20 → 27 Yards. Messungen: `tests/messung/lauf.js`, `returns.js`, `pursuit.js`, `tests/nfl.js`.
 
+## Coverage (Gangarten, Schritt 2)
+
+Werte in `B.deckgang`, Code in `decke()` und `mussMit()` (js/bewegung.js). Gilt für Manndeckung und tiefe wie kurze Zonen.
+
+- **Blick zum QB:** Ein Verteidiger läuft zuerst nur seitwärts (85 %), rückwärts (70 %) oder nach vorn (100 %). Aus dieser Haltung stößt er sich sofort zum Ball ab.
+- **Hüftdrehung:** Kommt der Receiver tief an ihm vorbei (`polster`) oder ist er zu weit weg, dreht der Verteidiger sich um und rennt mit. Das dauert 5 Takte, je Punkt Agility und Footwork rund 1 Takt weniger oder mehr. Gute Coverage dreht früher.
+- **Rücken zum QB:** Er sieht den Wurf erst später, außer der Ball geht zu seinem Mann. Für ein Comeback oder nach einem kurzen Fang muss er erst bremsen.
+- **Doppelbewegungen** (Slant-and-Go, Stop-and-Go, Post-Corner) halten ihn kurz fest, bei wenig Disziplin länger.
+- **Überlaufen:** Ist der Receiver tief gleichauf oder vorbei, wird der Wurf trotz kurzem Abstand leichter (`ueberlaufen()` in js/pass.js).
+- **Anzeige:** Spitze am Helm der Deckung, gelb = Blick zum QB, weiß = umgedreht.
+
+Vorher stand jeder Manndecker bei fast jeder Route 1,2 Felder vor dem Receiver, egal wie wendig er war. Jetzt (`tests/messung/coverage.js`, schlechtester Moment, negativ = überlaufen): Go steif 0,2, wendig 0,9 Felder; Slant-and-Go steif −0,5, wendig 1,0; Comeback und Dig öffnen sich gegen steife Corner deutlich länger.
+
 ## Pursuit
 
 Zahlen in `B.verfolgen`, Code in js/bewegung.js. Die Verteidiger laufen nicht mehr dorthin, wo der Ballträger ist, sondern dorthin, wo er hinwill.
