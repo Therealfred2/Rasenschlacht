@@ -10,13 +10,15 @@ function moveTo(p,t,f=1){const dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy),s=Math.
  if(l>.01){p.x=runX(p.x+dx/l*s);p.y=runY(p.y+dy/l*s)}}
 // ---------- Gangarten ----------
 // Wer den Ball trägt oder ihm nachläuft, hat Schwung: Er muss antreten, und scharfe Richtungswechsel kosten Tempo.
-// p.gang: "lauf" (wendig) oder "sprint"; rx, ry: Richtung des letzten Takts (messeTempo). tempo: weiterer Faktor
+// p.gang: "lauf" (wendig), "sprint" oder "route"; rx, ry: Richtung des letzten Takts (messeTempo). tempo: weiterer Faktor
 function laufe(p,t,gang,tempo=1){
  const W=B.gang,dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy);if(l<.01)return;
  // wer den Spielzug vor sich hatte, stößt sich ab und läuft los, ohne sich zu drehen
  const frontal=p.gang=="seit",alt=clamp((p.v||0)/p.sp,0,frontal?B.deckgang.abstoss:1.2),grad=!frontal&&alt>.05&&p.rx!=null?Math.acos(clamp((dx*p.rx+dy*p.ry)/l,-1,1))*180/Math.PI:0;
- const frei=(W.wendig+p.a.agi*W.jeAgi)*(alt>W.lauf+.02?W.sprintWendig:1),rest=grad<=frei?1:Math.max(0,1-(grad-frei)/(180-frei));
- p.gang=gang;moveTo(p,t,Math.min(W[gang]*tempo,rest<1&&alt>.3?alt*rest:alt*rest+W.antritt+p.a.spr*W.jeSpr))}
+ // auf der Route zählt Footwork für den Cut, und gutes Route Running nimmt mehr Tempo mit hindurch
+ const R=gang=="route"&&B.route,frei=R?R.wendig+p.a.fus*R.jeFus:(W.wendig+p.a.agi*W.jeAgi)*(alt>W.lauf+.02?W.sprintWendig:1);
+ let rest=grad<=frei?1:Math.max(0,1-(grad-frei)/(180-frei));if(R&&rest<1)rest+=(1-rest)*clamp(R.haelt+(p.a.rte-B.skala.mitteIntern)*R.jeRte,0,.8);
+ p.gang=gang;moveTo(p,t,Math.min((W[gang]??1)*tempo,rest<1&&alt>.3?alt*rest:alt*rest+(R?R.antritt:W.antritt)+p.a.spr*W.jeSpr))}
 // Wohin ein Spieler schaut (Bogenmaß, 0 = nach rechts, negativ = zur gegnerischen Endzone): wer läuft, in seine Richtung, sonst zum Ball
 function blick(p){
  if(p.gang!="seit"&&p.rx!=null&&(p.v||0)>p.sp*.2)return Math.atan2(p.ry,p.rx);
@@ -31,6 +33,12 @@ function decke(d,t,voll){
  if(l<.05)return;
  if(d.gedreht)return laufe(d,t,"sprint");
  const c=dy/l;d.gang="seit";moveTo(d,t,K.seit+(c>0?K.vor-K.seit:K.seit-K.rueck)*c)}
+// Wo der Manndecker seinen Mann vermutet: Er sieht ihn mit Verzögerung und rechnet geradeaus weiter. Auf gerader Strecke stimmt das,
+// nach einem Cut liegt er ein paar Takte daneben, länger gegen gutes Route Running, kürzer mit guter Coverage
+const verzug=(d,m)=>{const K=B.deckgang;return clamp(Math.round(K.verzug+(m.a.rte-d.a.cov)*K.jeDuell),1,9)};
+function vermutet(d,m){
+ const n=verzug(d,m),h=m.spur?.[n-1];if(!h||!m.route)return m;
+ return{x:runX(h.x+h.vx*n),y:h.y+h.vy*n,ry:h.ry,v:h.v,sp:m.sp}}
 // Muss er mit? Der Receiver zieht tief an ihm vorbei, oder er ist schon zu weit weg. Gute Deckung ahnt es früher
 const mussMit=(d,m,polster,weit)=>{const K=B.deckgang,p=polster+(d.a.cov-B.skala.mitteIntern)*K.jeCov;
  return m.ry<-.5&&(m.v||0)>m.sp*.5&&m.y-d.y<p||dist(d,m)>weit};
@@ -86,12 +94,12 @@ function runRoute(p){
  // gute Receiver suchen nach der Route freien Raum
  if(!t&&!G.air&&p.a.pas>=7){const d=nearest(p,team(1).filter(free));if(d&&dist(p,d)<2.5)moveTo(p,{x:p.x*2-d.x,y:p.y},.5)}
  if(!t)return;
- moveTo(p,t);
+ laufe(p,t,"route");
  if(dist(p,t)<.3){p.wp.shift();
   // scharfer Haken: ein weniger wendiger Manndecker verliert Zeit
   // beim zweiten Haken einer Doppelbewegung ist der Verteidiger schon auf dem Weg zum ersten, je weniger Disziplin, desto länger
   if(p.wp.length){const finte=DOPPEL.includes(p.route)?B.deckgang.finte+(B.skala.mitteIntern-(nearest(p,team(1).filter(d=>d.man==p))?.a.dis??0))*B.deckgang.jeDis:0;
-   for(const d of team(1))if(d.man==p)d.stun=Math.max(d.stun,Math.round((p.a.rte-d.a.cov+(p.a.fus-d.a.fus)*B.fuss.schnitt)*1.2+finte))}}}
+   for(const d of team(1))if(d.man==p)d.stun=Math.max(d.stun,Math.round(finte))}}}
 // Beim Lauf stellt sich ein Blocker zwischen seinen Gegner und den Läufer, statt dem Gegner hinterherzulaufen
 function blockWinkel(p,t){
  const c=G.carrier||!G.pass&&G.runner,W=B.gang.blockWinkel;if(!c||!W||dist(p,t)<1.2)return t;
@@ -132,7 +140,7 @@ function defense(d){
  // wer dem QB den Rücken zudreht, merkt den Wurf später, außer er geht zu seinem Mann
  if(G.air&&G.air.age>(10-d.a.pas)/2+(d.gedreht&&d.man!=G.air.to?B.deckgang.blind:0))return laufe(d,G.air.to,"sprint");
  // wer einen Mann im Backfield deckt, läuft nicht durch die Line, sondern wartet davor, bis er herauskommt
- if(d.man){const m=d.man,K=B.deckgang;return decke(d,{x:m.x,y:Math.min(m.y-1.2,G.los-R.manWartet)},m.y<G.los+1&&mussMit(d,m,K.polster,K.weit))}
+ if(d.man){const m=vermutet(d,d.man),K=B.deckgang;return decke(d,{x:m.x,y:Math.min(m.y-1.2,G.los-R.manWartet)},m.y<G.los+1&&mussMit(d,m,K.polster,K.weit))}
  if(d.zone)playZone(d)}
 // ---------- Pursuit ----------
 // Wohin will der Ballträger? Erst durch seine Lücke, danach nach vorn, je nachdem, wohin er gerade läuft
@@ -181,7 +189,7 @@ function jederZug(zug,pause){
  for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+pause}
   if(p.stun>0){p.stun--;continue}if(!p.down)zug(p)}}
 // nach dem Zug: wie schnell war jeder, und was hat es gekostet
-function messeTempo(){for(const p of G.pl){const dx=p.x-p.px,dy=p.y-p.py;p.v=Math.hypot(dx,dy);if(p.v>.01){p.rx=dx/p.v;p.ry=dy/p.v}p.arbeit+=p.v*B.muede.jeWeg*(p.gang=="sprint"?B.muede.sprint:p.gang=="seit"?B.muede.seit:1)+(p.eng?B.muede.jeBlock:0)}}
+function messeTempo(){for(const p of G.pl){const dx=p.x-p.px,dy=p.y-p.py;p.v=Math.hypot(dx,dy);if(p.v>.01){p.rx=dx/p.v;p.ry=dy/p.v}if(p.route){(p.spur||=[]).unshift({x:p.x,y:p.y,vx:dx,vy:dy,ry:p.ry,v:p.v});p.spur.length=Math.min(p.spur.length,9)}p.arbeit+=p.v*B.muede.jeWeg*(p.gang=="sprint"||p.gang=="route"?B.muede.sprint:p.gang=="seit"?B.muede.seit:1)+(p.eng?B.muede.jeBlock:0)}}
 function tick(){
  G.t++;const qb=G.pl[0];
  if(G.lose)return loseTick();

@@ -426,6 +426,14 @@ Werte in `B.deckgang`, Code in `decke()` und `mussMit()` (js/bewegung.js). Gilt 
 
 Vorher stand jeder Manndecker bei fast jeder Route 1,2 Felder vor dem Receiver, egal wie wendig er war. Jetzt (`tests/messung/coverage.js`, schlechtester Moment, negativ = überlaufen): Go steif 0,2, wendig 0,9 Felder; Slant-and-Go steif −0,5, wendig 1,0; Comeback und Dig öffnen sich gegen steife Corner deutlich länger.
 
+## Routen (Gangarten, Schritt 4)
+
+- **Antritt:** Receiver brauchen zwei bis drei Takte bis zum vollen Tempo (`B.route.antritt`).
+- **Cuts:** Bis 30° + 6° je Punkt Footwork kosten nichts. Darüber geht Tempo verloren, gutes Route Running behält mehr davon.
+- **Verzögerung:** Der Manndecker sieht seinen Mann rund 3 bis 4 Takte verspätet und rechnet geradeaus weiter (`vermutet()`). Auf gerader Strecke stimmt das, nach einem Cut liegt er daneben. Mehr Route Running als Coverage verlängert das, umgekehrt verkürzt es sich. Das ersetzt die frühere Pause des Verteidigers beim Haken.
+
+Abstand im besten Moment in Feldern, rohe und saubere Receiver (`node tests/messung/coverage.js 200 0 wr`): vorher Curl 1,4 und 1,4, Comeback 1,4 und 1,4. Jetzt Curl 1,5 und 3,2, Comeback 1,5 und 3,5, Dig 1,6 und 2,3. Ligawerte: 64 % komplett, 6,4 Yards je Versuch, Sacks 7,2 %, Lauf 4,3 Yards. Blitze lassen 3,5 bis 4,8 Yards zu, mit 6 bis 12 % Sacks. Der Computer-QB wirft gegen den Blitz nicht mehr schwerere Bälle als sonst (`B.cpuQb.heiss` 0 statt 1), weil Blitze durch die neuen Routen sonst zu viel zuließen.
+
 ## Pass Protection und Ausdauer (Gangarten, Schritt 3)
 
 - **Kick Slide:** Ein Lineman schaut seinen Rusher an und gleitet. Nach vorn volles Tempo, seitwärts und rückwärts 62 %, je Punkt Agility und Footwork 6 Punkte mehr oder weniger (`B.gleiten`, `gleite()` in js/bewegung.js). Ist der Rusher vorbei, dreht er sich um und rennt hinterher.
