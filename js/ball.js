@@ -51,8 +51,11 @@ function sichern(p,b){
   if(stMode()){b.von.y=p.y;G.carrier=G.ball=b.von}
   if(p.y<ENDZONE)return touchdown();
   return finish(`${p.label} sichert den freien Ball.`,p.y-ENDZONE)}
+ if(p.y>=eigeneLinie()){p.down=true;return defTouchdown(p,`Fumble! ${p.label} sichert den Ball in der Endzone: Touchdown für die Defense!`,b.von)}
  if(lauf){G.carrier=p;G.zurueck={von:b.von,start:p.y};return say(`${p.label} hebt den Ball auf und läuft zurück!`)}
  p.down=true;verloren(p,p.y,`Fumble! ${p.label} sichert den Ball.`,b.von)}
+// Die Defense hat den Ball in der Endzone, die die Offense verteidigt
+function defTouchdown(p,text,von){inc(p,"Def TD");G.ausgang.defTd=true;return verloren(p,eigeneLinie(),text,von)}
 // Ballbesitz wechselt: y = wo der Ball tot ist
 function verloren(p,y,text,von=G.zurueck?.von){
  G.lose=G.zurueck=null;G.ausgang.fumble=true;
@@ -95,7 +98,7 @@ function zurueckTick(){
  separate();
  messeTempo();
  const yards=()=>fmt(Math.max(0,yd(c.y-G.zurueck.start)));
- if(c.y>=ziel){const t=`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück: Touchdown für die Defense!`;inc(c,"Def TD");G.ausgang.defTd=true;return verloren(c,ziel,t)}
+ if(c.y>=ziel)return defTouchdown(c,`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück: Touchdown für die Defense!`);
  if(!inBounds(c.x)){G.ausgang.insAus=true;return verloren(c,c.y,`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück und geht ins Aus.`)}
  for(const d of jaeger){if(d.stun||d.cool>G.t)continue;
   // knapp außer Reichweite hechtet er, wie im Spielzug einmal

@@ -98,7 +98,7 @@ function koReturnEnde(msg){
  if(c){inc(c,"KO Returns");inc(c,"KO Return Yards",y)}
  // in der eigenen Endzone gestoppt ist ein Touchback, keine Safety
  const n=td?0:safety?30:c?c.y-ENDZONE:G.n;
- G.puntResult={n,td,fumble,off:fumble?-G.turnOff:c&&!safety?seitlich(c.x):0};
+ G.puntResult={n,td,fumble,defTd:G.ausgang.defTd,off:fumble?-G.turnOff:c&&!safety?seitlich(c.x):0};
  say(`${safety?"Touchback.":msg} Kickoff ${fmt(G.ko.yards)} Yards, Return ${fmt(y)} Yards.`);
  if(G.kickingOff)return koDone(Math.max(1,Math.round((G.t-30)/10)));
  render()}
@@ -114,6 +114,7 @@ function koDone(secs){
  const o=G.poss,d=other(o),x=G.puntResult,ball=(poss,n)=>({poss,n,off:x.off||0});
  G.clock=Math.max(0,G.clock-secs);G.running=false;G.kicked=false;G.plan=null;
  if(x.td&&!x.behalten){G.pts[d]+=6;G.try=d;say(`${G.msg} ${d=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()}
+ if(x.defTd){G.pts[o]+=6;G.try=o;say(`${G.msg} ${o=="h"?"Extrapunkt oder Two-Point?":"Der Gegner ist beim Zusatzversuch."}`);return render()} // Fumble des Returners in der eigenen Endzone
  G.plan=x.behalten?ball(o,x.n):x.fumble?x.n<=.5?{poss:o,n:32,off:0}:ball(o,40-x.n):ball(d,x.n);
  endOfPlay("")}
 const koStatus=()=>`Special Teams: ${koSetup.role=="punt"?"Du kickst":"Du returnst"}, Kickoff.${G.flipped&&G.carrier&&(G.phase=="live"||G.phase=="ask")?` Return ${fmt(yd(G.returnStart-G.carrier.y))} Yards.`:""}`;
