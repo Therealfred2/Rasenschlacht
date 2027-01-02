@@ -363,4 +363,4 @@ Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.j
 - **Manndeckung auf einen Back** (`B.reaktion.manWartet`): Der Verteidiger wartet vor der Line, statt ins Backfield zu rennen.
 - Läufe aus weiten Formationen gegen den A-Gap Blitz: −3,9 → 0,5 Yards (`tests/messung/druck.js`). Blitze mit Cover 1 sind gegen den Pass weiter sehr stark (1 bis 3 Yards), Zone Blitz sehr schwach (8 bis 10).
 - **Schwere Formationen** (höchstens ein Receiver): Die Defense erwartet den Lauf, blockt besser dagegen (`B.laufblock.erwartet`) und reagiert früher (`B.reaktion.schwer`). Ø 6,2 → 4,8 Yards.
-- **Reverse:** Der Receiver ist nach der Übergabe schneller (`antritt`), die Täuschung wirkt auch auf geblockte Verteidiger (`imBlock`). Ø 1,6 → rund 4,8 Yards, gut ein Drittel der Versuche ohne Raumgewinn.
+- **Reverse:** Der Receiver ist nach der Übergabe schneller (`antritt`), die Täuschung wirkt auch auf geblockte Verteidiger (`imBlock`). Ø 1,6 → 4,4 Yards, gut ein Drittel der Versuche ohne Raumgewinn.
