@@ -1,0 +1,45 @@
+Team	Sturmvögel
+Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
+QB	10	Falkenhayn		QB	Mensch	Kanonenarm	5	9	ja	Pocket Presence, Tight Spiral, Comeback Kid, Pocket Presence, Tight Spiral, Kapitän, Pocket Presence, Clutch	Genauigkeit tief, Wurfgeschwindigkeit	Genauigkeit kurz
+QB2	14	Weitling		QB	Mensch	Kanonenarm	2	2		Comeback Kid	Wurfgeschwindigkeit	Genauigkeit kurz, Konzentration
+RB	30	Birkenstieg		RB	Elf	Fänger	3	5		Toe Tap, Juke, YAC Attack, Spin Move	Fangen, Agilität	Kraft
+RB2	40	Lüttich		RB	Mensch	Brecher	2	3		Sichere Hände, Stiff Arm	Konzentration	Schnelligkeit
+FB	44	Bleiner	Sandsack	FB	Zwerg	Vorblocker	2	4		Pancake, Drive Block, Get Low	Run Blocking	Schnelligkeit
+TE1	83	Segebrecht		TE	Mensch	Fänger	3	5		Sichere Hände, Toe Tap, Catch in Traffic, Sichere Hände	Fangen	Run Blocking
+TE2	88	Tauka		TE	Ork	Blocker	3	4		Drive Block, Pancake, Punch	Run Blocking	Schnelligkeit
+WR1	11	Sommer		WR	Elf	Sprinter	5	9	ja	Diving Catch, YAC Attack, High Point, YAC Attack, Diving Catch, High Point, Return Ace, Return Ace	Schnelligkeit	Konzentration
+WR2	85	Okeke		WR	Mensch	Sprinter	4	7	ja	Eisenlunge, YAC Attack, Diving Catch, YAC Attack, Third Down, Eisenlunge	Schnelligkeit, Ausdauer	Kraft
+WR3	13	Windholt		WR	Elf	Sprinter	3	5		YAC Attack, Juke, Diving Catch, Juke	Agilität	Disziplin
+WR4	84	Adebayo		WR	Mensch	Luftkämpfer	3	4		Sichere Hände, Catch in Traffic, Sichere Hände	Fangen	Run Blocking
+WR5	80	Regenholt		WR	Elf	Routenläufer	3	3		Third Down, Toe Tap	Route Running	Disziplin
+WR6	15	Schwalbenau		WR	Elf	Sprinter	3	3		Return Ace, YAC Attack	Schnelligkeit	Kraft
+WR7	17	Flaum	Pusteblume	WR	Mensch	Sprinter	3	2		Diving Catch	Schnelligkeit	Kraft
+WR8	82	Abendroth		WR	Mensch	Routenläufer	2	2		Clutch		
+OL1	71	Bordosch		LT	Ork	Beschützer	3	6		Mirror, Anchor, Punch, Mirror, Anchor	Pass Blocking	Run Blocking
+OL2	60	Schwindinger		LG	Zwerg	Techniker	3	4		Anchor, Mirror, Punch	Pass Blocking	Agilität
+OL3	57	Nordmann		C	Mensch	Techniker	3	5		Second Level, Punch, Mirror, Second Level	Pass Awareness	Kraft
+OL4	65	Runka		RG	Ork	Räumer	3	4		Drive Block, Anchor, Pancake	Kraft	Fußarbeit
+OL5	73	Espengrund		RT	Elf	Beschützer	3	5		Mirror, Cut Block, Punch, Cut Block	Fußarbeit	Disziplin
+OL6	75	Biegler		OT	Mensch	Beschützer	3	3		Stehaufmännchen, Mirror	Pass Blocking	Kraft
+OL7	62	Ankrosch	Poller	OG	Ork	Räumer	2	2		Anchor	Kraft	Agilität
+DL1	90	Obi		DE	Mensch	Edge Rusher	4	8	ja	Eisenlunge, Spin, Swim, Spin, Third Down, Swim, Eisenlunge	Schnelligkeit, Ausdauer	Kraft
+DL2	94	Dichtner		DT	Zwerg	Edge Rusher	3	4		Eisenlunge, Spin, Eisenlunge	Ausdauer	Kraft
+DL3	97	Quast		DT	Mensch	Edge Rusher	3	4		Swim, Spin, Third Down	Agilität	Kraft
+DL4	99	Hagelhorst		DE	Elf	Edge Rusher	3	5		Spin, Club, Swim, Spin	Schnelligkeit	Ausdauer
+DL5	91	Windisch		DE	Mensch	Edge Rusher	3	3		Swim, Third Down	Schnelligkeit	Tackling
+DL6	96	Füllner		DT	Zwerg	Bollwerk	2	2		Rip	Kraft	
+LB1	51	Ankermann		WILL	Mensch	Aufräumer	3	4		Wrap Up, Hit Stick, Shed	Tackling	Schnelligkeit
+LB2	54	Kurrok		MIKE	Ork	Abdecker	3	5		Third Down, Swat, Ballhawk, Third Down	Pass Awareness	Agilität
+LB3	56	Drachenfeld		SAM	Mensch	Abdecker	3	4		Diving Tackle, Swat, Diving PD	Coverage	Run Stuffing
+LB4	50	Wendt		LB	Mensch	Allrounder	2	4		Third Down, Swat, Diving Tackle	Run Awareness	Kraft
+LB5	58	Zeigner	Windsack	LB	Zwerg	Abdecker	2	2		Third Down	Pass Awareness	Tackling
+DB1	21	Winter		CB	Mensch	Manndecker	4	8	ja	Eisenlunge, Lockdown, Swat, Lockdown, Third Down, Swat, Eisenlunge	Schnelligkeit, Coverage	Run Stuffing
+DB2	27	Diop		CB	Mensch	Manndecker	4	7	ja	Swat, Diving PD, Lockdown, Clutch, Swat, Clutch	Agilität	Pass Awareness
+DB3	32	Kranichsmoor		SS	Elf	Libero	3	5		Swat, Diving Tackle, Diving PD, Swat	Coverage	Kraft
+DB4	37	Himmelreich		FS	Mensch	Libero	3	5		Third Down, Swat, Third Down, Ballhawk	Pass Awareness	Tackling
+DB5	26	Summinger	Mücke	Nickel	Zwerg	Manndecker	3	4		Swat, Stehaufmännchen, Swat	Agilität	Sprungkraft
+DB6	24	Spatz		CB	Mensch	Manndecker	3	3		Return Ace, Lockdown	Agilität	Kraft
+DB7	34	Scharff		S	Mensch	Libero	2	3		Swat, Third Down	Coverage	Pass Awareness
+DB8	20	Seglerhorst		CB	Elf	Manndecker	3	2		Eisenlunge		Tackling
+K	9	Ito		K	Mensch	Präzision	5	9	ja	Ice in the Veins, Clutch, Ice in the Veins, Clutch, Third Down, Third Down, Clutch, Third Down	Kickgenauigkeit, Konzentration	Kickweite
+P	8	Lehmann		P	Mensch	Präzision	4	6		Coffin Corner, Clutch, Coffin Corner, Third Down, Clutch	Puntplatzierung, Hangtime	Puntweite

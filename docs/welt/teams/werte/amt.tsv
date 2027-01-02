@@ -1,0 +1,45 @@
+Team	Amtsschimmel
+Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
+QB	15	Hollerbach		QB	Mensch	Stratege	4	8	ja	Quick Release, Third Down, Quick Release, Kapitän, Third Down, Quick Release, Pocket Presence	Genauigkeit kurz, Pass Awareness	Wurfgeschwindigkeit
+QB2	7	Reimers		QB	Mensch	Stratege	2	2		Third Down	Disziplin	
+RB	35	Kladde		RB	Ork	Brecher	3	5		Sichere Hände, Sichere Hände, Third Down, Eisenlunge	Konzentration	Schnelligkeit
+RB2	22	Kruse	Eilsache	RB	Mensch	Brecher	2	2		Sichere Hände	Konzentration	Schnelligkeit
+FB	43	Muffner	Locher	FB	Zwerg	Vorblocker	3	4		Pull Lead, Pancake, Drive Block	Run Blocking	Fangen
+TE1	88	Hadda		TE	Ork	Fänger	3	6		Catch in Traffic, Third Down, Sichere Hände, Catch in Traffic, Red Zone	Fangen	Agilität
+TE2	85	Stanzner		TE	Zwerg	Blocker	2	4		Pancake, Drive Block, Anchor	Run Blocking	Agilität
+TE3	89	Ulda		TE	Ork	Blocker	2	3		Pancake, Drive Block	Run Blocking	Schnelligkeit
+WR1	11	Harms	Umlauf	WR	Mensch	Routenläufer	3	5		Eisenlunge, Third Down, Eisenlunge, Toe Tap	Ausdauer	Schnelligkeit
+WR2	80	Ulmenau		WR	Elf	Routenläufer	3	5		Sichere Hände, Catch in Traffic, Sichere Hände, Toe Tap	Konzentration	Kraft
+WR3	84	Wiechert	Vorgang	WR	Mensch	Routenläufer	3	4		Third Down, YAC Attack, Third Down	Konzentration	Schnelligkeit
+WR4	87	Ferber		WR	Mensch	Sprinter	3	4		Spin Move, Juke, Return Ace	Agilität	Disziplin
+WR5	82	Waldenrain		WR	Elf	Routenläufer	3	3		Toe Tap, Third Down	Route Running	Kraft
+WR6	17	Spaeth		WR	Mensch	Luftkämpfer	2	2		Eisenlunge		Schnelligkeit
+OL1	72	Berger		LT	Mensch	Beschützer	5	9	ja	Mirror, Punch, Mirror, Anchor, Punch, Cut Block, Anchor, Third Down	Pass Blocking, Fußarbeit	Schnelligkeit
+OL2	62	Murrok	Paragraf	LG	Ork	Techniker	3	5		Second Level, Pancake, Second Level, Pull Lead	Pass Awareness, Run Awareness	Agilität
+OL3	55	Kraus		C	Ork	Techniker	5	9	ja	Kapitän, Kapitän, Second Level, Punch, Second Level, Kapitän, Third Down, Anchor	Pass Awareness, Run Awareness	Schnelligkeit
+OL4	69	Pressner	Ablage	RG	Zwerg	Räumer	3	5		Anchor, Get Low, Anchor, Pancake	Kraft	Fußarbeit
+OL5	76	Mittag		RT	Mensch	Räumer	2	4		Drive Block, Pancake, Anchor	Kraft	Disziplin
+OL6	75	Hockinger		OT	Zwerg	Räumer	2	3		Anchor, Get Low	Kraft	Agilität
+OL7	64	Hummok		C	Ork	Räumer	2	3		Anchor, Drive Block	Kraft	Pass Awareness
+DL1	91	Tiedemann	Frist	DE	Mensch	Bollwerk	2	4		Eisenlunge, Stehaufmännchen, Third Down	Ausdauer	Pass Rush
+DL2	94	Frey		DT	Ork	Bollwerk	4	8	ja	Get Low, Shed, Shed, Rip, Goal Line Stand, Rip, Get Low	Kraft, Run Stuffing	Schnelligkeit
+DL3	99	Hennings	Ordner	DT	Mensch	Bollwerk	3	5		Get Low, Shed, Goal Line Stand, Rip	Kraft	Agilität
+DL4	96	Eilers		DE	Mensch	Edge Rusher	3	4		Spin, Swim, Third Down	Schnelligkeit	Kraft
+DL5	95	Mormok		DT	Ork	Bollwerk	2	3		Get Low, Shed	Run Stuffing	Schnelligkeit
+DL6	92	Saumweber		DE	Mensch	Durchbrecher	3	3		Eisenlunge, Third Down	Ausdauer	Agilität
+DL7	97	Aufderheide		DE	Mensch	Durchbrecher	2	2		Rip	Kraft	
+LB1	52	Schlehengrund		WILL	Elf	Abdecker	3	5		Third Down, Swat, Diving Tackle, Third Down	Coverage	Kraft
+LB2	50	Dreyer		MIKE	Mensch	Allrounder	5	9	ja	Third Down, Kapitän, Third Down, Kapitän, Swat, Wrap Up, Kapitän, Third Down	Run Awareness, Pass Awareness, Disziplin	Schnelligkeit
+LB3	57	Klammner		SAM	Zwerg	Aufräumer	3	4		Wrap Up, Diving Tackle, Shed	Tackling	Coverage
+LB4	54	Lichtenloh		LB	Elf	Allrounder	2	4		Wrap Up, Diving Tackle, Third Down	Disziplin	Schnelligkeit
+LB5	58	Schabner		LB	Zwerg	Aufräumer	2	3		Wrap Up, Diving Tackle	Tackling	
+DB1	28	Weidengrund	Löschblatt	CB	Elf	Manndecker	3	5		Swat, Lockdown, Swat, Third Down	Coverage	Ausdauer
+DB2	23	Siebert		CB	Mensch	Allrounder	3	5		Diving Tackle, Swat, Third Down, Diving Tackle	Disziplin	
+DB3	32	Garrusch		SS	Ork	Box-Safety	3	5		Wrap Up, Hit Stick, Wrap Up, Knock Loose	Tackling	Schnelligkeit
+DB4	40	Anbei		FS	Elf	Libero	4	8	ja	Third Down, Diving Tackle, Third Down, Ballhawk, Third Down, Swat, Kapitän	Pass Awareness, Coverage	Schnelligkeit
+DB5	41	Voss		Nickel	Mensch	Manndecker	3	4		Swat, Third Down, Swat	Agilität	Kraft
+DB6	21	Hintze		CB	Mensch	Allrounder	2	3		Third Down, Diving Tackle	Disziplin	Agilität
+DB7	26	Altenforst		CB	Elf	Allrounder	2	2		Third Down	Konzentration	Schnelligkeit
+DB8	37	Mogda	Schlussstrich	S	Ork	Box-Safety	3	3		Hit Stick, Wrap Up	Tackling	Schnelligkeit
+K	1	Sparmann		K	Mensch	Präzision	3	5		Clutch, Ice in the Veins, Third Down, Clutch	Kickgenauigkeit	Kickweite
+P	6	Querfurth		P	Mensch	Präzision	3	4		Clutch, Coffin Corner, Third Down	Puntplatzierung	Puntweite

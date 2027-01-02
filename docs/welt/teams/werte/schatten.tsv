@@ -1,0 +1,45 @@
+Team	Die Schatten
+Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
+QB	1	N. N.		QB	Mensch	Stratege	4	8	ja	Quick Release, On the Run, Third Down, Quick Release, Pocket Presence, Clutch, Two-Minute	Pass Awareness	Wurfgeschwindigkeit
+QB2	2	N. N., ein anderer		QB	Mensch	Stratege	3	2		Quick Release	Pass Awareness	
+RB	29	Niemandsruh		RB	Elf	Fänger	3	5		Sichere Hände, Third Down, Juke, Toe Tap	Fangen	Kraft
+RB2	32	Meier		RB	Mensch	Flitzer	3	3		Juke, Spin Move	Agilität	
+FB	46	Wurmosch	Schrank	FB	Ork	Vorblocker	3	4		Drive Block, Pancake, Drive Block	Run Blocking	Agilität
+TE1	89	Brand		TE	Mensch	Allrounder	4	8	ja	Sichere Hände, Toe Tap, Eisenlunge, Sichere Hände, Catch in Traffic, Toe Tap, Eisenlunge	Fangen, Ausdauer	Schnelligkeit
+TE2	87	Wandosch		TE	Ork	Blocker	2	4		Drive Block, Pancake, Punch	Run Blocking	Fangen
+TE3	84	Filzner		TE	Zwerg	Allrounder	3	3		Third Down, Toe Tap	Pass Awareness	Schnelligkeit
+WR1	18	Nowak		WR	Mensch	Luftkämpfer	4	8	ja	Catch in Traffic, High Point, Catch in Traffic, High Point, Einhand-Fang, Catch in Traffic, Red Zone	Sprungkraft, Run Blocking	Agilität
+WR2	86	Schleiergrund		WR	Elf	Routenläufer	3	5		Toe Tap, Third Down, Juke, Third Down	Route Running	Kraft
+WR3	13	Doppler		WR	Mensch	Sprinter	3	4		Eisenlunge, YAC Attack, Eisenlunge	Ausdauer	Fangen
+WR4	83	Flunkert		WR	Mensch	Routenläufer	3	4		Juke, Toe Tap, Juke	Agilität	Fangen
+WR5	88	Schattenried		WR	Elf	Routenläufer	3	3		Catch in Traffic, Toe Tap	Fangen	Schnelligkeit
+WR6	11	Bühlenhain		WR	Elf	Routenläufer	2	2		YAC Attack	Route Running	Fangen
+OL1	71	Gardosch		LT	Ork	Beschützer	3	5		Anchor, Mirror, Punch, Anchor	Pass Blocking	Schnelligkeit
+OL2	65	Blendner		LG	Zwerg	Techniker	3	4		Punch, Get Low, Second Level	Pass Blocking	Kraft
+OL3	60	Leisegang		C	Mensch	Techniker	3	5		Second Level, Punch, Pull Lead, Second Level	Disziplin	
+OL4	67	Mantey		RG	Mensch	Techniker	3	4		Pull Lead, Second Level, Pull Lead	Run Awareness	Ausdauer
+OL5	75	Pollmar		RT	Ork	Beschützer	3	4		Anchor, Third Down, Anchor	Pass Awareness	Agilität
+OL6	78	Kellermann		OT	Mensch	Beschützer	2	3		Anchor, Mirror	Pass Blocking	Pass Awareness
+OL7	62	Ruhmar		OG	Ork	Techniker	2	2		Second Level		Agilität
+DL1	94	Grau		DE	Mensch	Edge Rusher	3	5		Swim, Spin, Third Down, Spin	Pass Rush	Kraft
+DL2	92	Panzner		DT	Zwerg	Bollwerk	3	5		Get Low, Shed, Get Low, Deflection	Run Stuffing	Pass Rush
+DL3	98	Merkosch	Wanze	DT	Ork	Bollwerk	3	4		Shed, Deflection, Wrap Up	Run Awareness	Schnelligkeit
+DL4	95	Dämmerau		DE	Elf	Edge Rusher	3	4		Spin, Swim, Eisenlunge	Schnelligkeit	Kraft
+DL5	90	Seidel	Abdruck	DE	Mensch	Edge Rusher	3	3		Spin, Club	Pass Rush	Run Stuffing
+DL6	97	Tongar	Koffer	DT	Ork	Bollwerk	2	2		Rip	Kraft	Schnelligkeit
+LB1	58	Horchenau		WILL	Elf	Abdecker	3	5		Third Down, Swat, Third Down, Ballhawk	Pass Awareness	Kraft
+LB2	50	Koch		MIKE	Mensch	Allrounder	4	8	ja	Eisenlunge, Swat, Third Down, Kapitän, Wrap Up, Eisenlunge, Diving Tackle	Ausdauer, Coverage	
+LB3	53	Ackermann		SAM	Mensch	Abdecker	3	4		Swat, Diving Tackle, Third Down	Coverage	Run Stuffing
+LB4	55	Kreidler		LB	Mensch	Abdecker	2	4		Third Down, Diving PD, Swat	Pass Awareness	Kraft
+DB1	24	Mbeki		CB	Mensch	Manndecker	5	9	ja	Swat, Lockdown, Diving PD, Swat, Lockdown, Return Ace, Swat, Diving PD	Schnelligkeit, Agilität	Disziplin
+DB2	22	Efeugrund		CB	Elf	Manndecker	3	6		Lockdown, Swat, Third Down, Lockdown, Swat	Coverage	Tackling
+DB3	36	Vesper		SS	Mensch	Allrounder	3	4		Swat, Diving Tackle, Third Down	Disziplin	
+DB4	33	Lang		FS	Elf	Libero	5	9	ja	Ballhawk, Third Down, Ballhawk, Diving PD, Third Down, Swat, Swat, Kapitän	Pass Awareness, Coverage	Tackling
+DB5	39	Randinger	Fußnote	Nickel	Zwerg	Allrounder	3	4		Swat, Diving Tackle, Wrap Up	Pass Awareness	Sprungkraft
+DB6	26	Haftner	Klette	CB	Zwerg	Manndecker	3	4		Lockdown, Swat, Third Down	Coverage	Schnelligkeit
+DB7	31	Demmer		S	Mensch	Libero	3	3		Third Down, Swat	Coverage	Tackling
+DB8	20	Lichtenried		CB	Elf	Manndecker	3	3		Gunner, Swat	Schnelligkeit	Tackling
+DB9	28	Taubenhain		CB	Elf	Manndecker	3	2		Return Ace	Schnelligkeit	Kraft
+DB10	37	(geschwärzt)		S	Mensch	Libero	3	1				
+K	7	Wegner		K	Mensch	Präzision	3	5		Clutch, Ice in the Veins, Third Down, Third Down	Kickgenauigkeit	
+P	4	Tramok		P	Ork	Präzision	3	4		Clutch, Coffin Corner, Third Down	Puntplatzierung	Puntweite

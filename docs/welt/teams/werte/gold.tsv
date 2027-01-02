@@ -1,0 +1,45 @@
+Team	Goldmacher
+Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
+QB	2	Zunder		QB	Mensch	Kanonenarm	5	8	ja	Comeback Kid, Tight Spiral, On the Run, Comeback Kid, Tight Spiral, Red Zone, Pocket Presence	Wurfgeschwindigkeit, Genauigkeit tief	Genauigkeit kurz
+QB2	5	Flamm	Stichflamme	QB	Mensch	Kanonenarm	2	3		Tight Spiral, Comeback Kid	Wurfgeschwindigkeit	Genauigkeit kurz
+QB3	8	Ostrok	Löschsand	QB	Ork	Stratege	2	2		Clutch	Konzentration	Wurfgeschwindigkeit
+RB	20	Silberloh	Quecksilber	RB	Elf	Flitzer	4	5		Juke, Return Ace, Spin Move, Juke	Agilität	Konzentration
+RB2	32	Siedner		RB	Zwerg	Flitzer	3	3		Juke, Spin Move	Agilität	Ausdauer
+FB	40	Malmok		FB	Ork	Vorblocker	2	4		Drive Block, Pancake, Drive Block	Run Blocking	Schnelligkeit
+TE1	85	Lackmann	Lakmus	TE	Mensch	Fänger	3	5		High Point, Catch in Traffic, Toe Tap, Red Zone	Fangen	
+TE2	88	Siebner		TE	Zwerg	Blocker	2	4		Pancake, Drive Block, Punch	Run Blocking	Fangen
+WR1	83	Jansen		WR	Ork	Sprinter	4	7	ja	YAC Attack, Diving Catch, YAC Attack, Spin Move, High Point, Diving Catch	Schnelligkeit	Konzentration
+WR2	14	Petit		WR	Mensch	Routenläufer	5	9	ja	Juke, Toe Tap, Juke, YAC Attack, Third Down, Juke, YAC Attack, Sichere Hände	Agilität, Route Running	Kraft
+WR3	10	Leuchtenau		WR	Elf	Sprinter	3	4		Diving Catch, YAC Attack, Return Ace	Schnelligkeit	Disziplin
+WR4	81	Quellenried		WR	Elf	Luftkämpfer	3	4		High Point, Einhand-Fang, Diving Catch	Sprungkraft	Ausdauer
+WR5	87	Probandt		WR	Mensch	Luftkämpfer	2	3		Einhand-Fang, Sichere Hände	Fangen	
+WR6	11	Irrenloh		WR	Elf	Sprinter	3	3		Spin Move, Return Ace	Agilität	Route Running
+WR7	16	Magnussen		WR	Mensch	Luftkämpfer	2	2		Sichere Hände	Fangen	Disziplin
+OL1	70	Tummok		LT	Ork	Räumer	3	5		Drive Block, Anchor, Pancake, Punch	Kraft	Disziplin
+OL2	61	Pechstein	Schwefel	LG	Mensch	Beschützer	3	4		Punch, Mirror, Punch	Pass Blocking	Ausdauer
+OL3	55	Tieglinger		C	Zwerg	Beschützer	3	5		Punch, Anchor, Punch, Kapitän	Pass Awareness	Konzentration
+OL4	66	Selga		RG	Ork	Räumer	3	4		Pancake, Drive Block, Pancake	Kraft	Disziplin
+OL5	79	Restorff		RT	Mensch	Beschützer	2	4		Anchor, Stehaufmännchen, Eisenlunge	Ausdauer	Schnelligkeit
+OL6	74	Fassinger		OT	Zwerg	Räumer	2	3		Anchor, Get Low	Kraft	Agilität
+OL7	64	Quirrok	Rührwerk	C	Ork	Räumer	2	3		Drive Block, Anchor	Kraft	Fußarbeit
+DL1	97	Zischka		DE	Mensch	Edge Rusher	3	5		Spin, Swim, Spin, Club	Schnelligkeit	Disziplin
+DL2	95	Voigt		DT	Mensch	Bollwerk	3	4		Get Low, Shed, Get Low	Kraft	Pass Awareness
+DL3	93	Sohlinger		DT	Zwerg	Bollwerk	2	4		Get Low, Goal Line Stand, Get Low	Run Stuffing	Pass Rush
+DL4	98	Rasmok		DE	Ork	Edge Rusher	3	4		Spin, Third Down, Swim	Schnelligkeit	Disziplin
+DL5	91	Beitz		DE	Mensch	Edge Rusher	3	3		Rip, Spin	Pass Rush	Kraft
+DL6	96	Bollosch		DT	Ork	Durchbrecher	2	2		Rip	Kraft	Agilität
+LB1	51	Salpeter		WILL	Mensch	Blitzer	4	8	ja	Knock Loose, Hit Stick, Knock Loose, Club, Knock Loose, Hit Stick, Spin	Pass Rush	Disziplin
+LB2	56	Troppmann		MIKE	Mensch	Allrounder	3	5		Diving Tackle, Wrap Up, Diving Tackle, Swat	Disziplin	Kraft
+LB3	58	Dubrok	Knall	SAM	Ork	Blitzer	3	4		Hit Stick, Knock Loose, Hit Stick	Kraft	Disziplin
+LB4	52	Ventinger		LB	Zwerg	Blitzer	2	4		Hit Stick, Club, Hit Stick	Kraft	Disziplin
+LB5	57	Schildt		LB	Mensch	Blitzer	2	2		Spin	Agilität	Disziplin
+DB1	29	Roth		CB	Mensch	Balldieb	4	8	ja	Diving PD, Ballhawk, Return Ace, Knock Loose, Ballhawk, Sichere Hände, Diving PD	Fangen, Agilität	Coverage
+DB2	21	Elster		CB	Elf	Balldieb	5	8	ja	Swat, Ballhawk, Sichere Hände, Ballhawk, Swat, Sichere Hände, Return Ace	Fangen, Pass Awareness	Tackling
+DB3	37	Gärtner		SS	Mensch	Box-Safety	3	4		Eisenlunge, Knock Loose, Hit Stick	Ausdauer	Pass Awareness
+DB4	42	Nebelholt		FS	Elf	Libero	3	5		Diving PD, Ballhawk, Return Ace, Swat	Schnelligkeit	Disziplin
+DB5	25	Prisinger		Nickel	Zwerg	Allrounder	3	4		Knock Loose, Swat, Knock Loose	Tackling	Ausdauer
+DB6	23	Ziehm		CB	Mensch	Balldieb	3	3		Sichere Hände, Ballhawk	Fangen	
+DB7	31	Kühlenhain		CB	Elf	Manndecker	3	3		Swat, Lockdown	Schnelligkeit	Ausdauer
+DB8	34	Mulda		S	Ork	Libero	2	2		Third Down	Pass Awareness	Schnelligkeit
+K	4	Luntner		K	Zwerg	Kraft	3	4		Eisenlunge, Ice in the Veins, Clutch	Kickweite	Konzentration
+P	13	Hochholt	Helium	P	Elf	Präzision	3	4		Clutch, Coffin Corner, Stehaufmännchen	Hangtime	Puntweite

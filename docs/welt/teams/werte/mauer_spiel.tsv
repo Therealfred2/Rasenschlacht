@@ -1,0 +1,47 @@
+Team	Die Mauer
+Niveau Offense	0
+Niveau Defense	0
+Platz	Nr	Name	Spitzname	Rolle	Größe	Gewicht	Volk	Archetyp	Talent	Grad	Schnelligkeit	Agilität	Fußarbeit	Sprungkraft	Kraft	Ausdauer	Run Awareness	Pass Awareness	Konzentration	Disziplin	Run Blocking	Pass Blocking	Pass Rush	Run Stuffing	Tackling	Fangen	Route Running	Coverage	Genauigkeit kurz	Genauigkeit mittel	Genauigkeit tief	Wurfgeschwindigkeit	Wurftempo	Kickweite	Kickgenauigkeit	Puntweite	Puntplatzierung	Hangtime	Skills
+QB	14	Sperling		QB	192	98	Mensch	Stratege	4	7	5	6	8	7	5	9	5	14	14	10									14	10	7	8	9						Pocket Presence 2, Clutch 2, Quick Release 1, Kapitän 1, Two-Minute 1
+QB2	10	Freigang		QB	192	102	Mensch	Stratege	2	1	3	7	7	6	5	8	5	12	11	7									12	9	7	8	10						Pocket Presence 1
+RB	34	Tarrok		RB	183	117	Ork	Brecher	3	5	9	10	8	8	12	12	8	4	9	7	6	4				5	6												Stiff Arm 2, Truck 2, Sichere Hände 1
+RB2	25	Ahornried	Kassiber	RB	185	82	Elf	Flitzer	3	3	12	12	11	6	5	8	9	5	8	7	4	4				7	5												Spin Move 2, Juke 1
+FB	45	Riegner		FB	148	107	Zwerg	Vorblocker	2	4	5	5	6	6	12	8	11	6	8	8	11	11				3	4												Pull Lead 2, Pancake 1, Get Low 1
+TE1	84	Moreau		TE	195	119	Mensch	Blocker	4	7	6	6	6	10	14	9	10	9	7	9	13	11				8	4												Drive Block 3, Pancake 2, Punch 1, Second Level 1
+TE2	82	Gittner		TE	157	108	Zwerg	Blocker	2	3	5	7	7	8	12	9	9	8	9	7	11	10				8	5												Drive Block 2, Pancake 1
+TE3	88	Wulda		TE	199	127	Ork	Allrounder	2	2	7	5	8	9	9	8	9	8	9	8	8	8				8	6												Stiff Arm 1, Sichere Hände 1
+WR1	15	Rehwinkel		WR	191	81	Elf	Sprinter	3	4	12	11	9	9	3	8	6	9	8	8	6					10	8												YAC Attack 2, Return Ace 1, Juke 1
+WR2	17	Novotny		WR	190	100	Mensch	Luftkämpfer	3	5	10	8	9	11	11	10	6	10	12	6	4					12	8												High Point 1, Sichere Hände 2, Third Down 1, Toe Tap 1
+WR3	89	Wurrok		WR	192	104	Ork	Luftkämpfer	2	4	10	5	8	11	11	8	5	9	10	6	4					11	9												High Point 2, Catch in Traffic 1, Stehaufmännchen 1
+WR4	12	Larsen	Hofgang	WR	184	90	Mensch	Routenläufer	2	4	9	11	11	8	4	9	6	10	8	8	5					9	12												Toe Tap 1, Eisenlunge 1, Third Down 1, YAC Attack 1
+WR5	81	Leiterer		WR	194	99	Mensch	Luftkämpfer	2	2	9	7	9	11	8	9	4	8	11	7	5					11	8												High Point 1, Catch in Traffic 1
+OL1	67	Hurgan	Brecheisen	LT	196	159	Ork	Räumer	3	5	6	4	5	3	12	8	12	7	10	7	12	7																	Drive Block 2, Anchor 2, Pancake 1
+OL2	68	Mendy		LG	196	150	Mensch	Räumer	3	5	4	4	4	4	12	10	12	9	9	7	12	7																	Drive Block 2, Eisenlunge 2, Pancake 1
+OL3	50	Stahlinger		C	156	130	Zwerg	Techniker	3	5	4	6	6	2	11	9	12	12	12	8	11	10																	Punch 2, Anchor 2, Get Low 1
+OL4	62	Kettler		RG	194	141	Mensch	Techniker	2	4	5	6	7	5	8	8	11	11	8	9	11	11																	Punch 2, Pull Lead 1, Second Level 1
+OL5	77	Weber		RT	196	139	Mensch	Beschützer	5	9	4	10	12	3	12	7	9	15	7	8	6	15																	Mirror 3, Anchor 3, Punch 2, Kapitän 1
+OL6	72	Demir	Zement	OT	192	148	Mensch	Räumer	2	3	3	5	6	5	12	9	11	8	9	8	11	8																	Drive Block 1, Anchor 1, Stehaufmännchen 1
+OL7	64	Tosruk		OG	196	157	Ork	Räumer	2	3	4	4	5	4	12	8	11	8	9	7	11	8																	Drive Block 1, Anchor 1, Get Low 1
+DL1	92	Schramm		DE	192	149	Mensch	Bollwerk	3	4	4	4	8	6	12	8	10	6	7	5			4	8	9			1											Shed 2, Wrap Up 2
+DL2	90	Klamm		NT	154	140	Zwerg	Bollwerk	5	9	2	5	6	6	15	9	8	6	8	7			7	15	14			1											Shed 3, Get Low 2, Goal Line Stand 2, Wrap Up 2
+DL3	96	Wendrok		DT	197	155	Ork	Bollwerk	3	5	3	3	5	5	12	8	11	6	9	5			4	9	9			1											Shed 2, Goal Line Stand 1, Get Low 1, Rip 1
+DL4	79	Magra		DE	196	156	Ork	Bollwerk	3	5	4	2	6	6	12	6	12	5	8	5			6	11	9			1											Shed 2, Club 2, Rip 1
+DL5	93	Gurrosch		DT	200	156	Ork	Bollwerk	2	3	6	3	6	6	12	6	9	7	8	5			5	11	9			1											Shed 2, Get Low 1
+DL6	97	Petersen	Fessel	DE	193	146	Mensch	Bollwerk	2	3	5	4	6	6	12	7	6	7	7	7			6	11	6			1											Shed 2, Rip 1
+DL7	98	Klopfinger		DT	152	141	Zwerg	Bollwerk	2	2	2	4	7	5	12	8	7	6	8	7			5	10	9			1											Shed 1, Get Low 1
+DL8	94	Rüttgers		DE	190	133	Mensch	Durchbrecher	2	2	6	6	6	6	10	6	8	6	7	6			11	7	9			1											Club 1, Stehaufmännchen 1
+LB1	55	Habicht		WILL	188	108	Mensch	Allrounder	3	5	9	6	8	8	9	8	8	7	6	7			7	9	8	5		9											Wrap Up 2, Knock Loose 2, Diving Tackle 1
+LB2	54	Keller		MIKE	190	116	Mensch	Aufräumer	5	9	8	6	7	7	12	9	15	8	8	8			7	11	15	6		6											Wrap Up 3, Shed 2, Kapitän 2, Goal Line Stand 1, Diving Tackle 1
+LB3	59	Eichenstill		SAM	194	105	Elf	Aufräumer	3	4	7	8	8	8	9	8	9	7	6	8			6	10	11	5		4											Wrap Up 2, Hit Stick 2
+LB4	57	Zarra	Buße	LB	193	121	Ork	Aufräumer	3	4	6	5	7	7	10	10	12	7	7	6			6	10	12	7		4											Wrap Up 2, Diving Tackle 1, Shed 1
+LB5	52	Wachter		LB	192	102	Mensch	Abdecker	2	3	7	8	6	6	7	10	7	10	6	8			6	5	9	7		10											Swat 2, Third Down 1
+LB6	58	Schraubner	Pritsche	LB	151	106	Zwerg	Aufräumer	2	2	6	6	7	6	9	9	8	8	7	7			6	9	11	5		5											Wrap Up 1, Hit Stick 1
+DB1	22	Schlüter		CB	181	83	Mensch	Balldieb	3	5	10	9	9	10	5	9	5	9	7	4				5	5	12		5											Ballhawk 2, Knock Loose 1, Swat 1, Sichere Hände 1
+DB2	29	Amselgrund		CB	183	82	Elf	Manndecker	2	4	11	12	11	9	4	9	7	7	8	6				4	5	5		11											Lockdown 2, Swat 2
+DB3	38	Frank		SS	184	99	Mensch	Box-Safety	4	8	10	8	9	10	13	8	8	7	7	7				13	14	5		5											Hit Stick 3, Wrap Up 3, Knock Loose 1, Goal Line Stand 1
+DB4	41	Pater Anselm		FS	186	91	Mensch	Libero	3	5	9	8	8	9	5	10	7	11	9	8				3	8	11		10											Ballhawk 1, Third Down 2, Swat 1, Diving Tackle 1
+DB5	43	Kolbinger		Nickel	146	85	Zwerg	Allrounder	3	4	9	10	9	8	6	10	5	7	8	6				5	8	6		8											Swat 2, Knock Loose 1, Return Ace 1
+DB6	24	Kiefernau		CB	185	80	Elf	Manndecker	3	3	10	12	12	8	5	7	5	7	8	7				4	4	4		9											Lockdown 2, Swat 1
+DB7	36	Rogmar	Kaltwasser	S	186	101	Ork	Box-Safety	2	2	8	7	8	10	11	9	10	7	6	6				9	11	4		5											Hit Stick 1, Wrap Up 1
+K	2	Jurrok		K	186	92	Ork	Kraft	4	4	4	5	8	4	9	8			8	8														14	6				Ice in the Veins 2, Clutch 1, Stehaufmännchen 1
+P	1	Luft		P	185	93	Mensch	Kraft	3	4	5	5	5	6	7	9	6	7	9	10	1	1				6										12	5	7	Coffin Corner 2, Clutch 1, Stehaufmännchen 1

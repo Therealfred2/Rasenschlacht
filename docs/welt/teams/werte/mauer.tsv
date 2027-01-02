@@ -1,0 +1,45 @@
+Team	Die Mauer
+Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
+QB	14	Sperling		QB	Mensch	Stratege	4	7	ja	Clutch, Kapitän, Quick Release, Pocket Presence, Clutch, Two-Minute	Konzentration, Genauigkeit kurz	Wurfgeschwindigkeit
+QB2	10	Freigang		QB	Mensch	Stratege	2	1			Disziplin	
+RB	34	Tarrok		RB	Ork	Brecher	3	5		Truck, Stiff Arm, Truck, Sichere Hände	Kraft	Schnelligkeit
+RB2	25	Ahornried	Kassiber	RB	Elf	Flitzer	3	3		Juke, Spin Move	Agilität	Kraft
+FB	45	Riegner		FB	Zwerg	Vorblocker	2	4		Pancake, Get Low, Pull Lead	Run Blocking	Fangen
+TE1	84	Moreau		TE	Mensch	Blocker	4	7	ja	Pancake, Drive Block, Punch, Drive Block, Second Level, Pancake	Run Blocking, Pass Blocking	Route Running
+TE2	82	Gittner		TE	Zwerg	Blocker	2	3		Drive Block, Pancake	Run Blocking	Fangen
+TE3	88	Wulda		TE	Ork	Allrounder	2	2		Sichere Hände	Fangen	Schnelligkeit
+WR1	15	Rehwinkel		WR	Elf	Sprinter	3	4		YAC Attack, Return Ace, Juke	Schnelligkeit	Ausdauer
+WR2	17	Novotny		WR	Mensch	Luftkämpfer	3	5		Sichere Hände, Third Down, Sichere Hände, Toe Tap	Fangen	Schnelligkeit
+WR3	89	Wurrok		WR	Ork	Luftkämpfer	2	4		Catch in Traffic, High Point, Stehaufmännchen	Konzentration	Agilität
+WR4	12	Larsen	Hofgang	WR	Mensch	Routenläufer	2	4		Eisenlunge, Third Down, YAC Attack		
+WR5	81	Leiterer		WR	Mensch	Luftkämpfer	2	2		Catch in Traffic	Sprungkraft	Route Running
+OL1	67	Hurgan	Brecheisen	LT	Ork	Räumer	3	5		Drive Block, Anchor, Pancake, Anchor	Kraft	Agilität
+OL2	68	Mendy		LG	Mensch	Räumer	3	5		Eisenlunge, Drive Block, Eisenlunge, Pancake	Ausdauer, Run Blocking	Pass Blocking
+OL3	50	Stahlinger		C	Zwerg	Techniker	3	5		Anchor, Get Low, Anchor, Punch	Run Blocking	Agilität
+OL4	62	Kettler		RG	Mensch	Techniker	2	4		Punch, Pull Lead, Second Level	Run Blocking	Konzentration
+OL5	77	Weber		RT	Mensch	Beschützer	5	9	ja	Anchor, Punch, Anchor, Mirror, Anchor, Punch, Kapitän, Mirror	Kraft, Pass Blocking	Schnelligkeit
+OL6	72	Demir	Zement	OT	Mensch	Räumer	2	3		Anchor, Stehaufmännchen	Kraft	Agilität
+OL7	64	Tosruk		OG	Ork	Räumer	2	3		Anchor, Get Low	Kraft	Agilität
+DL1	92	Schramm		DE	Mensch	Bollwerk	3	4		Wrap Up, Shed, Wrap Up	Tackling	Pass Rush
+DL2	90	Klamm		NT	Zwerg	Bollwerk	5	9	ja	Get Low, Shed, Goal Line Stand, Shed, Get Low, Wrap Up, Goal Line Stand, Wrap Up	Kraft, Run Stuffing	Schnelligkeit
+DL3	96	Wendrok		DT	Ork	Bollwerk	3	5		Goal Line Stand, Get Low, Shed, Rip	Kraft	Agilität
+DL4	79	Magra		DE	Ork	Bollwerk	3	5		Club, Rip, Shed, Club	Kraft	
+DL5	93	Gurrosch		DT	Ork	Bollwerk	2	3		Get Low, Shed	Run Stuffing	Agilität
+DL6	97	Petersen	Fessel	DE	Mensch	Bollwerk	2	3		Shed, Rip	Kraft	Schnelligkeit
+DL7	98	Klopfinger		DT	Zwerg	Bollwerk	2	2		Get Low	Run Stuffing	Pass Rush
+DL8	94	Rüttgers		DE	Mensch	Durchbrecher	2	2		Stehaufmännchen		
+LB1	55	Habicht		WILL	Mensch	Allrounder	3	5		Knock Loose, Wrap Up, Knock Loose, Diving Tackle	Tackling	Kraft
+LB2	54	Keller		MIKE	Mensch	Aufräumer	5	9	ja	Shed, Wrap Up, Kapitän, Shed, Wrap Up, Goal Line Stand, Kapitän, Diving Tackle	Run Awareness, Tackling	Schnelligkeit
+LB3	59	Eichenstill		SAM	Elf	Aufräumer	3	4		Hit Stick, Wrap Up, Hit Stick	Tackling	Pass Awareness
+LB4	57	Zarra	Buße	LB	Ork	Aufräumer	3	4		Wrap Up, Diving Tackle, Shed	Tackling	Coverage
+LB5	52	Wachter		LB	Mensch	Abdecker	2	3		Third Down, Swat	Pass Awareness	
+LB6	58	Schraubner	Pritsche	LB	Zwerg	Aufräumer	2	2		Hit Stick	Kraft	Schnelligkeit
+DB1	22	Schlüter		CB	Mensch	Balldieb	3	5		Knock Loose, Ballhawk, Swat, Sichere Hände	Fangen	Coverage
+DB2	29	Amselgrund		CB	Elf	Manndecker	2	4		Swat, Swat, Lockdown	Coverage	Tackling
+DB3	38	Frank		SS	Mensch	Box-Safety	4	8	ja	Wrap Up, Hit Stick, Wrap Up, Knock Loose, Goal Line Stand, Hit Stick, Wrap Up	Tackling, Run Stuffing	Coverage
+DB4	41	Pater Anselm		FS	Mensch	Libero	3	5		Third Down, Swat, Third Down, Diving Tackle	Konzentration	Schnelligkeit
+DB5	43	Kolbinger		Nickel	Zwerg	Allrounder	3	4		Swat, Knock Loose, Return Ace	Agilität	Disziplin
+DB6	24	Kiefernau		CB	Elf	Manndecker	3	3		Swat, Lockdown	Coverage	Disziplin
+DB7	36	Rogmar	Kaltwasser	S	Ork	Box-Safety	2	2		Wrap Up	Tackling	Coverage
+K	2	Jurrok		K	Ork	Kraft	4	4		Clutch, Stehaufmännchen, Ice in the Veins	Kickweite	Kickgenauigkeit
+P	1	Luft		P	Mensch	Kraft	3	4		Clutch, Coffin Corner, Stehaufmännchen	Puntweite	Puntplatzierung
