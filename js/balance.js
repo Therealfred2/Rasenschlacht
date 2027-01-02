@@ -67,6 +67,11 @@ const B={
  // Rückpass ab so vielen Feldern hinter dem Werfer; absichtlich fallen lassen ab diesem Raumverlust 
  fangen:{rueckAb:.25,lassenAbYards:1,schwung:1,diveSchwung:2,jeSprung:.2,jeCm:.05,luftMax:1.5,koerper:.9,sicherBonus:1,diveKnapp:2,diveAb:16,einhandKnapp:3,einhandAb:15,looseAb:15,looseSicher:2,
   deflWeit:4,deflBreit:.8,deflBasis:.03,deflJeSprung:.006,deflJeCm:.002,deflJeStufe:.02,deflMax:.14,abprallWeit:3,deflInt:.3,cpuTechnik:.4},
+ // Blinde Seite: tot ist, was mehr als seit Felder zur blinden Seite steht und dabei höchstens vorn + kegel mal so weit
+ // vor dem QB wie daneben.
+ // Von dort merkt er den Druck erst nach verzug Ticks (je Punkt Pass Awareness um 6 jePas weniger, Pocket Presence je
+ // Stufe jePocket, dazu 0 bis streu). Unbemerkt getroffen: fumble Zuschlag zur Fumble-Chance
+ blind:{seit:.3,vorn:.5,kegel:3,verzug:16,jePas:1.2,jePocket:2,streu:4,fumble:.04},
  // Diving PD: ab Reichweite der normalen Abwehr noch weite Felder (aus dem Sprint weiteSchwung mehr). Chance, den sonst
  // gefangenen Ball wegzuschlagen: basis, mit der Entfernung bis zu fern weniger, je Wertpunkt um 6, je Würfelpunkt
  // Skill-Bonus; ab cpuAb wirft sich der Computer hin. Wer springt, liegt in jedem Fall

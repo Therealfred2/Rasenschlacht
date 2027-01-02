@@ -190,6 +190,10 @@ Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung
 | Second Level | Technik | 25 % Chance, den D-Liner stehen zu lassen und einen Linebacker zu nehmen (einmal je Spielzug) |
 | Pancake | Spezialität | der Gegner liegt schon bei knapperem Sieg flach |
 
+## Blinde Seite
+
+Die blinde Seite liegt gegenüber der Wurfhand. Bisher werfen alle rechts, also links vom QB; das Feld `hand` ist vorgesehen. Im toten Winkel ist, wer mehr als `B.blind.seit` Felder zu dieser Seite steht und nicht klar vor ihm. Rechts und vorn bemerkt der QB Druck sofort, von dort erst nach `B.blind.verzug` Ticks: je Punkt Pass Awareness weniger (`jePas`), Pocket Presence hilft auch. Trifft ihn ein Verteidiger von dort, bevor er ihn bemerkt hat, steigt die Fumble-Chance um `B.blind.fumble`. Hit Stick und Blindside addieren sich nicht, es zählt der größere Zuschlag. Die Meldung beginnt dann mit „Blindside!“. Gemessen mit `tests/messung/blind.js`.
+
 ## Diving PD
 
 Kommt der Ball an und steht kein Verteidiger in Reichweite (`B.ball.reichweite`), aber einer knapp dahinter (`B.hechtpd.weite`, aus dem Sprint etwas mehr), kann er sich nach dem Ball werfen. Das zählt nur, wenn der Pass sonst gefangen würde: Gelingt es, ist er unvollständig, eine Interception gibt es daraus nicht. Gesprungen ist gesprungen: Er liegt in jedem Fall, bei Misserfolg hat der Receiver freie Bahn. Die Chance hängt an Abstand, Coverage, Sprungkraft, Tempo und dem Skill *Diving PD* (Technik, ohne Skill mit Abzug). In der Defense fragt das Spiel bei der Ankunft, der Computer springt ab `B.hechtpd.cpuAb` und in der Endzone immer. Gemessen mit `tests/messung/hechtpd.js`.

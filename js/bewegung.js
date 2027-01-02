@@ -140,10 +140,12 @@ function tick(){
  if(c&&!inBounds(c.x)){G.ausgang.insAus=true;return finish(`${c.label} geht ins Aus.`,c.y-ENDZONE)}
  // wer beim Fang zu Boden ging und nicht berührt wird, steht wieder auf
  if(c?.liegend){if(c.down){if(beruehrt(c,`${c.label} liegt noch.`))return}else{c.liegend=false;say(`${c.label} steht auf und läuft weiter!`)}}
+ // vor dem Tackle: was der QB bis jetzt wahrgenommen hat
+ const druck=G.pass&&!c&&qbMerktDruck();
  if(!c?.liegend&&tackleAttempts(c,holder))return;
  if(G.pass&&!c&&!G.wind&&!G.playdef.draw){
-  const P=B.pass,h=cover(qb),first=G.playdef.first;
-  if(h<P.druckAbstand+qb.a.pas*P.druckJeAwareness+quick()*B.wirkung.quick.frueh&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
+  const P=B.pass,first=G.playdef.first;
+  if(druck&&!G.hurried&&G.t>4){G.hurried=true;return askPass("Druck auf den QB!")}
   if(qb.roll&&!qb.roll.gefragt&&G.t>=qb.roll.ab+B.lauf.frage){qb.roll.gefragt=true;return askPass("Der QB ist rausgerollt.")}
   if(G.t>=first&&(G.t-first)%P.frageAlle==0)return askPass(G.t<first+P.letzteFrage?"Wohin mit dem Ball?":"Jetzt oder nie!")}
  // die Zeit läuft nur, solange noch niemand mit dem Ball unterwegs ist; notTicks fängt Endlosläufe ab
