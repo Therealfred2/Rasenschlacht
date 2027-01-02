@@ -83,7 +83,9 @@ function defense(d){
  if(d.attack){if(c&&dist(d,c)<3||dist(d,d.attack)<.4)d.attack=null;else return moveTo(d,d.attack,1.1)}
  if(d.spy&&!(c&&c!=qb)&&!G.air)return moveTo(d,c==qb?c:{x:qb.x,y:G.los-2.5},.95);
  if(d.bite>G.t&&!c&&!G.air)return moveTo(d,{x:d.x,y:G.los-.5});
- if(c&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.t<G.caught+(G.playdef.screen?28:c==qb?B.scramble.merken:G.playdef.bubble?B.screen.bubbleSpaet:0))))return pursue(d,c);
+ // Manndeckung: wer einen anderen deckt, schaut auf seinen Mann und merkt erst später, dass der Ball woanders gefangen wurde
+ const abgewandt=d.man&&c&&c!=qb&&c!=d.man&&G.pass&&G.t<G.caught+10+R.manRuecken;
+ if(c&&!abgewandt&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.t<G.caught+(G.playdef.screen?28:c==qb?B.scramble.merken:G.playdef.bubble?B.screen.bubbleSpaet:0))))return pursue(d,c);
  if(d.rush){const t=G.pass&&d.move?aim(d):qb;if(G.pass)d.since++;return moveTo(d,dist(d,qb)<3?qb:t)}
  if(G.air&&G.air.age>(10-d.a.pas)/2)return moveTo(d,G.air.to,.9);
  // wer einen Mann im Backfield deckt, läuft nicht durch die Line, sondern wartet davor, bis er herauskommt

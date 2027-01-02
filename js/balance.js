@@ -57,8 +57,9 @@ const B={
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
  // Reaktion der Defense auf Läufe und Fänge
- // manWartet: so viele Felder vor der Line wartet der Manndecker eines Backs
- reaktion:{manWartet:2,schwer:5,lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
+ // manWartet: so viele Felder vor der Line wartet der Manndecker eines Backs; manRuecken: so viele Takte braucht, wer einen
+ // anderen deckt, bis er den Fang bemerkt (er schaut auf seinen Mann)
+ reaktion:{manWartet:3,manRuecken:8,schwer:5,lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
