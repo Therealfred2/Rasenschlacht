@@ -37,20 +37,22 @@ Das Aktenzeichen hat keine Wirkung auf die Werte.
 
 ## Jeder gegen jeden
 
-Gemessen am 02.01.2027 mit `liga.js`, echte Kader, Trainer und Playbooks. Die beiden rechten Spalten stammen aus Zufallszahlen, die beim Abstimmen nicht benutzt wurden.
+Gemessen am 02.01.2027 mit `liga.js`, echte Kader, Trainer und Playbooks. Alle Spalten außer der ersten stammen aus Zufallszahlen, die beim Abstimmen nicht benutzt wurden.
 
-| Team | vorher (`210f1c0`, n=420, ±5) | abgestimmt (`210f1c0`, n=910, ±3) | abgestimmt (`0104a1e`, n=840, ±3) |
-|---|---|---|---|
-| Garde-Falken | 55 % | 60 % | **55 %** |
-| Rammböcke | 46 % | 47 % | **55 %** |
-| Die Schatten | 53 % | 56 % | **54 %** |
-| Sturmvögel | 87 % | 59 % | **53 %** |
-| Goldmacher | 64 % | 46 % | **47 %** |
-| Die Mauer | 24 % | 42 % | **47 %** |
-| Amtsschimmel | 45 % | 49 % | **46 %** |
-| Jäger | 25 % | 40 % | **44 %** |
+| Team | vorher (`210f1c0`, n=420, ±5) | abgestimmt (`210f1c0`, n=910, ±3) | abgestimmt (`0104a1e`, n=840, ±3) | mit Coverage (`cdf993f`, n=840, ±3) |
+|---|---|---|---|---|
+| Garde-Falken | 55 % | 60 % | 55 % | **50 %** |
+| Rammböcke | 46 % | 47 % | 55 % | **52 %** |
+| Die Schatten | 53 % | 56 % | 54 % | **49 %** |
+| Sturmvögel | 87 % | 59 % | 53 % | **61 %** |
+| Goldmacher | 64 % | 46 % | 47 % | **55 %** |
+| Die Mauer | 24 % | 42 % | 47 % | **43 %** |
+| Amtsschimmel | 45 % | 49 % | 46 % | **46 %** |
+| Jäger | 25 % | 40 % | 44 % | **43 %** |
 
-**Alle acht Teams liegen im Ziel von 40 bis 60 %.** Einzelheiten auf `0104a1e` (mit dem neuen Bewegungsmodell, #41 Schritt 1), je Paarung 120 Spiele (bis ±9):
+**Alle acht Teams liegen im Ziel von 40 bis 60 %,** die Sturmvögel zuletzt mit 61 % genau an der Grenze. Nachgestellt wird dafür nichts, denn die höhere Sackquote (#37) wird tiefe Pässe voraussichtlich erschweren. Auffällige Paarungen auf `cdf993f`: Sturmvögel gegen Goldmacher 80 %, gegen Die Schatten 78 %, aber nur 36 % gegen die Rammböcke und 38 % gegen die Jäger.
+
+Einzelheiten auf `0104a1e` (mit dem neuen Bewegungsmodell, #41 Schritt 1), je Paarung 120 Spiele (bis ±9):
 
 | | Garde-Falken | Rammböcke | Die Schatten | Sturmvögel | Goldmacher | Die Mauer | Amtsschimmel | Jäger | **Schnitt** |
 |---|---|---|---|---|---|---|---|---|---|
