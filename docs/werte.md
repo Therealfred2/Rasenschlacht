@@ -360,10 +360,28 @@ Zahlen in `B.scramble` und `B.cpuQb`. Der QB sucht sich die beste Lücke an der 
 
 ## Trainer
 
-Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Teams ohne Profil spielen neutral wie bisher. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.
+Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Alle acht Teams haben eines, die Liga spielt neutral. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.
 
 - **Sturheit:** 0 = stellt um, 1 = bleibt beim Plan. Ein lernender Trainer ruft gegen ein Laufteam öfter Run Fit und schwere Fronts, auch gegen dich.
-- Gemessen mit `tests/messung/trainer.js`, gleiche Spieler: Grobe gegen neutral 56 % ±5 (400 Spiele), Trott gegen neutral 51 % ±6 (300), Grobe gegen Trott 58 % ±6 (300).
+- **Täuschung:** `bluff` wie oft, `zeigt` Anteil Show Blitz, `tarnt` wie oft ein Blitz getarnt ist. Die Schatten verschleiern 60 %, Zapf 3 %, Zink tarnt nie einen Blitz.
+- **Manndeckung:** `mann` verteilt „Mann“ auf Cover 1, Cover 0 (Quill) und 2 Man Under (Schatten).
+- **Tempo:** Sekunden je Huddle, bei Rückstand die kürzere, bei Führung die längere Zeit. Lauterbach 32 bis 40, Zapf 34 bis 36, Zink 24 bis 28, Quill und Wolkenstein 22 bis 26, die Schatten 22 bis 38, sonst 30.
+- **Fake Punt:** Quill doppelt, die Schatten zweieinhalbmal so oft.
+
+Jeder gegen jeden mit gleichen Spielern (`tests/messung/trainer.js`, 630 Spiele je Trainer, ±4 Punkte):
+
+| Trainer | Siege | Lauf | kurz | mittel | tief | Blitz | Täuschung |
+|---|---|---|---|---|---|---|---|
+| Mutter Grobe | 51 % | 62 % | 17 % | 15 % | 7 % | 19 % | 10 % |
+| Oberst von Trott | 47 % | 26 % | 36 % | 33 % | 4 % | 10 % | 25 % |
+| Amtsrat Zapf | 47 % | 38 % | 39 % | 22 % | 2 % | 5 % | 3 % |
+| Direktor Lauterbach | 50 % | 49 % | 29 % | 15 % | 7 % | 8 % | 5 % |
+| Obervollstrecker Zink | 53 % | 39 % | 36 % | 15 % | 9 % | 36 % | 10 % |
+| Professor Quill | 51 % | 12 % | 22 % | 28 % | 38 % | 40 % | 28 % |
+| Kapitänin Wolkenstein | 47 % | 17 % | 22 % | 30 % | 31 % | 13 % | 21 % |
+| Der Trainer | 53 % | 33 % | 23 % | 27 % | 17 % | 10 % | 61 % |
+
+Die Anteile der Schatten stammen aus Spielen gegen den neutralen Coach. Ändert sich eine Deckung oder ein Blitz, müssen alle acht neu gemessen werden.
 
 ## Blitz, schwere Formationen, Reverse
 

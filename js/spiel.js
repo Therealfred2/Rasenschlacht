@@ -79,7 +79,7 @@ function gameOver(){
 function endOfPlay(extra){
  if(G.clock<=0){
   G.running=false;
-  if(G.quarter==4){G.phase="over";const r=lead("h");say(`${G.msg}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
+  if(G.quarter==4){G.phase="over";const r=lead("h");say(`${G.msg}${extra} Spielende: ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}${trainerDanach()}`);return render()}
   G.quarter++;G.clock=spielSetup.qlen;if(G.quarter==3){G.muede={};G.ruht={};G.hand={}}else erholen(B.muede.viertel);
   if(G.quarter==3){G.to={h:3,a:3};G.plan={kickoff:G.first};extra+=" Halbzeit."}
   else extra+=" Viertelende."}
@@ -111,21 +111,21 @@ function gameNext(choice){
  let text="",auszeit=choice=="timeout";
  G.warnung=false;
  if(G.plan)return G.plan.kickoff?startKickoff(G.plan.kickoff,"",G.plan.n):startPossession(G.plan,"");
- const mine=G.poss=="h";
+ const mine=G.poss=="h",pause=choice=="hurry"?B.uhr.noHuddle:mine?B.uhr.huddle:huddleZeit();
  if(choice=="timeout"){G.to.h--;G.running=false;text="Timeout."}
  else if(G.running){
   if(choice!="hurry"&&cpuTimeout(mine)){G.to.a--;G.running=false;auszeit=true;text=`Der Gegner nimmt ein Timeout (noch ${G.to.a}).`}
   else{
-   const s=mine?(choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle):cpuEilt()?B.uhr.noHuddle:B.uhr.huddle;
+   const s=!mine&&cpuEilt()?B.uhr.noHuddle:pause;
    const vorher=G.clock;G.clock-=s;
    if(twoMinute(vorher)){G.clock=B.spiel.schlussPhase;text="Two-Minute Warning! Die Uhr steht."}
    else if(G.clock<=0)return clockOut()}}
  G.huddle=choice!="hurry";
- erholen((choice=="hurry"?B.uhr.noHuddle:B.uhr.huddle)+(auszeit?B.muede.timeout:0));nextDown(text)}
+ erholen(pause+(auszeit?B.muede.timeout:0));nextDown(text)}
 // die Uhr läuft zwischen zwei Spielzügen ab
 function clockOut(){
  G.running=false;
- if(G.quarter==4){G.clock=0;G.phase="over";const r=lead("h");say(`Die Zeit ist abgelaufen. ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}`);return render()}
+ if(G.quarter==4){G.clock=0;G.phase="over";const r=lead("h");say(`Die Zeit ist abgelaufen. ${G.pts.h}:${G.pts.a}. ${r>0?"Du gewinnst!":r<0?"Der Gegner gewinnt.":"Unentschieden."}${trainerDanach()}`);return render()}
  G.quarter++;G.clock=spielSetup.qlen;if(G.quarter==3){G.muede={};G.ruht={};G.hand={}}else erholen(B.muede.viertel);
  if(G.quarter==3){G.to={h:3,a:3};return startKickoff(G.first,"Halbzeit.")}
  G.huddle=true;nextDown("Viertelende.")}

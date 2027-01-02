@@ -144,7 +144,9 @@ function planDefense(){
  let bluff=BLUFFS[G.dcall]?G.dcall:null,call=G.dcall;
  if(G.dcall=="auto"){
   call=pickCall();
-  if(rnd()<(trainerVon("def")?.bluff??P.chance))bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
+  const T=trainerVon("def");
+  if(T)bluff=trainerBluff(T,call);
+  else if(rnd()<P.chance)bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
  else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
  G.bluff=bluff;G.call=call;
  G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call;

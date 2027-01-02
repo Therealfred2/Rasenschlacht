@@ -78,7 +78,7 @@ function puntDone(){
 function snapPunt(fake){
  // nahe der gegnerischen Endzone puntet der Computer hoch oder ins Aus
  G.kick=stSetup.role=="punt"?stSetup.kick:(r=>G.punting&&G.n<=22?r<.5?"aus":"hoch":r<.55?"weit":r<.85?"hoch":"aus")(rnd());
- if(stSetup.role=="return")fake=(!G.punting||G.n-G.fd<=1.5)&&rnd()<B.st.fakeChance;
+ if(stSetup.role=="return")fake=(!G.punting||G.n-G.fd<=1.5)&&rnd()<B.st.fakeChance*(trainerVon("off")?.fake??1);
  G.sel=G.hover=null;G.los=losY();
  for(const p of G.pl){p.eng=null;p.target=null;p.stun=0;p.cool=0;p.next=0;p.pull=null;p.wp=null;p.route=null;p.man=null;p.zone=null;p.rush=false;p.move=null}
  const rusher=stSetup.role=="return"?stSetup.front:null;
