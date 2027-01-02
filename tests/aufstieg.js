@@ -5,6 +5,7 @@ const teil1=await p.evaluate(()=>{const f=new Set,soll=(ok,t)=>{if(!ok)f.add(t)}
  soll(!laufteam&&!TEAMS_O.laufbahn,"Team ohne Gründung");for(const pos in LERNBAR)for(const k of LERNBAR[pos])soll(SKILLTEXT[k],"kein Text für "+k);
  laufbahnAuf();soll(!$("laufbahn").hidden&&laufSicht=="neu","Startansicht");laufteamGruenden("Kesselhof <b>");soll(laufteam.name=="Kesselhof b","Name nicht gesäubert: "+laufteam.name);
  const l=laufLeute();soll(l.length==43&&l.every(x=>x.s.grad==1&&x.s.ep==0),"nicht 43 Anwärter");soll(new Set(l.map(x=>x.name)).size==43,"Namen doppelt");
+ for(const a of NAMEN.Elf[0])for(const e of[...NAMEN.Elf[1],"wald"])soll(!/^(Birkenau|Buchenwald)$/i.test(a+e),"Name geht nicht: "+a+e);
  computerSpielt();spielSetup.myO="rammer";laufspielStarten("gleich");soll(laufspiel&&G.teamO=="laufbahn"&&$("laufbahn").hidden,"Spiel startet nicht");soll(G.pl.some(q=>q.laufbahn),"Laufbahn fehlt am Spieler");
  G.sel=G.pl[0];render();soll(/K 1/.test($("info").textContent),"Grad fehlt im Profil");G.sel=null;
  const r=render;render=()=>{};kickoffGame();let i=0;
@@ -19,6 +20,6 @@ const teil1=await p.evaluate(()=>{const f=new Set,soll=(ok,t)=>{if(!ok)f.add(t)}
  const n=alleBefoerdern();soll(n.length==1&&laufteam.kader.LB2.s.grad==3&&laufteam.kader.LB2.s.ep==10,"alle befördern");laufSpeichern();
  for(const sicht of["team","liste"]){laufGehe(sicht);soll($("laufbahn").scrollWidth<=$("laufbahn").clientWidth,sicht+" zu breit")}
  return[...f]});
-await p.reload();
-const teil2=await p.evaluate(()=>{const f=[];if(laufteam?.spiele!=1||laufteam.kader.LB2.s.grad!=3||!TEAMS_O.laufbahn)f.push("nicht gespeichert");laufteam=null;laufSpeichern();if(TEAMS_O.laufbahn||localStorage.getItem("rs-laufbahn"))f.push("nicht gelöscht");return f});
+await p.evaluate(()=>{laufteam.kader.WR1.name="Birkenau";laufSpeichern()});await p.reload();
+const teil2=await p.evaluate(()=>{const f=[];if(Object.values(laufteam.kader).some(x=>/^Birken/.test(x.name)))f.push("alter Name bleibt");if(laufteam?.spiele!=1||laufteam.kader.LB2.s.grad!=3||!TEAMS_O.laufbahn)f.push("nicht gespeichert");laufteam=null;laufSpeichern();if(TEAMS_O.laufbahn||localStorage.getItem("rs-laufbahn"))f.push("nicht gelöscht");return f});
 const fehler=[...teil1,...teil2];console.log(fehler.join("\n")||"Aufstieg in Ordnung",JSON.stringify(err.slice(0,3)));await b.close();process.exit(fehler.length||err.length?1:0)})();

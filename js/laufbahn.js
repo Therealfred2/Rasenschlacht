@@ -166,9 +166,10 @@ function teamErzeugen(key,name,grade,r=rnd,plaetze){
  const k=kaderErzeugen(grade,r,plaetze),namen=new Set;for(const id in k)k[id].name=spielerName(k[id].laufbahn.volk,namen,r);
  kaderAnmelden(key,name,k);if(plaetze)TEAMS_O[key].frei=TEAMS_D[key].frei=true;return k}
 // Namen nach Volk (vorläufig, bis die Namen aus der Welt da sind): Zwerge nach Werkstatt und Sippe, Elfen nach verlorenen Wäldern, Orks nach Vorfahren
+// Kein „Birken“ und kein „Buchen“: daraus würden mit „au“ oder „wald“ Namen von Konzentrationslagern.
 const NAMEN={Mensch:"Albrecht Bachmann Conrad Dietrich Ebert Fechner Gerlach Hartwig Hübner Jahnke Kessler Krüger Lorenz Marx Naumann Otto Pohl Rademacher Reinhardt Sander Schilling Seifert Thiele Ullrich Vetter Wagner Winkler Zeidler Nowicki Kowalski Jurek Adler Moretti Costa Yildiz Kaplan Horvat Novak Petrov Lindqvist Okoye Mensah Becker Brehm Dorn Engel Falke Graf".split(" "),
  Zwerg:["Stoll Hark Kupp Nagel Zang Gruben Hamm Kett Ess Bolz".split(" "),"brand ner inger hauer mann stein".split(" ")],
- Elf:["Erlen Birken Linden Ulmen Eschen Farn Moos Tannen Buchen Weiden".split(" "),"au holt ruh hain grund bruch tal".split(" ")],
+ Elf:["Erlen Linden Ulmen Eschen Farn Moos Tannen Weiden Hasel Ahorn".split(" "),"au holt ruh hain grund bruch tal".split(" ")],
  Ork:["Mur Had Tor Gor Bral Ush Kar Dur Ror Vag".split(" "),"rok da gul nak mar zag vek".split(" ")]};
 function spielerName(volk,schon,r=rnd){
  const L=NAMEN[volk],zieh=l=>l[r()*l.length|0];let n;
