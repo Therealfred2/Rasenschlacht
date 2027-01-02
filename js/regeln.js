@@ -32,8 +32,9 @@ const team=side=>G.pl.filter(p=>p.side==side);
 const free=p=>!p.down&&!p.eng;
 const nearest=(a,list)=>list.reduce((b,p)=>!b||dist(a,p)<dist(a,b)?p:b,null);
 const playById=id=>PLAYS.find(p=>p.id==id);
-// Spiegeln: links und rechts getauscht. Die Offense behält die Wahl, bis du sie zurücknimmst; der Computer spiegelt nicht
-const gespiegelt=()=>!!G.spiegel&&!defMode();
+// Spiegeln: links und rechts getauscht. Deine Offense behält die Wahl, bis du sie zurücknimmst;
+// der Computer entscheidet bei jedem Spielzug neu (G.cpuSpiegel: seine Offense, G.cpuDefSpiegel: seine Defense)
+const gespiegelt=()=>!!(defMode()?G.cpuSpiegel:G.spiegel);
 const dirOf=pl=>G.dirs?.[pl.id]??(d=>gespiegelt()?pl.gaps.length-1-d:d)(pl.start??(pl.gaps.length>>1));
 // die Aufstellung der Offense: gespiegelt tauschen alle die Seite, nur die Linemen behalten ihre (Tackle Over: der andere Tackle wechselt)
 const aufstellung=id=>{const l=FORM[0][playById(id).form][1];return gespiegelt()?l.map(([id,row,col])=>[id.replace(/^OL(\d)$/,(_,n)=>"OL"+(6-n)),row,20-col]):l};
@@ -126,7 +127,7 @@ function lineUp(){
  const buch=buchVon("def");let front,name;
  if(buch){front=FRONTS[cpuFront(buch)];name=front.name}
  else{const nr=rnd()<.7?DEF_ANSWER[form]:rnd()*FORM[1].length|0;front={list:FORM[1][nr][1]};name=FORM[1][nr][0]}
- frontSetzen(front);planDefense();
+ frontSetzen(front);planDefense();G.cpuDefSpiegel=rnd()<B.cpuSpiegel.defense;
  imSpiegel(defSpiegel(),()=>{line(1,front.list);assignDefense(G.lookSpec);edges();frontRuecken(front);unstack()});G.read=readDefense();
  say(`Defense: ${name}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 

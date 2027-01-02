@@ -14,7 +14,7 @@ function disguise(spec,bluff){
 // stellt die Front auf und verteilt die Aufgaben
 function alignDefense(sel,spec){
  const front=FRONTS[sel.front];frontSetzen(front);
- imSpiegel(sel.spiegel,()=>{line(1,front.list);assignDefense(spec);edges();frontRuecken(front);unstack()})}
+ imSpiegel(gespiegelt()!=!!sel.spiegel,()=>{line(1,front.list);assignDefense(spec);edges();frontRuecken(front);unstack()})}
 function placeDefense(){
  const s=G.dsel,spec={cover:s.cover,pressure:s.pressure},bluff=G.dbluff;
  G.pl=G.pl.filter(p=>p.side==0);
@@ -46,7 +46,7 @@ function setupDefense(){
  if(!frontListe().includes(G.dsel.front))G.dsel.front=frontListe()[0];
  const pl=cpuPlay();G.pid=pl.id;G.play=pl.type;G.routes={...pl.routes};
  if(pl.gaps)G.dirs[pl.id]=rnd()*pl.gaps.length|0;
- line(0,FORM[0][pl.form][1]);G.ball=G.pl[0];placeDefense();
+ G.cpuSpiegel=rnd()<B.cpuSpiegel.offense;line(0,aufstellung(pl.id));G.ball=G.pl[0];placeDefense();
  say(`Gegner: ${FORM[0][pl.form][0]}. Wähle deine Defense und starte mit „Snap!“.`);render()}
 // Gegen einen vermeintlichen Blitz wechselt der QB manchmal auf einen schnellen Pass
 function cpuAudible(){

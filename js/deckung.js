@@ -26,7 +26,8 @@ function imSpiegel(an,fn){
  if(!an)return fn();
  const um=()=>{G.off=-G.off;for(const p of G.pl){p.x=21-p.x;if(p.side){if(p.zone)p.zone={...p.zone,x:21-p.zone.x};if(p.flat!=null)p.flat=21-p.flat}}};
  um();fn();um()}
-const defSpiegel=()=>defMode()?!!G.dsel?.spiegel:!!G.spiegel;
+// Die Defense richtet sich nach der Seite der Offense; wer seine Ansage spiegelt, stellt sie andersherum dagegen
+const defSpiegel=()=>gespiegelt()!=!!(defMode()?G.dsel?.spiegel:G.cpuDefSpiegel);
 function assignDefense(spec){
  const los=losY(),cover=spec.cover,pressure=PRESSURES[spec.pressure||"none"];
  const put=(d,x,depth)=>{d.x=setX(x);d.y=setY(los-(d.pos=="LB"&&!d.rush?Math.min(depth,lbTiefe()):depth))};
