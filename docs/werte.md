@@ -442,7 +442,7 @@ Abstand im besten Moment in Feldern, rohe und saubere Receiver (`node tests/mess
 - **Beim Fang:** Wer schon am Receiver dran ist, hat vier Takte lang keinen Abzug fürs offene Feld (`B.tackle.nachFang`).
 - **Computer-QB:** Gegen den Blitz wirft er keine schwereren Bälle mehr als sonst (`B.cpuQb.heiss` 0 statt 1).
 
-Ligawerte: 64,5 % komplett, 6,8 Yards je Versuch, Sacks 6,9 %, INT 1,2 %, Lauf 4,2 Yards. Blitze mit Cover 1 lassen 6,0 bis 6,6 Yards zu (vorher mit dem Vision Cone allein bis 9), Sacks dabei 4 bis 9 %.
+Ligawerte: 64,3 % komplett, 7,1 Yards je Versuch, Sacks 7,1 %, INT 1,2 %, Lauf 4,5 Yards. Blitze mit Cover 1 lassen 6,1 bis 6,7 Yards zu (vorher mit dem Vision Cone allein bis 9), Sacks dabei 4 bis 9 %.
 
 ## Pass Protection und Ausdauer (Gangarten, Schritt 3)
 
