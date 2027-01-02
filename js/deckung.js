@@ -38,18 +38,28 @@ function assignDefense(spec){
  const take=(x,roles)=>{
   const score=d=>{const k=roles.findIndex(g=>g.split(" ").includes(d.tag));return(k<0?9:k)*100+Math.abs(d.x-x)};
   const d=rest.reduce((a,b)=>!a||score(b)<score(a)?b:a,null);if(d)drop(d);return d};
+ // Zone Blitz: der linke Defensive End fällt zurück und zählt als einer der Verteidiger unter den tiefen Zonen
+ const end=pressure.drop&&team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x)[0];
  const zones=ZONES[cover=="runfit"?"c3":cover];
- if(zones)assignZones(zones,cover,take,put,()=>rest);else assignMan(take,put,()=>rest);
+ if(zones)assignZones(zones,cover,take,put,()=>rest,end?1:0);else assignMan(take,put,()=>rest);
  if(cover=="c0")for(const d of team(1))if(!d.man&&!d.rush&&!d.spy){d.rush=true;d.zone=null;d.deep=false;put(d,d.x,1)}
- if(pressure.drop){const end=team(1).filter(d=>d.pos=="DL").sort((a,b)=>a.x-b.x)[0];if(end){end.rush=false;end.zone={x:fit(5),y:setY(los-3)}}}
+ // mit Zonen nimmt er die linke Zone, in Manndeckung sichert er kurz links
+ if(end){end.rush=false;end.zone={x:fit(zones?B.deckung.endZone:5),y:setY(los-3)}}
  if(cover=="runfit")runFit()}
 // übrige Verteidiger nebeneinander um die Mitte verteilen
 const spread=(list,place)=>list.forEach((d,i)=>place(d,10.5+(i-(list.length-1)/2)*4));
 // tief spielen nur Defensive Backs: sind es zu wenige, teilen sie sich das Feld hinten neu auf
 const TIEF_ERSATZ={1:[10.5],2:[5,16],3:[3.5,10.5,17.5]};
-function assignZones(alle,cover,take,put,rest){
+// bleiben weniger Verteidiger für die kurzen Zonen als vorgesehen, teilen sie sich die ganze Breite
+const KURZ_ERSATZ={1:[10.5],2:[6,15],3:[4.5,10.5,16.5]};
+function assignZones(alle,cover,take,put,rest,extra=0){
  const dbs=rest().filter(d=>d.pos=="DB").length,tief=alle.filter(z=>z[2]);
- const zones=dbs<tief.length?[...(TIEF_ERSATZ[dbs]||[]).map(x=>[x,11,1]),...alle.filter(z=>!z[2])]:alle,eng=dbs<tief.length+2;
+ const hinten=dbs<tief.length?(TIEF_ERSATZ[dbs]||[]).map(x=>[x,11,1]):tief,eng=dbs<tief.length+2;
+ let kurz=alle.filter(z=>!z[2]);const frei=rest().length-hinten.length+extra;
+ if(frei<kurz.length&&KURZ_ERSATZ[frei])kurz=KURZ_ERSATZ[frei].map(x=>[x,4.5]);
+ // die linke davon ist schon vom zurückfallenden End besetzt
+ if(extra&&kurz.length)kurz=[...kurz].sort((a,b)=>a[0]-b[0]).slice(1);
+ const zones=[...hinten,...kurz];
  const los=losY(),outer=x=>x<5||x>16;
  // stehen fast alle Receiver auf einer Seite (Quads), rücken die Zonen dorthin
  const fang=team(0).filter(o=>["WR","TE"].includes(o.pos)),mehr=fang.filter(o=>o.x>12).length-fang.filter(o=>o.x<9).length,zug=Math.abs(mehr)>=3?Math.sign(mehr)*B.stellung.ueberladen:0;

@@ -190,6 +190,10 @@ Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung
 | Second Level | Technik | 25 % Chance, den D-Liner stehen zu lassen und einen Linebacker zu nehmen (einmal je Spielzug) |
 | Pancake | Spezialität | der Gegner liegt schon bei knapperem Sieg flach |
 
+## Blitz gegen den Pass
+
+Mehr als vier Rusher sind ein Blitz. Der Computer-QB erkennt das je nach Pass Awareness (`B.cpuQb.heissAb`) und nimmt dann schwerere Würfe, unter Druck auch den gewagten tiefen Ball (`wagnis`). In den Blitz hinein läuft er nur durch eine echte Lücke. Beim Zone Blitz verteilen sich die kurzen Zonen über die ganze Breite und reagieren schneller. Wer die Deckung nicht liest, trifft schwerer in enge Fenster (`B.deckung`). Gemessen mit `tests/messung/blitz.js`.
+
 ## Blinde Seite
 
 Die blinde Seite liegt gegenüber der Wurfhand. Bisher werfen alle rechts, also links vom QB; das Feld `hand` ist vorgesehen. Im toten Winkel ist, wer mehr als `B.blind.seit` Felder zu dieser Seite steht und nicht klar vor ihm. Rechts und vorn bemerkt der QB Druck sofort, von dort erst nach `B.blind.verzug` Ticks: je Punkt Pass Awareness weniger (`jePas`), Pocket Presence hilft auch. Trifft ihn ein Verteidiger von dort, bevor er ihn bemerkt hat, steigt die Fumble-Chance um `B.blind.fumble`. Hit Stick und Blindside addieren sich nicht, es zählt der größere Zuschlag. Die Meldung beginnt dann mit „Blindside!“. Gemessen mit `tests/messung/blind.js`.

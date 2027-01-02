@@ -45,8 +45,14 @@ const B={
   frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+ // Zone Blitz: endZone = Spalte des zurückfallenden Ends; die kurzen Zonen reagieren mit zonenTempo auf Receiver im Umkreis
+ // zonenWeit. Wer ihn nicht liest (W10+liestAb > Pass Awareness), braucht bei Deckung näher als fensterBis um ueberrascht mehr
+ deckung:{endZone:4.5,zonenTempo:1.1,zonenWeit:7,ueberrascht:2,fensterBis:6,liestAb:3},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
  cpuQb:{laufLust:.3,laufDruck:.05,laufPlatz:2,// beweglicher QB: wie gern er ohne Druck und unter Druck läuft, wo und wie groß die Lücke sein muss
+  // gegen mehr als vier Rusher: bei W10+heissAb <= Pass Awareness erkennt er es und nimmt um heiss schwerere Würfe;
+  // unter Druck wagt er tiefe Bälle bis zum Wurf druck+wagnis
+  heiss:1,heissAb:5,wagnis:2,
   rollen:2,rueckScheu:.6,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},

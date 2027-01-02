@@ -126,8 +126,8 @@ function playZone(d){
  const deepest=()=>rec.filter(o=>Math.abs(o.x-d.zone.x)<4.5).sort((a,b)=>a.y-b.y)[0];
  if(d.corner){const t=deepest();return moveTo(d,{x:t?(t.x+d.zone.x)/2:d.zone.x,y:t?Math.min(d.startY,t.y-2):d.startY},.95)}
  if(d.deep){const t=deepest();return moveTo(d,t?{x:(t.x+d.zone.x)/2,y:Math.min(d.zone.y,t.y-2.5)}:d.zone,.95)}
- const loose=(7-d.a.dis)*.05,t=nearest(d.zone,rec.filter(o=>dist(o,d.zone)<4.5+loose*8));
- moveTo(d,t?{x:t.x*(.8+loose)+d.zone.x*(.2-loose),y:t.y*(.8+loose)+d.zone.y*(.2-loose)-.6}:d.zone,.85)}
+ const loose=(7-d.a.dis)*.05,t=nearest(d.zone,rec.filter(o=>dist(o,d.zone)<(G.spec?.pressure=="zblitz"?B.deckung.zonenWeit:4.5)+loose*8));
+ moveTo(d,t?{x:t.x*(.8+loose)+d.zone.x*(.2-loose),y:t.y*(.8+loose)+d.zone.y*(.2-loose)-.6}:d.zone,G.spec?.pressure=="zblitz"?B.deckung.zonenTempo:.85)}
 // ---------- Takt ----------
 // jeder, der steht und nicht benommen ist, macht seinen Zug; wer lag, ist nach dem Aufstehen kurz (pause) ohne Aktion
 function jederZug(zug,pause){
