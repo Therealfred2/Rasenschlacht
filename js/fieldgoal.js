@@ -24,14 +24,14 @@ const teamKicker=()=>TEAMS_O[G.teamO].kicker;
 
 function startFg(){Object.assign(G,{st:{},note:""});newFg()}
 function newFg(){
- clearInterval(timer);
+ BILD.halte();
  // im Spiel gelten der echte Ort und die echte Distanz, der Extrapunkt liegt fest
  const kicking=G.kicking,pat=kicking?G.pat:fgSetup.n==6.4,n=pat?6.4:kicking?G.n:fgSetup.n,
   off=kicking?(pat?0:G.off):fgSetup.hash*HASH,fd=kicking&&!pat?G.fd:Math.max(0,n-4),
   druck=!!kicking&&G.quarter%2==0&&G.clock<=B.spiel.schlussPhase&&Math.abs(lead("h"))<=8;
  neuerSpielzug();
  Object.assign(G,{kicking,pat,druck,phase:"pre",set:true,play:"fg",n,fd,dn:4,off,nextOff:0,pl:[],sel:null,aim:"normal",two:false,newDrive:false});
- paint(fgSetup.role=="kick");
+ BILD.farben(fgSetup.role=="kick");
  G.cpuFront=(r=>r<.2?"block":r<.9?"normal":"fake")(rnd());
  line(0,[...FG_LINE,[fgSetup.kicker,3.6,9]]);line(1,FG_DEF[fgSetup.role=="block"?fgSetup.front:G.cpuFront]);
  for(const p of G.pl)fillSkills(p);
@@ -81,7 +81,7 @@ function fgFlight(){
 function blockedFg(r){
  const k=kicker();inc(r,"Geblockte Kicks");inc(k,"Geblockt");fx(r,"shed");G.air=null;
  G.fg={geblockt:true};endFg(`${r.label} blockt den Kick!`)}
-function endFg(text){clearInterval(timer);G.phase="post";say(text);
+function endFg(text){BILD.halte();G.phase="post";say(text);
  if(G.kicking)return kickDone();
  render()}
 // ---------- Im ganzen Spiel ----------
@@ -89,7 +89,7 @@ function startKick(pat){
  G.kicking=true;G.pat=!!pat;fgSetup.role=G.poss=="h"?"kick":"block";fgSetup.kicker=teamKicker();newFg()}
 // Punkte, Uhr und Ballbesitz nach einem Kick (Fakes wertet puntDone aus)
 function kickDone(){
- const o=G.poss,d=other(o),{gut,geblockt}=G.fg,m=$("msg").textContent;
+ const o=G.poss,d=other(o),{gut,geblockt}=G.fg,m=G.msg;
  if(G.pat)return finishTry(gut?1:0);
  G.clock=Math.max(0,G.clock-B.uhr.kick);G.running=false;G.newDrive=false;G.kicked=false;
  // Ort des Kicks aus Sicht des Gegners
@@ -100,15 +100,4 @@ function kickDone(){
  // Fehlschuss: Ball am Kickpunkt, mindestens aber an der eigenen 20; nach einem Block am Kickpunkt
  else G.plan={poss:d,n:geblockt?ort:Math.min(32,ort),off:-G.off};
  endOfPlay("")}
-function fgControls(){
- if(G.phase=="post")return btn("Nächster Kick",newFg,"go");
- if(G.phase!="pre")return;
- const set=(k,v)=>()=>{fgSetup[k]=v;newFg()};
- if(!G.kicking){chips("Rolle",[["Du kickst",fgSetup.role=="kick",set("role","kick")],["Du blockst",fgSetup.role=="block",set("role","block")]]);
- chips("Weite",FG_DIST.map(([n,l])=>[l,fgSetup.n==n,set("n",n)]));
- chips("Ball",[[-1,"linke Hashmark"],[0,"Mitte"],[1,"rechte Hashmark"]].map(([h,l])=>[l,fgSetup.hash==h,set("hash",h)]));
- chips("Kicker",["K1","K2","K3"].map(id=>[`${spielerDaten(id).name} (${spielerDaten(id).art})`,fgSetup.kicker==id,set("kicker",id)]))}
- if(fgSetup.role=="kick"){btn("Kick!",()=>snapFg(false),"go");if(!G.pat)btn("Fake: laufen",()=>snapFg(true));
-  if(G.kicking&&!G.pat)btn("Zurück zum Playbook",()=>{G.kicking=false;nextDown()})}
- else{chips("Aufstellung",Object.entries(FG_FRONTS).map(([k,l])=>[l,fgSetup.front==k,set("front",k)]));btn("Snap!",()=>snapFg(false),"go")}}
 const fgStatus=()=>`Special Teams: ${fgSetup.role=="kick"?"Du kickst":"Du blockst"}, ${G.pat?"Extrapunkt":`Field Goal aus ${kickYards()} Yards`}.`;

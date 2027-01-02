@@ -17,6 +17,7 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 
 | Datei | Inhalt |
 |---|---|
+| js/schnittstelle.js | Verbindung zwischen Spiellogik und Anzeige: `BILD`, `say`, `render` |
 | js/daten.js | Spieler, Teams, Formationen, Spielzüge, Deckungen |
 | js/playbook.js | Playbooks der Teams: wer welche Formationen und Fronts hat |
 | js/balance.js | Stellschrauben (Tempo, Blocks, Tackles, Pässe) |
@@ -51,9 +52,18 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 | js/option.js | Triple Option: Read, Ziehen oder Übergeben, Pitch |
 | js/aufstieg.js | Laufbahn-Modus: eigenes Team, Erfahrung nach dem Spiel, Beförderung |
 | js/teams.js | Eigene Teams: als Tabelle exportieren und laden |
+| js/bedienung.js | Welche Knöpfe es in welcher Lage gibt |
 | js/menue.js | Startmenü und Pause, Kopfzeile, Entscheidungen nach Schwierigkeit, Einstellungen |
 | js/auswahl.js | Playbook, Formation, Defense und Teams vor dem Snap |
 | js/anzeige.js | Feld und Eingaben |
+
+**Spiellogik und Anzeige sind getrennt.** Nur `statistik`, `profil`, `abzeichen`, `menue`, `auswahl` und `anzeige` gehören zur Anzeige und dürfen die Seite anfassen. Alle anderen Dateien melden sich nur über `js/schnittstelle.js`:
+
+- `say(text)` setzt die Meldung, sie steht in `G.msg`. Anhängen: ``say(`${G.msg} mehr`)``, nie aus der Seite lesen.
+- `render()` lässt zeichnen, `BILD.starte()` und `BILD.halte()` steuern die Uhr des Spielzugs.
+- Neue Knöpfe kommen nach `js/bedienung.js`, ihr Aussehen nach `js/auswahl.js` oder `js/anzeige.js`.
+
+`tests/node.js` prüft das und vergleicht den Kern in Node Zug für Zug mit dem Browser. Messskripte laufen ohne Browser: `spiel()` und `verteilt()` in `tests/kern.js`.
 
     python3 build.py ziel.html        # eine Datei zum Veröffentlichen
     bash tests/alle.sh                # alle schnellen Tests

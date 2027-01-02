@@ -1,7 +1,7 @@
 // Messung: Wie tief stehen die Linebacker vor dem Snap (Yards hinter der Line)?
 // Aufruf: node tests/messung/stellung.js [Seite] [Versuche je Spielzug]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite(process.argv[2]||'index.html');
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel(process.argv[2]);
 console.log((await p.evaluate(N=>{still();startwert(5);const g={};
  const merke=k=>{for(const d of team(1))if(d.pos=="LB"&&!d.rush){const e=g[k]||=[];e.push(yd(losY()-d.y))}};
  for(let i=0;i<N;i++)for(const pl of PLAYS){newGame();setup();choose(pl.id);lineUp();merke("Computer "+G.look)}

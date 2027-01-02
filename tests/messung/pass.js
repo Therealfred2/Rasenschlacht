@@ -1,6 +1,6 @@
 // Messung: alle Passspielzüge (Yards, First Down, Sacks, Interceptions, Step-up). Aufruf: node tests/messung/pass.js [. [Versuche]]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite();
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel();
 console.log(await p.evaluate(N=>{still();computerSpielt();const grp={};let c;
  const s=window.stepUp;if(s)window.stepUp=function(q){const vor=q.stepUp;s(q);if(!vor&&q.stepUp)c.step=true};
  const ch=window.chip;if(ch)window.chip=function(q){ch(q);if(!q.chip)c.los=q};

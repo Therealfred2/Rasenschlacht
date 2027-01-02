@@ -1,6 +1,6 @@
 // Messung: kleine, leichte Linemen im Block, mit und ohne Masse. Aufruf: node tests/messung/zwerge.js [. [Versuche]]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite();
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel();
 console.log(await p.evaluate(([N,teil])=>{still();computerSpielt();const out=[],body={...BODY},M0={...B.masse},orig={};for(const[k,q]of Object.entries({...OFFP,...DEFP}))orig[k]=q.skills;
  const fall=(name,pos,cm,kg,stufe)=>{for(const[k,q]of Object.entries({...OFFP,...DEFP}))q.skills=stufe&&k.startsWith(pos)?{...orig[k],getlow:stufe}:orig[k];
   for(const k in BODY)BODY[k]=pos&&k.startsWith(pos)?[cm,kg]:body[k];

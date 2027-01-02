@@ -190,6 +190,10 @@ Wie die Positions-Skills: ohne den Skill ändert sich nichts. Zahlen: `B.wirkung
 | Second Level | Technik | 25 % Chance, den D-Liner stehen zu lassen und einen Linebacker zu nehmen (einmal je Spielzug) |
 | Pancake | Spezialität | der Gegner liegt schon bei knapperem Sieg flach |
 
+## Blitz gegen den Pass
+
+Mehr als vier Rusher sind ein Blitz. Der Computer-QB erkennt das je nach Pass Awareness (`B.cpuQb.heissAb`) und nimmt dann schwerere Würfe, unter Druck auch den gewagten tiefen Ball (`wagnis`). In den Blitz hinein läuft er nur durch eine echte Lücke. Beim Zone Blitz verteilen sich die kurzen Zonen über die ganze Breite und reagieren schneller. Wer die Deckung nicht liest, trifft schwerer in enge Fenster (`B.deckung`). Gemessen mit `tests/messung/blitz.js`.
+
 ## Blinde Seite
 
 Die blinde Seite liegt gegenüber der Wurfhand. Bisher werfen alle rechts, also links vom QB; das Feld `hand` ist vorgesehen. Im toten Winkel ist, wer mehr als `B.blind.seit` Felder zu dieser Seite steht und nicht klar vor ihm. Rechts und vorn bemerkt der QB Druck sofort, von dort erst nach `B.blind.verzug` Ticks: je Punkt Pass Awareness weniger (`jePas`), Pocket Presence hilft auch. Trifft ihn ein Verteidiger von dort, bevor er ihn bemerkt hat, steigt die Fumble-Chance um `B.blind.fumble`. Hit Stick und Blindside addieren sich nicht, es zählt der größere Zuschlag. Die Meldung beginnt dann mit „Blindside!“. Gemessen mit `tests/messung/blind.js`.
@@ -338,6 +342,9 @@ Erfahrung steht im Besoldungsgrad von K 1 bis K 10 (js/laufbahn.js).
 - **Erfahrung:** Jeder im Kader bekommt je Spiel 5 Punkte, bis zu 35 für den Einsatz und bis zu 25 für gute Aktionen (`ERFAHRUNG` in js/laufbahn.js). Gemessen mit `tests/messung/erfahrung.js`: Die festen Stammspieler (auch WR1 bis WR3 und LB1 bis LB3) bekommen im Schnitt 40 bis 50, Ersatzleute 7 bis 30. WR4 (17), LB4 (8) und TE2 (27) stehen selten auf dem Feld und liegen bei den Ersatzleuten. Für LB, WR, TE und FB zählt der Einsatz schon bei weniger Spielzügen voll (`vollPos`). Die erste Beförderung kostet 80, jede weitere 30 mehr.
 - **Laufbahn (Test):** eigenes Team ab K 1 mit Beförderungen zwischen den Spielen (js/aufstieg.js), gespeichert im Browser.
 - **Timeouts des Computers:** vor der Halbzeit in der letzten Minute mit eigenem Ball (nicht tief in der eigenen Hälfte und nicht vor einem Punt) und vor deinem 3. oder 4. Versuch, wenn noch mindestens 40 s bleiben und du nicht in Field-Goal-Nähe bist; am Spielende bei Rückstand (`B.spiel`). Gemessen mit `tests/messung/timeouts.js`, 200 Spiele: 2. Viertel 0 → 1,15 Timeouts je Spiel, letzte zwei Minuten vor der Halbzeit 1,5 → 2,0 Punkte für den Computer, Siegquote unverändert 70 %.
+- **No Huddle:** 8 Sekunden zum Aufstellen, dazu der Weg des Letzten von seinem Platz nach dem Spielzug bis zu seinem Platz an der neuen Line of Scrimmage, im Trab (45 % seines Tempos). Meist 13 bis 16 Sekunden, nach langen Spielzügen um 20, höchstens 25. Der Spike geht 6 Sekunden schneller. Gilt auch für den Computer und den Two-Minute Drill (`B.uhr.ohneHuddle`).
+- **Spieldauer:** 3, 5, 8 oder 15 Minuten je Viertel. Mit 15 Minuten kommen zwei gleich starke Teams auf rund 147 Spielzüge und 32 Punkte zusammen. Die Erfahrung in der Laufbahn hängt nicht von der Dauer ab: Der Bonus für gute Aktionen wird auf 5 Minuten umgerechnet.
+- **Spiegeln:** ⇄ tauscht links und rechts für den ganzen Spielzug (Aufstellung, Routen, Laufrichtung) oder für die ganze Ansage der Defense. Die Linemen behalten ihre Seite. Der Computer spiegelt in Offense und Defense jeden zweiten Spielzug (`B.cpuSpiegel`). Die Front richtet sich immer nach der starken Seite der Offense, eine gespiegelte Ansage steht andersherum.
 
 ## Triple Option und Toss
 
@@ -356,10 +363,28 @@ Zahlen in `B.scramble` und `B.cpuQb`. Der QB sucht sich die beste Lücke an der 
 
 ## Trainer
 
-Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Teams ohne Profil spielen neutral wie bisher. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.
+Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Alle acht Teams haben eines, die Liga spielt neutral. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.
 
 - **Sturheit:** 0 = stellt um, 1 = bleibt beim Plan. Ein lernender Trainer ruft gegen ein Laufteam öfter Run Fit und schwere Fronts, auch gegen dich.
-- Gemessen mit `tests/messung/trainer.js`, gleiche Spieler: Grobe gegen neutral 56 % ±5 (400 Spiele), Trott gegen neutral 51 % ±6 (300), Grobe gegen Trott 58 % ±6 (300).
+- **Täuschung:** `bluff` wie oft, `zeigt` Anteil Show Blitz, `tarnt` wie oft ein Blitz getarnt ist. Die Schatten verschleiern 60 %, Zapf 3 %, Zink tarnt nie einen Blitz.
+- **Manndeckung:** `mann` verteilt „Mann“ auf Cover 1, Cover 0 (Quill) und 2 Man Under (Schatten).
+- **Tempo:** Sekunden je Huddle, bei Rückstand die kürzere, bei Führung die längere Zeit. Lauterbach 32 bis 40, Zapf 34 bis 36, Zink 24 bis 28, Quill und Wolkenstein 22 bis 26, die Schatten 22 bis 38, sonst 30.
+- **Fake Punt:** Quill doppelt, die Schatten zweieinhalbmal so oft.
+
+Jeder gegen jeden mit gleichen Spielern (`tests/messung/trainer.js`, 630 Spiele je Trainer, ±4 Punkte):
+
+| Trainer | Siege | Lauf | kurz | mittel | tief | Blitz | Täuschung |
+|---|---|---|---|---|---|---|---|
+| Mutter Grobe | 51 % | 62 % | 17 % | 15 % | 7 % | 19 % | 10 % |
+| Oberst von Trott | 47 % | 26 % | 36 % | 33 % | 4 % | 10 % | 25 % |
+| Amtsrat Zapf | 47 % | 38 % | 39 % | 22 % | 2 % | 5 % | 3 % |
+| Direktor Lauterbach | 50 % | 49 % | 29 % | 15 % | 7 % | 8 % | 5 % |
+| Obervollstrecker Zink | 53 % | 39 % | 36 % | 15 % | 9 % | 36 % | 10 % |
+| Professor Quill | 51 % | 12 % | 22 % | 28 % | 38 % | 40 % | 28 % |
+| Kapitänin Wolkenstein | 47 % | 17 % | 22 % | 30 % | 31 % | 13 % | 21 % |
+| Der Trainer | 53 % | 33 % | 23 % | 27 % | 17 % | 10 % | 61 % |
+
+Die Anteile der Schatten stammen aus Spielen gegen den neutralen Coach. Ändert sich eine Deckung oder ein Blitz, müssen alle acht neu gemessen werden.
 
 ## Blitz, schwere Formationen, Reverse
 
@@ -368,3 +393,14 @@ Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.j
 - Läufe aus weiten Formationen gegen den A-Gap Blitz: −3,9 → 0,5 Yards (`tests/messung/druck.js`). Blitze mit Cover 1 sind gegen den Pass weiter sehr stark (1 bis 3 Yards), Zone Blitz sehr schwach (8 bis 10).
 - **Schwere Formationen** (höchstens ein Receiver): Die Defense erwartet den Lauf, blockt besser dagegen (`B.laufblock.erwartet`) und reagiert früher (`B.reaktion.schwer`). Ø 6,2 → 4,8 Yards.
 - **Reverse:** Der Receiver ist nach der Übergabe schneller (`antritt`), die Täuschung wirkt auch auf geblockte Verteidiger (`imBlock`). Ø 1,6 → 4,4 Yards, gut ein Drittel der Versuche ohne Raumgewinn.
+
+## Pursuit
+
+Zahlen in `B.verfolgen`, Code in js/bewegung.js. Die Verteidiger laufen nicht mehr dorthin, wo der Ballträger ist, sondern dorthin, wo er hinwill.
+
+- **Abfangpunkt:** Aus seinem Weg (erst die Lücke, dann nach vorn und in Laufrichtung) rechnet jeder den frühesten Punkt aus, den er rechtzeitig erreicht. Wie genau er ihn trifft, hängt an der Run Awareness. Unter `nah` Feldern geht jeder direkt drauf.
+- **Rollen:** Die drei Schnellsten greifen an, der Tiefste bleibt als Absicherung `polster` Felder vor dem Läufer, alle anderen halten eine eigene Bahn innen oder außen.
+- Gemessen mit `tests/messung/pursuit.js`, rund 4.500 Spielzüge, vorher → jetzt: freie Verteidiger im Umkreis von 5 Yards am Ende eines Laufs 3,4 → 2,8; vier oder mehr 43 → 25 %; niemand mehr vor dem Läufer 9 → 0 %. Läufe Ø 5,1 → 5,1 Yards, mittlere und tiefe Fänge 10,9 → 10,0.
+- Kickoff Return 20,7 → 20,0 Yards, Punt Return 11,4 → 10,8.
+
+Ein Ballgewinn der Defense in der Endzone, die die Offense verteidigt, ist ein Touchdown, auch wenn sich der Verteidiger nur darauf wirft, bei einer Interception und bei einem Fumble des Returners (`defTouchdown` in js/ball.js).

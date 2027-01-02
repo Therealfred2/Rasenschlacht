@@ -1,7 +1,7 @@
 // Messung: QB-Läufe mit und ohne Slide. Der Computer-QB läuft hier bei jeder ersten Passfrage selbst.
 // Aufruf: node tests/messung/slide.js [. [Versuche] [weit in Yards]]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite();
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel();
 console.log(await p.evaluate(([N,weit])=>{still();if(weit)B.slide.weit=weit;computerSpielt();const out=[],regel=slideLieber;let traeger;const fi=window.finish;window.finish=function(){traeger=G.carrier;return fi.apply(this,arguments)};
  const du=window.duel;window.duel=function(d,c){if(c==G.pl[0]&&c.y<G.los)lief=true;return du.apply(this,arguments)};let lief;
  const td=window.touchdown;window.touchdown=function(){traeger=G.carrier;return td.apply(this,arguments)};

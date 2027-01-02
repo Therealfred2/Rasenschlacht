@@ -51,8 +51,11 @@ function sichern(p,b){
   if(stMode()){b.von.y=p.y;G.carrier=G.ball=b.von}
   if(p.y<ENDZONE)return touchdown();
   return finish(`${p.label} sichert den freien Ball.`,p.y-ENDZONE)}
+ if(p.y>=eigeneLinie()){p.down=true;return defTouchdown(p,`Fumble! ${p.label} sichert den Ball in der Endzone: Touchdown für die Defense!`,b.von)}
  if(lauf){G.carrier=p;G.zurueck={von:b.von,start:p.y};return say(`${p.label} hebt den Ball auf und läuft zurück!`)}
  p.down=true;verloren(p,p.y,`Fumble! ${p.label} sichert den Ball.`,b.von)}
+// Die Defense hat den Ball in der Endzone, die die Offense verteidigt
+function defTouchdown(p,text,von){inc(p,"Def TD");G.ausgang.defTd=true;return verloren(p,eigeneLinie(),text,von)}
 // Ballbesitz wechselt: y = wo der Ball tot ist
 function verloren(p,y,text,von=G.zurueck?.von){
  G.lose=G.zurueck=null;G.ausgang.fumble=true;
@@ -76,6 +79,10 @@ function ruecklaufRollen(c){
  const hinten=jaeger.filter(q=>q.y>c.y+R.absichernAb).sort((a,b)=>b.y-a.y).slice(0,R.absichern),bahn=new Map(),n={"-1":0,1:0};
  for(const q of jaeger.filter(q=>!hinten.includes(q)).slice(R.angreifer)){const s=q.x<c.x?-1:1;bahn.set(q,s*R.bahn*++n[s])}
  return{blockt,hinten,bahn}}
+// nur der Nächste geht direkt drauf, die anderen halten auf ihrer Seite eine Spur daneben, je näher, desto enger
+function spurNeben(d,c){
+ const V=B.verfolgen,l=dist(d,c),seite=d.x<c.x?-1:1,davor=team(d.side).filter(e=>e!=d&&free(e)&&dist(e,c)<l);
+ return davor.length?seite*Math.min(1+davor.filter(e=>(e.x<c.x?-1:1)==seite).length,3)*V.spur*clamp((l-V.ab)/3,0,1):0}
 function zurueckTick(){
  const c=G.carrier,L=B.lose,R=B.ruecklauf,ziel=eigeneLinie(),{blockt,hinten,bahn}=ruecklaufRollen(c);
  jederZug(p=>{
@@ -95,7 +102,7 @@ function zurueckTick(){
  separate();
  messeTempo();
  const yards=()=>fmt(Math.max(0,yd(c.y-G.zurueck.start)));
- if(c.y>=ziel){const t=`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück: Touchdown für die Defense!`;inc(c,"Def TD");G.ausgang.defTd=true;return verloren(c,ziel,t)}
+ if(c.y>=ziel)return defTouchdown(c,`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück: Touchdown für die Defense!`);
  if(!inBounds(c.x)){G.ausgang.insAus=true;return verloren(c,c.y,`Fumble! ${c.label} trägt den Ball ${yards()} Yards zurück und geht ins Aus.`)}
  for(const d of jaeger){if(d.stun||d.cool>G.t)continue;
   // knapp außer Reichweite hechtet er, wie im Spielzug einmal

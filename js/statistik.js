@@ -1,6 +1,5 @@
 // STATISTIK: was je Spieler gezählt wird, nach Kategorien geordnet.
 
-const hoch=(p,k,v)=>{const s=G.st[p.key]||={};s[k]=Math.max(s[k]??v,v)};
 const n=(s,k)=>s[k]||0;
 const schnitt=(y,c)=>c?fmt(y/c):"–";
 // Passer Rating nach NFL-Formel

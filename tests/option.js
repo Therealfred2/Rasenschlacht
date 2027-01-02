@@ -18,7 +18,7 @@ const fehler=await p.evaluate(()=>{still();startwert(8);const f=new Set,soll=(ok
  soll(z.geben>60&&z.ziehen>120&&z.pitch>20&&z.selbst>20,"Zweige kommen zu selten vor: "+JSON.stringify(z));
  // du in der Defense, der Computer liest
  setMode("def");G.teamO="falken";buchWahl.off="amt";let fragen=0,zug=0;
- for(let i=0;i<300;i++){setupDefense();if(playById(G.pid).concept!="option")continue;zug++;snap();soll(ablaufen(l=>{if(/Fullback stoppen|Auf den QB/.test(l[0][0]))fragen++;return l[rnd()*l.length|0]}),"hängt in der Defense")}
+ for(let i=0;i<600;i++){setupDefense();if(playById(G.pid).concept!="option")continue;zug++;snap();soll(ablaufen(l=>{if(/Fullback stoppen|Auf den QB/.test(l[0][0]))fragen++;return l[rnd()*l.length|0]}),"hängt in der Defense")}
  buchWahl.off="team";soll(zug>5&&fragen>=zug*.8,"Defense wird nicht gefragt: "+fragen+" von "+zug);
  // andere Spielzüge aus der Flexbone: der Fullback läuft in der Mitte
  setMode("off");newGame();const zone=PLAYS.find(q=>q.form==pl.form&&q.concept=="zone");choose(zone.id);soll(back().pos=="FB"&&!G.option,"Inside Zone der Flexbone");

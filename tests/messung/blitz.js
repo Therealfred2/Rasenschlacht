@@ -1,15 +1,13 @@
-// Messung: Welchen Weg nimmt ein Blitzer zum QB? Seiten: Weg nach außen über den Startpunkt hinaus, Umweg gegenüber der Luftlinie.
-// Der QB wirft hier nie, damit man den ganzen Weg sieht; Sacks und Yards gelten deshalb nur im Vergleich zweier Seiten.
-// Aufruf: node tests/messung/blitz.js [Seite] [Versuche je Druck]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite(process.argv[2]||'index.html');
-console.log((await p.evaluate(N=>{still();computerSpielt();CPU_OFF.pass=()=>go();B.maxTicks=60;B.pass.letzteFrage=99;setMode("def");const out=[];
- for(const pressure of["none","cb","safety","edge","lb","agap"]){const s={n:0,aus:0,weg:0,wegN:0,da:0,zeit:0,auf:0,sack:0,y:0,nah:0,nahN:0};startwert(77);
-  for(let i=0;i<N;i++){G.n=30;G.fd=26;G.dn=1;G.nextOff=0;do setupDefense();while(G.play!="pass"||playById(G.pid).draw||playById(G.pid).screen);G.dbluff=null;pickDefense({front:"43",cover:"c1",pressure});
-   const z=team(1).filter(d=>d.rush&&d.pos!="DL"),sa=G.dstat.sacks;snap();const m=z.map(d=>({d,x0:d.x,y0:d.y,px:d.x,py:d.y,l:0,aus:0,fertig:false}));let warf=false;
-   ablaufen(l=>l[0],()=>{const qb=G.pl[0];if(!warf&&(G.air||G.run||G.carrier||G.phase=='post')){warf=true;for(const q of m){s.nah+=dist(q.d,qb);s.nahN++}}if(warf)return;for(const q of m){if(q.fertig)continue;q.l+=Math.hypot(q.d.x-q.px,q.d.y-q.py);q.px=q.d.x;q.py=q.d.y;
-     const sgn=q.x0<10.5?-1:1;q.aus=Math.max(q.aus,(q.d.x-q.x0)*sgn);if(q.d.eng){q.fertig=true;s.auf++}
-     else if(dist(q.d,qb)<1.5){q.fertig=true;s.da++;s.zeit+=G.t;s.weg+=q.l/Math.max(.1,Math.hypot(q.d.x-q.x0,q.d.y-q.y0))}}});
-   s.n++;s.y+=G.gain||0;s.sack+=G.dstat.sacks-sa;s.b=(s.b||0)+m.length;for(const q of m)s.aus+=q.aus}
-  const B1=s.b||1;out.push(`${PRESSURES[pressure].name.padEnd(14)} nach außen ${(s.aus/B1*2.5).toFixed(1)} Yards, kommt frei an ${(s.da/B1*100).toFixed(0)} % nach ${(s.zeit/(s.da||1)).toFixed(1)} Ticks (Weg ${(s.weg/(s.da||1)).toFixed(2)}× Luftlinie), beim Abwurf ${(s.nah/(s.nahN||1)*2.5).toFixed(1)} Yards vom QB, aufgenommen ${(s.auf/B1*100).toFixed(0)} %, Sacks ${(s.sack/s.n*100).toFixed(1)} %, Ø ${(s.y/s.n).toFixed(1)} Yards`)}
- return out.join("\n")},+process.argv[3]||600)),JSON.stringify(err.slice(0,3)));await b.close()})();
+// Messung: was beim Pass gegen jede Ansage passiert (Sack, Completion, INT, große Gewinne, Abwurfzeit). 1. und 10.
+// Aufruf: node tests/messung/blitz.js [Spielzüge je Zeile] [Code vorher]
+const{spiel}=require('../kern');(async()=>{const{b,p,err}=await spiel();if(process.argv[3])await p.evaluate(process.argv[3]);console.log(await p.evaluate(N=>{still();computerSpielt();const out=[];setMode("def");
+ let c;const th=launch;launch=function(){c.wurf=G.t;c.weit=wurfweite(G.wind.p);return th()};
+ const pool=PLAYS.filter(q=>[0,1,2,7,8,10].includes(q.form)&&q.type=="pass"&&q.cat!="Tiefer Pass");
+ for(const[pressure,cover]of[["none","c3"],["none","c1"],["lb","c1"],["agap","c1"],["edge","c1"],["cb","c1"],["safety","c1"],["zblitz","c3"]]){
+  startwert(5);const s={n:0,y:0,sack:0,komp:0,wurf:0,int:0,lauf:0,zehn:0,zwanzig:0,ky:0,t:0,weit:0,neg:0,druck:0,ly:0,inc:0,weg:0};
+  for(let i=0;i<N;i++){G.teamO="falken";G.teamD="liga";G.dn=1;G.n=28;G.fd=24;G.nextOff=0;const alt=cpuPlay;cpuPlay=()=>pool[(i*7)%pool.length];setupDefense();cpuPlay=alt;pickDefense({front:[0,1,2].includes(pool[(i*7)%pool.length].form)?"43":"42",cover,pressure});snap();c={};const zahl=()=>team(0).reduce((a,q)=>a+(G.st[q.key]?.['Pässe komplett']||0),0),vor=zahl();ablaufen();
+   const g=G.gain||0,a=G.ausgang,komp=zahl()>vor;s.n++;s.y+=g;if(g>=10)s.zehn++;if(g>=20)s.zwanzig++;if(g<0)s.neg++;
+   if(a.sack)s.sack++;if(a.interception)s.int++;if(c.wurf){s.wurf++;s.t+=c.wurf;s.weit+=c.weit;if(komp){s.komp++;s.ky+=g}}else if(!a.sack){if(/wirft den Ball weg/.test(G.msg))s.weg++;else{s.lauf++;s.ly+=g}}if(c.wurf&&!komp&&!a.interception)s.inc++;if(G.hurried)s.druck++}
+  const pc=(x,d=s.n)=>(100*x/Math.max(1,d)).toFixed(1).padStart(5);
+  out.push(`${PRESSURES[pressure].name.padEnd(13)} ${COVERS[cover][0].padEnd(8)} Yds ${(s.y/s.n).toFixed(2).padStart(5)} | Sack ${pc(s.sack)} | gemerkter Druck ${pc(s.druck)} | geworfen ${pc(s.wurf)} komplett ${pc(s.komp,s.wurf)} INT ${pc(s.int,s.wurf)} Wurfweite ${(s.weit/s.wurf).toFixed(1)} nach Tick ${(s.t/s.wurf).toFixed(0)} | Yds/Fang ${(s.ky/s.komp).toFixed(1)} | 10+ ${pc(s.zehn)} 20+ ${pc(s.zwanzig)} | Verlust ${pc(s.neg)} | weggeworfen ${pc(s.weg)} | QB-Lauf ${pc(s.lauf)} mit ${(s.ly/s.lauf).toFixed(1)} Yds`)}
+ return out.join("\n")},+process.argv[2]||2000),JSON.stringify(err.slice(0,3)));await b.close()})();

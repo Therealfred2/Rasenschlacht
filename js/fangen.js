@@ -129,4 +129,5 @@ function gefangen(p,decker,text,liegt){
 function beruehrt(c,text){
  const d=team(1).find(d=>!d.down&&dist(d,c)<=B.tackle.reichweite);if(!d)return false;
  inc(d,"Tackles");fx(d,"tackle");finish(`${text} ${d.label} berührt ihn, er ist down.`,c.y-ENDZONE);return true}
-function interception(d,text){G.ausgang.interception=true;G.turnSpot=d.y-ENDZONE;G.turnOff=seitlich(d.x);G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}
+function interception(d,text){G.ausgang.interception=true;G.turnSpot=d.y-ENDZONE;G.turnOff=seitlich(d.x);G.thrower=null;inc(d,"Interceptions");coachMerke(0,true);inc(G.pl[0],"INT geworfen");fx(d,"catch");if(d.y>=eigeneLinie()){inc(d,"Def TD");G.ausgang.defTd=true;text+=" Touchdown für die Defense!"}
+ return endDrive(`Interception! ${text.replace("Interception!","")}`.trim())}

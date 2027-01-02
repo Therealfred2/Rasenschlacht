@@ -26,29 +26,38 @@ function downText(){
  const weg=yd(G.n-G.fd),ganz=Math.round(weg);
  return`${G.dn}. & ${weg<.5?"Inches":G.dn>=3&&ganz>=7?`Long (${ganz})`:ganz}`}
 
-let G,timer;
-const say=m=>document.getElementById("msg").textContent=m;
 const inc=(p,k,v=1)=>{const s=G.st[p.key]||={};s[k]=(s[k]||0)+v};
+const hoch=(p,k,v)=>{const s=G.st[p.key]||={};s[k]=Math.max(s[k]??v,v)};
 const team=side=>G.pl.filter(p=>p.side==side);
 const free=p=>!p.down&&!p.eng;
 const nearest=(a,list)=>list.reduce((b,p)=>!b||dist(a,p)<dist(a,b)?p:b,null);
 const playById=id=>PLAYS.find(p=>p.id==id);
-const dirOf=pl=>G.dirs?.[pl.id]??pl.start??(pl.gaps.length>>1);
+// Spiegeln: links und rechts getauscht. Deine Offense behält die Wahl, bis du sie zurücknimmst;
+// der Computer entscheidet bei jedem Spielzug neu (G.cpuSpiegel: seine Offense, G.cpuDefSpiegel: seine Defense)
+const gespiegelt=()=>!!(defMode()?G.cpuSpiegel:G.spiegel);
+const dirOf=pl=>G.dirs?.[pl.id]??(d=>gespiegelt()?pl.gaps.length-1-d:d)(pl.start??(pl.gaps.length>>1));
+// die Aufstellung der Offense: gespiegelt tauschen alle die Seite, nur die Linemen behalten ihre (Tackle Over: der andere Tackle wechselt)
+const aufstellung=id=>{const l=FORM[0][playById(id).form][1];return gespiegelt()?l.map(([id,row,col])=>[id.replace(/^OL(\d)$/,(_,n)=>"OL"+(6-n)),row,20-col]):l};
+// wohin eine Route nach außen läuft; wer genau in der Mitte steht, läuft nach rechts, gespiegelt nach links
+const aussenVon=x=>x<10.5||x<10.51&&gespiegelt()?-1:1;
+function spiegeln(){
+ G.spiegel=!G.spiegel;for(const id in G.dirs){const pl=playById(id);if(pl?.gaps)G.dirs[id]=pl.gaps.length-1-G.dirs[id]}
+ choose(G.pid)}
 const callName=()=>defMode()?defName({...G.dsel}):CALLS[G.call];
 const pulls=(pl,x)=>pl.pull?pl.pull(x):{};
 const back=()=>G.pl.find(p=>p.side==0&&p.id==FORM[0][playById(G.pid).form][2])||G.pl.find(p=>p.side==0&&(p.pos=="RB"))||G.pl.find(p=>p.side==0&&p.pos=="FB");
 
 // ---------- Spiel und Spielzugwahl ----------
 function newGame(){
- clearInterval(timer);
- G={off:0,nextOff:0,teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
+ BILD.halte();
+ G={msg:G?.msg??"",off:0,nextOff:0,teamO:G?.teamO||"falken",teamD:G?.teamD||"liga",dirs:{},score:0,drive:1,n:30,dn:1,fd:26,st:{},book:{},runs:0,pid:"4.zone",oform:4,ofilter:null,dcall:"auto",sel:null};
  setup();say("Dein Ball. Wähle einen Spielzug.")}
-function setup(){clearInterval(timer);neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=false;G.pl=[];
+function setup(){BILD.halte();neuerSpielzug();G.off=G.nextOff;G.phase="pre";G.set=false;G.pl=[];
  // die alte Formation steht nicht im Playbook: mit der ersten aus dem Buch anfangen
  if(!formErlaubt(playById(G.pid).form))G.pid=PLAYS.find(p=>p.form==buchVon("off").off[0]).id;
  choose(G.pid)}
 function choose(id){const pl=playById(id);G.pid=id;G.play=pl.type;G.routes={...pl.routes};
- if(!G.set){G.pl=[];line(0,FORM[0][pl.form][1]);G.ball=G.pl[0]}render()}
+ if(!G.set){G.pl=[];line(0,aufstellung(id));G.ball=G.pl[0]}render()}
 
 // ---------- Aufstellung ----------
 // Ein Verein hat eine Offense- und eine Defense-Einheit. Jede darf eigene Spieler mitbringen
@@ -94,7 +103,7 @@ function line(side,list){
  for(const[id,row,col]of list){
   const pos=posVonPlatz(id),platz=id=="P1"?punterId():id,verein=G.mode=="game"?"|"+(side?other(G.poss):G.poss):"";
   const club=verein.slice(1),stamm=id=="RET"?id:aushilfe(platz,club,new Set([...list.map(e=>e[0]),...G.pl.slice(vorher).map(p=>p.key.slice(1).split("|")[0])]));
-  const wer=id=="RET"?besterReturner(list,verein):vertreter(side,stamm,verein,pos),data=spielerDaten(wer,club),a={...data.a};
+  const wer=id=="RET"?besterReturner(list,verein):vertreter(side,stamm,verein,pos,list.map(e=>e[0])),data=spielerDaten(wer,club),a={...data.a};
   const team=einheit(wer,club),mod=team.mod[posVonPlatz(wer)]||{},rel=staerkePlus(side),zeigen={...a};
   // zeigen: die Werte des Spielers fürs Profil; a: womit er gegen diesen Gegner rechnet
   // der Schlüssel hängt an der Einheit, nicht an der Feldseite: ein Receiver bleibt auch als Returner derselbe
@@ -118,8 +127,8 @@ function lineUp(){
  const buch=buchVon("def");let front,name;
  if(buch){front=FRONTS[cpuFront(buch)];name=front.name}
  else{const nr=rnd()<.7?DEF_ANSWER[form]:rnd()*FORM[1].length|0;front={list:FORM[1][nr][1]};name=FORM[1][nr][0]}
- frontSetzen(front);line(1,front.list);
- planDefense();assignDefense(G.lookSpec);edges();frontRuecken(front);unstack();G.read=readDefense();
+ frontSetzen(front);planDefense();G.cpuDefSpiegel=rnd()<B.cpuSpiegel.defense;
+ imSpiegel(defSpiegel(),()=>{line(1,front.list);assignDefense(G.lookSpec);edges();frontRuecken(front);unstack()});G.read=readDefense();
  say(`Defense: ${name}. Snap, oder wechsle auf einen Spielzug mit gleicher Formation.`);render()}
 
 // niemand steht verdeckt unter einem Mitspieler
@@ -145,7 +154,9 @@ function planDefense(){
  let bluff=BLUFFS[G.dcall]?G.dcall:null,call=G.dcall;
  if(G.dcall=="auto"){
   call=pickCall();
-  if(rnd()<(trainerVon("def")?.bluff??P.chance))bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
+  const T=trainerVon("def");
+  if(T)bluff=trainerBluff(T,call);
+  else if(rnd()<P.chance)bluff=call=="blitz"?"hidden":rnd()<P.anteilShowBlitz?"show":"shell"}
  else if(bluff)call=bluff=="hidden"?"blitz":any(covers);
  G.bluff=bluff;G.call=call;
  G.look=bluff=="show"?"blitz":bluff?any(covers.filter(c=>c!=call)):call;
@@ -155,7 +166,7 @@ function planDefense(){
 function dropDisguise(){
  if(!G.bluff)return;
  const spots=team(1).map(d=>[d.x,d.y]);
- assignDefense(G.spec);edges();
+ imSpiegel(defSpiegel(),()=>{assignDefense(G.spec);edges()});
  team(1).forEach((d,i)=>{[d.x,d.y]=spots[i]})}
 
 // die äußeren Linemen stehen als Defensive Ends neben den Tackles
@@ -173,7 +184,7 @@ function credit(g){const c=G.carrier;if(!c)return;
  coachMerke(g);
  if(G.thrower){inc(G.thrower,"Passing Yards",g);hoch(G.thrower,"Pass Lang",g);inc(c,"Receiving Yards",g);hoch(c,"Fang Lang",g);if(c.fang!=null)inc(c,"YAC",Math.round((g-yd(G.n-c.fang))*10)/10)}
  else{inc(c,"Carries");inc(c,"Rushing Yards",g);hoch(c,"Lauf Lang",g)}}
-function over(text){G.lose=G.zurueck=null;clearInterval(timer);G.phase="post";
+function over(text){G.lose=G.zurueck=null;BILD.halte();G.phase="post";
  ermueden();
  if(stMode())return stOver(text);
  if(defMode())countDefense();

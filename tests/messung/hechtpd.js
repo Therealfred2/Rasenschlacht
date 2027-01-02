@@ -1,7 +1,7 @@
 // Messung: Diving PD an und aus. Completion nach Weite, Sprünge je Passversuch, Wirkung, Yards nach dem Fang.
 // Aufruf: node tests/messung/hechtpd.js [. [Versuche je Spielzug] [cpuAb]]
-const {seite}=require('../helfer');
-(async()=>{const{b,p,err}=await seite();
+const {spiel}=require('../kern');
+(async()=>{const{b,p,err}=await spiel();
 console.log(await p.evaluate(([N,cpuAb])=>{still();computerSpielt();if(cpuAb)B.hechtpd.cpuAb=cpuAb;const an=B.hechtpd.cpuAb,out=[];let c;
  const th=window.throwTo;window.throwTo=function(q,k){c.weite=wurfweite(q);return th(q,k)};
  const ar=window.arrive;window.arrive=function(){const h=team(1).find(d=>d.hechtPD),vor=h&&(G.st[h.key]?.Abgewehrt||0);if(h){c.sprung=true;c.chance=h.hechtPD}ar.apply(this,arguments);

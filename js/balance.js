@@ -45,8 +45,14 @@ const B={
   frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+ // Zone Blitz: endZone = Spalte des zurückfallenden Ends; die kurzen Zonen reagieren mit zonenTempo auf Receiver im Umkreis
+ // zonenWeit. Wer ihn nicht liest (W10+liestAb > Pass Awareness), braucht bei Deckung näher als fensterBis um ueberrascht mehr
+ deckung:{endZone:4.5,zonenTempo:1.1,zonenWeit:7,ueberrascht:2,fensterBis:6,liestAb:3},
  // Computer-QB: höchster nötiger Wurf, bei dem er wirft (normal, unter Druck, letzte Gelegenheit)
  cpuQb:{laufLust:.3,laufDruck:.05,laufPlatz:2,// beweglicher QB: wie gern er ohne Druck und unter Druck läuft, wo und wie groß die Lücke sein muss
+  // gegen mehr als vier Rusher: bei W10+heissAb <= Pass Awareness erkennt er es und nimmt um heiss schwerere Würfe;
+  // unter Druck wagt er tiefe Bälle bis zum Wurf druck+wagnis
+  heiss:1,heissAb:5,wagnis:2,
   rollen:2,rueckScheu:.6,abschlag:3,tiefMut:.8,vorsicht:1,sockel:4,wurf:5,druck:4,zuletzt:6,
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
@@ -105,7 +111,11 @@ const B={
  // Block-Schub: höchstens so weit je Tick, mehr als max staut sich nicht auf
  schub:{jeTick:.25,max:1.4},
  // Verfolgen: vorhalt = Anteil der vorausberechneten Strecke (bis vorhaltTicks), spur = seitlicher Abstand ab Entfernung "ab"
- verfolgen:{vorhalt:.3,vorhaltTicks:8,spur:.9,ab:1.5,tiefe:1.2,abstand:1.05},
+ // Pursuit: angreifer gehen direkt zum Abfangpunkt, die anderen in Bahnen (bahn Felder Abstand, höchstens bahnen je Seite);
+ // schwung: wie viel vom jetzigen Weg des Läufers zählt (Rest: nach vorn); voraus: so viele Takte wird gerechnet; arm: Reichweite;
+ // winkel/jeAwareness: wie genau der Abfangpunkt getroffen wird; nah: ab hier direkt drauf; polster: Abstand des Letzten vor dem Läufer
+ // spur, ab: nur beim Rücklauf nach einem Fumble; abstand: so viel Platz halten Mitspieler
+ verfolgen:{angreifer:3,bahn:2.4,bahnen:2,schwung:.55,voraus:30,arm:.5,winkel:.8,jeAwareness:.06,nah:1.5,polster:4,spur:.9,ab:1.5,abstand:1.05},
  // Blockwerte, die eine Position nicht hat (Skala 1-15)
  ohneWert:3,
  // Situations-Skills: Bonus je Stufe in Punkten (Skala 1-15), Grenzen in Yards und Punkten
@@ -170,5 +180,9 @@ const B={
  // Punt: Zeiten in Ticks, Würfe mit W10
  st:{kickTick:19,blockReichweite:1.1,blockBonus:2,duellAlle:7,shankUnter:7,ausAb:10,hangWeit:32,hangHoch:44,hangAus:30,jeHang:2,
   fairFrage:11,bedraengt:4,fangAb:9,fangBedraengt:3,blockTdAb:8,fakeChance:.08,frei:{block:.12,return:.02,sicher:0},returnerTempo:.75,deckungTempo:1.35},
- uhr:{start:120,minSpielzug:3,kick:5,noHuddle:15,huddle:30,spike:8}
+ // wie oft der Computer seinen Spielzug oder seine Ansage spiegelt
+ cpuSpiegel:{offense:.5,defense:.5},
+ uhr:{start:120,minSpielzug:3,kick:5,huddle:30,
+  // ohne Huddle: Sekunden zum Aufstellen, dazu der Weg des letzten Spielers bis zu seinem Platz im Trab (Anteil seines Tempos). Spike: so viel schneller, ohne Ansage
+  ohneHuddle:{basis:8,trab:.45,liegt:1,min:10,max:25,spike:6}}
 };
