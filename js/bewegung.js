@@ -96,6 +96,13 @@ function runRoute(p){
 function blockWinkel(p,t){
  const c=G.carrier||!G.pass&&G.runner,W=B.gang.blockWinkel;if(!c||!W||dist(p,t)<1.2)return t;
  const l=dist(c,t)||1,k=Math.min(l*.5,dist(p,t)*W);return{x:t.x+(c.x-t.x)/l*k,y:t.y+(c.y-t.y)/l*k}}
+// Pass Protection: Der Lineman schaut seinen Rusher an und gleitet (Kick Slide). Nach vorn geht es schnell, seitwärts und rückwärts
+// hängt das Tempo an Agility und Footwork. Ist der Rusher schon vorbei, dreht er sich um und rennt hinterher
+function gleite(o,t,d,tempo){
+ const qb=G.pl[0],S=B.gleiten;if(d&&dist(d,qb)<dist(o,qb)-S.vorbei){o.gang=null;return moveTo(o,t,tempo)}
+ const dx=t.x-o.x,dy=t.y-o.y,l=Math.hypot(dx,dy);if(l<.01)return;
+ const bx=(d?d.x:o.x)-qb.x,by=(d?d.y:o.y-1)-qb.y,b=Math.hypot(bx,by)||1,c=(dx*bx+dy*by)/(l*b),quer=S.quer+((o.a.agi+o.a.fus)/2-B.skala.mitteIntern)*S.jeWert;
+ o.gang="seit";moveTo(o,t,tempo*(quer+(1-quer)*Math.max(0,c)))}
 function block(p){
  const c=G.carrier,qb=G.pl[0],protect=protecting();
  // beim Lauf bleibt der Lineman an seinem Gegenspieler
@@ -108,7 +115,7 @@ function block(p){
  if(!t){
   if(!protect)return moveTo(p,{x:p.x,y:p.y-1},.7);
   const h=nearest(p,team(1).filter(d=>d.rush&&d.eng));if(h&&dist(p,h)<6)moveTo(p,{x:(h.x+p.x)/2,y:Math.max(h.y,p.y)},.6);return}
- moveTo(p,protect?{x:(t.x*2+qb.x)/3,y:Math.max(G.los+.5,(t.y*2+qb.y)/3)}:blockWinkel(p,t));
+ if(protect)gleite(p,{x:(t.x*2+qb.x)/3,y:Math.max(G.los+.5,(t.y*2+qb.y)/3)},t,1);else moveTo(p,blockWinkel(p,t));
  if(dist(p,t)<1)engage(p,t)}
 // ---------- Defense ----------
 function defense(d){
@@ -174,7 +181,7 @@ function jederZug(zug,pause){
  for(const p of G.pl){if(p.liegt>0&&!--p.liegt){p.down=false;p.cool=G.t+pause}
   if(p.stun>0){p.stun--;continue}if(!p.down)zug(p)}}
 // nach dem Zug: wie schnell war jeder, und was hat es gekostet
-function messeTempo(){for(const p of G.pl){const dx=p.x-p.px,dy=p.y-p.py;p.v=Math.hypot(dx,dy);if(p.v>.01){p.rx=dx/p.v;p.ry=dy/p.v}p.arbeit+=p.v*B.muede.jeWeg+(p.eng?B.muede.jeBlock:0)}}
+function messeTempo(){for(const p of G.pl){const dx=p.x-p.px,dy=p.y-p.py;p.v=Math.hypot(dx,dy);if(p.v>.01){p.rx=dx/p.v;p.ry=dy/p.v}p.arbeit+=p.v*B.muede.jeWeg*(p.gang=="sprint"?B.muede.sprint:p.gang=="seit"?B.muede.seit:1)+(p.eng?B.muede.jeBlock:0)}}
 function tick(){
  G.t++;const qb=G.pl[0];
  if(G.lose)return loseTick();

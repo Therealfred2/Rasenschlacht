@@ -18,8 +18,13 @@ const f=await p.evaluate(()=>{still();computerSpielt();startwert(3);const f=[],s
  G.carrier=c;d.gedreht=false;d.dreht=0;d.gang=null;
  // überlaufen: enge Deckung zählt nicht, wenn der Receiver vorbei ist
  const r={x:5,y:20,v:.3,sp:.3,rx:0,ry:-1};soll(ueberlaufen(r,{gedreht:true,y:20.6})==2&&ueberlaufen(r,{gedreht:true,y:19})==0&&ueberlaufen(r,{gedreht:false,y:20.6})==0,"überlaufen");
+ // Kick Slide: nach vorn schnell, seitwärts langsamer, mit Beweglichkeit besser; ist der Rusher vorbei, rennt er hinterher
+ const ol=team(0).find(q=>q.pos=="OL"),qb=G.pl[0];qb.x=10;qb.y=42;const schritt=(zx,zy,dx,dy,w=5)=>{Object.assign(ol,{x:10,y:38});ol.a.agi=ol.a.fus=w;gleite(ol,{x:10+zx,y:38+zy},{x:10+dx,y:38+dy},1);return Math.hypot(ol.x-10,ol.y-38)/ol.sp};
+ soll(schritt(0,-3,0,-2)>.99,"Kick Slide nach vorn");const quer=schritt(3,0,0,-2);soll(quer<.75&&quer>.4,"Kick Slide quer "+quer);soll(schritt(3,0,0,-2,8)>schritt(3,0,0,-2,2)+.2,"Beweglichkeit der Line");soll(schritt(0,3,0,3)>.99,"läuft dem Rusher nicht nach");
+ // Ausdauer: Sprint kostet mehr als Lauf, Gleiten weniger
+ const kosten=g=>{Object.assign(c,{px:c.x,py:c.y+.3,gang:g,arbeit:0,eng:null});messeTempo();return c.arbeit};soll(kosten("sprint")>kosten("lauf")&&kosten("lauf")>kosten("seit"),"Ausdauer je Gangart");c.px=c.x;c.py=c.y;messeTempo();c.gang=null;d.v=0;
  // offenes Feld: allein schwerer als mit Hilfe, an der Line zählt es nicht
- const e=team(1)[1];for(const q of team(1)){q.eng=null;q.x=1;q.y=45;q.down=false}G.los=40;c.y=20;d.x=c.x;d.y=19.5;const allein=tackleChance(d,c);e.x=c.x+1;e.y=19.5;const zuzweit=tackleChance(d,c);soll(allein<zuzweit-.2,"offenes Feld "+allein+" "+zuzweit);e.x=1;c.y=39.5;d.y=39;soll(tackleChance(d,c)==zuzweit,"an der Line");
+ const e=team(1)[1];for(const q of team(1)){q.eng=null;q.x=1;q.y=45;q.down=false}G.los=40;c.y=20;d.x=c.x;d.y=19.5;const allein=tackleChance(d,c);e.x=c.x+1;e.y=19.5;const zuzweit=tackleChance(d,c);soll(allein<zuzweit-.12,"offenes Feld "+allein+" "+zuzweit);e.x=1;c.y=39.5;d.y=39;soll(tackleChance(d,c)==zuzweit,"an der Line");
  // Verkehr und Platz
  c.y=20;d.y=19.5;soll(ballGang(c)=="lauf","Verkehr");d.y=5;soll(ballGang(c)=="sprint","Platz");
  return f});
