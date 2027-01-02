@@ -1,25 +1,25 @@
 Team	Sturmvögel
 Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
-QB	10	Falkenhayn		QB	Mensch	Kanonenarm	5	9	ja	Pocket Presence, Tight Spiral, Comeback Kid, Pocket Presence, Tight Spiral, Kapitän, Pocket Presence, Clutch	Genauigkeit tief, Wurfgeschwindigkeit	Genauigkeit kurz
+QB	10	Falkenhayn		QB	Mensch	Kanonenarm	4	8	ja	Pocket Presence, Tight Spiral, Comeback Kid, Pocket Presence, Tight Spiral, Kapitän, Pocket Presence	Genauigkeit tief	Genauigkeit kurz, Genauigkeit mittel, Pass Awareness
 QB2	14	Weitling		QB	Mensch	Kanonenarm	2	2		Comeback Kid	Wurfgeschwindigkeit	Genauigkeit kurz, Konzentration
 RB	30	Birkenstieg		RB	Elf	Fänger	3	5		Toe Tap, Juke, YAC Attack, Spin Move	Fangen, Agilität	Kraft
 RB2	40	Lüttich		RB	Mensch	Brecher	2	3		Sichere Hände, Stiff Arm	Konzentration	Schnelligkeit
 FB	44	Bleiner	Sandsack	FB	Zwerg	Vorblocker	2	4		Pancake, Drive Block, Get Low	Run Blocking	Schnelligkeit
-TE1	83	Segebrecht		TE	Mensch	Fänger	3	5		Sichere Hände, Toe Tap, Catch in Traffic, Sichere Hände	Fangen	Run Blocking
+TE1	83	Segebrecht		TE	Mensch	Fänger	2	4		Sichere Hände, Toe Tap, Catch in Traffic	Fangen	Run Blocking
 TE2	88	Tauka		TE	Ork	Blocker	3	4		Drive Block, Pancake, Punch	Run Blocking	Schnelligkeit
-WR1	11	Sommer		WR	Elf	Sprinter	5	9	ja	Diving Catch, YAC Attack, High Point, YAC Attack, Diving Catch, High Point, Return Ace, Return Ace	Schnelligkeit	Konzentration
-WR2	85	Okeke		WR	Mensch	Sprinter	4	7	ja	Eisenlunge, YAC Attack, Diving Catch, YAC Attack, Third Down, Eisenlunge	Schnelligkeit, Ausdauer	Kraft
-WR3	13	Windholt		WR	Elf	Sprinter	3	5		YAC Attack, Juke, Diving Catch, Juke	Agilität	Disziplin
+WR1	11	Sommer		WR	Elf	Sprinter	4	8	ja	Diving Catch, YAC Attack, High Point, YAC Attack, Diving Catch, High Point, Return Ace	Schnelligkeit	Konzentration, Route Running
+WR2	85	Okeke		WR	Mensch	Sprinter	4	7	ja	Eisenlunge, YAC Attack, Diving Catch, YAC Attack, Third Down, Eisenlunge	Schnelligkeit, Ausdauer	Fangen, Kraft, Route Running
+WR3	13	Windholt		WR	Elf	Sprinter	2	4		YAC Attack, Juke, Diving Catch	Agilität	Disziplin
 WR4	84	Adebayo		WR	Mensch	Luftkämpfer	3	4		Sichere Hände, Catch in Traffic, Sichere Hände	Fangen	Run Blocking
 WR5	80	Regenholt		WR	Elf	Routenläufer	3	3		Third Down, Toe Tap	Route Running	Disziplin
 WR6	15	Schwalbenau		WR	Elf	Sprinter	3	3		Return Ace, YAC Attack	Schnelligkeit	Kraft
 WR7	17	Flaum	Pusteblume	WR	Mensch	Sprinter	3	2		Diving Catch	Schnelligkeit	Kraft
 WR8	82	Abendroth		WR	Mensch	Routenläufer	2	2		Clutch		
-OL1	71	Bordosch		LT	Ork	Beschützer	3	6		Mirror, Anchor, Punch, Mirror, Anchor	Pass Blocking	Run Blocking
-OL2	60	Schwindinger		LG	Zwerg	Techniker	3	4		Anchor, Mirror, Punch	Pass Blocking	Agilität
-OL3	57	Nordmann		C	Mensch	Techniker	3	5		Second Level, Punch, Mirror, Second Level	Pass Awareness	Kraft
-OL4	65	Runka		RG	Ork	Räumer	3	4		Drive Block, Anchor, Pancake	Kraft	Fußarbeit
-OL5	73	Espengrund		RT	Elf	Beschützer	3	5		Mirror, Cut Block, Punch, Cut Block	Fußarbeit	Disziplin
+OL1	71	Bordosch		LT	Ork	Beschützer	2	4		Mirror, Anchor, Punch	Pass Blocking	Run Blocking
+OL2	60	Schwindinger		LG	Zwerg	Techniker	2	4		Anchor, Mirror, Punch	Pass Blocking	Agilität
+OL3	57	Nordmann		C	Mensch	Techniker	2	4		Second Level, Punch, Mirror	Pass Awareness	Kraft
+OL4	65	Runka		RG	Ork	Räumer	2	4		Drive Block, Anchor, Pancake	Kraft	Fußarbeit
+OL5	73	Espengrund		RT	Elf	Beschützer	2	4		Mirror, Cut Block, Punch	Fußarbeit	Disziplin
 OL6	75	Biegler		OT	Mensch	Beschützer	3	3		Stehaufmännchen, Mirror	Pass Blocking	Kraft
 OL7	62	Ankrosch	Poller	OG	Ork	Räumer	2	2		Anchor	Kraft	Agilität
 DL1	90	Obi		DE	Mensch	Edge Rusher	4	8	ja	Eisenlunge, Spin, Swim, Spin, Third Down, Swim, Eisenlunge	Schnelligkeit, Ausdauer	Kraft

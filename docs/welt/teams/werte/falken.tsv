@@ -1,42 +1,42 @@
 Team	Garde-Falken
 Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
-QB	12	Brandt		QB	Mensch	Stratege	5	9	ja	Kapitän, Kapitän, Quick Release, Clutch, Quick Release, Pocket Presence, Two-Minute, Pocket Presence	Pass Awareness, Genauigkeit kurz	Genauigkeit tief
+QB	12	Brandt		QB	Mensch	Stratege	4	9	ja	Kapitän, Kapitän, Quick Release, Clutch, Quick Release, Pocket Presence, Two-Minute, Pocket Presence	Pass Awareness	Genauigkeit tief, Wurfgeschwindigkeit
 QB2	8	Habermann		QB	Mensch	Stratege	2	2		Quick Release	Disziplin	
 RB	19	Costa		RB	Mensch	Fänger	4	7	ja	Sichere Hände, Juke, Sichere Hände, YAC Attack, Third Down, YAC Attack	Agilität, Fangen	Run Blocking, Pass Blocking
 RB2	33	Moosbrunn		RB	Elf	Flitzer	3	3		Juke, Spin Move	Agilität	Kraft
 RB3	26	Paradeis		RB	Mensch	Fänger	2	2		Toe Tap	Fangen	Kraft
 FB	41	Wolmut	Schilderhaus	FB	Ork	Vorblocker	3	4		Pancake, Drive Block, Drive Block	Run Blocking, Pass Blocking	Fangen
-TE1	87	Lindner		TE	Elf	Allrounder	4	8	ja	Catch in Traffic, Drive Block, Catch in Traffic, Sichere Hände, Drive Block, Second Level, Catch in Traffic	Fangen, Run Blocking	Schnelligkeit
+TE1	87	Lindner		TE	Elf	Allrounder	4	7	ja	Catch in Traffic, Drive Block, Catch in Traffic, Sichere Hände, Drive Block, Second Level	Fangen, Run Blocking	Schnelligkeit
 TE2	89	Stollbrand	Marschall	TE	Zwerg	Blocker	3	4		Pancake, Drive Block, Punch	Run Blocking	Schnelligkeit
 TE3	84	Quellhorst		TE	Elf	Fänger	3	3		Toe Tap, Red Zone	Route Running	Run Blocking, Pass Blocking
 WR1	88	von Dohlen		WR	Mensch	Luftkämpfer	4	4		Catch in Traffic, High Point, Red Zone	Sprungkraft, Kraft	Ausdauer
-WR2	80	Kaya		WR	Mensch	Routenläufer	3	6		Sichere Hände, Third Down, Sichere Hände, Catch in Traffic, Toe Tap	Konzentration, Route Running	Schnelligkeit
-WR3	16	Buchhorst		WR	Elf	Routenläufer	3	5		Third Down, Toe Tap, YAC Attack, Third Down	Route Running, Fußarbeit	Pass Awareness
+WR2	80	Kaya		WR	Mensch	Routenläufer	2	5		Sichere Hände, Third Down, Sichere Hände, Catch in Traffic	Konzentration, Route Running	Schnelligkeit
+WR3	16	Buchhorst		WR	Elf	Routenläufer	2	4		Third Down, Toe Tap, YAC Attack	Route Running, Fußarbeit	Pass Awareness
 WR4	11	Ferreira	Federbusch	WR	Mensch	Sprinter	3	4		Diving Catch, YAC Attack, Return Ace	Schnelligkeit	Disziplin
 WR5	14	Sattler		WR	Mensch	Sprinter	4	3		Return Ace, Spin Move	Schnelligkeit	Agilität
 WR6	82	Espenloh		WR	Elf	Routenläufer	3	3		Third Down, Toe Tap	Route Running, Konzentration	Kraft
 WR7	85	Stufinger		WR	Zwerg	Routenläufer	2	2		Eisenlunge	Ausdauer	Sprungkraft
-OL1	70	Haas		LT	Mensch	Beschützer	3	6		Eisenlunge, Anchor, Anchor, Eisenlunge, Anchor	Ausdauer, Pass Blocking	Schnelligkeit
+OL1	70	Haas		LT	Mensch	Beschützer	3	5		Eisenlunge, Anchor, Anchor, Eisenlunge	Ausdauer, Pass Blocking	Schnelligkeit
 OL2	61	Semmok		LG	Ork	Techniker	3	5		Second Level, Pull Lead, Second Level, Punch	Run Awareness, Pass Awareness	Agilität
 OL3	53	Feilner		C	Zwerg	Techniker	3	5		Anchor, Punch, Clutch, Get Low	Konzentration, Pass Awareness	Kraft
 OL4	64	Lohmann		RG	Mensch	Techniker	2	4		Pull Lead, Punch, Mirror	Run Blocking, Pass Blocking	Kraft
 OL5	75	Dorrek	Pfahl	RT	Ork	Beschützer	2	4		Anchor, Anchor, Punch	Pass Blocking, Kraft	Agilität
 OL6	72	Tulgar	Hofmauer	OT	Ork	Räumer	2	3		Pancake, Drive Block	Kraft	Agilität
 OL7	67	Gurtner		C	Mensch	Techniker	2	2		Second Level	Pass Blocking	Kraft
-DL1	91	Falk		DE	Mensch	Edge Rusher	5	8	ja	Spin, Third Down, Swim, Eisenlunge, Third Down, Club, Swim	Pass Rush, Schnelligkeit	Run Stuffing
-DL2	76	Spundinger		DT	Zwerg	Bollwerk	3	5		Get Low, Shed, Goal Line Stand, Get Low	Run Stuffing, Kraft	Agilität
-DL3	92	Ruschka		DT	Ork	Durchbrecher	3	5		Rip, Club, Deflection, Rip	Kraft, Pass Rush	Agilität
-DL4	96	Trautwein		DE	Mensch	Edge Rusher	3	4		Spin, Swim, Eisenlunge	Schnelligkeit	Run Stuffing
+DL1	91	Falk		DE	Mensch	Edge Rusher	4	7	ja	Spin, Third Down, Swim, Eisenlunge, Third Down, Club	Pass Rush, Schnelligkeit	Run Stuffing
+DL2	76	Spundinger		DT	Zwerg	Bollwerk	2	4		Get Low, Shed, Goal Line Stand	Run Stuffing, Kraft	Agilität
+DL3	92	Ruschka		DT	Ork	Durchbrecher	2	4		Rip, Club, Deflection	Kraft, Pass Rush	Agilität
+DL4	96	Trautwein		DE	Mensch	Edge Rusher	2	4		Spin, Swim, Eisenlunge	Schnelligkeit	Run Stuffing
 DL5	98	Rumosch	Böller	DT	Ork	Bollwerk	2	3		Get Low, Shed	Kraft	Disziplin
 DL6	94	Reitmeier		DE	Mensch	Edge Rusher	2	2		Eisenlunge	Ausdauer	
-LB1	55	Feldmann		WILL	Mensch	Abdecker	3	5		Third Down, Swat, Ballhawk, Diving Tackle	Coverage	Kraft
-LB2	52	Arslan		MIKE	Mensch	Allrounder	5	9	ja	Kapitän, Kapitän, Swat, Wrap Up, Third Down, Diving Tackle, Kapitän, Shed	Schnelligkeit, Pass Awareness, Run Awareness	Run Stuffing
-LB3	57	Bortusch		SAM	Ork	Aufräumer	3	4		Shed, Wrap Up, Goal Line Stand	Tackling	Coverage
+LB1	55	Feldmann		WILL	Mensch	Abdecker	2	4		Third Down, Swat, Ballhawk	Coverage	Kraft
+LB2	52	Arslan		MIKE	Mensch	Allrounder	4	8	ja	Kapitän, Kapitän, Swat, Wrap Up, Third Down, Diving Tackle, Kapitän	Schnelligkeit, Pass Awareness, Run Awareness	Run Stuffing
+LB3	57	Bortusch		SAM	Ork	Aufräumer	2	4		Shed, Wrap Up, Goal Line Stand	Tackling	Coverage
 LB4	59	Zwingner	Knopfloch	LB	Zwerg	Aufräumer	2	4		Knock Loose, Knock Loose, Wrap Up	Tackling	Coverage
 LB5	54	Plessow		LB	Mensch	Abdecker	3	3		Third Down, Swat	Pass Awareness	Kraft
-DB1	23	Farnhain		CB	Elf	Manndecker	3	6		Swat, Lockdown, Swat, Third Down, Lockdown	Coverage	Tackling
+DB1	23	Farnhain		CB	Elf	Manndecker	3	5		Swat, Lockdown, Swat, Third Down	Agilität	Tackling
 DB2	25	Knesebeck		CB	Mensch	Allrounder	2	4		Diving Tackle, Swat, Wrap Up	Disziplin	Schnelligkeit
-DB3	31	Essner		SS	Zwerg	Box-Safety	3	5		Wrap Up, Hit Stick, Wrap Up, Goal Line Stand	Tackling	Coverage
+DB3	31	Essner		SS	Zwerg	Box-Safety	3	4		Wrap Up, Hit Stick, Wrap Up	Tackling	Coverage
 DB4	35	Weiss		FS	Mensch	Allrounder	4	7	ja	Swat, Diving Tackle, Swat, Third Down, Diving Tackle, Wrap Up	Pass Awareness, Disziplin	Schnelligkeit
 DB5	27	Haselau		Nickel	Elf	Manndecker	4	4		Swat, Lockdown, Gunner	Agilität	Pass Awareness
 DB6	22	Tannwiek		CB	Elf	Manndecker	3	3		Gunner, Lockdown	Coverage	Tackling

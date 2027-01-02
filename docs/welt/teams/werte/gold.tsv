@@ -1,6 +1,6 @@
 Team	Goldmacher
 Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
-QB	2	Zunder		QB	Mensch	Kanonenarm	5	8	ja	Comeback Kid, Tight Spiral, On the Run, Comeback Kid, Tight Spiral, Red Zone, Pocket Presence	Wurfgeschwindigkeit, Genauigkeit tief	Genauigkeit kurz
+QB	2	Zunder		QB	Mensch	Kanonenarm	4	8	ja	Comeback Kid, Tight Spiral, On the Run, Comeback Kid, Tight Spiral, Red Zone, Pocket Presence	Wurfgeschwindigkeit, Genauigkeit tief	Genauigkeit kurz, Genauigkeit mittel
 QB2	5	Flamm	Stichflamme	QB	Mensch	Kanonenarm	2	3		Tight Spiral, Comeback Kid	Wurfgeschwindigkeit	Genauigkeit kurz
 QB3	8	Ostrok	Löschsand	QB	Ork	Stratege	2	2		Clutch	Konzentration	Wurfgeschwindigkeit
 RB	20	Silberloh	Quecksilber	RB	Elf	Flitzer	4	5		Juke, Return Ace, Spin Move, Juke	Agilität	Konzentration
@@ -9,7 +9,7 @@ FB	40	Malmok		FB	Ork	Vorblocker	2	4		Drive Block, Pancake, Drive Block	Run Block
 TE1	85	Lackmann	Lakmus	TE	Mensch	Fänger	3	5		High Point, Catch in Traffic, Toe Tap, Red Zone	Fangen	
 TE2	88	Siebner		TE	Zwerg	Blocker	2	4		Pancake, Drive Block, Punch	Run Blocking	Fangen
 WR1	83	Jansen		WR	Ork	Sprinter	4	7	ja	YAC Attack, Diving Catch, YAC Attack, Spin Move, High Point, Diving Catch	Schnelligkeit	Konzentration
-WR2	14	Petit		WR	Mensch	Routenläufer	5	9	ja	Juke, Toe Tap, Juke, YAC Attack, Third Down, Juke, YAC Attack, Sichere Hände	Agilität, Route Running	Kraft
+WR2	14	Petit		WR	Mensch	Routenläufer	4	8	ja	Juke, Toe Tap, Juke, YAC Attack, Third Down, Juke, YAC Attack	Agilität, Route Running	Kraft
 WR3	10	Leuchtenau		WR	Elf	Sprinter	3	4		Diving Catch, YAC Attack, Return Ace	Schnelligkeit	Disziplin
 WR4	81	Quellenried		WR	Elf	Luftkämpfer	3	4		High Point, Einhand-Fang, Diving Catch	Sprungkraft	Ausdauer
 WR5	87	Probandt		WR	Mensch	Luftkämpfer	2	3		Einhand-Fang, Sichere Hände	Fangen	

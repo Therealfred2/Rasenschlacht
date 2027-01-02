@@ -2,7 +2,7 @@ Team	Goldmacher
 Niveau Offense	0
 Niveau Defense	0
 Platz	Nr	Name	Spitzname	Rolle	Größe	Gewicht	Volk	Archetyp	Talent	Grad	Schnelligkeit	Agilität	Fußarbeit	Sprungkraft	Kraft	Ausdauer	Run Awareness	Pass Awareness	Konzentration	Disziplin	Run Blocking	Pass Blocking	Pass Rush	Run Stuffing	Tackling	Fangen	Route Running	Coverage	Genauigkeit kurz	Genauigkeit mittel	Genauigkeit tief	Wurfgeschwindigkeit	Wurftempo	Kickweite	Kickgenauigkeit	Puntweite	Puntplatzierung	Hangtime	Skills
-QB	2	Zunder		QB	192	98	Mensch	Kanonenarm	5	8	7	4	8	7	6	9	5	9	9	9									9	11	15	15	11						Tight Spiral 3, Comeback Kid 2, On the Run 1, Red Zone 1, Pocket Presence 1
+QB	2	Zunder		QB	192	98	Mensch	Kanonenarm	4	8	7	5	7	7	7	9	6	9	9	8									9	9	14	14	14						Tight Spiral 3, Comeback Kid 2, On the Run 1, Red Zone 1, Pocket Presence 1
 QB2	5	Flamm	Stichflamme	QB	191	104	Mensch	Kanonenarm	2	3	5	6	7	5	6	8	5	9	10	9									9	10	11	12	10						Tight Spiral 2, Comeback Kid 1
 QB3	8	Ostrok	Löschsand	QB	189	104	Ork	Stratege	2	2	3	5	6	5	5	8	7	12	10	7									11	9	7	7	9						Pocket Presence 1, Clutch 1
 RB	20	Silberloh	Quecksilber	RB	185	82	Elf	Flitzer	4	5	13	14	12	6	5	8	12	5	8	7	4	3				7	5												Spin Move 2, Juke 2, Return Ace 1
@@ -11,10 +11,10 @@ FB	40	Malmok		FB	187	118	Ork	Vorblocker	2	4	5	6	6	7	12	7	9	8	8	7	11	9				3	3				
 TE1	85	Lackmann	Lakmus	TE	192	107	Mensch	Fänger	3	5	9	7	7	9	9	8	9	10	10	9	7	5				12	10												Catch in Traffic 2, High Point 1, Toe Tap 1, Red Zone 1
 TE2	88	Siebner		TE	160	108	Zwerg	Blocker	2	4	4	7	7	7	12	10	10	9	8	9	10	9				8	4												Drive Block 2, Pancake 1, Punch 1
 WR1	83	Jansen		WR	190	96	Ork	Sprinter	4	7	14	10	8	9	5	11	7	10	9	7	6					12	7												YAC Attack 3, Diving Catch 2, Spin Move 1, High Point 1
-WR2	14	Petit		WR	183	93	Mensch	Routenläufer	5	9	11	15	14	8	3	8	6	13	10	7	6					9	15												Toe Tap 2, Juke 3, YAC Attack 2, Third Down 1, Sichere Hände 1
-WR3	10	Leuchtenau		WR	189	78	Elf	Sprinter	3	4	12	12	9	8	3	9	6	8	8	6	6					10	8												YAC Attack 2, Diving Catch 1, Return Ace 1
-WR4	81	Quellenried		WR	197	90	Elf	Luftkämpfer	3	4	9	8	9	12	8	7	6	8	10	7	5					10	9												High Point 2, Einhand-Fang 1, Diving Catch 1
-WR5	87	Probandt		WR	195	97	Mensch	Luftkämpfer	2	3	9	8	9	11	9	8	6	8	9	6	5					9	8												High Point 1, Einhand-Fang 1, Sichere Hände 1
+WR2	14	Petit		WR	183	93	Mensch	Routenläufer	4	8	11	14	14	8	3	8	6	12	10	7	6					9	14												Toe Tap 2, Juke 3, YAC Attack 2, Third Down 1
+WR3	10	Leuchtenau		WR	188	78	Elf	Sprinter	3	4	12	12	10	9	4	8	6	8	9	7	6					10	7												YAC Attack 2, Diving Catch 1, Return Ace 1
+WR4	81	Quellenried		WR	194	93	Elf	Luftkämpfer	3	4	10	7	9	12	8	7	5	9	12	7	4					10	8												High Point 2, Einhand-Fang 1, Diving Catch 1
+WR5	87	Probandt		WR	193	98	Mensch	Luftkämpfer	2	3	9	7	8	11	10	9	5	9	9	7	4					10	8												High Point 1, Einhand-Fang 1, Sichere Hände 1
 WR6	11	Irrenloh		WR	189	75	Elf	Sprinter	3	3	12	12	8	10	3	8	5	8	8	7	4					9	7												YAC Attack 1, Spin Move 1, Return Ace 1
 WR7	16	Magnussen		WR	193	101	Mensch	Luftkämpfer	2	2	8	7	9	12	9	9	6	7	8	8	4					11	8												High Point 1, Sichere Hände 1
 OL1	70	Tummok		LT	199	158	Ork	Räumer	3	5	4	4	6	5	12	8	12	9	8	8	12	10																	Drive Block 2, Anchor 1, Pancake 1, Punch 1

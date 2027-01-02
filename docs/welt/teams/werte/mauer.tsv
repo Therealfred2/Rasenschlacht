@@ -1,16 +1,16 @@
 Team	Die Mauer
 Platz	Nr	Name	Spitzname	Rolle	Volk	Archetyp	Talent	Grad	Kopf	Wunsch-Skills	Stark	Schwach
-QB	14	Sperling		QB	Mensch	Stratege	4	7	ja	Clutch, Kapitän, Quick Release, Pocket Presence, Clutch, Two-Minute	Konzentration, Genauigkeit kurz	Wurfgeschwindigkeit
+QB	14	Sperling		QB	Mensch	Stratege	5	9	ja	Clutch, Kapitän, Quick Release, Pocket Presence, Clutch, Two-Minute, Third Down, Sichere Hände	Konzentration, Genauigkeit kurz, Genauigkeit mittel	Wurfgeschwindigkeit
 QB2	10	Freigang		QB	Mensch	Stratege	2	1			Disziplin	
 RB	34	Tarrok		RB	Ork	Brecher	3	5		Truck, Stiff Arm, Truck, Sichere Hände	Kraft	Schnelligkeit
 RB2	25	Ahornried	Kassiber	RB	Elf	Flitzer	3	3		Juke, Spin Move	Agilität	Kraft
 FB	45	Riegner		FB	Zwerg	Vorblocker	2	4		Pancake, Get Low, Pull Lead	Run Blocking	Fangen
-TE1	84	Moreau		TE	Mensch	Blocker	4	7	ja	Pancake, Drive Block, Punch, Drive Block, Second Level, Pancake	Run Blocking, Pass Blocking	Route Running
+TE1	84	Moreau		TE	Mensch	Allrounder	4	7	ja	Pancake, Drive Block, Punch, Drive Block, Second Level, Pancake	Run Blocking, Fangen	Route Running
 TE2	82	Gittner		TE	Zwerg	Blocker	2	3		Drive Block, Pancake	Run Blocking	Fangen
 TE3	88	Wulda		TE	Ork	Allrounder	2	2		Sichere Hände	Fangen	Schnelligkeit
-WR1	15	Rehwinkel		WR	Elf	Sprinter	3	4		YAC Attack, Return Ace, Juke	Schnelligkeit	Ausdauer
-WR2	17	Novotny		WR	Mensch	Luftkämpfer	3	5		Sichere Hände, Third Down, Sichere Hände, Toe Tap	Fangen	Schnelligkeit
-WR3	89	Wurrok		WR	Ork	Luftkämpfer	2	4		Catch in Traffic, High Point, Stehaufmännchen	Konzentration	Agilität
+WR1	15	Rehwinkel		WR	Elf	Sprinter	4	6		YAC Attack, Return Ace, Juke, Spin Move, YAC Attack	Schnelligkeit, Fangen	Ausdauer
+WR2	17	Novotny		WR	Mensch	Luftkämpfer	4	6		Sichere Hände, Third Down, Sichere Hände, Toe Tap, Third Down	Fangen, Konzentration, Route Running	Schnelligkeit
+WR3	89	Wurrok		WR	Ork	Luftkämpfer	4	5		Catch in Traffic, High Point, Stehaufmännchen, Third Down	Konzentration, Fangen	Agilität
 WR4	12	Larsen	Hofgang	WR	Mensch	Routenläufer	2	4		Eisenlunge, Third Down, YAC Attack		
 WR5	81	Leiterer		WR	Mensch	Luftkämpfer	2	2		Catch in Traffic	Sprungkraft	Route Running
 OL1	67	Hurgan	Brecheisen	LT	Ork	Räumer	3	5		Drive Block, Anchor, Pancake, Anchor	Kraft	Agilität
@@ -34,11 +34,11 @@ LB3	59	Eichenstill		SAM	Elf	Aufräumer	3	4		Hit Stick, Wrap Up, Hit Stick	Tackli
 LB4	57	Zarra	Buße	LB	Ork	Aufräumer	3	4		Wrap Up, Diving Tackle, Shed	Tackling	Coverage
 LB5	52	Wachter		LB	Mensch	Abdecker	2	3		Third Down, Swat	Pass Awareness	
 LB6	58	Schraubner	Pritsche	LB	Zwerg	Aufräumer	2	2		Hit Stick	Kraft	Schnelligkeit
-DB1	22	Schlüter		CB	Mensch	Balldieb	3	5		Knock Loose, Ballhawk, Swat, Sichere Hände	Fangen	Coverage
-DB2	29	Amselgrund		CB	Elf	Manndecker	2	4		Swat, Swat, Lockdown	Coverage	Tackling
+DB1	22	Schlüter		CB	Mensch	Balldieb	4	6		Knock Loose, Ballhawk, Swat, Sichere Hände, Ballhawk	Fangen, Pass Awareness	Coverage
+DB2	29	Amselgrund		CB	Elf	Manndecker	4	6		Swat, Swat, Lockdown, Third Down, Lockdown	Coverage, Pass Awareness	Tackling
 DB3	38	Frank		SS	Mensch	Box-Safety	4	8	ja	Wrap Up, Hit Stick, Wrap Up, Knock Loose, Goal Line Stand, Hit Stick, Wrap Up	Tackling, Run Stuffing	Coverage
-DB4	41	Pater Anselm		FS	Mensch	Libero	3	5		Third Down, Swat, Third Down, Diving Tackle	Konzentration	Schnelligkeit
-DB5	43	Kolbinger		Nickel	Zwerg	Allrounder	3	4		Swat, Knock Loose, Return Ace	Agilität	Disziplin
+DB4	41	Pater Anselm		FS	Mensch	Libero	4	6		Third Down, Swat, Third Down, Diving Tackle, Swat	Konzentration, Pass Awareness, Coverage	Schnelligkeit
+DB5	43	Kolbinger		Nickel	Zwerg	Allrounder	4	6		Swat, Knock Loose, Return Ace, Third Down, Swat	Agilität, Coverage	Disziplin
 DB6	24	Kiefernau		CB	Elf	Manndecker	3	3		Swat, Lockdown	Coverage	Disziplin
 DB7	36	Rogmar	Kaltwasser	S	Ork	Box-Safety	2	2		Wrap Up	Tackling	Coverage
 K	2	Jurrok		K	Ork	Kraft	4	4		Clutch, Stehaufmännchen, Ice in the Veins	Kickweite	Kickgenauigkeit

@@ -1,10 +1,11 @@
 // Jeder gegen jeden: die acht echten Kader mit ihren Trainern und Playbooks, ganze Spiele im Spielkern ohne Browser.
-// Aufruf: node docs/welt/teams/werte/liga.js [Spiele je Paarung] [Teams wie falken,rammer] [Verzeichnis mit anderen Profilen] [gleich]
-// "gleich": alle haben dieselben erzeugten Spieler, nur Trainer und Playbook unterscheiden sich
+// Aufruf: node docs/welt/teams/werte/liga.js [Spiele je Paarung] [Teams wie falken,rammer] [Verzeichnis mit anderen Profilen] [gleich] [nur=sturm] [saat=500000]
+// "nur=sturm": nur Paarungen mit diesem Team, gibt eine Zeile aus. "gleich": alle haben dieselben erzeugten Spieler, nur Trainer und Playbook unterscheiden sich
 const path=require('path'),fs=require('fs'),wurzel=path.resolve(__dirname,'../../../..');
 const{verteilt}=require(wurzel+'/tests/kern'),{laden,vorbereiten}=require('./profil');
 const ALLE="sturm gold falken amt schatten rammer jaeger mauer".split(" ");
-const N=+process.argv[2]||100,T=process.argv[3]&&process.argv[3]!="alle"?process.argv[3].split(","):ALLE,ORT=process.argv[4]&&process.argv[4]!="-"?process.argv[4]:__dirname,GLEICH=process.argv[5]=="gleich";
+const FEST=process.argv.slice(2).filter(a=>a!="gleich"&&!a.includes("=")),N=+FEST[0]||100,T=FEST[1]&&FEST[1]!="alle"?FEST[1].split(","):ALLE,ORT=FEST[2]&&FEST[2]!="-"?FEST[2]:__dirname;
+const GLEICH=process.argv.includes("gleich"),SAAT=+(process.argv.find(a=>a.startsWith("saat="))?.slice(5)||0),NUR=process.argv.find(a=>a.startsWith("nur="))?.slice(4).split(",");
 // Schleife wie in tests/messung/trainer.js: h und a wählen beide wie der Computer
 function block({x,y,px,py,seed,anzahl,gleich}){
  still();computerSpielt();startwert(seed);window.draw=()=>{};const huddle=B.uhr.huddle;
@@ -27,10 +28,11 @@ function block({x,y,px,py,seed,anzahl,gleich}){
   const[a,b]=t?[G.pts.a,G.pts.h]:[G.pts.h,G.pts.a];s.n++;s.xpkt+=a;s.ypkt+=b;s.xsieg+=a>b?1:a==b?.5:0;s.ysieg+=b>a?1:a==b?.5:0}
  return s}
 (async()=>{const P=Object.fromEntries(T.map(t=>[t,laden(t,ORT)])),jobs=[],Q={},S=Object.fromEntries(T.map(t=>[t,{}]));
- T.forEach((x,i)=>T.slice(i+1).forEach((y,j)=>{for(let k=0;k<Math.ceil(N/10);k++)jobs.push({x,y,px:P[x].profile,py:P[y].profile,seed:1000*(i*10+j)+k+1,anzahl:10,gleich:GLEICH})}));
+ T.forEach((x,i)=>T.slice(i+1).forEach((y,j)=>{if(!NUR||NUR.includes(x)||NUR.includes(y))for(let k=0;k<Math.ceil(N/10);k++)jobs.push({x,y,px:P[x].profile,py:P[y].profile,seed:SAAT+1000*(i*10+j)+k+1,anzahl:10,gleich:GLEICH})}));
  let ab=0;const{err}=await verteilt(jobs,block,{vor:`(${vorbereiten})()`,fertig(s,j){ab+=s.ab;const q=Q[j.x+":"+j.y]||={n:0,s:0};q.n+=s.n;q.s+=s.xsieg;
   for(const[k,t,g]of[["x",j.x,"y"],["y",j.y,"x"]]){const z=S[t];for(const f of["sieg","pkt","lz","ly","pz","py"])z[f]=(z[f]||0)+s[k+f];z.n=(z.n||0)+s.n;z.geg=(z.geg||0)+s[g+"pkt"]}}});
  const quote=(a,b)=>Q[a+":"+b]?100*Q[a+":"+b].s/Q[a+":"+b].n:100-100*Q[b+":"+a].s/Q[b+":"+a].n,ges=t=>100*S[t].sieg/S[t].n,O=[...T].sort((a,b)=>ges(b)-ges(a)),k=(x,n=1)=>x.toFixed(n).replace(".",",");
+ if(NUR){for(const t of NUR){const z=S[t];console.log(`${P[t].name}: ${ges(t).toFixed(1)} % ±${(98/Math.sqrt(z.n)).toFixed(0)}, ${k(z.pkt/z.n)} : ${k(z.geg/z.n)}, Lauf ${k(z.ly/z.lz)}, Pass ${k(z.py/z.pz)}, n=${z.n}${err.length?" FEHLER "+err[0]:""}`)}process.exit(err.length?1:0)}
  console.log(`| | ${O.map(t=>P[t].name).join(" | ")} | **Schnitt** |\n|---|${"---|".repeat(O.length+1)}`);
  for(const t of O)console.log(`| **${P[t].name}** | ${O.map(g=>g==t?"–":quote(t,g).toFixed(0)).join(" | ")} | **${ges(t).toFixed(0)} %** |`);
  console.log(`\n| Team | Punkte je Spiel | Läufe | Yards je Lauf | Yards je Pass |\n|---|---|---|---|---|`);
