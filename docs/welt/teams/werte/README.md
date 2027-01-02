@@ -13,7 +13,7 @@ Jedes Team der Liga hat hier ein **Profil**: eine Zeile je Spieler, ohne fertige
 | Die Schatten | [schatten.tsv](schatten.tsv) | [schatten_spiel.tsv](schatten_spiel.tsv) |
 | Sturmvögel | [sturm.tsv](sturm.tsv) | [sturm_spiel.tsv](sturm_spiel.tsv) |
 
-Die Profile werden von Hand gepflegt. `werte.js` erzeugt daraus die Tabelle zum Laden, prüft und misst: `node docs/welt/teams/werte/werte.js falken 200 voll,buch:rammer`. Alle Messarten stehen im Skript.
+Die Profile werden von Hand gepflegt. `werte.js` erzeugt daraus die Tabelle zum Laden, prüft und misst: `node docs/welt/teams/werte/werte.js falken 200 voll,buch:rammer`. Alle Messarten stehen im Skript. `liga.js` lässt alle acht mit ihren Trainern gegeneinander spielen: `node docs/welt/teams/werte/liga.js 120`. Gemeinsames steht in `profil.js`.
 
 **Stand:** Die Garde-Falken sind als Muster bestätigt. Die Grade der acht Teams sind noch nicht aufeinander abgestimmt.
 
@@ -28,7 +28,39 @@ Die Profile werden von Hand gepflegt. `werte.js` erzeugt daraus die Tabelle zum 
 
 Das Aktenzeichen hat keine Wirkung auf die Werte.
 
-## Jeder gegen jeden
+## Vorläufig: jeder gegen jeden mit Trainern
+
+Stand: `main` `f380964`, 02.01.2027, gemessen mit `liga.js`. **Nur zur Orientierung:** Cover 1 ohne Blitz wird noch geändert (#40), danach gilt eine neue Messung. Je Paarung 120 Spiele (bis ±9), je Team 840 (±3).
+
+| | Sturmvögel | Goldmacher | Garde-Falken | Die Schatten | Amtsschimmel | Rammböcke | Die Mauer | Jäger | **Schnitt** |
+|---|---|---|---|---|---|---|---|---|---|
+| **Sturmvögel** | – | 76 | 76 | 83 | 86 | 86 | 96 | 95 | **85 %** |
+| **Goldmacher** | 24 | – | 69 | 64 | 75 | 75 | 90 | 93 | **70 %** |
+| **Garde-Falken** | 24 | 31 | – | 53 | 63 | 66 | 79 | 78 | **56 %** |
+| **Die Schatten** | 17 | 36 | 47 | – | 54 | 57 | 77 | 69 | **51 %** |
+| **Amtsschimmel** | 14 | 25 | 37 | 46 | – | 51 | 70 | 83 | **47 %** |
+| **Rammböcke** | 14 | 25 | 34 | 43 | 49 | – | 77 | 75 | **45 %** |
+| **Die Mauer** | 4 | 10 | 21 | 23 | 30 | 23 | – | 56 | **24 %** |
+| **Jäger** | 5 | 7 | 22 | 31 | 17 | 25 | 44 | – | **21 %** |
+
+| Team | Punkte je Spiel | Läufe | Yards je Lauf | Yards je Pass |
+|---|---|---|---|---|
+| Sturmvögel | 18,6 : 6,4 | 22 % | 4,2 | 8,9 |
+| Goldmacher | 18,2 : 11,4 | 13 % | 5,1 | 8,1 |
+| Garde-Falken | 8,9 : 7,4 | 27 % | 4,9 | 5,5 |
+| Die Schatten | 7,2 : 8,3 | 33 % | 4,5 | 5,0 |
+| Amtsschimmel | 6,6 : 8,4 | 38 % | 4,9 | 5,0 |
+| Rammböcke | 7,6 : 9,4 | 58 % | 6,2 | 3,5 |
+| Die Mauer | 4,3 : 12,0 | 45 % | 5,4 | 2,8 |
+| Jäger | 5,0 : 13,0 | 36 % | 5,7 | 3,5 |
+
+**Gegenprobe:** dieselben Trainer und Playbooks, aber alle mit zufällig erzeugten, gleich guten Spielern (420 Spiele je Team, ±5): Rammböcke 61 %, Die Mauer 58 %, Die Schatten 52 %, Garde-Falken 49 %, Goldmacher 46 %, Jäger 45 %, Amtsschimmel 45 %, Sturmvögel 44 %.
+
+- **Der große Abstand kommt von den Kadern,** nicht von den Trainern: 21 bis 85 % mit den echten Spielern, 44 bis 61 % mit gleich guten.
+- **Zum Abstimmen zuerst:** Sturmvögel und Goldmacher schwächer, Mauer und Jäger stärker, vor allem im Passspiel auf beiden Seiten.
+- **Laufen lohnt sich jetzt mehr.** Mit Mutter Grobe laufen die Rammböcke bei 58 % ihrer Züge und gewinnen 45 statt 39 %.
+
+## Überholt: jeder gegen jeden ohne Trainer
 
 Stand: `main` `57fc33d`, 02.01.2027. Alle mit ihrem Playbook, je Paarung 200 Spiele (bis zu ±7). Siegquote der Zeile gegen die Spalte, Unentschieden zählen halb.
 
