@@ -23,7 +23,7 @@ function tackleAttempts(c,holder){
   if(G.lose)return true;
   if(d.down||d.stun||d.eng||d.cool>G.t)continue;
   if(dist(d,holder)>B.tackle.reichweite){if(c&&kannHechten(d,c)&&hechten(d,c))return true;continue}
-  if(c&&!(c==G.pl[0]&&c.y>=G.los&&!stMode()&&!G.option)){duel(d,c);return true}
+  if(c){duel(d,c);return true}
   if(holder==G.pl[0]&&holder.y>=G.los&&entwischt(holder,d))continue;
   if(tackle(d,holder,null,selbstStil(d))||G.lose)return true}
  return false}

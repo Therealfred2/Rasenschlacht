@@ -236,6 +236,10 @@ Lockern geht sofort, Nachfassen hängt an Disziplin und Konzentration. Der QB h�
 Beim Tackle kannst du „Ball sichern“ wählen: kein Move, dafür fest bis zum Ende des Spielzugs. Der Computer tut das mit Führung im letzten Viertel.
 
 ## Eigene Teams
+**Freie Aufteilung:** Mit genau 43 Spielern teilt ein Team seine Plätze selbst auf, zum Beispiel RB3, WR7, LB6 oder DB10 statt TE3 oder DL7. Dann kommt niemand aus dem Grundkader. Steht ein Platz in der Formation, den das Team nicht hat, springt der nächste derselben Position ein, sonst die ähnlichste (`AUSHILFE` in js/regeln.js). Zusätzliche Plätze sitzen auf der Bank. Mindestens nötig: 1 QB, 1 RB, 1 TE, 4 WR, 5 OL, 5 DL, 3 LB, 6 DB, K und P. Mit weniger als 43 Zeilen füllt wie bisher der Grundkader auf.
+
+**Weitere Spalten** (alle freiwillig): Spitzname, Rolle (MIKE, Nickel …) sowie Volk, Archetyp, Talent und Grad. Die letzten vier gehören zusammen; nur mit ihnen hat das Team einen Teamgrad.
+
 Unter „Teams …“ lässt sich jedes Team als Tabelle anzeigen, kopieren oder speichern, ändern und wieder laden.
 Die Tabelle hat drei Kopfzeilen (Team, Niveau Offense, Niveau Defense) und eine Zeile je Spieler (43 Plätze, `K` und `P` sind Kicker und Punter).
 
@@ -323,7 +327,10 @@ Erfahrung steht im Besoldungsgrad von K 1 bis K 10 (js/laufbahn.js).
 - **Anwärter (K 1):** Startwerte der Position, dazu Archetyp, Volk (höchstens 1 Punkt je Wert) und etwas Streuung. Der Schnitt liegt bei etwa 7, die Kernwerte der Position darüber. Ein Skill auf Stufe I.
 - **Beförderung:** eine Skill-Stufe und 3 Punkte, beides frei wählbar. Stärken des Archetyps kosten 1 Punkt, alle anderen Werte, Schnelligkeit und Sprungkraft 2. Übrige Punkte bleiben erhalten.
 - **Grenzen:** Talent 1 bis 5 bestimmt, wie weit ein Wert steigen kann. Schnelligkeit und Sprungkraft steigen im ganzen Leben um höchstens 2. Skill-Stufe II gibt es ab K 3, Stufe III ab K 6, den Kapitän ab K 5.
-- **Dämpfung:** Treffen Teams mit verschiedenem Durchschnittsgrad aufeinander, gleicht das Spiel einen Teil aus (`B.staerke.jeGrad`), ähnlich wie bei den All-Star-Teams.
+- **Teamgrad:** Durchschnitt der Grade, gewichtet nach `GEWICHT` in js/laufbahn.js, also danach, was ein Star auf dem Platz bringt. Gemessen mit `tests/messung/positionen.js` (500 Spiele je Platz, K 10 statt K 5, Punkte je Spiel, ±0,8): QB +4,0; ganze OL +3,2; TE1 +3,0; WR3 +2,2; WR1 +1,7; DT zusammen +1,8; DE zusammen +1,2; RB +0,7; Safetys +0,7. FB, LB, CB, WR2, WR4, K und P liegen im Rauschen.
+- **Stars der Ligateams:** zu 87 % der Quarterback, sonst verteilt wie die Köpfe der acht Teams (`STERN`).
+- **QB-Typen** auf K 9 gegen einen zufälligen Typ: Stratege 47 %, Kanonenarm 58 %, Läufer 49 % (vorher 28 %), je 500 Spiele, ±4.
+- **Dämpfung:** Treffen Teams mit verschiedenem Teamgrad aufeinander, gleicht das Spiel einen Teil aus (`B.staerke.jeGrad`), ähnlich wie bei den All-Star-Teams.
 - **Erfahrung:** Jeder im Kader bekommt je Spiel 5 Punkte, bis zu 35 für den Einsatz und bis zu 25 für gute Aktionen (`ERFAHRUNG` in js/laufbahn.js). Gemessen mit `tests/messung/erfahrung.js`: Die festen Stammspieler (auch WR1 bis WR3 und LB1 bis LB3) bekommen im Schnitt 40 bis 50, Ersatzleute 7 bis 30. WR4 (17), LB4 (8) und TE2 (27) stehen selten auf dem Feld und liegen bei den Ersatzleuten. Für LB, WR, TE und FB zählt der Einsatz schon bei weniger Spielzügen voll (`vollPos`). Die erste Beförderung kostet 80, jede weitere 30 mehr.
 - **Laufbahn (Test):** eigenes Team ab K 1 mit Beförderungen zwischen den Spielen (js/aufstieg.js), gespeichert im Browser.
 - **Timeouts des Computers:** vor der Halbzeit in der letzten Minute mit eigenem Ball (nicht tief in der eigenen Hälfte und nicht vor einem Punt) und vor deinem 3. oder 4. Versuch, wenn noch mindestens 40 s bleiben und du nicht in Field-Goal-Nähe bist; am Spielende bei Rückstand (`B.spiel`). Gemessen mit `tests/messung/timeouts.js`, 200 Spiele: 2. Viertel 0 → 1,15 Timeouts je Spiel, letzte zwei Minuten vor der Halbzeit 1,5 → 2,0 Punkte für den Computer, Siegquote unverändert 70 %.
@@ -338,3 +345,7 @@ Triple Option (js/option.js, Zahlen in `B.option`), nur aus der Flexbone der Amt
 - Gemessen mit `tests/messung/option.js`, 1.800 Versuche: Ø 4,5 Yards; Übergabe 4,3, Pitch 5,8 (19 % über 10 Yards), QB 3,3. Geraten statt gelesen 2,5, immer falsch gelesen 0,5.
 
 Toss: Ein Tackle zieht heraus, die übrigen Linemen haben wie bei anderen Läufen feste Gegenspieler (fehlte bis 01.01.2027, dadurch kam ein Defensive Tackle ungeblockt durch). Innere Linemen der Defense merken den Toss bei W10 + Run Awareness unter `B.toss.merken` erst `stun` Takte später. I-Formation vorher Ø −1,1 Yards, jetzt 5,0; je Formation 3,8 bis 6,0.
+
+## Der QB läuft selbst
+
+Zahlen in `B.scramble` und `B.cpuQb`. Der QB sucht sich die beste Lücke an der Line, darf auch hinter der Line ausweichen, und die Passdeckung merkt es erst nach `merken` Takten. Der Computer läuft umso eher, je beweglicher sein QB ist, und slidet mit einem beweglichen QB nicht mehr nur wegen eines weiten Wegs. Ein Läufer auf K 9 kommt damit auf rund 3 bis 4 Yards je Lauf (vorher 1,0).

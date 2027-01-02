@@ -26,7 +26,10 @@ function laufteamGruenden(name,r=rnd){
  const kader={},namen=new Set;
  for(const[id,p]of Object.entries(kaderErzeugen(1,r)))kader[id]={name:spielerName(p.laufbahn.volk,namen,r),nr:p.nr,role:p.role,s:{...p.laufbahn,ep:0}};
  laufteam={name:sauber(name)||"Anwärter",spiele:0,siege:0,remis:0,kader};laufSpeichern()}
-try{const t=JSON.parse(localStorage.getItem(LAUF_KEY));if(t?.kader&&Object.keys(PLATZ).every(id=>t.kader[id]?.s?.pos)){laufteam=t;laufteamAnmelden()}}catch{laufteam=null}
+try{const t=JSON.parse(localStorage.getItem(LAUF_KEY));if(t?.kader&&Object.keys(PLATZ).every(id=>t.kader[id]?.s?.pos)){
+ // Teams von vor dem 02.01.2027 können Namen haben, die es nicht mehr gibt (siehe NAMEN)
+ const namen=new Set(Object.values(t.kader).map(p=>p.name));for(const p of Object.values(t.kader))if(/^(Birken|Buchen)/.test(p.name))p.name=spielerName("Elf",namen);
+ laufteam=t;laufteamAnmelden()}}catch{laufteam=null}
 const laufLeute=()=>Object.entries(laufteam.kader).map(([id,p])=>({id,...p}));
 const bereit=p=>p.s.grad<MAX_GRAD&&p.s.ep>=bedarf(p.s.grad);
 const fortschritt=p=>p.s.grad>=MAX_GRAD?1:Math.min(1,p.s.ep/bedarf(p.s.grad));

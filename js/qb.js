@@ -7,7 +7,8 @@ function slideLieber(c){
  if(!kannSlide(c))return false;
  const S=B.slide,zurEndzone=(c.y-ENDZONE)*2.5,zumFirst=(c.y-ENDZONE-G.fd)*2.5;
  if(zurEndzone<=S.endzone)return false;
- return zumFirst<=0||G.dn<4&&zumFirst>S.weit}
+ // ein beweglicher QB sucht auch bei weitem Weg erst noch Raumgewinn
+ return zumFirst<=0||G.dn<4&&zumFirst>S.weit&&beweglich(c)<=0}
 // QB weicht in der Pocket aus
 function dropBack(p){
  const r=nearest(p,team(1).filter(d=>free(d)&&d.rush));
@@ -53,3 +54,14 @@ function rollAus(seite){
 const rollSeite=()=>{const qb=G.pl[0],r=nearest(qb,team(1).filter(d=>d.rush&&!d.down));return r&&Math.abs(r.x-qb.x)>.3?(r.x<qb.x?1:-1):qb.x+G.off<10.5?1:-1};
 // Quick Release: kürzer ausholen, Druck verzieht den Ball weniger, und der QB merkt ihn früher
 const quick=()=>skillStufe(G.pl[0],"quick");
+// Scramble: die beste Lücke an der Line of Scrimmage, nicht zu weit weg. platz = Abstand zum nächsten Verteidiger dort
+function gasse(){
+ const qb=G.pl[0],S=B.scramble,l=team(1).filter(d=>!d.down);let best={x:qb.x,platz:0,wert:-99};
+ for(let x=qb.x-S.breit;x<=qb.x+S.breit;x+=.75){
+  if(x<1.5-G.off||x>19.5-G.off)continue;
+  // der Weg dorthin zählt auch: geblockte Verteidiger stören weniger
+  let platz=9;for(const t of[.45,1]){const q={x:qb.x+(x-qb.x)*t,y:qb.y+(G.los-1-qb.y)*t};for(const d of l)platz=Math.min(platz,dist(d,q)+(d.eng?S.geblockt:0))}
+  const wert=Math.min(platz,S.genug)-Math.abs(x-qb.x)*S.umweg;if(wert>best.wert)best={x,platz,wert}}
+ return best}
+// der QB behält den Ball und läuft durch die beste Lücke
+function qbLaeuft(){G.carrier=G.pl[0];G.run=true;G.caught=G.t;G.gap=gasse().x;say("Der QB läuft!")}
