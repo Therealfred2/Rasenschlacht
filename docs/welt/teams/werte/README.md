@@ -17,6 +17,13 @@ Die Profile werden von Hand gepflegt. `werte.js` erzeugt daraus die Tabelle zum 
 
 **Stand:** Die Garde-Falken sind als Muster bestätigt. Die Grade der acht Teams sind noch nicht aufeinander abgestimmt.
 
+## Ziel der Abstimmung
+
+**Festgelegt:** Jedes Team ist gleich gut spielbar. Gewählt wird nach Stil und Geschmack, die Schwierigkeit stellt man getrennt davon ein. Die Gegner passen sich nicht an das gewählte Team an.
+
+1. Computer gegen Computer: jedes Team gewinnt im Schnitt 40 bis 60 %.
+2. Danach spielt der Nutzer selbst mit sehr verschiedenen Teams, etwa Mauer, Goldmacher und Garde-Falken. Was sich zu leicht oder zu schwer anfühlt, wird nachgestellt.
+
 ## Die Spalten im Profil
 
 - **Platz:** der Platz im Spiel. Alle 43 Spieler haben einen, auch WR8 oder DB10.
