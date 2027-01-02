@@ -1,7 +1,7 @@
 // ANZEIGE: Spielfeld, Buttons, Spielerprofil, Eingaben. Die Auswahl vor dem Snap steht in auswahl.js.
 const $=i=>document.getElementById(i);
 // Farben
-const COLOR={offense:"#f28c28",defense:"#4b3fa8",qb:"#ffe14d",line:"#62b6ff",ink:"#15261b"};
+const COLOR={offense:"#f28c28",defense:"#4b3fa8",qb:"#ffe14d",line:"#62b6ff",ink:"#15261b",offSchrift:"#1c1003",defSchrift:"#fff",offRand:"#1c1003",defRand:"#fff"};
 
 // ---------- Buttons ----------
 function btn(label,fn,on){const b=document.createElement("button");b.className="btn"+(on=="go"?" go":"");b.textContent=label;
@@ -158,8 +158,8 @@ function helmet(g,p,x,y){
  g.beginPath();g.moveTo(r*.45,r*.72);g.lineTo(-r*.35,r*.78);
  g.bezierCurveTo(-r*1.2,r*.5,-r*1.2,-r*.95,0,-r*.95);g.bezierCurveTo(r*.7,-r*.95,r*1.0,-r*.45,r*.95,-r*.05);
  g.lineTo(r*.3,r*.1);g.closePath();
- const farbe=p.side?COLOR.defense:COLOR.offense,schrift=farbe==CLUB.a.color?"#fff":"#1c1003";
- g.fillStyle=farbe;g.fill();g.strokeStyle=schrift;g.lineWidth=1;g.stroke();
+ const farbe=p.side?COLOR.defense:COLOR.offense,schrift=p.side?COLOR.defSchrift:COLOR.offSchrift,rand=p.side?COLOR.defRand:COLOR.offRand;
+ g.fillStyle=farbe;g.fill();g.strokeStyle=rand;g.lineWidth=1.4;g.stroke();
  // Gesichtsgitter
  g.beginPath();g.moveTo(r*.55,r*.05);g.lineTo(r*1.12,r*.2);g.lineTo(r*1.02,r*.72);g.lineTo(r*.45,r*.72);g.moveTo(r*.45,r*.42);g.lineTo(r*1.08,r*.45);
  g.strokeStyle="#e6e9ee";g.lineWidth=1.6;g.stroke();g.scale(dir,1);
@@ -180,6 +180,7 @@ function schlussAnzeige(){
  if(!b.hidden){b.lastElementChild.textContent=`${G.quarter}. Viertel · ${clockText(G.clock)} · Die Uhr steht`;b.onclick=()=>{G.warnung=false;b.hidden=true}}}
 function bildZeichnen(ticking){
  kopfzeile();schlussAnzeige();nachOben();
+ paint(offenseMeine); // in den Übungen wechselt das Team, ohne dass ein Spiel neu beginnt
  draw();if(!ticking||G.phase!="live"){controls();statsPanel()}profile()}
 const fieldPoint=e=>{const b=cv.getBoundingClientRect();return{x:vx((e.clientX-b.left)/cell-G.off),y:vy((e.clientY-b.top)/cell+cam)}};
 cv.onclick=e=>{const q=fieldPoint(e),p=nearest(q,G.pl);
@@ -195,7 +196,10 @@ cv.onpointerleave=()=>{G.hover=null;profile()};
 addEventListener("resize",()=>draw());
 // ---------- Anschluss an die Spiellogik (js/schnittstelle.js) ----------
 let timer;
-function paint(mine){COLOR.offense=CLUB[mine?"h":"a"].color;COLOR.defense=CLUB[mine?"a":"h"].color}
+let offenseMeine=true;
+function paint(mine){
+ offenseMeine=mine;trikotsSetzen();if(G?.mode=="def")mine=false; // beim Üben der Defense greift der Gegner an
+ const o=TRIKOT[mine?"h":"a"],d=TRIKOT[mine?"a":"h"];Object.assign(COLOR,{offense:o.farbe,defense:d.farbe,offSchrift:o.schrift,defSchrift:d.schrift,offRand:o.rand,defRand:d.rand})}
 Object.assign(BILD,{zeichne:bildZeichnen,farben:paint,
  meldung(text){$("msg").textContent=text},
  starte(){clearInterval(timer);timer=setInterval(()=>{takt()();render(true)},TEMPO[einstellung.tempo][1])},

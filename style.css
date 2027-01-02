@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-:root{--bg:#e8eee4;--ink:#15261b;--karte:#fff;--rinne:#cfdacb;--nacht:#101a13;--tag:#e6efe3;--feld:#22382a;--gelb:#ffe14d;--du:#f28c28;--er:#b3a9ff;--titel:"Alfa Slab One",Rockwell,Georgia,serif}
+:root{--bg:#e8eee4;--ink:#15261b;--karte:#fff;--rinne:#cfdacb;--nacht:#101a13;--tag:#e6efe3;--feld:#22382a;--gelb:#ffe14d;--du:#f28c28;--du-schrift:#1c1003;--du-hell:#f28c28;--er:#4b3fa8;--er-schrift:#fff;--er-hell:#b3a9ff;--titel:"Alfa Slab One",Rockwell,Georgia,serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a13;--ink:#e6efe3;--karte:#22382a;--rinne:#1a2a20;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#101a13;--ink:#e6efe3;--karte:#22382a;--rinne:#1a2a20;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
@@ -8,7 +8,7 @@ canvas{width:100%;display:block;margin:0;touch-action:manipulation}
 /* Kopfzeile: Stand, Lage, Timeouts, Menü */
 #kopf{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 4px 0 16px;background:var(--nacht);color:var(--tag)}
 #s{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
-#s .stand{font:24px var(--titel);white-space:nowrap}#s .stand b{font-weight:400}#s .du{color:var(--du)}#s .er{color:var(--er)}
+#s .stand{font:24px var(--titel);white-space:nowrap}#s .stand b{font-weight:400}#s .du{color:var(--du-hell)}#s .er{color:var(--er-hell)}#s.schluss .du,#s.schluss .er{color:#fff}
 #s .lage{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px;line-height:1.35}
 #s .auszeiten{display:flex;gap:4px}#s .auszeiten i{width:8px;height:18px;border-radius:3px;background:var(--feld)}#s .auszeiten .da{background:var(--gelb)}
 #menueKnopf{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:inherit;cursor:pointer}
@@ -43,7 +43,7 @@ h1{font:36px/1.05 var(--titel);margin:0 0 8px}
 #menue .btn{margin:0;border:0;border-radius:10px;min-height:50px;background:var(--feld);color:var(--tag);font-size:16px}
 #menue .gross{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:14px 16px;background:#e8eee4;color:#15261b;text-align:left}
 #menue .gross b{font:21px/1.2 var(--titel)}#menue .gross small{font-size:14px;font-weight:600}
-#menue #weiter{background:var(--gelb)}#menue .spiel{background:var(--du);color:#1c1003}
+#menue #weiter{background:var(--gelb)}#menue .spiel{background:#f28c28;color:#1c1003}
 #menue .klein[aria-pressed=true]{outline:3px solid var(--gelb);outline-offset:-3px}
 .ueben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #wechsel{padding:14px 16px;border-radius:10px;background:#7a1f18;display:grid;gap:8px}#wechsel p{margin:0}
@@ -66,7 +66,7 @@ canvas.preview{border-radius:6px;margin:6px 0 0}.hint{margin:8px 0;font-size:15p
 .card canvas{width:100%;margin:0;border-radius:6px}.card .text{display:flex;flex-direction:column;gap:2px;padding:7px 4px 0}.card b{font-size:16px}.card small{font-size:13px;opacity:.75}
 .card.breit{flex-direction:row;align-items:center;gap:10px;padding:5px}.card.breit canvas{width:87px;flex:none}.card.breit .text{padding:0;min-width:0}
 .teamwahl{display:grid;gap:8px;margin:10px 0}.pick{display:grid;gap:3px;font-weight:700;font-size:14px}.pick select{width:100%;min-height:48px;padding:0 10px;box-sizing:border-box;border:0;border-radius:10px;background:var(--karte);color:var(--ink);font:700 16px system-ui}
-.teamwahl.ich,.teamwahl.er{padding:12px 14px 14px;border-radius:12px;background:#f28c28;color:#1c1003}.teamwahl.ich select{background:#ffd9ae;color:#1c1003;color-scheme:light}.teamwahl.er{background:#4b3fa8;color:#fff}.teamwahl.er select{background:#32297a;color:#fff;color-scheme:dark}
+.teamwahl.ich,.teamwahl.er{padding:12px 14px 14px;border-radius:12px;background:var(--du);color:var(--du-schrift);box-shadow:inset 0 0 0 1px #8888}.teamwahl.er{background:var(--er);color:var(--er-schrift)}.teamwahl.ich select,.teamwahl.er select{background:#fff;color:#15261b;color-scheme:light}
 .aktionen .beste{outline:3px solid #fff;outline-offset:-3px}
 .read{border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:0 0 8px;font-size:13px}
 h2{font-size:14px;margin:10px 0 4px}
@@ -87,7 +87,7 @@ h2{font-size:14px;margin:10px 0 4px}
 /* Profil: Blatt am unteren Rand */
 #info.blatt{position:fixed;bottom:0;z-index:9;display:flex;flex-direction:column;gap:10px;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;background:var(--nacht);color:var(--tag);font-size:15px;pointer-events:auto;--ink:#e6efe3;--bg:#101a13;--rinne:#22382a;--karte:#22382a;box-shadow:0 -6px 24px #0006}
 #info.blatt[hidden]{display:none}
-.wer{display:flex;align-items:center;gap:12px}.wer>b{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:var(--du);color:#1c1003;font:24px var(--titel)}.wer.er>b{background:#4b3fa8;color:#fff}
+.wer{display:flex;align-items:center;gap:12px}.wer>b{flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:var(--du);color:var(--du-schrift);font:24px var(--titel)}.wer.er>b{background:var(--er);color:var(--er-schrift)}
 .wer span{flex:1;min-width:0;display:flex;flex-direction:column}.wer strong{font:22px/1.15 var(--titel);overflow-wrap:anywhere}.wer small{font-size:14px}
 .zu{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:inherit;cursor:pointer}
 .blatt .reiter{margin:0}.inhalt{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}.inhalt p{margin:6px 0}
@@ -116,7 +116,7 @@ button.skill span{flex:1}button.skill b{font-size:16px}button.skill strong{font:
 .kandidat{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:12px;background:var(--gelb);color:#15261b;text-align:left;font:inherit;cursor:pointer}.kandidat>b{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:10px;background:var(--du);color:#1c1003;font:22px var(--titel)}.kandidat span{flex:1;display:flex;flex-direction:column}.kandidat .grad{flex:none;text-align:right}.kandidat strong{font:19px/1.2 var(--titel)}.kandidat small{font-size:14px;font-weight:600}
 .mann{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 40px;align-items:center;gap:12px;min-height:46px}.mann.lang{grid-template-columns:minmax(0,1fr) 40px}.mann span{display:flex;flex-direction:column;min-width:0}.mann small{font-size:13px}.mann>b{text-align:right}.ep{height:10px;border-radius:5px;background:#22382a;overflow:hidden}.ep b{display:block;height:100%;background:#9db8a4}
 .kader{border-top:1px solid #3a5342}.kader summary{padding:14px 0;font-weight:700;cursor:pointer}.feld{display:grid;gap:6px;font-weight:700}.feld input{min-height:50px;padding:0 14px;border:0;border-radius:10px;background:#e8eee4;color:#15261b;color-scheme:light;font:700 17px system-ui;box-sizing:border-box;width:100%}
-.endstand .du{color:var(--du)}.endstand .er{color:#a99cff}
+.endstand .du{color:var(--du-hell)}.endstand .er{color:var(--er-hell)}
 .punkte{display:flex;justify-content:space-between;align-items:center;gap:12px}.punkte h2{margin:0!important}#laufbahn .punkte .btn{min-height:44px;padding:0 14px;font-size:15px}.perlen{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.perlen i{width:30px;height:12px;border-radius:6px;background:#3a5342}.perlen .da{background:var(--gelb)}
 .zwischen{display:flex;justify-content:space-between;padding:10px 0 6px;font-weight:700}.wertzeile{display:grid;grid-template-columns:minmax(0,1fr) 44px 52px 44px;align-items:center;min-height:50px;border-top:1px solid #22382a}.wertzeile span{display:flex;flex-direction:column}.wertzeile b{font-size:16px}.wertzeile small{font-size:13px}.wertzeile strong{text-align:center;font:20px var(--titel)}.wertzeile .neu{color:var(--gelb)}
 .wertzeile button{height:44px;border:0;border-radius:10px;background:#22382a;color:var(--tag);font:700 22px system-ui;cursor:pointer}.wertzeile .stark{background:var(--gelb);color:#15261b}.wertzeile button:disabled{opacity:.35;cursor:default}

@@ -56,9 +56,10 @@ Das Spiel ist in Entwicklung. Werte und Regeln können sich noch ändern.
 | js/bedienung.js | Welche Knöpfe es in welcher Lage gibt |
 | js/menue.js | Startmenü und Pause, Kopfzeile, Entscheidungen nach Schwierigkeit, Einstellungen |
 | js/auswahl.js | Playbook, Formation, Defense und Teams vor dem Snap |
+| js/farben.js | Trikots der acht Teams und wer gegen wen was trägt |
 | js/anzeige.js | Feld und Eingaben |
 
-**Spiellogik und Anzeige sind getrennt.** Nur `statistik`, `profil`, `abzeichen`, `menue`, `auswahl` und `anzeige` gehören zur Anzeige und dürfen die Seite anfassen. Alle anderen Dateien melden sich nur über `js/schnittstelle.js`:
+**Spiellogik und Anzeige sind getrennt.** Nur `farben`, `statistik`, `profil`, `abzeichen`, `menue`, `auswahl` und `anzeige` gehören zur Anzeige und dürfen die Seite anfassen. Alle anderen Dateien melden sich nur über `js/schnittstelle.js`:
 
 - `say(text)` setzt die Meldung, sie steht in `G.msg`. Anhängen: ``say(`${G.msg} mehr`)``, nie aus der Seite lesen.
 - `render()` lässt zeichnen, `BILD.starte()` und `BILD.halte()` steuern die Uhr des Spielzugs.

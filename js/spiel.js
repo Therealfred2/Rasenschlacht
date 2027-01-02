@@ -8,7 +8,6 @@ const clocked=()=>G.mode=="drill"||gameMode(); // Modi mit Spieluhr
 const other=c=>c=="h"?"a":"h";
 const lead=c=>G.pts[c]-G.pts[other(c)];
 const lastTwo=()=>(G.quarter==2||G.quarter==4)&&G.clock<=B.spiel.schlussPhase;
-const CLUB={h:{name:"Du",color:"#f28c28"},a:{name:"Gegner",color:"#4b3fa8"}};
 // Two-Minute Warning: je einmal im 2. und 4. Viertel hält die Uhr beim Erreichen der Schlussphase an.
 // vorher: Stand der Uhr, bevor die Zeit abgezogen wurde
 function twoMinute(vorher){

@@ -4,7 +4,7 @@
 const vm=require('vm'),fs=require('fs'),path=require('path'),os=require('os'),{Worker,isMainThread,parentPort,workerData}=require('worker_threads');
 const wurzel=path.resolve(__dirname,'..');
 // nur Anzeige; alles andere in index.html gehört zum Kern und darf beim Laden keine Seite brauchen
-const ANZEIGE=["statistik","profil","abzeichen","menue","auswahl","anzeige"];
+const ANZEIGE=["farben","statistik","profil","abzeichen","menue","auswahl","anzeige"];
 const dateien=(ordner=wurzel)=>[...fs.readFileSync(path.join(ordner,'index.html'),'utf8').matchAll(/<script src="js\/([^"]+)\.js"/g)].map(m=>m[1]).filter(f=>!ANZEIGE.includes(f));
 // Ersatz für die Bedienung: Knöpfe werden nur gesammelt
 const ERSATZ=`globalThis.window=globalThis;let KNOEPFE=[];

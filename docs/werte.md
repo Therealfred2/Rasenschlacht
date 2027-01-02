@@ -375,6 +375,8 @@ Kader in `js/kader.js`, erzeugt auf dem Branch `welt` aus den Profilen der Welt 
 
 Siegquoten jeder gegen jeden (`tests/messung/trainer.js` mit `liga_…`, 350 Spiele je Team, ±5): Goldmacher 55, Amtsschimmel 55, Die Mauer 53, Rammböcke 52, Garde-Falken 50, Die Schatten 48, Sturmvögel 46, Jäger 42 %.
 
+**Farben** (`js/farben.js`, aus `docs/welt/uniformen.md`): Jedes Team trägt seine Hauptfarbe. Sind sich beide zu ähnlich, wechselt der Gegner zur Zweitfarbe, und erst wenn das nicht reicht, dein Team. Ähnlich wird auch für Rot- und Grünblinde gerechnet (`ABSTAND.team`). Der Rand am Helm trennt dunkle und rasenähnliche Farben vom Feld. In 44 von 64 Paarungen tragen beide ihre Hauptfarbe. Ohne Ligateam bleibt es bei Orange und Violett.
+
 ## Trainer
 
 Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Alle acht Teams haben eines, die Liga spielt neutral. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.
