@@ -6,7 +6,7 @@ const hoechstweite=()=>B.pass.hoechstBasis+extern(G.pl[0].a.arm)*B.pass.hoechstJ
 const erreichbar=r=>wurfweite(r)<=hoechstweite();
 // Druck auf den QB: freie Verteidiger in seiner Nähe und Rusher, die ihm die Tasche eindrücken
 function druckAuf(){
- const qb=G.pl[0],frei=team(1).filter(d=>free(d)&&dist(d,qb)<3),eng=team(1).filter(d=>d.rush&&d.eng&&dist(d,qb)<2);
+ const qb=G.pl[0],frei=team(1).filter(d=>free(d)&&dist(d,qb)<3),eng=team(1).filter(d=>d.rush&&d.eng&&dist(d,qb)<B.pass.pocketAb);
  return{druck:frei.some(d=>dist(d,qb)<1.5)?2:frei.length?1:0,pocket:eng.length?1:0,leute:[...frei,...eng]}}
 // Läuft r tief und der Verteidiger kommt nicht mehr vor ihn, ist auch enge Deckung keine: 1 = gleichauf, 2 = vorbei
 function ueberlaufen(r,d){

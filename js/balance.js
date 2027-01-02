@@ -16,7 +16,7 @@ const B={
   abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
   betaeubtNachNiederlage:23},
  // Passblock: Differenz m = Blocker minus Rusher
- passblock:{abstandWurf:5,durchbruch:-4,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:7},
+ passblock:{abstandWurf:5,durchbruch:-3,druck:-2,anker:3,pancake:9,betaeubtNachDurchbruch:8},
  // Handtechniken: ohne = Abzug ohne Skill, jeStufe = Bonus je Stufe, jeWert = je Punkt Wertunterschied, leichter = Gewicht von Belohnung und Preis
  skills:{ohne:1.5,jeStufe:.7,jeWert:.2,leichter:.5,
   // Blocker: passt = Bonus des richtigen Konters, lesen = W10 + Pass-Awareness ab der er die Technik erkennt, ausgleich = Zuschlag für Rusher
@@ -31,8 +31,8 @@ const B={
  // Step-up des QB (Abstände in Feldern) und Chip des RB
  stepUp:{nah:3.5,hoehe:1,weit:1.6,minTiefe:2,gasse:1.5,schwelle:0,jeStufe:2,nochmal:6,vorbei:.4,halt:8,drehen:5,zip:1.35,zipAb:.5},
  chip:{tiefe:.3,bis:22,seite:3,entgegen:5,reichweite:1.1,bonus:3,halt:7},
- rush:{moveWechselNach:16,insideNach:7,
-  speedFaktor:.75,speedJePunkt:.02,bullBasis:.055,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,bullJeHebel:.01,insideTempo:.045,
+ rush:{bogen:2.2,moveWechselNach:16,insideNach:5,
+  speedFaktor:.75,speedJePunkt:.02,bullBasis:.1,bullJeKraft:.015,bullJeRush:.008,bullJeKg:.0004,bullJeHebel:.01,insideTempo:.07,
   minTempo:.025,maxTempo:.2,abgehaengtAb:1.7},
  // Tackle: Verteidiger gewinnt, wenn Wurf + Tackling + bonus >= Wurf des Läufers
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
@@ -43,8 +43,8 @@ const B={
  // Toss: pull = der wievielte Lineman von außen herauszieht; die inneren Linemen der Defense stürmen geradeaus und merken ihn bei W10 + Run Awareness unter merken erst stun Takte später
  toss:{fumbleBis:9,tickToss:9,pull:0,merken:12,stun:10,tickHandoff:9},
  // Pass
- pass:{zustaendig:3,dropKnapp:3,dropBis:17,grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
-  frei:8,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
+ pass:{pocketAb:2,zustaendig:3,dropKnapp:3,dropBis:17,grundwurf:2,// Distanz: bis frei Yards ohne Aufschlag, dann je stufe Yards +1; Höchstweite aus dem Armwert (1-15)
+  frei:6.5,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
  // Zone Blitz: endZone = Spalte des zurückfallenden Ends; die kurzen Zonen reagieren mit zonenTempo auf Receiver im Umkreis
@@ -121,9 +121,11 @@ const B={
  // Deckung mit Blick zum QB: Tempo nach vorn, seitwärts, rückwärts. Die Hüftdrehung dauert dauer - jeWert je Punkt Agility und Footwork (Takte)
  // polster: kommt der Receiver tief so nah, dreht der Manndecker sich mit, polsterTief: dasselbe in der tiefen Zone; weit: so weit weg rennt er hinterher
  deckgang:{vor:1,seit:.85,rueck:.7,dauer:5,jeWert:.9,drehTempo:.6,abstoss:.8,finte:3,jeDis:.5,polster:.8,polsterTief:2.2,jeCov:.08,weit:3,weitTief:5,zurueck:.8,blind:3,gleichauf:.15,vorbei:-.35},
+ // Pass Protection. quer: Tempo seitwärts und rückwärts, jeWert: je Punkt Agility und Footwork, am: Faktor am Gegner, vorbei: so weit näher am QB gilt der Rusher als durch
+ gleiten:{quer:.62,jeWert:.06,am:1.15,vorbei:.3},
  // Gangarten: Anteil am Höchsttempo. Cuts bis wendig + Agility * jeAgi Grad kosten nichts, im Sprint sind es nur sprintWendig mal so viel;
  // darüber verliert man Tempo, bei einer Kehrtwende alles. Danach kommt je Takt antritt + Sprungkraft * jeSpr zurück
- gang:{sprint:1,lauf:.78,wendig:35,jeAgi:5,sprintWendig:.6,antritt:.14,jeSpr:.012,
+ gang:{sprint:1,lauf:.79,wendig:35,jeAgi:5,sprintWendig:.6,antritt:.14,jeSpr:.012,
   platz:1.3,voraus:3, // der Ballträger sprintet, wenn in diesem Umkreis niemand frei ist und voraus Platz ist
   blockWinkel:.65,     // so weit vor seinen Gegner zielt ein Blocker, je Feld Abstand
   zugriff:1.3},       // ab hier bremst der Verfolger in den Lauf ab, um beim Tackle nicht vorbeizuschießen
@@ -165,7 +167,7 @@ const B={
  // Ab "ab" wirkt der Abzug, bei 100 voll (tempo: Anteil davon fürs Lauftempo). "zeigen": ab hier Zeichen am Helm
  // tackle: je Versuch des Verteidigers; move: je Move des Ballträgers; technik: je Duell im Pass Rush (Rusher und Blocker);
  // einsatz: Diving Catch, Einhand-Fang, Swat, Knock Loose, Pocket Presence, YAC
- muede:{tackle:1.5,move:{grund:2.5,technik:3.5,spezial:5},technik:{grund:.2,technik:.4,spezial:.7},einsatz:3,basis:6,jeWeg:.9,jeBlock:.11,jeKilo:.004,jeSekunde:.1,bank:5,timeout:40,viertel:100,ab:25,malus:3,tempo:.6,zeigen:55,raus:60,rein:35},
+ muede:{tackle:1.5,move:{grund:2.5,technik:3.5,spezial:5},technik:{grund:.2,technik:.4,spezial:.7},einsatz:3,basis:6,jeWeg:.9,sprint:1.25,seit:.8,jeBlock:.11,jeKilo:.004,jeSekunde:.1,bank:5,timeout:40,viertel:100,ab:25,malus:3,tempo:.6,zeigen:55,raus:60,rein:35},
  // Timeouts des Computers: eilig = letzte Minute mit eigenem Ball, rest = so viel muss noch auf der Uhr sein, damit sich das Stoppen lohnt,
  // tief = Abstand zur Endzone, ab dem er vor der Halbzeit nichts mehr riskiert
  spiel:{schlussPhase:120,eilig:60,rest:40,tief:32},

@@ -426,6 +426,16 @@ Werte in `B.deckgang`, Code in `decke()` und `mussMit()` (js/bewegung.js). Gilt 
 
 Vorher stand jeder Manndecker bei fast jeder Route 1,2 Felder vor dem Receiver, egal wie wendig er war. Jetzt (`tests/messung/coverage.js`, schlechtester Moment, negativ = überlaufen): Go steif 0,2, wendig 0,9 Felder; Slant-and-Go steif −0,5, wendig 1,0; Comeback und Dig öffnen sich gegen steife Corner deutlich länger.
 
+## Pass Protection und Ausdauer (Gangarten, Schritt 3)
+
+- **Kick Slide:** Ein Lineman schaut seinen Rusher an und gleitet. Nach vorn volles Tempo, seitwärts und rückwärts 62 %, je Punkt Agility und Footwork 6 Punkte mehr oder weniger (`B.gleiten`, `gleite()` in js/bewegung.js). Ist der Rusher vorbei, dreht er sich um und rennt hinterher.
+- **Edge Rush:** Der Bogen außen herum ist enger (`B.rush.bogen` 2,2 statt 5 Felder). Vorher kam kein Edge Rusher je außen herum an.
+- **Bull und Inside Rush** schieben stärker, ein geschlagener Lineman braucht 8 statt 7 Takte.
+- **Wurf:** Die freie Weite ohne Aufschlag ist 6,5 statt 8 Yards, weil die Pocket sauberer ist.
+- **Ausdauer:** Sprinten kostet 25 % mehr, Gleiten 20 % weniger als normales Laufen (`B.muede.sprint`, `seit`). Im Schnitt werden alle gleich müde wie vorher.
+
+Speed Rush, freier Rusher am QB bis Takt 25 (`tests/messung/protection.js`): steife Line 34 %, mittlere 22 %, wendige 15 %. Vorher in allen Fällen 20 %. Ligawerte (`tests/nfl.js`): 64,1 % komplett, 6,6 Yards je Versuch, Sacks 3,2 → 6,5 %, Lauf 4,4 Yards.
+
 ## Pursuit
 
 Zahlen in `B.verfolgen`, Code in js/bewegung.js. Die Verteidiger laufen nicht mehr dorthin, wo der Ballträger ist, sondern dorthin, wo er hinwill.
