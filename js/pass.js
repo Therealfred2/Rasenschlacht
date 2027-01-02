@@ -15,7 +15,10 @@ function need(r){
  const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.kurzBis?0:yards<P.mittelBis?P.mittelPlus:P.tiefPlus);
  const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
  const deckung=c<1.4?2:c<3?1:0,lockdown=d&&d.man==r&&c<3?skillStufe(d,"lockdown"):0;
- return clamp(P.grundwurf+weite+deckung+lockdown+duel+druck+pocket+laufAbzug(r)-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
+ // Zone Blitz: er rechnet mit Manndeckung und freien Räumen. Wer das nicht durchschaut (W10 gegen Pass Awareness), trifft es schwerer
+ const zb=G.spec?.pressure=="zblitz"&&c<B.deckung.fensterBis;if(zb)qb.liest??=d10()+B.deckung.liestAb<=qb.a.pas;
+ const ueberrascht=zb&&!qb.liest?B.deckung.ueberrascht:0;
+ return clamp(P.grundwurf+weite+deckung+ueberrascht+lockdown+duel+druck+pocket+laufAbzug(r)-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
 function askPass(why){
  const list=team(0).filter(p=>p.route&&!p.chip&&!p.down&&erreichbar(p)).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
  offCtl().pass(list,why)}
@@ -55,10 +58,15 @@ function cpuPass(list,last,pressed){
  const Q=B.cpuQb,T=Q.tiefSpiel,tiefSpiel=G.playdef.cat=="Tiefer Pass",weit=p=>(G.los-p.y)*2.5;
  const value=({p,k})=>(nachHinten(p,G.pl[0].y)?Q.rueckScheu:1)*(weit(p)<15||tiefSpiel?1:Q.tiefMut)*((11-k)/10)**Q.vorsicht*(Q.sockel+Math.min(tiefSpiel?T.deckel:12,Math.max(0,G.los-p.y)));
  // Geduld: früh im Spielzug und ohne Druck nimmt er nur, was deutlich leichter ist
- const grenze=pressed?Q.druck:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-Q.abschlag;
+ // gegen mehr als vier Rusher weiß er: der Ball muss schnell weg
+ // Das sieht nicht jeder: je Spielzug einmal W10 gegen Pass Awareness
+ const blitz=team(1).filter(d=>d.rush).length>4,qb=G.pl[0];if(blitz)qb.heiss??=d10()+Q.heissAb<=qb.a.pas;
+ const heiss=blitz&&qb.heiss?Q.heiss:0;
+ const grenze=pressed?Q.druck+heiss:last?Math.max(Q.zuletzt,Q.wurf):Q.wurf-Q.abschlag+heiss;
  // bei tiefen Spielzügen lässt er den tiefen Routen erst Zeit und übersieht so lange die kurzen
  const hofft=tiefSpiel&&!pressed&&!last&&G.t<G.playdef.first+T.warte;
- const gut=o=>tiefSpiel&&weit(o.p)>=T.ab&&o.k<=T.wurf||!hofft&&o.k<=grenze;
+ // gegen den Blitz wagt er unter Druck auch den schweren tiefen Ball: hinten fehlt Hilfe
+ const gut=o=>tiefSpiel&&weit(o.p)>=T.ab&&o.k<=T.wurf||!hofft&&o.k<=grenze||pressed&&blitz&&weit(o.p)>=T.ab&&o.k<=Q.druck+Q.wagnis;
  // erst die machbaren Würfe aussuchen, davon den wertvollsten
  const best=list.filter(gut).sort((a,b)=>value(b)-value(a))[0];
  if(best)return throwTo(best.p,best.k);
@@ -66,7 +74,9 @@ function cpuPass(list,last,pressed){
  // unter Druck ohne gutes Ziel rollt ein wacher QB mit On the Run aus der Pocket
  if(pressed&&!G.pl[0].roll&&!G.playdef.screen&&skillStufe(G.pl[0],"onrun")&&d10()+Q.rollen<=G.pl[0].a.pas)return rollAus(rollSeite());
  const flink=beweglich(G.pl[0]),los=!pressed&&flink>0&&!G.playdef.screen&&gasse().platz>=Q.laufPlatz&&rnd()<flink*Q.laufLust;
- if(!list.length||los||pressed&&rnd()<.4+Math.max(0,flink)*Q.laufDruck)qbLaeuft();
+ // in den Blitz hinein läuft er nur, wenn wirklich eine Lücke da ist
+ const raus=pressed&&rnd()<.4+Math.max(0,flink)*Q.laufDruck&&(!blitz||gasse().platz>=Q.laufPlatz);
+ if(!list.length||los||raus)qbLaeuft();
  return go()}
 // wie viel beweglicher als der Durchschnitt der QB ist (0 = Durchschnitt)
 const beweglich=qb=>(qb.a.spd+qb.a.agi)/2-B.skala.mitteIntern;
