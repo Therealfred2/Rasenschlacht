@@ -349,3 +349,18 @@ Toss: Ein Tackle zieht heraus, die übrigen Linemen haben wie bei anderen Läufe
 ## Der QB läuft selbst
 
 Zahlen in `B.scramble` und `B.cpuQb`. Der QB sucht sich die beste Lücke an der Line, darf auch hinter der Line ausweichen, und die Passdeckung merkt es erst nach `merken` Takten. Der Computer läuft umso eher, je beweglicher sein QB ist, und slidet mit einem beweglichen QB nicht mehr nur wegen eines weiten Wegs. Ein Läufer auf K 9 kommt damit auf rund 3 bis 4 Yards je Lauf (vorher 1,0).
+
+## Trainer
+
+Ein Coach für alle Computerteams, je Team ein Profil (`TRAINER` in js/trainer.js, gleicher Schlüssel wie das Playbook): Mischung aus Lauf und Pass, Lieblingsspielzüge, Sturheit, Mut beim 4. Versuch, Deckungen und Blitze. Teams ohne Profil spielen neutral wie bisher. Beim Spielstart lässt sich ein Trainer samt Playbook frei wählen.
+
+- **Sturheit:** 0 = stellt um, 1 = bleibt beim Plan. Ein lernender Trainer ruft gegen ein Laufteam öfter Run Fit und schwere Fronts, auch gegen dich.
+- Gemessen mit `tests/messung/trainer.js`, gleiche Spieler: Grobe gegen neutral 56 % ±5 (400 Spiele), Trott gegen neutral 51 % ±6 (300), Grobe gegen Trott 58 % ±6 (300).
+
+## Blitz, schwere Formationen, Reverse
+
+- **Blockzuteilung** (`B.blockZuteilung`): Kommen mehr Rusher als Linemen, bleibt der frei, der am weitesten vom Laufweg oder QB entfernt ist. Vorher blieb der Linebacker mitten in der Lücke frei.
+- **Manndeckung auf einen Back** (`B.reaktion.manWartet`): Der Verteidiger wartet vor der Line, statt ins Backfield zu rennen.
+- Läufe aus weiten Formationen gegen den A-Gap Blitz: −3,9 → 0,5 Yards (`tests/messung/druck.js`). Blitze mit Cover 1 sind gegen den Pass weiter sehr stark (1 bis 3 Yards), Zone Blitz sehr schwach (8 bis 10).
+- **Schwere Formationen** (höchstens ein Receiver): Die Defense erwartet den Lauf, blockt besser dagegen (`B.laufblock.erwartet`) und reagiert früher (`B.reaktion.schwer`). Ø 6,2 → 4,8 Yards.
+- **Reverse:** Der Receiver ist nach der Übergabe schneller (`antritt`), die Täuschung wirkt auch auf geblockte Verteidiger (`imBlock`). Ø 1,6 → rund 4,8 Yards, gut ein Drittel der Versuche ohne Raumgewinn.

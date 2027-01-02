@@ -15,7 +15,7 @@ const STANDARD_FORMEN=12;
 // in den Übungen kann man ein fremdes Buch ausprobieren: "team" = das des Teams, "alle" = ohne Einschränkung
 const buchWahl={off:"team",def:"team"};
 function buchVon(seite){
- const w=gameMode()?"team":buchWahl[seite];
+ const w=gameMode()?trainerWahl(seite)||"team":buchWahl[seite];
  return PLAYBOOKS[w=="team"?(seite=="def"?TEAMS_D[G.teamD]:TEAMS_O[G.teamO]).buch:w]}
 const receiver=form=>FORM[0][form][1].filter(([id])=>id.startsWith("WR")).length;
 // Formationen, sortiert nach Zahl der Receiver
@@ -35,7 +35,8 @@ const frontPasst=(front,wr)=>wr>=4?LEICHT.includes(front):wr<=1?SCHWER.includes(
 function cpuFront(buch){
  const wr=G.pl.filter(p=>!p.side&&p.pos=="WR").length,kurz=yd(G.n-(G.fd||0))<=2;
  const passend=buch.def.filter(k=>frontPasst(k,kurz&&wr<4?1:wr)&&(k!="goal"||kurz)&&(k!="prev"||G.dn>=3&&!kurz));
- const l=rnd()<.85&&passend.length?passend:buch.def;return l[rnd()*l.length|0]}
+ const T=trainerVon("def"),schwer=T&&wr>1&&wr<4&&trainerSchwer(T)?buch.def.filter(k=>SCHWER.includes(k)&&(k!="goal"||kurz)):[];
+ const l=schwer.length?schwer:rnd()<.85&&passend.length?passend:buch.def;return l[rnd()*l.length|0]}
 // wer an der Line steht und wer von dort immer stürmt; bei einer Zahl wechselt es von Spielzug zu Spielzug
 function frontSetzen(front){
  const an=Object.keys(front.linie||{}),n=front.mit;let mit=n||[];

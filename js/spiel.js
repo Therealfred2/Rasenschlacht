@@ -2,7 +2,7 @@
 // G.poss: "h" = du hast den Ball, "a" = der Gegner. Das Feld zeigt immer die Angriffsrichtung nach oben.
 
 const QUARTERS={180:"3 Minuten",300:"5 Minuten",480:"8 Minuten"};
-let spielSetup={qlen:300,myO:"falken",myD:"liga",cpuO:"falken",cpuD:"liga"};
+let spielSetup={qlen:300,myO:"falken",myD:"liga",cpuO:"falken",cpuD:"liga",trainer:{h:null,a:null}}; // trainer: eigener Stil samt Playbook, statt dem des Teams
 const gameMode=()=>G.mode=="game";
 const clocked=()=>G.mode=="drill"||gameMode(); // Modi mit Spieluhr
 const other=c=>c=="h"?"a":"h";
@@ -52,7 +52,8 @@ function cpuFourth(){
  if(verzweifelt&&(lead("a")<-3||G.n>14))return"go";
  // kicken, wenn der eigene Kicker wenigstens jeden zweiten trifft
  if(G.n<=18&&fgChance({a:Object.fromEntries(Object.entries(spielerDaten(teamKicker()).a).map(([k,v])=>[k,intern(v)]))})>=50)return"fg";
- if(verzweifelt||togo<=1.5&&G.n<=22)return"go";
+ const mut=trainerVon("off")?.mut;
+ if(verzweifelt||togo<=(mut??1.5)&&G.n<=(mut>2?26:22))return"go";
  return"punt"}
 function kneel(){G.t=20;G.carrier=null;G.gain=-1;G.ausgang.kniet=true;finish("Der QB kniet ab.",G.n+.4)}
 // wertet einen beendeten Spielzug aus
@@ -96,7 +97,8 @@ function finishTry(points){
 // der Computer geht für zwei, wenn es den Rückstand auf einen Field Goal, Touchdown oder Ausgleich verkürzt
 function cpuTry(){
  const d=lead("a");
- if(G.quarter==4&&[-2,-5,-10,1,5].includes(d))goForTwo();else extraPoint()}
+ const zwei=(spielSetup.trainer?.a?TRAINER[spielSetup.trainer.a]:TRAINER[TEAMS_O[spielSetup.cpuO].buch])?.zwei;
+  if(G.quarter==4&&[-2,-5,-10,1,5].includes(d)||zwei&&rnd()<zwei)goForTwo();else extraPoint()}
 // Der Computer und die Uhr, vor der Halbzeit und am Spielende. Ohne Huddle: bei Rückstand, vor der Halbzeit auch sonst, außer tief in der eigenen Hälfte
 const cpuEilt=()=>lastTwo()&&(lead("a")<0||G.quarter==2&&G.n<=B.spiel.tief);
 // Nimmt er ein Timeout? mine: du hast den Ball
@@ -140,6 +142,8 @@ function gameControls(){
   const waehle=(k,v)=>{spielSetup[k]=v;startGame()};
   teamwahl([["Deine Offense","myO",TEAMS_O,spielSetup.myO],["Deine Defense","myD",TEAMS_D,spielSetup.myD]],waehle,"ich");
   teamwahl([["Offense des Gegners","cpuO",TEAMS_O,spielSetup.cpuO],["Defense des Gegners","cpuD",TEAMS_D,spielSetup.cpuD]],waehle,"er");
+  const tr=spielSetup.trainer.a;chips("Trainer des Gegners",[[null,"Wie das Team"],...Object.entries(TRAINER).map(([k,t])=>[k,t.name])].map(([k,l])=>[l,tr==k,()=>{spielSetup.trainer.a=k;startGame()}]));
+  if(tr)hinweis(`${trainerText(tr)} ${TRAINER[tr].stil}`);
   return btn("Anstoß",kickoffGame,"go")}
  if(G.phase=="over"&&laufspiel)return btn("Zur Auswertung",laufspielAuswerten,"go");
  if(G.phase=="over")return btn("Neues Spiel",()=>setMode("game"),"go");

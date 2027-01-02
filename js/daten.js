@@ -220,7 +220,7 @@ const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.k
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],...mitRb2(CONCEPTS[k],form),id:form+"."+k,concept:k,form}))});
 
 // ---------- Deckungen ----------
-const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz"};
+const CALLS={c2:"Cover 2",c3:"Cover 3",c4:"Cover 4",man:"Mann",blitz:"Blitz",runfit:"Run Fit"};
 // Bluffs: die Defense zeigt etwas anderes, als sie spielt
 const BLUFFS={show:"Show Blitz",hidden:"Getarnter Blitz",shell:"Getarnte Deckung"};
 const CALL_POOL={long:["c4","c4","c3","c3","c2","man","blitz"],short:["man","man","blitz","c2","c2","c3","c4"]};
@@ -231,7 +231,7 @@ const ZONES={
  c4:[[2.5,10,1],[8,10,1],[13,10,1],[18.5,10,1],[5,4],[10.5,4],[16,4]],
  c6:[[5,10,1],[13,10,1],[18.5,10,1],[2.5,3],[7,4],[11.5,4],[16,4]]};
 // welche Deckung der QB beim Verlesen für die echte hält
-const MISREAD={c2:"c4",c4:"c2",c3:"man",man:"c3",blitz:"man"};
+const MISREAD={c2:"c4",c4:"c2",c3:"man",man:"c3",blitz:"man",runfit:"c3"};
 const COVERS={
  c0:["Cover 0","Kein tiefer Schutz, alle Freien stürmen."],c1:["Cover 1","Manndeckung mit freiem Safety."],
  c2:["Cover 2","Zwei tiefe Hälften, Flats besetzt."],c2man:["2 Man Under","Zwei tiefe Safeties, darunter eng am Mann."],

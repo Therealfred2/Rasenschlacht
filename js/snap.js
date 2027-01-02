@@ -7,7 +7,7 @@ function snap(){
  const los=losY();
  Object.assign(G,{phase:"live",los});
  const qb=G.pl[0];G.ball=qb;G.qbStart={x:qb.x,y:qb.y};
- const pl=playById(G.pid);G.playdef=pl;G.n0=G.n;G.runner=back();
+ const pl=playById(G.pid);G.playdef=pl;G.schwer=receiver(pl.form)<=1;G.n0=G.n;G.runner=back();
  const ziel=pl.bubble||pl.screen;G.screenMann=typeof ziel=="string"?G.pl.find(p=>!p.side&&p.id==ziel):ziel?G.runner:null;
  G.gap=pl.gaps?fit(pl.gaps[dirOf(pl)][1]):null;G.pass=pl.type=="pass"||!!pl.draw; // der Draw sieht erst wie ein Pass aus
  if(pl.reverse)startReverse(los);
@@ -35,10 +35,15 @@ function startOffense(pl,los){
    const r=G.routes[p.id]||"Block";
    if(r=="Chip"){p.route=r;p.chip=true}
    else if(ROUTES[r]){const d=p.x<10.5?-1:1;p.route=r;p.wp=ROUTES[r](d).map(([a,b])=>({x:setX(p.x+a),y:setY(p.y+b)}))}}}}
-// jeder Lineman bekommt einen Rusher, die Tackles die äußersten
+// jeder Lineman bekommt einen Rusher, die Tackles die äußersten. Kommen mehr Rusher, als die Line blocken kann,
+// wird von innen nach außen geblockt: frei bleibt, wer am weitesten vom Laufweg (beim Pass vom QB) weg ist
 function assignProtection(){
  const rush=team(1).filter(d=>d.rush&&!ungeblockt(d)).sort((a,b)=>a.x-b.x),ol=team(0).filter(o=>o.pos=="OL"&&!(G.play=="toss"&&o.pull)).sort((a,b)=>a.x-b.x),left=[...rush];
  for(const o of team(0))o.target=null;
+ if(rush.length>ol.length&&B.blockZuteilung[G.pass?"pass":"lauf"]){
+  const mitte=G.pass?G.pl[0].x:G.gap??G.runner.x;
+  while(left.length>ol.length)left.splice(left.indexOf([...left].sort((a,b)=>Math.abs(b.x-mitte)-Math.abs(a.x-mitte))[0]),1);
+  ol.forEach((o,i)=>o.target=left[i]);return}
  for(const o of[ol[0],ol[ol.length-1],...ol.slice(1,-1)]){
   const t=o==ol[0]?left[0]:o==ol[ol.length-1]?left[left.length-1]:nearest(o,left);
   if(t){o.target=t;left.splice(left.indexOf(t),1)}}}
@@ -87,9 +92,9 @@ function reverseHandOff(){
  if(dist(rb,wr)>T.reichweite){if(G.t>=T.abbruch)G.reverser=null;return false} // der Receiver kommt nicht an: der RB läuft selbst
  G.reverser=null;
  if(d10()+((rb.a.kon+wr.a.kon)/2)<=T.fumbleBis){fumble(rb,"Die Übergabe beim Reverse misslingt!");return true}
- G.carrier=G.ball=wr;G.gap=G.zielGap;wr.wp=null;
+ G.carrier=G.ball=wr;G.gap=G.zielGap;wr.wp=null;wr.antritt=T.antritt; // er ist schon in vollem Lauf
  // wer wenig Disziplin und Run Awareness hat, ist schon unterwegs in die falsche Richtung
- for(const d of team(1))if(!d.eng&&d10()+((d.a.dis+d.a.run)/2)<T.taeuschung)d.stun=Math.max(d.stun,T.stun);
+ for(const d of team(1))if(d10()+((d.a.dis+d.a.run)/2)<T.taeuschung){if(!d.eng)d.stun=Math.max(d.stun,T.stun);else d.cool=Math.max(d.cool,G.t+T.imBlock),d.stun=Math.max(d.stun,T.imBlock)}
  // die äußeren Linemen auf der neuen Seite ziehen mit nach außen
  const s=G.gap<10.5?-1:1,linie=team(0).filter(o=>o.pos=="OL"&&!o.eng).sort((a,b)=>(b.x-a.x)*s);
  for(const o of linie.slice(0,B.reverse.blocker))o.pull={x:G.gap-s,y:G.los};

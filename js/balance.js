@@ -12,7 +12,7 @@ const B={
  // jeGrad: Werte je Grad Unterschied im Durchschnitt der Stammspieler (Besoldungsgrade, js/laufbahn.js)
  staerke:{team:.5,flach:.12,tempo:.85,jeGrad:.2},
  // Laufblock
- laufblock:{schubJePunkt:.008,schubJeKg:.0002,schubJeHebel:.008,kJeKg:.004,maxZurueck:0,maxVor:.09,
+ laufblock:{erwartet:3,schubJePunkt:.008,schubJeKg:.0002,schubJeHebel:.008,kJeKg:.004,maxZurueck:0,maxVor:.09,
   abstandWurf:6,patt:3,pancake:10,schiebenKlein:.7,schiebenGross:1.4,grossAb:6,
   betaeubtNachNiederlage:23},
  // Passblock: Differenz m = Blocker minus Rusher
@@ -51,7 +51,8 @@ const B={
   // tiefe Spielzüge: so lange (Ticks nach der ersten Frage) wartet er auf ein Ziel ab „ab“ Yards mit Wurf bis „wurf“
   tiefSpiel:{warte:20,ab:15,wurf:6,deckel:12}},
  // Reaktion der Defense auf Läufe und Fänge
- reaktion:{lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
+ // manWartet: so viele Felder vor der Line wartet der Manndecker eines Backs
+ reaktion:{manWartet:2,schwer:5,lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
@@ -147,13 +148,16 @@ const B={
  // wie lange ein Spieler am Boden liegt, in Ticks (10 je Sekunde Spieluhr)
  // Draw: später Handoff; Reverse: zweite Übergabe, sobald sich RB und Receiver treffen
  draw:{tick:11,lese:-6,erkennen:15,stun:14},
+ // kommen mehr Rusher als Linemen: von innen nach außen blocken
+ blockZuteilung:{lauf:true,pass:true},
  // QB läuft selbst: merken = so viele Takte später reagiert, wer in der Passdeckung ist; Suche nach der Lücke (breit Felder zu jeder Seite), geblockte Verteidiger zählen geblockt Felder weiter weg, umweg kostet je Feld
  scramble:{merken:9,breit:7,geblockt:1,genug:3.5,umweg:.18},
  // Triple Option. cpu: Anteil an den Läufen eines Teams, das sie im Buch hat; mesh: Takt der Entscheidung; lesen/jeAwareness: wie oft der QB den Verteidiger durchschaut; beisst/jeDisziplin: wie oft der Verteidiger auf den ersten geht;
  // draussen/drinnen/lb/gebunden: so lange ist ein getäuschter Verteidiger aus dem Spiel; stellen: ab diesem Abstand fällt die Entscheidung über den Pitch
  option:{cpu:.4,mesh:7,lesen:.45,jeAwareness:.06,beisst:.5,jeDisziplin:.06,frei:10,draussen:10,drinnen:18,lb:10,gebunden:14,weit:7,wende:4.5,biegt:1.2,offen:1.5,abstand:3,dahinter:1.4,motion:2.3,aussen:1.2,warten:.6,antritt:12,
   fragen:2,pause:6,pitchFrueh:3,stellen:2.6,pitchWeit:5.5,pitchBis:3,pitchZiel:7.5,fumbleBis:6,druckAb:1.3,druck:1},
- reverse:{treffX:2,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
+ // Reverse. antritt: so lange ist der Receiver nach der Übergabe schneller; imBlock: so lange hält die Täuschung geblockte Verteidiger fest
+ reverse:{antritt:20,imBlock:13,treffX:2,treffY:2,blocker:2,fruehestens:10,abbruch:30,reichweite:1.3,fumbleBis:8,taeuschung:18,stun:27},
  liegen:{pancake:26,tackle:20,fang:16,jeAgi:1.3,normalKg:105,jeKg:.12},
  // Kickoff: Weiten in Yards ab der 35 (65 bis zur Goal Line), Zeiten in Ticks
  ko:{anlauf:6,tiefBasis:47,jeKraft:2,kurzBasis:45,flugTief:38,flugKurz:42,flugOnside:16,ausUnter:8,deckungImFlug:.9,
