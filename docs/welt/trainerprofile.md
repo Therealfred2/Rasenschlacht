@@ -2,7 +2,7 @@
 
 Vorlage für `js/trainer.js` (Issue #34): wie die Trainer der Liga ihre Spielzüge wählen, abgeleitet aus den [Figuren](figuren.md) und den Teamseiten. Die Koordination macht daraus die Zahlen.
 
-**Stand:** Alles hier ist ein Vorschlag. Die Trainer und ihre Sprüche gibt es schon. Neu sind die Sätze zum Stil und der Spruch des Trainers der Schatten.
+**Stand:** Stil, Charakter und Sprüche sind bestätigt. Die Zielwerte sind Vorschläge, abgestimmt wird beim Messen.
 
 ## Auf einen Blick
 
@@ -95,7 +95,9 @@ Quill und Wolkenstein werfen beide tief, sollen sich aber verschieden anfühlen:
 
 ## Der Trainer · Die Schatten
 
-*„Ich war heute nicht hier. Weitermachen.“* (neu, bisher hatte er keinen Spruch)
+*„Sie haben nichts gesehen.“*
+
+Nach dem Spiel, egal wie es ausging: *„Das hier ist nie passiert.“*
 
 **Stil:** Nichts ist, wonach es aussieht.
 

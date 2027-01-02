@@ -84,6 +84,8 @@ Die Bewohner bilden Reihe C, ebenfalls mit [Rückseiten](bilder/bewohner/tafel_h
 
 <img src="bilder/trainer/leer.svg" width="240" alt="Der Trainer">
 
+*„Sie haben nichts gesehen.“*
+
 **Der Trainer.** Name, Volk und Aussehen sind Gegenstand von elf Berichten, die sich widersprechen. Alle elf stammen vom Trainer.
 
 <img src="bilder/bewohner/tilde.svg" width="240" alt="Tilde">
