@@ -47,6 +47,10 @@ const B={
   frei:6.5,stufe:11,stufeJeArm:1,hoechstBasis:25,hoechstJeArm:2.5,kurzBis:10,mittelBis:32,mittelPlus:0,tiefPlus:1,min:2,max:10,
   fangenNeutral:7,interceptAbstand:1.4,
   druckAbstand:1.4,druckJeAwareness:.12,frageAlle:9,letzteFrage:25},
+ // Blickkegel: Breite in Grad bei Pass Awareness 1 und 15; dauer = Takte je Read bei mittlerer Awareness, je Punkt jePas weniger.
+ // Außerhalb des Kegels braucht der Wurf randMalus mehr, mehr als rand Grad daneben weitMalus;
+ // der Wurf zum aktuellen Read ist um frei leichter; wer an der Line oder dahinter wartet, kostet höchstens kurz
+ blick:{breiteMin:50,breiteMax:110,dauer:6,jePas:.5,min:3,max:10,rand:30,randMalus:1,weitMalus:2,frei:1,kurz:1},
  // Zone Blitz: endZone = Spalte des zurückfallenden Ends; die kurzen Zonen reagieren mit zonenTempo auf Receiver im Umkreis
  // zonenWeit. Wer ihn nicht liest (W10+liestAb > Pass Awareness), braucht bei Deckung näher als fensterBis um ueberrascht mehr
  deckung:{endZone:4.5,zonenTempo:1.1,zonenWeit:7,ueberrascht:2,fensterBis:6,liestAb:3},

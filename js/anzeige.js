@@ -34,6 +34,7 @@ function draw(){
  drawField(g,w);
  if(!defMode()&&G.phase=="pre"&&G.play=="pass")drawRoutes(g);
  drawRunPath(g);
+ drawKegel(g);
  g.textAlign="center";g.textBaseline="middle";g.font=playerFont();
  for(const p of G.pl)helmet(g,p,X(p.x),Y(p.y));
  for(const p of G.pl)if(p.muede>=B.muede.zeigen&&!p.down){const dr=druckJetzt(),n=G.phase=="pre"?abzeichenListe(p).length:(symbol(p)?1:0)+(dr&&(p==G.pl[0]||dr.leute.includes(p))?1:0);tropfen(g,X(p.x)+(n?cell*(n*.36+.4):0),Y(p.y),aussen(p))}
@@ -42,6 +43,7 @@ function draw(){
  drawOption(g);
  drawHaltung(g);
  drawBlick(g);
+ drawReads(g);
  drawLage(g);
  if(G.air)drawBall(g);
  if(G.lose)drawLose(g);
@@ -65,6 +67,22 @@ function drawRoutes(g){
   const f=ROUTES[G.routes[p.id]];if(!f||["QB","OL"].includes(p.pos))continue;
   g.beginPath();g.moveTo(X(p.x),Y(p.y));for(const[a,b]of f(aussenVon(p.x)))g.lineTo(X(setX(p.x+a)),Y(p.y+b));g.stroke()}
  g.setLineDash([])}
+// Blickkegel des QB, solange er beim Pass den Ball hat: helle Fläche, abschaltbar in den Einstellungen
+function kegelZiel(){return(G.phase=="live"||G.phase=="ask")&&!G.carrier&&!G.air&&!G.lose&&!G.pl[0].down?aktuellerRead():null}
+function drawKegel(g){
+ const z=einstellung.kegel=="an"&&kegelZiel();if(!z)return;
+ const qb=G.pl[0],x=X(qb.x),y=Y(qb.y),w=Math.atan2(Y(z.y)-y,X(z.x)-x),h=kegelHalb(qb)*Math.PI/180;
+ g.beginPath();g.moveTo(x,y);g.arc(x,y,cell*14,w-h,w+h);g.closePath();
+ g.fillStyle="#ffffff24";g.fill();g.strokeStyle="#ffffff80";g.lineWidth=1;g.stroke()}
+// Nummern der Reads oben links am Helm; hell ist der, den der QB gerade ansieht
+function drawReads(g){
+ const vor=G.phase=="pre"&&!defMode()&&!stMode()&&G.play=="pass",jetzt=kegelZiel();
+ if(!vor&&!jetzt)return;
+ const l=vor?lesefolge(playById(G.pid).concept,team(0).filter(p=>!["QB","OL"].includes(p.pos)&&ROUTES[G.routes[p.id]]),p=>p.id,p=>p.x,G.pl[0].x):G.reads,r=cell*.34;
+ l.forEach((p,i)=>{const x=X(p.x)-cell*.62,y=Y(p.y)-cell*.55,hell=vor?!i:p==jetzt;
+  g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=hell?"#fff":COLOR.ink;g.fill();g.strokeStyle=hell?COLOR.ink:"#fff";g.lineWidth=1.2;g.stroke();
+  g.fillStyle=hell?COLOR.ink:"#fff";g.font=`bold ${Math.round(r*1.6)}px system-ui`;g.fillText(i+1,x,y+.5)});
+ g.font=playerFont()}
 // Pfeil für die gewählte Laufrichtung
 function drawRunPath(g){
  const pd=playById(G.pid),rb=!defMode()&&!stMode()&&G.phase=="pre"&&pd.gaps&&back();

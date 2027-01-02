@@ -22,7 +22,7 @@ function need(r){
  // Zone Blitz: er rechnet mit Manndeckung und freien Räumen. Wer das nicht durchschaut (W10 gegen Pass Awareness), trifft es schwerer
  const zb=G.spec?.pressure=="zblitz"&&c<B.deckung.fensterBis;if(zb)qb.liest??=d10()+B.deckung.liestAb<=qb.a.pas;
  const ueberrascht=zb&&!qb.liest?B.deckung.ueberrascht:0;
- return clamp(P.grundwurf+weite+deckung+ueberrascht+lockdown+duel+druck+pocket+laufAbzug(r)-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
+ return clamp(P.grundwurf+weite+deckung+ueberrascht+lockdown+duel+druck+pocket+laufAbzug(r)+blickAbzug(r)-Math.round((r.a.cat-P.fangenNeutral)/2)-Math.round((genau-P.fangenNeutral)/2),P.min,P.max)}
 function askPass(why){
  const list=team(0).filter(p=>p.route&&!p.chip&&!p.down&&erreichbar(p)).map(p=>({p,k:need(p)})).sort((a,b)=>a.k-b.k);
  offCtl().pass(list,why)}

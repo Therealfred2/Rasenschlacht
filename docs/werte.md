@@ -198,6 +198,10 @@ Mehr als vier Rusher sind ein Blitz. Der Computer-QB erkennt das je nach Pass Aw
 
 Der Manndecker eines Backs wartet `B.reaktion.manWartet` Felder vor der Line. Wer einen anderen Receiver deckt, schaut auf seinen Mann und merkt erst nach `manRuecken` Takten, dass der Ball woanders gefangen wurde. Gemessen mit `tests/messung/manndeckung.js`.
 
+## Blickkegel und Progression
+
+Der Blick wandert in einem Zug von einer Seite des Felds zur anderen, Backs kommen zuletzt. Auf welcher Seite er anfängt, steht je Konzept in `LESE_START` (`js/daten.js`). Der QB schaut auf Read 1 und geht nach der ersten Frage alle paar Takte weiter, mit höherer Pass Awareness schneller (`B.blick.dauer`, `jePas`). Beim Screen bleibt er auf seinem Mann. Der Kegel ist je nach Pass Awareness 50° bis 110° breit. Der Wurf zum aktuellen Read ist um 1 leichter, am Rand daneben um 1 schwerer, weit daneben um 2. Ein Receiver an der Line oder dahinter (die Notlösung) kostet höchstens 1. Wer in den Kegel gerät, den bemerkt er auch auf der blinden Seite. Gemessen mit `tests/messung/blick.js`.
+
 ## Blinde Seite
 
 Die blinde Seite liegt gegenüber der Wurfhand. Bisher werfen alle rechts, also links vom QB; das Feld `hand` ist vorgesehen. Im toten Winkel ist, wer mehr als `B.blind.seit` Felder zu dieser Seite steht und nicht klar vor ihm. Rechts und vorn bemerkt der QB Druck sofort, von dort erst nach `B.blind.verzug` Ticks: je Punkt Pass Awareness weniger (`jePas`), Pocket Presence hilft auch. Trifft ihn ein Verteidiger von dort, bevor er ihn bemerkt hat, steigt die Fumble-Chance um `B.blind.fumble`. Hit Stick und Blindside addieren sich nicht, es zählt der größere Zuschlag. Die Meldung beginnt dann mit „Blindside!“. Gemessen mit `tests/messung/blind.js`.

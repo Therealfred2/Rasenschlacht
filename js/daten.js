@@ -215,6 +215,11 @@ const BOOK=[HEAVY,"zone ozone power counter toss slant qslant boot pa",HEAVY+" c
 // der zweite Back ergänzt die Route des ersten: kurz über die Mitte oder außen tief; beim Play Action geht er in die Flat, beim Screen blockt er
 const ROUTE_RB2={Fake:"Flat",Screen:"Block",Swing:"Curl",Flat:"Wheel"};
 const mitRb2=(c,form)=>c.routes?.RB&&FORM[0][form][1].some(([id])=>id=="RB2")?{routes:{...c.routes,...FORM[0][form][2]&&c.routes.RB=="Fake"?{RB:"Wheel"}:{},RB2:ROUTE_RB2[c.routes.RB]||c.routes.RB}}:{};
+// Progression (js/blick.js): der Blick wandert in einem Zug über das Feld, Backs zuletzt. Hier steht nur, auf welcher Seite
+// er anfängt: bei diesem Receiver (fehlt er in der Formation, beim nächsten). Ohne Eintrag: bei WR1
+const LESE_START=Object.fromEntries(Object.entries({
+ hitch:"WR3 WR1",mesh:"WR3 WR1",smash:"WR3 WR1",flood:"WR3 WR1",verts:"WR3 WR1",levels:"WR3 WR1",sail:"WR3 WR1",
+ chiphitch:"WR3 WR1",chipsmash:"WR3 WR1",yankee:"WR2 TE1"}).map(([k,v])=>[k,v.split(" ")]));
 const CATS=["Lauf","Kurzer Pass","Mittlerer Pass","Tiefer Pass"];
 const PLAYS=BOOK.flatMap((list,form)=>{const ids=[...list.split(" "),...Object.keys(TRICKS).filter(k=>TRICKS[k].includes(form))];
  return Object.keys(CONCEPTS).filter(k=>ids.includes(k)).map(k=>({...CONCEPTS[k],...mitRb2(CONCEPTS[k],form),id:form+"."+k,concept:k,form}))});
