@@ -16,7 +16,7 @@ function snap(){
  // Play Action: wer auf den Fake hereinfällt, läuft erst nach vorn
  for(const d of team(1))d.bite=pl.fake&&!d.rush&&(d.pos=="LB"||d.aggressive)&&d10()+(G.runs>=2?B.playAction.bonusNachLaeufen:0)>((d.a.pas+d.a.dis)/2)?B.playAction.tickBiss:0;
  const cover=team(1).filter(p=>p.man);
- for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.vorbei=false;d.irrt=null;d.move=d.rush?pickMove(d):null}
+ for(const d of team(1)){d.since=0;d.boost=0;d.turned=false;d.beat=null;d.vorbei=false;d.irrt=null;d.gedreht=false;d.dreht=0;d.gang=null;d.move=d.rush?pickMove(d):null}
  // Zuteilung der O-Line: beim Pass und beim Lauf übernehmen die Tackles die äußersten Rusher
  if(pl.type=="toss")tossBlockers(los);
  assignProtection();

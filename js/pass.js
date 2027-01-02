@@ -8,13 +8,17 @@ const erreichbar=r=>wurfweite(r)<=hoechstweite();
 function druckAuf(){
  const qb=G.pl[0],frei=team(1).filter(d=>free(d)&&dist(d,qb)<3),eng=team(1).filter(d=>d.rush&&d.eng&&dist(d,qb)<2);
  return{druck:frei.some(d=>dist(d,qb)<1.5)?2:frei.length?1:0,pocket:eng.length?1:0,leute:[...frei,...eng]}}
+// Läuft r tief und der Verteidiger kommt nicht mehr vor ihn, ist auch enge Deckung keine: 1 = gleichauf, 2 = vorbei
+function ueberlaufen(r,d){
+ if(!d?.gedreht||!(r.ry<-.5)||(r.v||0)<r.sp*.5)return 0;
+ const vor=r.y-d.y,K=B.deckgang;return vor<K.vorbei?2:vor<K.gleichauf?1:0}
 // nötiger Wurf für einen Pass auf r: Weite (ein stärkerer Arm macht die Stufen länger), Deckung, Druck und die Genauigkeit für diese Weite
 function need(r){
  const qb=G.pl[0],c=cover(r),P=B.pass,{druck,pocket}=druckAuf();
  const d=nearest(r,team(1).filter(free)),duel=c<3&&d?Math.round((d.a.cov-r.a.rte)/3):0;
  const yards=wurfweite(r),weite=Math.round(Math.max(0,yards-P.frei)/(P.stufe+(qb.a.arm-B.skala.mitteIntern)*P.stufeJeArm))+(yards<P.kurzBis?0:yards<P.mittelBis?P.mittelPlus:P.tiefPlus);
  const genau=yards<P.kurzBis?qb.a.acc:yards<P.mittelBis?qb.a.acm:qb.a.acd;
- const deckung=c<1.4?2:c<3?1:0,lockdown=d&&d.man==r&&c<3?skillStufe(d,"lockdown"):0;
+ const deckung=Math.max(0,(c<1.4?2:c<3?1:0)-(c<3?ueberlaufen(r,d):0)),lockdown=d&&d.man==r&&c<3?skillStufe(d,"lockdown"):0;
  // Zone Blitz: er rechnet mit Manndeckung und freien Räumen. Wer das nicht durchschaut (W10 gegen Pass Awareness), trifft es schwerer
  const zb=G.spec?.pressure=="zblitz"&&c<B.deckung.fensterBis;if(zb)qb.liest??=d10()+B.deckung.liestAb<=qb.a.pas;
  const ueberrascht=zb&&!qb.liest?B.deckung.ueberrascht:0;

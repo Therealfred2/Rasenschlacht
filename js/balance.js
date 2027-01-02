@@ -38,7 +38,7 @@ const B={
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
  tackle:{jeWeitererMove:1,truckSchub:.2,wirbelVerlust:.2,stiffFumble:2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95,
   // im offenen Feld (ab so vielen Feldern hinter der Line, im Umkreis kein zweiter freier Verteidiger) ist ein Tackle schwerer
-  offenAb:3,umkreis:1.6,offen:5},
+  offenAb:3,umkreis:1.6,offen:4},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  // Toss: pull = der wievielte Lineman von außen herauszieht; die inneren Linemen der Defense stürmen geradeaus und merken ihn bei W10 + Run Awareness unter merken erst stun Takte später
  toss:{fumbleBis:9,tickToss:9,pull:0,merken:12,stun:10,tickHandoff:9},
@@ -61,7 +61,7 @@ const B={
  // Reaktion der Defense auf Läufe und Fänge
  // manWartet: so viele Felder vor der Line wartet der Manndecker eines Backs; manRuecken: so viele Takte braucht, wer einen
  // anderen deckt, bis er den Fang bemerkt (er schaut auf seinen Mann)
- reaktion:{manWartet:3,manRuecken:8,schwer:5,lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
+ reaktion:{manWartet:3,manRuecken:3,schwer:5,lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes
@@ -118,6 +118,9 @@ const B={
  // schwung: wie viel vom jetzigen Weg des Läufers zählt (Rest: nach vorn); voraus: so viele Takte wird gerechnet; arm: Reichweite;
  // winkel/jeAwareness: wie genau der Abfangpunkt getroffen wird; nah: ab hier direkt drauf; polster: Abstand des Letzten vor dem Läufer
  // spur, ab: nur beim Rücklauf nach einem Fumble; abstand: so viel Platz halten Mitspieler
+ // Deckung mit Blick zum QB: Tempo nach vorn, seitwärts, rückwärts. Die Hüftdrehung dauert dauer - jeWert je Punkt Agility und Footwork (Takte)
+ // polster: kommt der Receiver tief so nah, dreht der Manndecker sich mit, polsterTief: dasselbe in der tiefen Zone; weit: so weit weg rennt er hinterher
+ deckgang:{vor:1,seit:.85,rueck:.7,dauer:5,jeWert:.9,drehTempo:.6,abstoss:.8,finte:3,jeDis:.5,polster:.8,polsterTief:2.2,jeCov:.08,weit:3,weitTief:5,zurueck:.8,blind:3,gleichauf:.15,vorbei:-.35},
  // Gangarten: Anteil am Höchsttempo. Cuts bis wendig + Agility * jeAgi Grad kosten nichts, im Sprint sind es nur sprintWendig mal so viel;
  // darüber verliert man Tempo, bei einer Kehrtwende alles. Danach kommt je Takt antritt + Sprungkraft * jeSpr zurück
  gang:{sprint:1,lauf:.78,wendig:35,jeAgi:5,sprintWendig:.6,antritt:.14,jeSpr:.012,
