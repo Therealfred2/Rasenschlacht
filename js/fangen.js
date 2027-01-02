@@ -118,7 +118,7 @@ function fangenOderLassen(p,fangen){
   ["Fallen lassen: unvollständig, kein Raumverlust",lassen]])}
 // Der Fang zählt. liegt: Text, wenn er dabei zu Boden geht. Vorbei ist der Spielzug erst, wenn ihn ein Gegner berührt
 function gefangen(p,decker,text,liegt){
- inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;p.fang=Math.max(0,p.y-ENDZONE);if(decker)inc(decker,"Catches allowed");G.run=true;G.caught=G.t-10;p.wp=null;
+ inc(G.thrower,"Pässe komplett");inc(p,"Fänge");G.carrier=G.ball=p;p.fangTakt=G.t;p.fang=Math.max(0,p.y-ENDZONE);if(decker)inc(decker,"Catches allowed");G.run=true;G.caught=G.t-10;p.wp=null;
  // YAC Attack: kurzer Antritt, und der erste Tackle wird schwerer
  const yac=skillStufe(p,"yac");if(yac&&!liegt){p.antritt=yac*B.wirkung.yacTicks;p.frisch=yac;anstrengen(p,B.muede.einsatz);fx(p,"yac")}
  if(!liegt){if(!p.fx||p.fx.until<=G.t)fx(p,"catch");return say(yac?`${text} YAC Attack!`:text)}

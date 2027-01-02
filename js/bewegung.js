@@ -136,12 +136,14 @@ function defense(d){
  if(d.spy&&!(c&&c!=qb)&&!G.air)return moveTo(d,c==qb?c:{x:qb.x,y:G.los-2.5},.95);
  if(d.bite>G.t&&!c&&!G.air)return moveTo(d,{x:d.x,y:G.los-.5});
  // Manndeckung: wer einen anderen deckt, schaut auf seinen Mann und merkt erst später, dass der Ball woanders gefangen wurde
- const abgewandt=d.man&&c&&c!=qb&&c!=d.man&&G.pass&&G.t<G.caught+10+R.manRuecken;
+ const abgewandt=d.man&&d.man.route&&c&&c!=qb&&c!=d.man&&G.pass&&G.t<G.caught+10+R.manRuecken;
  if(c&&!abgewandt&&(G.t>react+(G.caught||0)||d.rush||G.pass&&!(G.t<G.caught+(G.playdef.screen?28:c==qb?B.scramble.merken:G.playdef.bubble?B.screen.bubbleSpaet:0))))return pursue(d,c);
  if(d.rush){const t=G.pass&&d.move?aim(d):qb;if(G.pass)d.since++;return moveTo(d,dist(d,qb)<3?qb:t)}
  // wer dem QB den Rücken zudreht, merkt den Wurf später, außer er geht zu seinem Mann
  if(G.air&&G.air.age>(10-d.a.pas)/2+(d.gedreht&&d.man!=G.air.to?B.deckgang.blind:0))return laufe(d,G.air.to,"sprint");
  // wer einen Mann im Backfield deckt, läuft nicht durch die Line, sondern wartet davor, bis er herauskommt
+ // bleibt sein Mann zum Blocken zurück, wird der Manndecker frei und sichert die Mitte gegen Slants und Crosser
+ if(d.man&&G.pass&&!d.man.route&&!d.man.chip&&G.t>=R.freiNach)return decke(d,{x:10.5+(d.x-10.5)*.3,y:G.los-R.freiTiefe},false);
  if(d.man){const m=vermutet(d,d.man),K=B.deckgang;return decke(d,{x:m.x,y:Math.min(m.y-1.2,G.los-R.manWartet)},m.y<G.los+1&&mussMit(d,m,K.polster,K.weit))}
  if(d.zone)playZone(d)}
 // ---------- Pursuit ----------

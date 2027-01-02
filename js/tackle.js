@@ -64,8 +64,8 @@ const handschutz=c=>1-skillStufe(c,"haende")*B.allgemein.haende;
 // auch beim normalen Tackle geht selten der Ball verloren: öfter beim Sack und beim Truck, seltener bei sicherem Umklammern
 function fumbleChance(c,style,sack){const F=B.fumble;
  return F.tackle*Math.max(.3,1+(F.mitte-c.a.kon)*F.jeKon)*(sack?F.sack:1)*(style=="wrap"?F.wrap:1)*handschutz(c)}
-// allein gegen den Läufer im offenen Feld?
-const offenesFeld=(d,c)=>(c.y<G.los-B.tackle.offenAb||stMode())&&!team(1).some(e=>e!=d&&free(e)&&dist(e,c)<B.tackle.umkreis);
+// allein gegen den Läufer im offenen Feld? Wer schon beim Fang dran ist, packt zu, bevor der Receiver ausweichen kann
+const offenesFeld=(d,c)=>!(c.fangTakt!=null&&G.t<=c.fangTakt+B.tackle.nachFang)&&(c.y<G.los-B.tackle.offenAb||stMode())&&!team(1).some(e=>e!=d&&free(e)&&dist(e,c)<B.tackle.umkreis);
 // Tackle mit den Würfeln wx (Verteidiger) und wy (Ballträger): beide Summen und ob das Tackle sitzt. Ändert nichts, dieselbe Formel gilt für Wurf und Anzeige
 function tackleWurf(wx,wy,d,c,move,style,hecht){
  const x=wx+tackleValue(d.a.tck)+(hecht?aktionsBonus(d,"hecht")+schwung(d)*B.dive.schwung-B.dive.malus:skillStufe(d,"wrap")*B.wirkung.wrap),run=move?LAUFMOVES[move].wert(c):((c.a.str||5)+(c.a.agi||5))/2,y=wy+tackleValue(run)-1+(move?aktionsBonus(c,move):0)+(c.frisch||0)*B.wirkung.yacTackle-(move?G.moves*B.tackle.jeWeitererMove:0);

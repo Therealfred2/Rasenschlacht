@@ -38,7 +38,7 @@ const B={
  // Wucht = kg mal Kästchen pro Tick (typisch 25 bis 35); Schub in Kästchen (1 = 2,5 Yards)
  tackle:{jeWeitererMove:1,truckSchub:.2,wirbelVerlust:.2,stiffFumble:2,jeWucht:.06,wuchtMax:1.5,jeSchub:.012,schubMax:.4,bonus:5,reichweite:.95,
   // im offenen Feld (ab so vielen Feldern hinter der Line, im Umkreis kein zweiter freier Verteidiger) ist ein Tackle schwerer
-  offenAb:3,umkreis:1.6,offen:4.3},
+  offenAb:3,umkreis:1.6,nachFang:4,offen:4.3},
  // Toss: Fumble, wenn W10 + Konzentration <= Grenze
  // Toss: pull = der wievielte Lineman von außen herauszieht; die inneren Linemen der Defense stürmen geradeaus und merken ihn bei W10 + Run Awareness unter merken erst stun Takte später
  toss:{fumbleBis:9,tickToss:9,pull:0,merken:12,stun:10,tickHandoff:9},
@@ -65,7 +65,8 @@ const B={
  // Reaktion der Defense auf Läufe und Fänge
  // manWartet: so viele Felder vor der Line wartet der Manndecker eines Backs; manRuecken: so viele Takte braucht, wer einen
  // anderen deckt, bis er den Fang bemerkt (er schaut auf seinen Mann)
- reaktion:{manWartet:3,manRuecken:4,schwer:5,lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
+ // freiNach, freiTiefe: ab diesem Takt geht er in die Mitte, wenn sein Mann nur blockt, und so tief (Felder)
+ reaktion:{freiNach:5,freiTiefe:8,manWartet:3,manRuecken:4,schwer:5,lb:15,db:8,jeRunAwareness:1.5,overpursuit:1},
  // Pre-Snap Read: Trefferchance = Pass Awareness des QB * jePunkt - abzug
  read:{jePunkt:.1,abzug:.1,min:.3,max:.9,boxTiefe:5,tiefAb:5,anDerLine:1.5},
  // Bluff: Häufigkeit, Abzug beim Read des QB und beim Center gegen getarnte Blitzes

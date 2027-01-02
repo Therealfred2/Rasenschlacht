@@ -436,7 +436,13 @@ Vorher stand jeder Manndecker bei fast jeder Route 1,2 Felder vor dem Receiver, 
 - **Cuts:** Bis 30° + 6° je Punkt Footwork kosten nichts. Darüber geht Tempo verloren, gutes Route Running behält mehr davon.
 - **Verzögerung:** Der Manndecker sieht seinen Mann rund 3 bis 4 Takte verspätet und rechnet geradeaus weiter (`vermutet()`). Auf gerader Strecke stimmt das, nach einem Cut liegt er daneben. Mehr Route Running als Coverage verlängert das, umgekehrt verkürzt es sich. Das ersetzt die frühere Pause des Verteidigers beim Haken.
 
-Abstand im besten Moment in Feldern, rohe und saubere Receiver (`node tests/messung/coverage.js 200 0 wr`): vorher Curl 1,4 und 1,4, Comeback 1,4 und 1,4. Jetzt Curl 1,5 und 3,2, Comeback 1,5 und 3,5, Dig 1,6 und 2,3. Ligawerte: 64 % komplett, 6,4 Yards je Versuch, Sacks 7,2 %, Lauf 4,3 Yards. Blitze lassen 3,5 bis 4,8 Yards zu, mit 6 bis 12 % Sacks. Der Computer-QB wirft gegen den Blitz nicht mehr schwerere Bälle als sonst (`B.cpuQb.heiss` 0 statt 1), weil Blitze durch die neuen Routen sonst zu viel zuließen.
+Abstand im besten Moment in Feldern, rohe und saubere Receiver (`node tests/messung/coverage.js 200 0 wr`): vorher Curl 1,4 und 1,4, Comeback 1,4 und 1,4. Jetzt Curl 1,5 und 3,2, Comeback 1,5 und 3,5, Dig 1,6 und 2,3. Zusammen mit dem Vision Cone (#12) nachgestellt:
+
+- **Freier Manndecker:** Bleibt sein Mann zum Blocken zurück, geht der Verteidiger ab Takt 5 in die Mitte, 8 Felder tief (`B.reaktion.freiNach`, `freiTiefe`). Vorher stand beim LB und A-Gap Blitz niemand tief, ein Slant brachte dort im Schnitt 26 Yards, jetzt 13.
+- **Beim Fang:** Wer schon am Receiver dran ist, hat vier Takte lang keinen Abzug fürs offene Feld (`B.tackle.nachFang`).
+- **Computer-QB:** Gegen den Blitz wirft er keine schwereren Bälle mehr als sonst (`B.cpuQb.heiss` 0 statt 1).
+
+Ligawerte: 64,5 % komplett, 6,8 Yards je Versuch, Sacks 6,9 %, INT 1,2 %, Lauf 4,2 Yards. Blitze mit Cover 1 lassen 6,0 bis 6,6 Yards zu (vorher mit dem Vision Cone allein bis 9), Sacks dabei 4 bis 9 %.
 
 ## Pass Protection und Ausdauer (Gangarten, Schritt 3)
 
